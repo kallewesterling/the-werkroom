@@ -1094,3 +1094,19 @@ headline tiles say what they count, and a question card unfolds its whole answer
 **Why.** At widths between phone and desktop the first tabs were cut off and could not be
 reached. The pill read as a button outline; the bar is quieter. Cards are for reading at a
 glance, and the hover gives what a glance leaves out without a click.
+
+## 2026-12-12 · The menu in two groups, and the search in the bar
+
+**Decision.** The tabs read Overview · Franchises · Seasons · Queens, a thin divider, then
+Models · What if? · Data: browsing from the whole show down to one queen, then the analysis
+and the downloads. The search leaves the Queens tab for the menu bar, as a button "Who was the
+queen who…" (just "Ask" on narrower screens) that opens a panel under the bar with the
+suggestions; "/" opens it from anywhere. A question opens its answer on the Queens tab, which
+now heads it with "You asked …", Edit and Clear.
+
+**Options.** Kalle chose this over three menus (Explore ▾, Models ▾) and a separate Ask tab,
+and asked for the search in the bar, named in the show's voice.
+
+**Why.** The old order mixed browsing and models (What if? sat between Seasons and Queens). The
+search answers questions about every part of the show, so it belongs to no one tab; in the bar
+it is one keystroke from anywhere, and the Queens tab is left for the answers and her page.

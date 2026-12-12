@@ -4,78 +4,6 @@
 (function () {
   const f2 = d3.format('+.2f');
 
-  dash.draw('queen-search', (input) => {
-    const c = dash.data('careers');
-    if (c.status !== 'ok') return;
-    if (!input._wired) { input._wired = true; wireSearch(input, c.data); }
-    const f = dash.params().find || '';
-    if (f) { if (document.activeElement !== input && input.value !== f) input.value = f; input._for = null; return; }
-    const q = drBy('careers', 'queen_id').get(drQueen());
-    if (q && input._for !== q.queen_id) { input.value = ''; input.placeholder = `Search ${drFmt(c.data.length)} queens, or ask a question…`; input._for = q.queen_id; }
-  });
-
-  // the search box: a queen's name opens her page; anything else is a question (?find=). As you
-  // type, a list suggests queens and questions the search understands (drAsk.suggest).
-  function wireSearch(input, careers) {
-    const list = document.getElementById('queen-suggest');
-    let items = []; let active = -1; let timer = null; let head = null;
-    let seed = 0;   // the empty box's questions: drawn afresh each time the list opens on it
-    const find = (v) => { if ((dash.params().find || '') !== v.trim()) dash.setParams({ find: v.trim() || null }); };
-    const byName = (v) => careers.find((r) => r.name.toLowerCase() === v.trim().toLowerCase());
-    const close = () => { clearTimeout(timer); items = []; active = -1; render(); };
-    const render = () => {
-      const h = head && items.length ? [Object.assign(make('li', 'dr-suggest-head', head), { role: 'presentation' })] : [];
-      h.forEach((x) => x.setAttribute('role', 'presentation'));
-      list.replaceChildren(...h, ...items.map((x, i) => {
-        const li = make('li', 'dr-suggest-item'); li.id = `queen-suggest-${i}`; li.setAttribute('role', 'option');
-        li.setAttribute('aria-selected', String(i === active));
-        if (x.kind === 'queen') li.append(drPortrait(x.queen.id, x.queen.name, 'sm'), make('span', 'dr-suggest-text', x.queen.name), make('span', 'dr-suggest-hint', 'her page'));
-        else li.append(make('span', 'dr-suggest-ask', '?'), make('span', 'dr-suggest-text', x.text), make('span', 'dr-suggest-hint', x.ranked ? 'ranked' : x.n == null ? 'answer' : `${drFmt(x.n)} ${x.n === 1 ? 'queen' : 'queens'}`));
-        li.addEventListener('mousedown', (e) => e.preventDefault());   // keep the focus in the box
-        li.addEventListener('click', () => choose(i));
-        return li;
-      }));
-      list.hidden = !items.length;
-      input.setAttribute('aria-expanded', String(!!items.length));
-      if (active >= 0) { input.setAttribute('aria-activedescendant', `queen-suggest-${active}`); document.getElementById(`queen-suggest-${active}`).scrollIntoView({ block: 'nearest' }); }
-      else input.removeAttribute('aria-activedescendant');
-    };
-    const update = () => {
-      clearTimeout(timer);
-      timer = setTimeout(() => {
-        if (document.activeElement !== input) return;
-        const idx = askIndex();
-        if (!idx) { update(); return; }   // the datasets are still loading (askIndex asked for them)
-        items = drAsk.suggest(input.value, idx, { seed });
-        head = input.value.trim() ? null : 'Try asking';
-        active = -1; render();
-      }, 120);
-    };
-    const choose = (i) => {
-      const x = items[i]; if (!x) return;
-      clearTimeout(input._t); close();
-      if (x.kind === 'queen') { input.value = ''; dash.go({ tab: 'queens', queen: x.queen.id }); input.blur(); return; }
-      input.value = x.text; find(x.text);
-    };
-    input.addEventListener('input', () => { if (!input.value.trim()) fresh(); clearTimeout(input._t); input._t = setTimeout(() => find(input.value), 300); update(); });
-    const fresh = () => { if (!input.value.trim()) seed = Math.floor(Math.random() * 2 ** 31); };
-    input.addEventListener('focus', () => { fresh(); update(); });
-    input.addEventListener('blur', () => { clearTimeout(timer); setTimeout(close, 100); });
-    input.addEventListener('keydown', (e) => {
-      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
-        if (!items.length) { update(); return; }
-        e.preventDefault();
-        active = e.key === 'ArrowDown' ? (active + 1) % items.length : (active <= 0 ? items.length - 1 : active - 1);
-        render();
-      } else if (e.key === 'Enter') {
-        if (active >= 0) { e.preventDefault(); choose(active); return; }
-        clearTimeout(input._t); close();
-        const hit = byName(input.value);
-        if (hit) { input.value = ''; dash.go({ tab: 'queens', queen: hit.queen_id }); input.blur(); } else find(input.value);
-      } else if (e.key === 'Escape' && items.length) { e.preventDefault(); close(); }
-    });
-  }
-
   // ---------- describe a queen, find her (ask-engine.js): conditions as chips, the matches as cards
   const EXAMPLES = ['Who won the most challenges?', 'won Snatch Game and won the season', 'How did Jinkx do in Snatch Game?',
     'won 3 challenges in a row', 'the youngest winner', 'queens from Texas', 'won a lip sync against a winner', 'who did Bob send home?'];
@@ -90,12 +18,18 @@
     el.replaceChildren();
     el.closest('.dr-panel').classList.toggle('dr-searching', !!f);   // the results replace the queen's page
     if (!f) {
-      const p = make('p', 'dr-muted dr-find-try', 'Ask, for example: ');
+      const p = make('p', 'dr-muted dr-find-try', 'Find a queen or ask a question with “Who was the queen who…” above, for example: ');
       EXAMPLES.forEach((x, i) => {
         const a = drLink(x, { tab: 'queens', find: x }); p.append(i ? ' · ' : '', a);
       });
       el.append(p); return;
     }
+    // what was asked, apart from the answer, with a way back into the search
+    const asked = make('div', 'dr-find-asked');
+    const ed = make('button', 'dr-btn dr-find-edit', 'Edit'); ed.type = 'button'; ed.onclick = () => drAskOpen(f);
+    const clear = drLink('Clear', { tab: 'queens', find: null }, 'dr-find-clear');
+    asked.append(make('span', 'dr-find-asked-label', 'You asked'), make('q', 'dr-find-asked-q', f), ed, clear);
+    el.append(asked);
     const idx = askIndex();
     if (!idx) { el.append(make('p', 'dr-muted', 'Loading…')); return; }
     if (off.find !== f) { off.find = f; off.ids = new Set(); }

@@ -475,15 +475,6 @@
 
   // ---------- ask about the queens: random questions the search answers, and a box to ask one
   let askSeed = Math.floor(Math.random() * 2 ** 31);
-  dash.draw('ask-form', (form) => {
-    if (form._wired) return;
-    form._wired = true;
-    form.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const v = form.elements.q.value.trim();
-      if (v) dash.go({ tab: 'queens', find: v });
-    });
-  });
   dash.draw('ask-shuffle', (b) => {
     if (b._wired) return;
     b._wired = true;

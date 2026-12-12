@@ -398,3 +398,43 @@ html { background: radial-gradient(1200px 420px at 50% -120px, var(--dr-glow), t
 .dr-hovercard dd { margin: 0; }
 .dr-hovercard p { margin: 0; }
 @media (prefers-reduced-motion: reduce) { .dr-hovercard { transition: none; } }
+
+/* the menu: a gap between browsing (Overview … Queens) and the models and data */
+.dr-tabs a.dr-tab-group { margin-left: 14px; }
+.dr-tabs a.dr-tab-group::before { content: ""; position: absolute; left: -8px; top: 30%; bottom: 30%; width: 1px; background: var(--color-border-line); }
+.dr-top-inner { max-width: 1280px; }
+
+/* the search in the bar */
+.dr-ask-open { display: inline-flex; align-items: center; gap: 8px; flex: none; padding: 7px 14px 7px 11px; border-radius: 999px; cursor: pointer;
+  font: inherit; font-size: 14px; color: var(--color-fg-muted); background: var(--color-panel); border: 1px solid var(--cds-border); white-space: nowrap; }
+.dr-ask-open:hover, .dr-ask-open[aria-expanded="true"] { color: var(--color-fg); border-color: var(--dr-accent); }
+.dr-ask-open-long { font-style: italic; }
+.dr-ask-open-short { display: none; }
+.dr-ask-icon { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.dr-ask-panel { max-width: 1280px; margin: 0 auto; padding: 0 var(--cds-pad-lg) 14px; display: grid; justify-items: end; gap: 6px; }
+.dr-ask-panel[hidden] { display: none; }
+.dr-ask-panel .dr-suggest-wrap { width: min(560px, 100%); flex: none; }
+.dr-ask-panel .dr-search { font-size: 16px; padding: 10px 12px; }
+.dr-ask-panel-note { font-size: 12px; margin: 0; width: min(560px, 100%); }
+.dr-theme { flex: none; }
+@media (max-width: 1320px) {
+  .dr-tabs a { padding-left: 9px; padding-right: 9px; }
+  .dr-tabs a::after { left: 9px; right: 9px; }
+  .dr-theme-label { display: none; }
+}
+@media (max-width: 1180px) {
+  .dr-ask-open-long { display: none; }
+  .dr-ask-open-short { display: inline; }
+}
+@media (max-width: 700px) {
+  .dr-ask-open { padding: 7px 10px; }
+  .dr-ask-panel { padding: 0 8px 10px; justify-items: stretch; }
+  .dr-ask-panel .dr-suggest-wrap, .dr-ask-panel-note { width: 100%; }
+}
+
+/* Queens tab: what was asked, set apart from the answer and the queen's page */
+.dr-find-asked { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 10px 14px; border-radius: 12px;
+  background: color-mix(in srgb, var(--dr-accent) 8%, var(--color-panel)); border: 1px solid color-mix(in srgb, var(--dr-accent) 25%, transparent); }
+.dr-find-asked-label { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--color-fg-muted); }
+.dr-find-asked-q { font-weight: var(--cds-font-weight-medium); flex: 1 1 auto; }
+.dr-find-clear { font-size: 13px; }
