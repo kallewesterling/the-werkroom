@@ -521,6 +521,31 @@ html { background: radial-gradient(1200px 420px at 50% -120px, var(--dr-glow), t
 
 .dr-sr { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 
+/* stories: a list of cards, then one story a step at a time */
+.dr-story-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+.dr-story-card { display: grid; gap: 6px; padding: 16px 18px; color: var(--color-fg); text-decoration: none; }
+.dr-story-card:hover, .dr-story-card:focus-visible { box-shadow: 0 2px 14px var(--dr-glow); }
+.dr-story-card-h { font-family: var(--dr-display, inherit); font-size: 1.3rem; color: var(--color-link); }
+.dr-stories { min-width: 0; }
+.dr-story-article { max-width: 760px; }
+.dr-story-title { font-size: 2rem; margin: 8px 0 4px; }
+.dr-story-step { margin: 26px 0 0; }
+.dr-story-step h3 { margin: 0 0 6px; }
+.dr-story-note { font-size: 13px; margin-top: 4px; }
+.dr-story-ask { margin: 0; padding-left: 1.2em; }
+.dr-story-tools { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 26px 0 8px; max-width: 760px; }
+.dr-story-next { margin-left: auto; }
+/* bars: one hue, thin, rounded data end; values in the text colour */
+.dr-bars { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 8px; }
+.dr-bars li { display: grid; grid-template-columns: minmax(0, 15em) minmax(40px, 1fr) auto; gap: 10px; align-items: center; }
+.dr-bars-label { overflow-wrap: anywhere; }
+.dr-bars-track { height: 10px; }
+.dr-bars-fill { display: block; height: 100%; background: var(--series-1); border-radius: 0 4px 4px 0; }
+.dr-bars-value { font-size: 13px; color: var(--color-fg-muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+@media (max-width: 600px) {
+  .dr-bars li { grid-template-columns: 1fr auto; row-gap: 3px; }
+  .dr-bars-track { grid-column: 1 / -1; grid-row: 2; }
+}
 /* compare with another season (season page) */
 .dr-season-compare { margin: 6px 0 0; font-size: 14px; color: var(--color-fg-muted); }
 .dr-season-compare select { font: inherit; margin-left: 4px; max-width: 100%; }

@@ -1253,6 +1253,25 @@ any lip sync between them. "X and Y" alone still finds the two queens, with a li
 **Tables.** A list of queens can be shown as a table instead of cards (`?fview=table`), with
 the ranking's value, seasons and placings, wins, bottoms and lip syncs; sortable by any column.
 
+## 2026-12-13: Stories are worked out in the page, not written once
+
+**Decision:** the Stories tab's walkthroughs ("Do frontrunners win?", "The most dominant
+winners", "Lip sync for your life") compute every number from the datasets the page has loaded,
+and their sentences are templates around those numbers. A story copies as Markdown, with links,
+as the start of a blog post.
+
+**Options:** stories written once as prose with fixed numbers (better writing, but out of date
+after the next finale, and they would leak results hidden as spoilers); numbers from
+`output/analysis/*.json` (true for one build only).
+
+**Why:** the site changes every week a season airs, and the spoiler rule says anything summed
+across seasons is summed in the page. Templates keep the stories true; the Markdown copy is
+where a person's writing starts, and numbers quoted in a post should still be checked against a
+fresh build (CLAUDE.md).
+
+**Consequences:** ties are named rather than one queen picked ("4 share the record of 5 challenge
+wins"); the one judgement in the text ("one episode says a good deal") is backed by a number
+worked out beside it (the chance of a queen picked at random, from the cast sizes).
 ## 2026-12-13: Share cards wrap rather than overflow; the review app spot-checks them
 
 **Decision:** a card's title or number-box value that won't fit on one line at the old smallest
