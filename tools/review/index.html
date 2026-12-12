@@ -47,6 +47,8 @@
   .opts.photos { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
   .opt.photo { display: grid; gap: 6px; align-content: start; }
   .opt.photo img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; object-position: 50% 20%; border-radius: 8px; background: #8883; }
+  .opts.photos:has(.wide) { grid-template-columns: 1fr; }
+  .opt.photo.wide img { aspect-ratio: 1200 / 630; object-fit: contain; }
   .opt.photo b { font-size: 12px; font-weight: 500; overflow-wrap: anywhere; }
   .opt.was { border-color: var(--accent); }
   .opt b { display: block; font-size: 17px; }
@@ -82,7 +84,7 @@
 <div class="toast" id="toast" role="status"></div>
 <script>
 const KINDS = {
-  judge: 'Guest judges', song: 'Songs', artist: 'Artists', queen_link: 'Queens linked by hand', queen_photo: 'Photos', duplicate: 'Duplicates on Wikidata',
+  judge: 'Guest judges', song: 'Songs', artist: 'Artists', queen_link: 'Queens linked by hand', queen_photo: 'Photos', share_card: 'Share cards', duplicate: 'Duplicates on Wikidata',
   conflict: 'Code vs. critique', mc_code: '“MC” codes', miss_congeniality: 'Miss Congeniality',
 };
 let data = null, filter = localStorage.getItem('wr-filter') || 'all', history = [], showing = null;
@@ -126,7 +128,7 @@ function render(item) {
   }
   const was = it._was;
   const opts = it.options.map((o, i) => {
-    const b = el('button', { type: 'button', className: 'opt' + (o.thumb ? ' photo' : '') + (o.match ? ' match' : '') + (was === o.value ? ' was' : '') },
+    const b = el('button', { type: 'button', className: 'opt' + (o.thumb ? ' photo' : '') + (o.wide ? ' wide' : '') + (o.match ? ' match' : '') + (was === o.value ? ' was' : '') },
       i < 9 ? el('span', { className: 'k', textContent: String(i + 1) }) : null,
       o.thumb ? el('img', { src: o.thumb, alt: '', loading: 'lazy', referrerPolicy: 'no-referrer' }) : null,
       el('b', { textContent: o.label }),

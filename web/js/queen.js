@@ -441,7 +441,7 @@
     drTable(table, rows, [
       { key: 'date', label: 'Season', cell: (l) => drSeasonLink(l.season_id) },
       { key: 'episode', label: 'Ep.', num: true },
-      { key: 'song', label: 'Song', cell: (l) => (l.song ? `${l.song}${l.artist ? ` — ${l.artist}` : ''}` : '–') },
+      { key: 'song', label: 'Song', cell: (l) => drSongCredit(l.song, l.artist, false) },
       { key: 'others', label: 'Against', nosort: true, cell: (l) => {
         const span = document.createElement('span');
         l.others.forEach((q, i) => { if (i) span.append(', '); span.append(drQueenLink(q.queen_id, q.name)); });

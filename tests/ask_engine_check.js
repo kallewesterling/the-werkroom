@@ -35,6 +35,9 @@ const cases = [
   ['Who impersonated Cardi B in Snatch Game?', [...new Set(model('roles').filter((r) => r.role === 'Cardi B' && (EP.get(`${r.season_id}:${r.episode}`) || {}).challenge_type === 'snatch_game').map((r) => r.queen_id))].sort()],
   ['Who left first on Drag Race Espana Season 1?', by((r) => r.season_id === 'es-01' && +r.final_rank === Math.max(...recs.filter((x) => x.season_id === 'es-01').map((x) => +x.final_rank)))],
   ['who left second on UK 2', by((r) => r.season_id === 'uk-02' && +r.final_rank === [...new Set(recs.filter((x) => x.season_id === 'uk-02').map((x) => +x.final_rank))].sort((a, b) => b - a)[1])],
+  // a place by its Wikidata item: "New York, New York" counts as New York City; "Paris" is also a song and a queen's name
+  ['queens from New York City', by((r) => r.hometown_qid && r.hometown_qid === (recs.find((x) => /^New York City/.test(x.hometown || '')) || {}).hometown_qid)],
+  ['queens from Paris', by((r) => String(r.hometown || '').split(',').map((x) => x.trim()).includes('Paris'))],   // Paris, France and Paris, Texas: the name
   ['queens with 2 titles', [...new Set(recs.map((r) => r.queen_id))].filter((q) => recs.filter((r) => r.queen_id === q && +r.final_rank === 1).length === 2).sort()],
   ['comeback winners', [...new Set(model('upsets').map((u) => u.queen_id))].sort()],
   ['a 3-way lip sync', [...new Set(lipsyncs.filter((l) => l.queens.length === 3).flatMap((l) => l.queens.map((q) => q.queen_id)))].filter((q) => names.has(q)).sort()],
