@@ -16,7 +16,7 @@
 .dr-chart .tick text, .dr-axis-label { fill: var(--cds-text-secondary); font-size: var(--cds-font-size-caption); }
 .dr-chart .domain, .dr-chart .tick line { stroke: var(--cds-chart-axis); }
 .dr-chart .dr-grid line { stroke: var(--cds-chart-grid); }
-.dr-tip { position: absolute; pointer-events: none; z-index: 2; background: var(--cds-surface-popover); border: 1px solid var(--cds-border);
+.dr-tip { position: fixed; pointer-events: none; z-index: 40; background: var(--cds-surface-popover); border: 1px solid var(--cds-border);
           box-shadow: var(--cds-shadow-popover); border-radius: var(--cds-radius); padding: var(--cds-pad-sm) var(--cds-pad-md);
           font-size: var(--cds-font-size-caption); max-width: 260px; }
 .dr-tip b { display: block; }

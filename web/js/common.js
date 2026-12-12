@@ -322,9 +322,18 @@
   // Tooltips. With a mouse: shown on hover. On a touchscreen there is no hover, so a tap
   // shows the tip (and it stays until a tap elsewhere), and a mark that opens something
   // (tip.go) opens on the second tap, so the first one can say what it is.
+  // a fixed tip would stay put while the page scrolls under it: hide them all on scroll
+  // and on a tap or click outside any chart, or a move to another page of the site
+  const hideTips = () => document.querySelectorAll('body > .dr-tip:not([hidden])').forEach((t) => { t.hidden = true; });
+  window.addEventListener('scroll', hideTips, { passive: true, capture: true });
+  window.addEventListener('popstate', hideTips);
+  document.addEventListener('pointerdown', (e) => { if (!e.target.closest || !e.target.closest('.dr-tip-host')) hideTips(); }, { capture: true });
+  document.addEventListener('click', (e) => { if (e.target.closest && e.target.closest('a[href], button')) setTimeout(hideTips); }, { capture: true });
   window.drTip = (host) => {
-    let tip = host.querySelector(':scope > .dr-tip');
-    if (!tip) { tip = document.createElement('div'); tip.className = 'dr-tip'; tip.hidden = true; host.appendChild(tip); }
+    // the tip lives on <body>, fixed to the window: inside the host, a scrolling box or a card
+    // with overflow hidden (the track-record grid, tables, tiles) would cut it off
+    let tip = host._drTipEl;
+    if (!tip) { tip = document.createElement('div'); tip.className = 'dr-tip'; tip.hidden = true; document.body.appendChild(tip); host._drTipEl = tip; host.classList.add('dr-tip-host'); }
     if (!host._drTouch) {
       host._drTouch = { touch: false, target: null };
       host.addEventListener('pointerdown', (e) => {
@@ -345,11 +354,11 @@
         tip.replaceChildren(...all.map((l, i) => { const e = document.createElement(i ? 'div' : 'b'); e.textContent = l; return e; }));
         tip.hidden = false;
         if (st.touch) st.target = event.target;
-        const r = host.getBoundingClientRect();
-        const x = event.clientX - r.left + host.scrollLeft, y = event.clientY - r.top;
-        const w = tip.offsetWidth;
-        tip.style.left = Math.max(0, Math.min(x + 12, host.scrollLeft + host.clientWidth - w - 4)) + 'px';
-        tip.style.top = (y + 14) + 'px';
+        // beside the pointer, kept inside the window; above it when there's no room below
+        const W = document.documentElement.clientWidth, H = window.innerHeight;
+        const w = tip.offsetWidth, h = tip.offsetHeight;
+        tip.style.left = Math.max(4, Math.min(event.clientX + 12, W - w - 4)) + 'px';
+        tip.style.top = (event.clientY + 14 + h > H - 4 ? Math.max(4, event.clientY - h - 10) : event.clientY + 14) + 'px';
       },
       // on touch the finger "leaves" as it lifts: keep the tip until the next tap
       hide() { if (!st.touch) tip.hidden = true; },
