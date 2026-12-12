@@ -92,7 +92,16 @@ for (const [x, seed] of [...SUGGEST_INPUTS.map((x) => [x, 0]), ...[1, 42, 999, 1
     if (p.unknown.length || (g.n != null && g.n !== n)) suggestBad.push({ x, text: g.text, unknown: p.unknown, n: g.n, got: n });
   }
 }
+// the Overview's random questions: six, none two of one template with a different name in it
+const qNames = [...idx.Q.values()].map((q) => q.name).sort((a, b) => b.length - a.length);
+const overviewBad = [];
+for (let seed = 1; seed <= 60; seed++) {
+  const qs = A.suggest('', idx, { seed, fixed: false, limit: 6 }).map((x) => x.text);
+  const tpl = qs.map((t) => qNames.reduce((u, n) => u.split(n).join('X'), t));
+  if (qs.length !== 6 || new Set(tpl).size !== tpl.length) overviewBad.push({ seed, qs });
+}
 const checks = {
+  overview_variety: !overviewBad.length,
   suggestions: !suggestBad.length && A.suggest('jinkx', idx)[0].kind === 'queen' && A.suggest('jinkx', idx)[0].queen.id === 'jinkx-monsoon',
   superlatives: Object.values(supers).every(Boolean),
   unknown_reported: pizza.unknown.join(' ') === 'likes pizza' && pizza.conds.length === 1,
@@ -101,4 +110,4 @@ const checks = {
   short_song_needs_context: A.parse('if she won', idx).conds.every((c) => c.kind !== 'ls'),
   nonempty_cases: cases.every(([, w]) => w.length > 0),
 };
-console.log(JSON.stringify({ cases: cases.length, failed, checks, supers, suggestBad }));
+console.log(JSON.stringify({ cases: cases.length, failed, checks, supers, suggestBad, overviewBad }));
