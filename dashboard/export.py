@@ -212,7 +212,7 @@ def main() -> None:
                coalesce(c.episodes, 0) AS episodes, coalesce(c.wins, 0) AS wins, coalesce(c.highs, 0) AS highs,
                coalesce(c.safes, 0) AS safes, coalesce(c.lows, 0) AS lows, coalesce(c.bottoms, 0) AS bottoms,
                coalesce(ls.ls_won, 0) AS ls_won, coalesce(ls.ls_lost, 0) AS ls_lost,
-               coalesce(aw.miss_congeniality, false) AS miss_congeniality, a.hometown
+               coalesce(aw.miss_congeniality, false) AS miss_congeniality, a.hometown, a.hometown_qid
         FROM appearances a JOIN queens q USING (queen_id) JOIN seasons s USING (season_id)
         LEFT JOIN counts c USING (season_id, queen_id) LEFT JOIN awards aw USING (season_id, queen_id)
         LEFT JOIN ls USING (season_id, queen_id)

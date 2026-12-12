@@ -236,6 +236,33 @@ def photo_items(s, q, seasons) -> list[dict]:
     return items
 
 
+def share_cards() -> list[dict]:
+    """The share cards worth a look (tools/share-card/pages.py): any it flagged as it drew them
+    (review/share_flags.json: a name past the edge, a character no font has, a cut line), and a
+    spot check of the names most likely to go wrong: the longest, and those with letters beyond
+    plain English or quotation marks. Shown as the picture itself; answered once, not again."""
+    flags = json.loads((ROOT / "review" / "share_flags.json").read_text()) if (ROOT / "review" / "share_flags.json").exists() else []
+    recs = json.loads((ROOT / "web" / "data" / "season_records.json").read_text())["rows"]
+    names = {r["queen_id"]: r["name"] for r in recs}
+    pick = {(f["kind"], f["id"]): (f["title"], f["issues"]) for f in flags}
+    odd = [q for q, n in names.items() if any(ord(c) > 127 for c in n) or '"' in n]
+    longest = sorted(names, key=lambda q: (-len(names[q]), q))[:8]
+    for q in odd + longest:
+        pick.setdefault(("q", q), (names[q], []))
+    items = []
+    for (kind, id_), (title, issues) in pick.items():
+        png = ROOT / "web" / "share" / kind / f"{id_}.png"
+        if not png.exists():
+            continue
+        items.append({"id": f"share_card:{kind}/{id_}", "kind": "share_card", "title": title,
+                      "question": "Does this card read well as a link preview (name whole, no boxes for letters, nothing cut or overlapping)?",
+                      "context": issues or ["A spot check: a long name, or letters beyond plain English."],
+                      "links": [{"label": "The share page", "url": f"https://westerling.nu/the-werkroom/share/{kind}/{id_}.html"}],
+                      "options": [{"value": "ok", "label": "It reads well", "thumb": f"/share/{kind}/{id_}.png", "wide": True}],
+                      "none": "Something is wrong (say what in the note)"})
+    return items
+
+
 def main():
     con = duckdb.connect(str(DB), read_only=True)
     q = lambda sql, *a: con.execute(sql, list(a)).fetchall()
@@ -422,6 +449,7 @@ def main():
                       "options": [{"value": qid_, "label": name} for qid_, name in cast],
                       "none": "No Miss Congeniality that season"})
 
+    items += share_cards()
     if ruled_out:
         print(f"{len(ruled_out)} judge candidates ruled out by age or death: " + "; ".join(ruled_out))
     OUT.parent.mkdir(exist_ok=True)
