@@ -438,7 +438,7 @@
     const m = { t: 22, l: nameW + sideW + 20 };
     const W = m.l + eps.length * cell + 4, H = m.t + groups.length * cell + 4;
     const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('width', W).attr('height', H)
-      .style('width', W + 'px').attr('role', 'img').attr('aria-label', aria);
+      .style('width', W + 'px').attr('role', opts.openEp ? 'group' : 'img').attr('aria-label', aria);   // a group when its episode numbers are links
     const heads = svg.append('g').selectAll('text').data(eps).join('text').attr('class', 'dr-axis-label' + (opts.openEp ? ' dr-grid-ep' : ''))
       .attr('x', (e, i) => m.l + i * cell + cell / 2).attr('y', 14).attr('text-anchor', 'middle')
       .style('font-size', cell < 20 ? '10px' : null).text((e) => e);
