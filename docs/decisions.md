@@ -1160,3 +1160,15 @@ it sits near, so ranks are kept for the top.
 **Random queen.** With no queen in the URL, the Queens tab picks one at random each visit,
 among queens with a photo (a page without one looks broken as a landing page). The pick holds
 for the visit, so moving between tabs doesn't change her.
+
+## 2026-12-12 · Episode pages
+
+**Decision.** An episode's page lives inside the Seasons tab (`?season=us-05&episode=5`),
+replacing the season's page below the picker, rather than as a tab of its own: an episode
+belongs to its season, the picker and the spoiler gate stay in reach, and the URL still links
+straight to it. It shows the air date, the kind of challenge (read from its description; "other"
+isn't shown), the main challenge, the guest judges, every queen's placing grouped best first
+with the character she played (Snatch Game, acting parts), and the lip sync. It is built only
+from tables already exported (`episodes`, `track_records`, `lipsyncs`, `roles`), so it needs no
+new export. The guest judges are as Wikipedia lists them, which now and then names one person
+twice (US 5's Snatch Game: "Downtown Julie Brown, Julie Brown"); left as found.

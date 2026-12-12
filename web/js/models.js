@@ -23,6 +23,7 @@
     if (d.status === 'error') return err(el, 'The win probabilities could not be loaded.');
     const sid = drSeason();
     if (d.status !== 'ok' || !sid) return;
+    if (!el.clientWidth) return;   // hidden (an episode's page is open): drawn again when shown
     const [measure, field, what] = drChance();
     const rows = d.data.filter((r) => r.season_id === sid && r[field] != null);
     if (!rows.length) {
