@@ -1251,3 +1251,22 @@ any lip sync between them. "X and Y" alone still finds the two queens, with a li
 
 **Tables.** A list of queens can be shown as a table instead of cards (`?fview=table`), with
 the ranking's value, seasons and placings, wins, bottoms and lip syncs; sortable by any column.
+
+## 2026-12-13: Song and artist pages: a song is its title and its lead artist
+
+**Decision:** a song's page (`?song=`) gathers the lip syncs whose title and lead artist (the
+first name in the credit) match, after removing accents, case and punctuation. An artist's page
+(`?artist=`) gathers every lip sync whose credit names her, wherever she is in it.
+
+**Options:** the credit as written (splits "Adrenaline" by "RuPaul" from "RuPaul ft. Myah Marie",
+and "Celine" from "Céline Dion"); the title alone (merges different songs: "Green Light" by Lorde
+and by Beyoncé, "Physical" by Olivia Newton-John and by Dua Lipa).
+
+**Why:** of 20 titles with more than one credit, the lead artist keeps apart the 14 that are
+different songs or covers and joins the 6 that differ only by a featured singer, a fourth name
+or an accent (Geronimo, Born Naked, Adrenaline, Lady Marmalade, and two Céline Dion songs).
+Left apart: "P!nk" and "Pink" on Lady Marmalade (both lead with Christina Aguilera, so it is one
+song page, but Pink has two artist pages).
+
+**Consequences:** a cover is a separate song ("Holding Out for a Hero" by Bonnie Tyler and by
+Adam Lambert); the songs table on the Overview groups songs the same way.
