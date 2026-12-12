@@ -79,14 +79,13 @@
     const tip = drTip(el);
     svg.append('g').selectAll('circle').data(shown.slice().sort((a, b) => b.queens.size - a.queens.size)).join('circle')
       .attr('class', 'dr-map-dot').attr('cx', (p) => proj([p.lon, p.lat])[0]).attr('cy', (p) => proj([p.lon, p.lat])[1]).attr('r', (p) => r(p.queens.size))
-      .attr('tabindex', 0).attr('role', 'button').attr('aria-label', (p) => `${p.name}: ${p.queens.size} queen${p.queens.size === 1 ? '' : 's'}`)
       .on('pointermove', (event, p) => {
         const qs = [...p.queens.values()].sort();
         tip.show(event, [`${p.name}${p.country && !p.name.includes(p.country) ? `, ${p.country}` : ''}`, `${p.queens.size} queen${p.queens.size === 1 ? '' : 's'}: ${qs.slice(0, 8).join(', ')}${qs.length > 8 ? ` and ${qs.length - 8} more` : ''}`], { action: 'list them' });
       })
       .on('pointerleave', () => tip.hide())
-      .on('click', (event, p) => tip.go(event, () => dash.go({ tab: 'queens', find: `queens from ${short(p.name)}` })))
-      .on('keydown', (event, p) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); dash.go({ tab: 'queens', find: `queens from ${short(p.name)}` }); } });
+      // not focusable (hundreds of dots in the tab order): the lists below are the keyboard's way in
+      .on('click', (event, p) => tip.go(event, () => dash.go({ tab: 'queens', find: `queens from ${short(p.name)}` })));
     if (world.failed) el.append(make('p', 'dr-muted dr-map-msg', 'The world outline could not be loaded; the dots are still in place.'));
     el.dataset.n = n;
   });
