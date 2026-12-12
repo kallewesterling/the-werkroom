@@ -1129,3 +1129,16 @@ Game role in the data shown".
 it; the role rules accept those too ("who played Cher": Cher the artist), and a short name
 counts after a role verb. "Who did X in Snatch Game?" reads X as a queen when she played
 Snatch Game herself, otherwise as the character.
+
+## 2026-12-12 · Previous and next queen
+
+**Decision.** A queen's page opens with a bar: the previous and next queen, with faces, and
+an order switch, A–Z (every queen, wrapping round) or "Her season" (the cast of her latest
+season, or the season in the URL, in finishing order, ending at the winner and the first
+out). The arrow keys step through the same order. The examples line above her page went; the
+search is in the menu bar now.
+
+**Why.** Kalle asked for an easy way from queen to queen, and for her page to stand apart
+from the search. A–Z is the predictable walk; a season's cast in placing order is the
+interesting one, and keeping the season in the URL stops the walk jumping to another cast
+when a queen has a later season.

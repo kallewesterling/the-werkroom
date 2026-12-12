@@ -442,3 +442,23 @@ html { background: radial-gradient(1200px 420px at 50% -120px, var(--dr-glow), t
 .dr-find-asked-label { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--color-fg-muted); }
 .dr-find-asked-q { font-weight: var(--cds-font-weight-medium); flex: 1 1 auto; }
 .dr-find-clear { font-size: 13px; }
+
+/* Queens tab: previous / next queen, a bar of its own above her name */
+.dr-queen-nav { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 10px; padding: 8px 0;
+  border-top: 1px solid var(--color-border-line); border-bottom: 1px solid var(--color-border-line); }
+.dr-queen-nav:empty { display: none; }
+.dr-qnav-step { display: flex; align-items: center; gap: 10px; min-width: 0; padding: 6px 8px; border-radius: 10px; color: var(--color-fg); text-decoration: none; }
+.dr-qnav-step:hover, .dr-qnav-step:focus-visible { background: var(--color-panel); box-shadow: 0 2px 12px var(--dr-glow); }
+.dr-qnav-next { justify-content: flex-end; text-align: right; }
+.dr-qnav-text { display: grid; min-width: 0; line-height: 1.25; }
+.dr-qnav-dir { font-size: 12px; color: var(--color-fg-muted); }
+.dr-qnav-name { font-weight: var(--cds-font-weight-medium); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dr-qnav-note { font-size: 12px; color: var(--color-fg-muted); }
+.dr-qnav-mid { display: grid; justify-items: center; gap: 4px; }
+.dr-qnav-where { font-size: 12px; color: var(--color-fg-muted); white-space: nowrap; }
+.dr-queen-head { padding-top: 6px; }
+@media (max-width: 700px) {
+  .dr-queen-nav { grid-template-columns: 1fr 1fr; }
+  .dr-qnav-mid { grid-column: 1 / -1; grid-row: 1; }
+  .dr-qnav-step .dr-face { display: none; }
+}

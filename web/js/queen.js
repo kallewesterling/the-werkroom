@@ -5,8 +5,6 @@
   const f2 = d3.format('+.2f');
 
   // ---------- describe a queen, find her (ask-engine.js): conditions as chips, the matches as cards
-  const EXAMPLES = ['Who won the most challenges?', 'won Snatch Game and won the season', 'How did Jinkx do in Snatch Game?',
-    'won 3 challenges in a row', 'the youngest winner', 'queens from Texas', 'won a lip sync against a winner', 'who did Bob send home?'];
   const EP_SAY = { win: 'won', winner: 'won the season', high: 'high', safe: 'safe', low: 'low', bottom: 'bottom', eliminated: 'went home',
     runner_up: 'runner-up', quit: 'quit', withdrew: 'withdrew', disqualified: 'disqualified', returned: 'came back', returned_lost: 'tried to come back' };
   const off = { find: null, ids: new Set() };   // the chips switched off, for the question shown
@@ -17,13 +15,7 @@
     const f = (dash.params().find || '').trim();
     el.replaceChildren();
     el.closest('.dr-panel').classList.toggle('dr-searching', !!f);   // the results replace the queen's page
-    if (!f) {
-      const p = make('p', 'dr-muted dr-find-try', 'Find a queen or ask a question with “Who was the queen who…” above, for example: ');
-      EXAMPLES.forEach((x, i) => {
-        const a = drLink(x, { tab: 'queens', find: x }); p.append(i ? ' · ' : '', a);
-      });
-      el.append(p); return;
-    }
+    if (!f) return;   // her page: the search lives in the menu bar
     // what was asked, apart from the answer, with a way back into the search
     const asked = make('div', 'dr-find-asked');
     const ed = make('button', 'dr-btn dr-find-edit', 'Edit'); ed.type = 'button'; ed.onclick = () => drAskOpen(f);
@@ -125,6 +117,61 @@
 
   const queen = () => drBy('careers', 'queen_id').get(drQueen());
   const records = () => drGroup('season_records', 'queen_id').get(drQueen()) || [];
+
+  // ---------- previous / next queen: A to Z through every queen, or through her latest season's
+  // cast in finishing order (?qorder=season); the arrow keys step too, when not typing
+  const order = () => (dash.params().qorder === 'season' ? 'season' : 'az');
+  const neighbours = () => {
+    const c = dash.data('careers'); const q = queen();
+    if (c.status !== 'ok' || !q) return null;
+    if (order() === 'season') {
+      // the season stepped through: the one in the URL if she was on it, else her latest
+      const S = drBy('seasons', 'season_id'); const when = (sid) => String((S.get(sid) || {}).premiere_date || '');
+      const mine = records().slice().sort((a, b) => when(b.season_id).localeCompare(when(a.season_id)));
+      const want = dash.params().qseason;
+      const sid = mine.some((r) => r.season_id === want) ? want : (mine.find((r) => r.final_rank != null) || mine[0] || {}).season_id;
+      const cast = (drGroup('season_records', 'season_id').get(sid) || []).slice()
+        .sort((a, b) => (a.final_rank ?? 99) - (b.final_rank ?? 99) || a.name.localeCompare(b.name));
+      const i = cast.findIndex((r) => r.queen_id === q.queen_id);
+      const at = (r) => r && { id: r.queen_id, name: r.name, note: drRankText(r.final_rank) };
+      return { prev: at(cast[i - 1]), next: at(cast[i + 1]), where: `${i + 1} of ${cast.length} on ${drSeasonTag(sid)}`, season: sid };
+    }
+    const all = c.data.slice().sort((a, b) => a.name.localeCompare(b.name, 'en', { sensitivity: 'base' }));
+    const i = all.findIndex((r) => r.queen_id === q.queen_id);
+    const at = (r) => r && { id: r.queen_id, name: r.name };
+    return { prev: at(all[i - 1] || all[all.length - 1]), next: at(all[i + 1] || all[0]), where: `${drFmt(i + 1)} of ${drFmt(all.length)}, A–Z` };
+  };
+  dash.draw('queen-nav', (el) => {
+    const n = neighbours();
+    if (!n) { el.replaceChildren(); return; }
+    const step = (x, dir) => {
+      if (!x) { const s = make('span', `dr-qnav-step dr-qnav-${dir} dr-qnav-none`); s.setAttribute('aria-hidden', 'true'); return s; }
+      const a = drLink('', { tab: 'queens', queen: x.id, qorder: order() === 'season' ? 'season' : null, qseason: order() === 'season' ? n.season : null }, `dr-qnav-step dr-qnav-${dir}`);
+      a.rel = dir; a.setAttribute('aria-label', `${dir === 'prev' ? 'Previous' : 'Next'} queen: ${x.name}`);
+      const text = make('span', 'dr-qnav-text');
+      text.append(make('span', 'dr-qnav-dir', dir === 'prev' ? '← Previous' : 'Next →'), make('span', 'dr-qnav-name', x.name));
+      if (x.note) text.append(make('span', 'dr-qnav-note', x.note));
+      a.append(...(dir === 'prev' ? [drPortrait(x.id, x.name, 'sm'), text] : [text, drPortrait(x.id, x.name, 'sm')]));
+      return a;
+    };
+    const mid = make('div', 'dr-qnav-mid');
+    const seg = make('span', 'dr-seg'); seg.setAttribute('role', 'group'); seg.setAttribute('aria-label', 'Order');
+    [['az', 'A–Z'], ['season', 'Her season']].forEach(([k, label]) => {
+      const b = make('button', null, label); b.type = 'button'; b.setAttribute('aria-pressed', String(order() === k));
+      b.onclick = () => dash.setParams({ qorder: k === 'az' ? null : k, qseason: null });
+      seg.append(b);
+    });
+    mid.append(seg, make('span', 'dr-qnav-where', n.where));
+    el.replaceChildren(step(n.prev, 'prev'), mid, step(n.next, 'next'));
+  });
+  document.addEventListener('keydown', (e) => {
+    if ((e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    if (drTab() !== 'queens' || dash.params().find) return;
+    const a = document.activeElement;
+    if (a && (/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) || a.isContentEditable || a.closest('.dr-tabs, [role="tablist"], .dr-table-wrap'))) return;
+    const link = document.querySelector(`.dr-queen-nav a[rel="${e.key === 'ArrowLeft' ? 'prev' : 'next'}"]`);
+    if (link) { e.preventDefault(); link.click(); }
+  });
 
   dash.draw('queen-name', (el) => {
     const q = queen();
