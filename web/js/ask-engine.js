@@ -71,12 +71,12 @@
   };
 
   // ---------- the index: per queen her seasons and lip syncs; every name the parser can find
-  function index({ careers, records, lipsyncs, seasons, track = [], episodes = [], ratings = [], strongest = [], fronts = [], upsets = [] }) {
+  function index({ careers, records, lipsyncs, seasons, track = [], episodes = [], ratings = [], strongest = [], fronts = [], upsets = [], roles = [] }) {
     const num = (v) => (v == null || v === '' || v === 'None' ? null : +v);
     const bool = (v) => v === true || v === 'True' || v === 'true';
     const S = new Map(seasons.map((s) => [s.season_id, { ...s, number: num(s.number), year: num(s.year) }]));
     const maxRank = new Map();
-    const Q = new Map(careers.map((c) => [c.queen_id, { id: c.queen_id, name: c.name, recs: [], ls: [], eps: [] }]));
+    const Q = new Map(careers.map((c) => [c.queen_id, { id: c.queen_id, name: c.name, recs: [], ls: [], eps: [], roles: [] }]));
     for (const r of records) {
       const q = Q.get(r.queen_id); const s = S.get(r.season_id);
       if (!q || !s) continue;
@@ -179,6 +179,17 @@
       rec.lead = (rec.lead || 0) + 1;
       if (+ep === lastEp.get(sid)) rec.favFinal = true;
     }
+    // roles: who each queen played (Snatch Game's celebrities, acting parts); a role's name is a
+    // name the parser knows unless a queen, song, artist or judge has it (the role rules accept those too)
+    const roleNames = new Map();   // key -> label, the spelling used most
+    const roleCount = new Map();
+    for (const r of roles) {
+      const q = Q.get(r.queen_id); if (!q || !r.role) continue;
+      const key = norm(r.role); q.roles = q.roles || [];
+      q.roles.push({ season_id: r.season_id, episode: +r.episode, role: r.role, key });
+      const c = roleCount.get(key) || new Map(); c.set(r.role, (c.get(r.role) || 0) + 1); roleCount.set(key, c);
+    }
+    for (const [k, c] of roleCount) roleNames.set(k, [...c].sort((a, b) => b[1] - a[1])[0][0]);
     for (const u of upsets) { const rec = (Q.get(u.queen_id)?.recs || []).find((r) => r.season_id === u.season_id); if (rec) { rec.comeback = +u.min_p_win; rec.comebackEp = +u.episode; } }
     // guest judges, by full name: "won a challenge judged by Lady Gaga" (a name already known, as a
     // queen or an artist, keeps that reading; the judge rule accepts it too)
@@ -188,12 +199,17 @@
     const places = new Map();
     for (const q of Q.values()) for (const r of q.recs) for (const part of String(r.hometown || '').split(',')) { const k = norm(part); if (k.length >= 4) places.set(k, part.trim()); }
     for (const [k, n] of places) if (!known.has(k) && !STOP.has(k) && !COMMON.has(k)) add(n, { type: 'place', key: k, label: n });
+    for (const [k, n] of roleNames) if (k.length >= 4 && !known.has(k) && !places.has(k) && !STOP.has(k) && !COMMON.has(k) && !kindOf(k)) add(n, { type: 'role', key: k, label: n });
+    // each season's final placings, lowest first: the order the queens went home
+    const outOrder = new Map();
+    for (const q of Q.values()) for (const r of q.recs) if (r.rank != null) (outOrder.get(r.season_id) || outOrder.set(r.season_id, new Set()).get(r.season_id)).add(r.rank);
+    for (const [k, v] of outOrder) outOrder.set(k, [...v].sort((a, b) => b - a));
     const mains = [...S.values()].filter((x) => x.format === 'main').map((x) => x.season_id);
     for (const a of ['main season', 'main seasons', 'regular season', 'regular seasons', 'original season', 'original seasons', 'own season'])
       add(a, { type: 'franchise', key: 'main', label: 'a main season', seasons: mains });
     ents.sort((a, b) => b[0].length - a[0].length);
     const names = [...Q.values()].map((q) => [norm(q.name), q]);
-    return { Q, S, maxRank, ents, names, E, judges, premiere, finale, places, rated: rated.length, models: { ratings: ratings.length > 0, strongest: strongest.length > 0, fronts: fronts.length > 0, upsets: upsets.length > 0 } };
+    return { Q, S, maxRank, outOrder, ents, names, E, judges, premiere, finale, places, roleNames, rated: rated.length, models: { ratings: ratings.length > 0, strongest: strongest.length > 0, fronts: fronts.length > 0, upsets: upsets.length > 0 } };
   }
 
 
@@ -272,6 +288,8 @@
   const isWeak = (alias) => alias.length < 4 || (!alias.includes(' ') && (alias.length < 6 || COMMON.has(alias)));
   const QUEEN_CONTEXT = / (against|vs|versus|beat|beating|defeated|to|by|with|sent|eliminated|alongside|as|and|or|did|does|has|had|was|is|about|for) $/;
   const LS_CONTEXT = /(lipsync|lipsynced|lipsyncing|lipsyncs) (to|with)( the song)? $|(song|track) $|(won|lost)( a lipsync)? (to|with) $/;
+  // ... and an artist's short name as a role someone played ("who played Cher", "who did Cher in")
+  const ROLE_CONTEXT = /(played|impersonated|portrayed|dressed as|dressed up as|impression of|impersonation of) $|^ who (did|has done) $/;
 
   // one queen or several ("against Alyssa Edwards and Coco Montrese"): token numbers
   const QL = '§(\\d+)((?: (?:and|or) §\\d+)*)';
@@ -350,7 +368,7 @@
         if (e.multi && !QUEEN_CONTEXT.test(before)) continue;
         // a short name alone: a queen's ("Jinkx") where the sentence makes it a queen, a song's or an
         // artist's ("Toxic") where it makes it a song
-        if (isWeak(alias) && !e.seasons && !(e.type === 'queen' ? QUEEN_CONTEXT.test(before) || at === 0 || t.trim() === alias : e.type === 'place' ? / (from|in|of) $/.test(before) || at === 0 : LS_CONTEXT.test(before.replace(/§\d+/g, 'x')))) continue;
+        if (isWeak(alias) && !e.seasons && !(e.type === 'queen' ? QUEEN_CONTEXT.test(before) || at === 0 || t.trim() === alias : e.type === 'place' ? / (from|in|of) $/.test(before) || at === 0 : LS_CONTEXT.test(before.replace(/§\d+/g, 'x')) || (idx.roleNames && idx.roleNames.has(alias) && ROLE_CONTEXT.test(before)))) continue;
         // a short franchise name ("us", "uk") after a word that places it: "on US", "won UK 3"
         if (e.type === 'franchise' && alias.length < 4 && !/ (on|in|of|from|won|the|for|than|and|or) $/.test(t.slice(0, at + 1))) continue;
         const i = found.length;
@@ -380,8 +398,24 @@
     };
     const judgeOf = (i) => { const e = ent(i); const k = norm(e.alias); if (!idx.judges.has(k)) return null; used.add(+i); return { key: k, label: idx.judges.get(k) }; };
     const fact = (m, ask, spec = null) => { const e = ent(m); if (e.type !== 'queen' || e.key.length !== 1) return false; used.add(+m); about = { id: e.key[0], ask, spec }; };
+    // a role by name, whatever else the name is ("Cher": an artist too); a queen who played roles
+    const roleOf = (i) => { const k = norm(ent(i).alias); if (!idx.roleNames || !idx.roleNames.has(k)) return null; return { key: k, label: idx.roleNames.get(k) }; };
+    const playedAny = (e) => e.type === 'queen' && e.key.length === 1 && (idx.Q.get(e.key[0]).roles || []).length > 0;
+    const roleCond = (i, art, w) => {
+      const r = roleOf(i); if (!r) return false; used.add(+i);
+      const W = w ? where(art, w) : null;
+      cond({ kind: 'role', key: r.key, spec: W, text: `played ${r.label}${W ? ` in ${W.say}` : ''}` });
+    };
+    const queenRoles = (i, art, w) => { const e = ent(i); if (!playedAny(e)) return false; used.add(+i); about = { id: e.key[0], ask: 'roles', spec: w ? where(art, w) : null }; };
 
     const rules = [
+      // ---- roles: "who did Jinkx play in Snatch Game", "who played Cher", "who did Cher in Snatch Game"
+      [new RegExp(` (?:who|what|which (?:characters?|celebrit(?:y|ies)|persons?|people|roles?|parts?)) (?:did|has) §(\\d+) (?:play|do|did|impersonate|portray|perform as|dress up as|dress as|go as|choose|pick)(?: ${WHERE})? `), (m) => queenRoles(m[1], m[2], m[3])],
+      [new RegExp(` (?:who|what|which (?:characters?|celebrit(?:y|ies)|roles?)) (?:did|was|were) §(\\d+)(?: (?:as|playing))? ${WHERE} `), (m) => { const e = ent(m[1]); if (playedAny(e) && !(roleOf(m[1]) && e.type !== 'queen')) return queenRoles(m[1], m[2], m[3]); return roleCond(m[1], m[2], m[3]); }],
+      [new RegExp(`^ §(\\d+) (?:snatch game )?(?:characters?|roles?|impersonations?) $`), (m) => queenRoles(m[1], null, null)],
+      [new RegExp(` (?:who |which queens? )?(?:played|impersonated|portrayed|has played|dressed as|dressed up as|did an impression of|did an impersonation of) §(\\d+)(?: ${WHERE})? `), (m) => roleCond(m[1], m[2], m[3])],
+      [/ who (?:did|has done) §(\d+) $/, (m) => { const e = ent(m[1]); return playedAny(e) ? queenRoles(m[1], null, null) : roleCond(m[1], null, null); }],
+      [/ (?:the )?most (?:played|impersonated|popular|common|frequent|portrayed) (?:snatch game )?(?:characters?|celebrit(?:y|ies)|impersonations?|people|persons?|roles?)(?: in snatch game)? /, () => { about = { id: null, ask: 'toproles', spec: { type: 'snatch_game', say: 'Snatch Game' } }; }],
       // ---- questions about one queen: "how many challenges did Jinkx win", "where did Bob place"
       [new RegExp(` how did §(\\d+) do ${WHERE} `), (m) => fact(m[1], 'ep', where(m[2], m[3]))],
       [new RegExp(` how was §(\\d+) ${WHERE} `), (m) => fact(m[1], 'ep', where(m[2], m[3]))],
@@ -583,7 +617,8 @@
       [/ (?:multiple|several|different|many) franchises /, () => cond({ kind: 'career', f: 'franchises', o: '>=', n: 2, text: 'in more than one franchise' })],
       [/ (?:returned|came back|returnee|returning|competed again|multiple seasons|several seasons) /, () => cond({ kind: 'career', f: 'seasons', o: '>=', n: 2, text: 'competed more than once' })],
       // ---- placements
-      [/ (?:1st (?:queen )?(?:out|eliminated|to go|to be eliminated|boot|1 out)|eliminated 1st|went home 1st|sent home 1st|1st boot) /, () => cond({ kind: 'firstout', text: 'went home first' })],
+      [/ (?:(?:the )?1st (?:queen )?(?:out|eliminated|to go(?: home)?|to be eliminated|to be sent home|to leave|boot|1 out|to sashay(?: away)?)|(?:was |got |been )?(?:eliminated|left|went home|sent home|out|sashayed(?: away)?|chopped|booted) 1st|1st boot) /, () => cond({ kind: 'firstout', text: 'went home first' })],
+      [/ (?:(?:the )?([2-9])(?:nd|rd|th) (?:queen )?(?:out|eliminated|to go(?: home)?|to be eliminated|to be sent home|to leave|boot|to sashay(?: away)?)|(?:was |got |been )?(?:eliminated|left|went home|sent home|out|sashayed(?: away)?|chopped|booted) ([2-9])(?:nd|rd|th)) /, (m) => { const n = +(m[1] || m[2]); cond({ kind: 'nthout', n, text: `was the ${n}${sfx(n)} to go home` }); }],
       [/ (?:won (?:the |her |their |his |a |her own )?(?:season|crown|title|competition|show|whole thing|it all|drag race)|winners?|crowned|champions?) /, () => cond({ kind: 'rank', o: '=', n: 1, text: 'won her season' })],
       [/ (?:was |a |the )?runnerup /, () => cond({ kind: 'rank', o: '=', n: 2, text: 'was runner-up' })],
       [/ (?:placed|finished|came|came in|ended|ended up|ranked|got) (?:in )?(\d+)(?:st|nd|rd|th)(?: place)? /, (m) => cond({ kind: 'rank', o: '=', n: +m[1], text: `placed ${m[1]}${sfx(+m[1])}` })],
@@ -721,6 +756,7 @@
         else if (c.kind === 'year') pass = q.recs.some((r) => r.year != null && cmp(r.year, c.o, c.n));
         else if (c.kind === 'with') pass = c.q.some((id) => id !== q.id && (idx.Q.get(id)?.recs || []).some((o) => q.recs.some((r) => r.season_id === o.season_id)));
         else if (c.kind === 'home') pass = q.recs.some((r) => r.home.has(c.key));
+        else if (c.kind === 'role') pass = q.roles.some((r) => r.key === c.key && (!c.scope || c.scope.includes(r.season_id)) && (!c.spec || epOK(idx, q, r.season_id, r.episode, c.spec)));
         else if (c.kind === 'ep') {
           const eps = q.eps.filter((e) => (!c.scope || c.scope.includes(e.season_id)) && epOK(idx, q, e.season_id, e.episode, c.spec));
           const m = c.pl ? eps.filter((e) => c.pl.includes(e.pl)) : eps;
@@ -785,6 +821,8 @@
   const REC = {
     rank: (r, c) => r.rank != null && cmp(r.rank, c.o, c.n),
     firstout: (r, c, idx) => r.rank != null && r.rank === idx.maxRank.get(r.season_id),
+    // the nth to go home: the nth lowest final placing of her season (a double sashay shares one)
+    nthout: (r, c, idx) => r.rank != null && r.rank === (idx.outOrder.get(r.season_id) || [])[c.n - 1],
     mc: (r) => r.mc,
     fav: (r) => (r.lead || 0) > 0,
     favFinal: (r) => !!r.favFinal,
@@ -899,13 +937,24 @@
   // an episode, said: "“Snatch Game” (US 5, ep 5)"
   const epSay = (idx, sid, ep) => { const e = idx.E.get(`${sid}:${ep}`); return `${e && e.title ? `“${e.title}” ` : ''}(${tag(idx, sid)}, episode ${ep})`; };
   function fact({ id, ask, spec }, idx) {
+    if (ask === 'toproles') {
+      const c = new Map();
+      for (const q of idx.Q.values()) for (const r of q.roles) if (!spec || epOK(idx, q, r.season_id, r.episode, spec)) { const x = c.get(r.key) || new Set(); x.add(q); c.set(r.key, x); }
+      const top = [...c].sort((a, b) => b[1].size - a[1].size || idx.roleNames.get(a[0]).localeCompare(idx.roleNames.get(b[0]))).slice(0, 5);
+      if (!top.length) return ['No roles in the data shown.'];
+      const out = [`Played most often in ${spec ? spec.say : 'the challenges'}: `];
+      top.forEach(([k, qs], i) => { out.push(i ? '; ' : '', `${idx.roleNames.get(k)} (${qs.size}: `, ...names([...qs].sort((a, b) => a.name.localeCompare(b.name))), ')'); });
+      out.push('.');
+      return out;
+    }
     const q = idx.Q.get(id); if (!q) return [];
     const rs = q.recs; const me = { queen: q };
     if (ask === 'ep') {
       const eps = q.eps.filter((e) => epOK(idx, q, e.season_id, e.episode, spec));
       if (!eps.length) return [me, ` has no episode of ${spec.say} in the data shown.`];
       const at = (e) => { const x = idx.E.get(`${e.season_id}:${e.episode}`); return `${tag(idx, e.season_id)} (${!spec.type && x && x.title ? `“${x.title}”, ` : ''}episode ${e.episode})`; };
-      return [me, ` in ${spec.say}: ${list(eps.map((e) => `${PL_SAY[e.pl] || e.pl} on ${at(e)}`))}.`];
+      const as = (e) => { const rs = q.roles.filter((r) => r.season_id === e.season_id && r.episode === e.episode).map((r) => r.role); return rs.length ? ` as ${list(rs)}` : ''; };
+      return [me, ` in ${spec.say}: ${list(eps.map((e) => `${PL_SAY[e.pl] || e.pl}${as(e)} on ${at(e)}`))}.`];
     }
     if (ask === 'wins_list') {
       const eps = q.eps.filter((e) => e.pl === 'win');
@@ -939,6 +988,17 @@
     if (ask === 'episodes') { const n = sum('episodes'); return [me, ` lasted ${plural(n, 'episode')}`, rs.length > 1 ? `: ${list(by('episodes'))}.` : ` on ${tag(idx, rs[0].season_id)}.`]; }
     if (ask === 'safes' || ask === 'highs') { const n = sum(ask); return [me, ` was ${ask === 'safes' ? 'safe' : 'high'} ${plural(n, 'time')}.`]; }
     if (ask === 'age') return [me, ` was ${list(rs.filter((r) => r.age != null).map((r) => `${r.age} on ${tag(idx, r.season_id)}`)) || 'of an age the data does not give'}.`];
+    if (ask === 'roles') {
+      const rs = q.roles.filter((r) => !spec || epOK(idx, q, r.season_id, r.episode, spec));
+      if (!rs.length) return [me, ` has no ${spec ? `${spec.say} ` : ''}role in the data shown.`];
+      const by = new Map(); for (const r of rs) { const k = `${r.season_id}:${r.episode}`; (by.get(k) || by.set(k, []).get(k)).push(r.role); }
+      const bits = [...by].map(([k, xs]) => {
+        const [sid, ep] = k.split(':'); const e = idx.E.get(k); const pl = q.eps.find((x) => x.season_id === sid && x.episode === +ep);
+        const what = spec && spec.type ? spec.say : e && e.title ? `“${e.title}”` : `episode ${ep}`;
+        return `${list(xs)} in ${what} on ${tag(idx, sid)}${spec && spec.type ? '' : `, episode ${ep}`}${pl ? ` (${PL_SAY[pl.pl] || pl.pl})` : ''}`;
+      });
+      return [me, ` played ${bits.join('; ')}.`];
+    }
     if (ask === 'titles') { const ws = rs.filter((r) => r.rank === 1); return ws.length ? [me, ` has ${plural(ws.length, 'title')}: ${list(ws.map((r) => tag(idx, r.season_id)))}.`] : [me, ` has no title; best placement ${place(rs.reduce((a, r) => ((r.rank ?? 99) < (a.rank ?? 99) ? r : a)))}.`]; }
     if (ask === 'rating') {
       const R = q.rating;
@@ -976,11 +1036,13 @@
     'Who has the most titles?', 'the best lip syncer', 'the strongest queen', 'the biggest comeback', 'was the favourite but did not win her season',
     'the favourite going into the finale who did not win', 'Who was the favourite the longest?', 'Who won Miss Congeniality the most?',
     'a 3-way lip sync', 'tied a lip sync', 'Who was safe the most?', 'queens with 2 titles',
+    'the most played Snatch Game characters', 'Who played Cher in Snatch Game?',
   ];
   const ABOUT = {
     queen: ['How did {} do in Snatch Game?', 'Which challenges did {} win?', 'When did {} go home?', 'Who did {} lip sync against?',
       'Who beat {} in a lip sync?', 'Who did {} send home?', 'Where is {} from?', 'How many lip syncs did {} win?', 'queens who competed with {}',
-      'What is {}’s lip sync strength?', 'Was {} the favourite?', 'How many titles does {} have?'],
+      'What is {}’s lip sync strength?', 'Was {} the favourite?', 'How many titles does {} have?', 'Who did {} play in Snatch Game?'],
+    role: ['Who played {} in Snatch Game?', 'Who played {}?'],
     season: ['Who won {}?', 'runner-up on {}', 'Who went home first on {}?', 'Who won Snatch Game on {}?', 'Who won the most challenges on {}?',
       'Miss Congeniality on {}', 'never in the bottom on {}', 'Who was in the bottom the most on {}?', 'the youngest queen on {}'],
     franchise: ['Who won {}?', 'the youngest winner on {}', 'the first winner on {}', 'Who won the most challenges on {}?',
@@ -1038,6 +1100,7 @@
         if (e.type === 'queen' && (e.key.length !== 1 || qs.length > 1)) continue;   // several queens by that name: they are listed
         take(e.type, e.type === 'song' ? `“${e.label}”` : e.label);
         if (e.type !== 'judge' && idx.judges.has(norm(e.label))) take('judge', idx.judges.get(norm(e.label)));   // an artist who also judged
+        if (e.type !== 'role' && idx.roleNames && idx.roleNames.has(norm(e.label))) take('role', idx.roleNames.get(norm(e.label)));   // a singer someone played
       }
       if (named.length) break;
     }

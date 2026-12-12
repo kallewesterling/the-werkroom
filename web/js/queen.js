@@ -47,6 +47,7 @@
       p.append('Read ', ...q.fixed.flatMap((x, i) => [i ? ', ' : '', make('q', null, x.from), ` as ${x.to}`]), '.');
       el.append(p);
     }
+    if (q.about && !q.about.id) { say(drAsk.answer(q, [], idx)); return; }   // about no one queen ("the most played characters")
     if (q.about) {   // a question about one queen: the answer, her card, her page
       say(drAsk.answer(q, [], idx));
       const me = idx.Q.get(q.about.id); const c = card(me.id, me.name);
