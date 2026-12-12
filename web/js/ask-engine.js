@@ -25,7 +25,7 @@
     let t = String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/(\d+)\s*\+/g, '$1 or more ').replace(/['’]s\b/g, '')
       .replace(/[’'`]/g, '').replace(/&/g, ' and ').replace(/[^a-z0-9§]+/g, ' ');
     t = ` ${t} `
-      .replace(/ lip ?syncs? /g, ' lipsync ').replace(/ lip ?sync(ed|ing|s)? /g, (m, e) => ` lipsync${e || ''} `)
+      .replace(/ lip ?syncs? /g, ' lipsync ').replace(/ lip ?sync(ed|ing|s|ers?)? /g, (m, e) => ` lipsync${e || ''} `)
       .replace(/ lipsynced /g, ' lipsynced ').replace(/ runners? up /g, ' runnerup ')
       .replace(/ (\d+)(st|nd|rd|th) /g, (m, n) => ` ${+n}${sfx(+n)} `)
       .replace(/ once /g, ' 1 times ').replace(/ twice /g, ' 2 times ').replace(/ thrice /g, ' 3 times ')
@@ -71,7 +71,7 @@
   };
 
   // ---------- the index: per queen her seasons and lip syncs; every name the parser can find
-  function index({ careers, records, lipsyncs, seasons, track = [], episodes = [] }) {
+  function index({ careers, records, lipsyncs, seasons, track = [], episodes = [], ratings = [], strongest = [], fronts = [], upsets = [] }) {
     const num = (v) => (v == null || v === '' || v === 'None' ? null : +v);
     const bool = (v) => v === true || v === 'True' || v === 'true';
     const S = new Map(seasons.map((s) => [s.season_id, { ...s, number: num(s.number), year: num(s.year) }]));
@@ -97,7 +97,7 @@
         q.ls.push({ lipsync_id: l.lipsync_id, season_id: l.season_id, episode: +l.episode, song, artist,
           songKey: norm(song), artistKeys: new Set(parts.map(norm).filter(Boolean)),
           result: /won/.test(p.result || '') ? 'won' : /lost/.test(p.result || '') ? 'lost' : null, tie: /^tie_/.test(p.result || ''),
-          eliminated: !!p.eliminated,
+          eliminated: !!p.eliminated, size: (l.queens || []).length,
           opp: (l.queens || []).filter((o) => o.queen_id !== p.queen_id).map((o) => ({ id: o.queen_id, eliminated: !!o.eliminated })) });
       }
       if (song) songs.set(norm(song), song);
@@ -164,6 +164,22 @@
       if (t.placement === 'winner' || t.placement === 'runner_up') finale.set(t.season_id, Math.max(finale.get(t.season_id) || 0, ep));
     }
     for (const q of Q.values()) q.eps.sort((a, b) => a.season_id.localeCompare(b.season_id) || a.episode - b.episode);
+    // the models (all optional): lip sync strength (Bradley–Terry; ranked queens only), strength
+    // in challenges (the 25 strongest), the favourite to win after each episode, the comebacks
+    for (const r of ratings) { const q = Q.get(r.queen_id); if (q && bool(r.ranked)) q.rating = { v: +r.rating, lo: +r.lo, hi: +r.hi, won: +r.wins || 0, lost: +r.losses || 0, ties: +r.ties || 0 }; }
+    const rated = [...Q.values()].filter((q) => q.rating).sort((a, b) => b.rating.v - a.rating.v);
+    rated.forEach((q, i) => { q.rating.rank = i + 1; });
+    for (const r of strongest) { const q = Q.get(r.queen_id); if (q) q.strength = +r.general; }
+    const lead = new Map();   // season:episode -> the queen with the highest chance to win
+    for (const r of fronts) { const k = `${r.season_id}:${r.episode}`; const b = lead.get(k); if (!b || +r.p_win > b.p) lead.set(k, { id: r.queen_id, p: +r.p_win }); }
+    const lastEp = new Map();
+    for (const k of lead.keys()) { const [sid, ep] = k.split(':'); lastEp.set(sid, Math.max(lastEp.get(sid) || 0, +ep)); }
+    for (const [k, b] of lead) {
+      const [sid, ep] = k.split(':'); const rec = (Q.get(b.id)?.recs || []).find((r) => r.season_id === sid); if (!rec) continue;
+      rec.lead = (rec.lead || 0) + 1;
+      if (+ep === lastEp.get(sid)) rec.favFinal = true;
+    }
+    for (const u of upsets) { const rec = (Q.get(u.queen_id)?.recs || []).find((r) => r.season_id === u.season_id); if (rec) { rec.comeback = +u.min_p_win; rec.comebackEp = +u.episode; } }
     // guest judges, by full name: "won a challenge judged by Lady Gaga" (a name already known, as a
     // queen or an artist, keeps that reading; the judge rule accepts it too)
     const known = new Set(ents.map(([a]) => a));
@@ -177,7 +193,7 @@
       add(a, { type: 'franchise', key: 'main', label: 'a main season', seasons: mains });
     ents.sort((a, b) => b[0].length - a[0].length);
     const names = [...Q.values()].map((q) => [norm(q.name), q]);
-    return { Q, S, maxRank, ents, names, E, judges, premiere, finale, places };
+    return { Q, S, maxRank, ents, names, E, judges, premiere, finale, places, rated: rated.length, models: { ratings: ratings.length > 0, strongest: strongest.length > 0, fronts: fronts.length > 0, upsets: upsets.length > 0 } };
   }
 
 
@@ -232,6 +248,11 @@
     episodes: ['the most episodes', 'the fewest episodes'], safes: ['the most times safe', 'the fewest times safe'],
     streak_win: ['the longest run of challenge wins', 'the shortest run of challenge wins'],
     streak_bottom: ['the longest run in the bottom', 'the shortest run in the bottom'],
+    mc: ['the most Miss Congeniality titles', 'the fewest Miss Congeniality titles'],
+    rating: ['the highest lip sync strength', 'the lowest lip sync strength'],
+    strength: ['the highest strength in challenges', 'the lowest strength in challenges'],
+    lead: ['the most episodes as the favourite to win', 'the fewest episodes as the favourite to win'],
+    comeback: ['the highest lowest chance of winning', 'the lowest chance of winning, late in her season'],
   };
   const CMP = '(at least|more than|over|fewer than|less than|under|at most|no more than|exactly|only|just)';
   const OR = '(or more|or fewer|or less|or over|or under)';
@@ -385,6 +406,10 @@
       [/ how many times (?:was|has|did) §(\d+) (?:been )?safe /, (m) => fact(m[1], 'safes')],
       [/ how many (?:times )?(?:highs|high placements|times (?:was|has|did) §\d+ (?:been )?high) (?:did|has|had)? ?§?(\d+)? ?(?:get|have|got)? /, (m) => (m[1] ? fact(m[1], 'highs') : false)],
       [/ (?:did|has) §(\d+) (?:ever )?(?:win|won) (?:a |any )?lipsyncs? /, (m) => fact(m[1], 'ls_won')],
+      [/ how many (?:titles|crowns|seasons) (?:does|did|has|had) §(\d+) (?:have|had|won|win|got|get)? /, (m) => fact(m[1], 'titles')],
+      [/ (?:what is |whats )?§(\d+) lipsync (?:rating|strength|score|rank|ranking) /, (m) => fact(m[1], 'rating')],
+      [/ how (?:good|strong) (?:is|was) §(\d+) (?:at|in) (?:lipsyncs?|lipsyncing) /, (m) => fact(m[1], 'rating')],
+      [/ (?:was|is) §(\d+) (?:the |a )?(?:favou?rite|frontrunner|front runner) /, (m) => fact(m[1], 'fav')],
       [/ (?:did|has) §(\d+) (?:ever )?(?:win|won)(?: (?:her|their|the|a) (?:season|crown|title|show))? /, (m) => fact(m[1], 'place')],
       // ---- "how many queens …": the answer leads with the number
       [/ how many (?:queens?|girls|people|contestants|of them)? /, () => { howMany = true; }],
@@ -396,9 +421,26 @@
       [/ (?:(?:had to )?lipsynced (?:the )?(most|fewest|least)(?: times| often)?|(?:the )?(most|fewest|least) lipsyncs) /, (m) => most('ls', (m[1] || m[2]) === 'most' ? -1 : 1)],
       [/ (?:(?:was |been |landed |placed )?(?:in )?(?:the )?bottom(?: 2)? (?:the )?(most|fewest|least)(?: times| often)?|(?:the )?(most|fewest|least) (?:times in the bottom|bottoms|bottom placements)) /, (m) => most('bottoms', (m[1] || m[2]) === 'most' ? -1 : 1)],
       [/ (?:the )?(most|fewest|least) (highs|lows) /, (m) => most(m[2], m[1] === 'most' ? -1 : 1)],
+      [/ (?:who |which queens? )?(?:(?:won|has won|has|had|holds?|with|got) )?(?:the )?(most|fewest) (?:titles|crowns|championships) /, (m) => most('titles', m[1] === 'most' ? -1 : 1)],
+      [/ (?:who |which queens? )?(?:won|has won) (?:the )?most (?:seasons|titles|crowns|times) /, () => most('titles', -1)],
+      [/ (?:who |which queens? )?(?:won|has won) (?:the )?most §(\d+) /, (m) => {
+        const e = ent(m[1]); if (!e.seasons) return false;
+        used.add(+m[1]); cond({ kind: 'rank', o: '=', n: 1, scope: e.seasons, text: `won ${e.label}` }); most('titles', -1);
+      }],
+      [/ (?:won |was |named )?miss (?:congeniality|c) (?:the )?(most|fewest)(?: times| often)? /, (m) => most('mc', m[1] === 'most' ? -1 : 1)],
+      [/ (?:the )?(most|fewest) miss (?:congeniality|c)(?: titles| wins| awards| sashes)? /, (m) => most('mc', m[1] === 'most' ? -1 : 1)],
+      [/ (?:was )?safe (?:the )?(most|fewest|least)(?: times| often)? /, (m) => most('safes', m[1] === 'most' ? -1 : 1)],
+      [/ (?:the )?(best|strongest|top|greatest|worst|weakest) lipsync(?:er|ers|ing queens?|queens?|performers?)? /, (m) => most('rating', /worst|weakest/.test(m[1]) ? 1 : -1)],
+      [/ (?:the )?(?:best |top |greatest |deadliest )?lipsync assassins? /, () => most('rating', -1)],
+      [/ (?:the )?(highest|best|top|strongest|lowest|worst) lipsync (?:ratings?|strengths?|scores?) /, (m) => most('rating', /lowest|worst/.test(m[1]) ? 1 : -1)],
+      [/ (?:the )?(strongest|best|top|weakest) (?:queens?|competitors?|contestants?)(?: in (?:the )?challenges)?(?: overall| across (?:every|all) franchises)? /, (m) => most('strength', m[1] === 'weakest' ? 1 : -1)],
+      [/ (?:the )?(strongest|best) in (?:the )?challenges /, () => most('strength', -1)],
+      [/ (?:the )?(?:biggest|greatest|most unlikely|unlikeliest|most surprising) (?:comebacks?|upsets?|underdogs?|underdog winners?|winners?) /, () => most('comeback', 1)],
+      [/ (?:was |been )?(?:the )?(?:favou?rite|frontrunner|front runner)s? (?:to win )?(?:the )?(most|longest|fewest)(?: weeks| episodes| times| often)? /, (m) => most('lead', m[1] === 'fewest' ? 1 : -1)],
+      [/ (?:the )?(most|fewest) (?:weeks|episodes|times) as (?:the )?(?:favou?rite|frontrunner|front runner) /, (m) => most('lead', m[1] === 'fewest' ? 1 : -1)],
+      [/ (?:the )?biggest (?:favou?rite|frontrunner|front runner) /, () => most('lead', -1)],
       [/ (?:(?:on|in|competed in|competed on|been on|did|appeared in|appeared on) )?(?:the )?(most|fewest) (?:seasons|appearances|times) /, (m) => most('seasons', m[1] === 'most' ? -1 : 1)],
       [/ (?:(?:on|in|competed in|been in) )?(?:the )?(most|fewest) (?:franchises|countries|versions) /, (m) => most('franchises', m[1] === 'most' ? -1 : 1)],
-      [/ (?:who |which queens? )?won (?:the )?most (?:seasons|titles|crowns|times) /, () => most('titles', -1)],
       [/ (?:who |which queens? )?(?:won|has won) (?:the )?(most|fewest|least)(?: times| often)? /, (m) => most('wins', m[1] === 'most' ? -1 : 1)],
       [/ (?:the )?(?:longest|biggest|most) (?:winning streak|win streak|run of (?:challenge )?wins|consecutive (?:challenge )?wins|(?:challenge )?wins in a row) /, () => most('streak_win', -1)],
       [/ (?:the )?(?:longest|most) (?:run in the bottom|consecutive bottoms|bottoms in a row|times in the bottom in a row|losing streak) /, () => most('streak_bottom', -1)],
@@ -453,6 +495,14 @@
       [/ (?:was |got )?disqualified /, () => cond({ kind: 'ep', spec: null, pl: ['disqualified'], text: 'was disqualified' })],
       [/ (?:returned to the competition|re ?entered(?: the competition)?|came back (?:in|into) the (?:same )?(?:season|competition)|came back after (?:being )?(?:eliminated|sent home)|was brought back|got brought back|eliminated and came back|won (?:a|her) way back) /, () => cond({ kind: 'ep', spec: null, pl: ['returned'], text: 'came back after going home, in the same season' })],
       [/ (?:tried to come back|failed to (?:come back|return)|lost the chance to return) /, () => cond({ kind: 'ep', spec: null, pl: ['returned_lost'], text: 'tried to come back and failed' })],
+      // ---- the model's favourite to win (the highest chance after an episode); the comebacks
+      [/ (?:was |were |been )?(?:the )?(?:favou?rite|frontrunner|front runner)s? (?:going )?(?:into|before|in|for|at) the finale /, () => cond({ kind: 'favFinal', text: 'was the favourite to win going into the finale' })],
+      [/ (?:was |were |been |a |the )?(?:the )?(?:models? )?(?:favou?rite|frontrunner|front runner)s?(?: to win)?(?: at some point| ever)? /, () => cond({ kind: 'fav', text: 'was the favourite to win after at least one episode' })],
+      [/ (?:comeback|underdog|upset) (?:winners?|queens?|stories|story)?|won from (?:far )?behind|came from behind /, () => cond({ kind: 'comeback', text: 'won from far behind (one of the biggest comebacks)' })],
+      // ---- lip syncs with more than two queens, and ties
+      [/ (?:a |an |the )?(\d) ?way lipsyncs? /, (m) => cond({ kind: 'ls', size: +m[1], result: null, text: `was in a ${m[1]}-way lip sync` })],
+      [/ (?:a |the )?(?:group|multi ?queen) lipsyncs? |lipsyncs? (?:with|between) (?:more than 2|3 or more|several) queens /, () => cond({ kind: 'ls', size: 3, sizeMin: true, result: null, text: 'was in a lip sync of three queens or more' })],
+      [/ (?:tied (?:in )?(?:a |the )?lipsyncs?|(?:a |the )?lipsync (?:ties?|tied|that tied|ending in a tie)|(?:a |the )?tied lipsyncs?) /, () => cond({ kind: 'ls', tie: true, result: null, text: 'was in a tied lip sync' })],
       // ---- double shantays and sashays
       [/ (?:got |had |survived |received |was in |were in )?(?:a )?double shantay(?:ed|s)? /, () => cond({ kind: 'ls', tie: true, result: 'won', text: 'was saved in a double shantay' })],
       [/ (?:(?:went|sent|was sent) home in |got |had |was in |were in )?(?:a )?double (?:sashay(?:ed)?|elimination) /, () => cond({ kind: 'ls', tie: true, result: 'lost', text: 'went home in a double sashay' })],
@@ -477,6 +527,7 @@
       [/ (?:only )?(?:competed|appeared|was on) (?:only )?(?:1 times|1 season) /, () => cond({ kind: 'career', f: 'seasons', o: '=', n: 1, text: 'competed only once' })],
       // ---- titles: "won twice", "won 2 seasons", "a double winner"
       [new RegExp(` won (?:${CMP} )?(\\d+)(?: ${OR})? (?:seasons|titles|crowns|times)(?: ${OR})? `), (m) => count(m, 'titles', 'title')],
+      [new RegExp(` (?:with|has|had|holds?|holding|got) (?:${CMP} )?(\\d+)(?: ${OR})? (?:titles|crowns)(?: ${OR})? `), (m) => count(m, 'titles', 'title')],
       [/ (?:double|2 time|two time|multiple|repeat) (?:winners?|champions?) /, () => cond({ kind: 'count', f: 'titles', o: '>=', n: 2, text: 'at least 2 titles' })],
       [/ won (?:multiple|several|more than 1) (?:seasons|titles|crowns|times) /, () => cond({ kind: 'count', f: 'titles', o: '>=', n: 2, text: 'at least 2 titles' })],
       [new RegExp(` (?:placed |finished |came |came in |was )?(\\d+)(?:st|nd|rd|th)(?: place)? (?:${CMP} )?(\\d+)(?: ${OR})? times(?: ${OR})? `), (m) => count([m[0], m[2], m[3], m[4], m[5]], `rank${m[1]}`, `time in ${m[1]}${sfx(+m[1])} place`, `times in ${m[1]}${sfx(+m[1])} place`)],
@@ -539,6 +590,7 @@
       [/ (\d+)(?:st|nd|rd|th) place /, (m) => cond({ kind: 'rank', o: '=', n: +m[1], text: `placed ${m[1]}${sfx(+m[1])}` })],
       [/ (?:made (?:it )?(?:to |into )?(?:the )?)?top (\d+) /, (m) => cond({ kind: 'rank', o: '<=', n: +m[1], text: `made the top ${m[1]}` })],
       [/ (?:won |was |named |crowned )?miss (?:congeniality|c) /, () => cond({ kind: 'mc', text: 'was Miss Congeniality' })],
+      [/ (?:who |but |and )?(?:did not|didnt|never|has not|hasnt) (?:win|won) /, () => cond({ kind: 'rank', o: '=', n: 1, neg: true, text: 'did not win her season' })],
       [/ (?:and |who )?won /, () => cond({ kind: 'rank', o: '=', n: 1, text: 'won her season' })],
       // ---- age and year
       [new RegExp(` (?:aged?|at age|age of|was) (?:${CMP} )?(\\d{2})(?: ${OR})?(?: years? old)? `), (m) => age(m)],
@@ -677,7 +729,7 @@
         } else if (c.kind === 'streak') {
           pass = cmp(run1(q, c.pl, c.scope), c.o, c.n);
         } else if (c.kind === 'ls') {
-          const ls = q.ls.filter((l) => (!c.scope || c.scope.includes(l.season_id)) && (!c.spec || epOK(idx, q, l.season_id, l.episode, c.spec)) && (!c.tie || l.tie)
+          const ls = q.ls.filter((l) => (!c.scope || c.scope.includes(l.season_id)) && (!c.spec || epOK(idx, q, l.season_id, l.episode, c.spec)) && (!c.tie || l.tie) && (!c.size || (c.sizeMin ? l.size >= c.size : l.size === c.size))
             && (!c.song || l.songKey === c.song) && (!c.artist || l.artistKeys.has(c.artist))
             && (!c.result || l.result === c.result)
             && (!c.opp || l.opp.some((o) => c.opp.includes(o.id) && (!c.oppOut || o.eliminated))) && (!c.selfOut || l.eliminated)
@@ -688,8 +740,10 @@
         if (!pass) { ok = false; break; }
       }
       if (!ok) continue;
-      const scoped = on.find((c) => c.scope);
-      const recs = scoped ? q.recs.filter((r) => scoped.scope.includes(r.season_id)) : q.recs;
+      // her seasons in question: those of a condition's scope, or of the seasons named ("on UK 2")
+      const scoped = on.find((c) => c.scope); const named = on.find((c) => c.kind === 'in');
+      const inScope = scoped ? scoped.scope : named ? named.seasons : null;
+      const recs = inScope ? q.recs.filter((r) => inScope.includes(r.season_id)) : q.recs;
       // her seasons the question is about: the ones that meet every season-level condition
       // ("the youngest winner": her age the season she won)
       const per = on.filter((c) => REC[c.kind] && !c.neg);
@@ -732,6 +786,9 @@
     rank: (r, c) => r.rank != null && cmp(r.rank, c.o, c.n),
     firstout: (r, c, idx) => r.rank != null && r.rank === idx.maxRank.get(r.season_id),
     mc: (r) => r.mc,
+    fav: (r) => (r.lead || 0) > 0,
+    favFinal: (r) => !!r.favFinal,
+    comeback: (r) => r.comeback != null,
     age: (r, c) => r.age != null && cmp(r.age, c.o, c.n),
     agerange: (r, c) => r.age != null && r.age >= c.lo && r.age <= c.hi,
   };
@@ -747,6 +804,10 @@
       return per ? Math.max(0, ...v) : v.reduce((a, b) => a + b, 0);
     }
     if (f === 'streak_win') return run1(h.queen, ['win'], [...sids]);
+    if (f === 'rating') return h.queen.rating ? h.queen.rating.v : null;
+    if (f === 'strength') return h.queen.strength ?? null;
+    if (f === 'comeback') { const v = h.match.map((r) => r.comeback).filter((x) => x != null); return v.length ? Math.min(...v) : null; }
+    if (f === 'lead') { const v = h.match.reduce((a, r) => a + (r.lead || 0), 0); return v || null; }
     if (f === 'streak_bottom') return run1(h.queen, ['bottom', 'eliminated'], [...sids]);
     if (per) return Math.max(0, ...h.match.map((r) => val(r, f)));
     if (f === 'seasons') return h.queen.recs.length;
@@ -786,6 +847,14 @@
     const had = list(conds.filter(withs).map(say));
     return did && had ? `${did}, with ${had}` : did || `with ${had}`;
   }
+  const pct = (v) => `${(v * 100).toFixed(v < 0.1 ? 1 : 0)}%`;
+  // what a model's ranking rests on, said after it
+  const NOTE = {
+    rating: '(Ranked by the lip sync model’s strength, which weighs whom she beat; shown with her record.)',
+    strength: '(The challenge model’s general strength, for its 25 strongest queens.)',
+    comeback: '(Her lowest modelled chance to win in the second half of her season; the Models tab lists the biggest.)',
+    lead: '(Episodes after which the placement model gave her the highest chance to win.)',
+  };
   function answer(p, hits, idx, { off = new Set() } = {}) {
     if (p.about) return fact(p.about, idx);
     const on = p.conds.filter((c) => !off.has(c.id));
@@ -793,7 +862,11 @@
     if (p.sort && n) {
       const f = p.sort.f; const top = hits.filter((h) => h.value === hits[0].value);
       const shown = (h) => (f === 'date' ? tag(idx, (h.match.find((r) => r.date === h.value) || h.match[0]).season_id)
-        : f === 'age' ? `${h.value}, on ${tag(idx, (h.match.find((r) => r.age === h.value) || h.match[0]).season_id)}` : `${h.value}`);
+        : f === 'age' ? `${h.value}, on ${tag(idx, (h.match.find((r) => r.age === h.value) || h.match[0]).season_id)}`
+        : f === 'rating' ? `${h.queen.rating.won} won, ${h.queen.rating.lost} lost`
+        : f === 'strength' ? h.value.toFixed(2)
+        : f === 'comeback' ? (() => { const r = h.match.find((x) => x.comeback === h.value); return `${pct(h.value)} after episode ${r.comebackEp} of ${tag(idx, r.season_id)}`; })()
+        : f === 'lead' ? plural(h.value, 'episode') : `${h.value}`);
       const out = [];
       if (on.length) out.push(`Of the ${n} ${n === 1 ? 'queen' : 'queens'} who ${clause(on, n !== 1)}, `);
       if (top.length > 6) {
@@ -802,6 +875,7 @@
       } else out.push(...names(top.map((h) => h.queen)));
       const verb = f === 'age' || f === 'date' ? (top.length > 1 ? ' are ' : ' is ') : (top.length > 1 ? ' share ' : ' has ');
       out.push(`${verb}${p.sort.text}: ${shown(top[0])}.`);
+      if (NOTE[f]) out.push(` ${NOTE[f]}`);
       const next = hits.slice(top.length, top.length + 3);
       if (next.length && top.length < 6) {
         out.push(' Next: ');
@@ -865,6 +939,17 @@
     if (ask === 'episodes') { const n = sum('episodes'); return [me, ` lasted ${plural(n, 'episode')}`, rs.length > 1 ? `: ${list(by('episodes'))}.` : ` on ${tag(idx, rs[0].season_id)}.`]; }
     if (ask === 'safes' || ask === 'highs') { const n = sum(ask); return [me, ` was ${ask === 'safes' ? 'safe' : 'high'} ${plural(n, 'time')}.`]; }
     if (ask === 'age') return [me, ` was ${list(rs.filter((r) => r.age != null).map((r) => `${r.age} on ${tag(idx, r.season_id)}`)) || 'of an age the data does not give'}.`];
+    if (ask === 'titles') { const ws = rs.filter((r) => r.rank === 1); return ws.length ? [me, ` has ${plural(ws.length, 'title')}: ${list(ws.map((r) => tag(idx, r.season_id)))}.`] : [me, ` has no title; best placement ${place(rs.reduce((a, r) => ((r.rank ?? 99) < (a.rank ?? 99) ? r : a)))}.`]; }
+    if (ask === 'rating') {
+      const R = q.rating;
+      if (!R) return [me, ' is not ranked by the lip sync model (too few lip syncs, or none).'];
+      return [me, ` is ${R.rank}${sfx(R.rank)} of the ${idx.rated} queens the lip sync model ranks by strength (which weighs whom she beat), from ${R.won} won, ${R.lost} lost${R.ties ? ` and ${R.ties} tied` : ''}.`];
+    }
+    if (ask === 'fav') {
+      const fs = rs.filter((r) => r.lead);
+      if (!fs.length) return [me, ' was never the favourite to win after any episode.'];
+      return [me, ` was the favourite to win after ${list(fs.map((r) => `${plural(r.lead, 'episode')} of ${tag(idx, r.season_id)}${r.favFinal ? ' (going into the finale too)' : ''}`))}.`];
+    }
     const ps = rs.map((r) => `${tag(idx, r.season_id)} (${place(r)}${r.year ? `, ${r.year}` : ''})`);
     return [me, rs.length === 1 ? ` competed on ${ps[0]}.` : ` competed in ${rs.length} seasons: ${list(ps)}.`];
   }
@@ -888,10 +973,14 @@
     'won both their main season and All Stars', 'won All Stars but not their main season', 'competed in 3 franchises',
     'first out who came back', 'queens over 40', 'won at 21 or younger', 'runner-up who came back and won',
     'how many queens won a main season?', 'won a lip sync in the finale', 'never safe', 'won 5 challenges or more',
+    'Who has the most titles?', 'the best lip syncer', 'the strongest queen', 'the biggest comeback', 'was the favourite but did not win her season',
+    'the favourite going into the finale who did not win', 'Who was the favourite the longest?', 'Who won Miss Congeniality the most?',
+    'a 3-way lip sync', 'tied a lip sync', 'Who was safe the most?', 'queens with 2 titles',
   ];
   const ABOUT = {
     queen: ['How did {} do in Snatch Game?', 'Which challenges did {} win?', 'When did {} go home?', 'Who did {} lip sync against?',
-      'Who beat {} in a lip sync?', 'Who did {} send home?', 'Where is {} from?', 'How many lip syncs did {} win?', 'queens who competed with {}'],
+      'Who beat {} in a lip sync?', 'Who did {} send home?', 'Where is {} from?', 'How many lip syncs did {} win?', 'queens who competed with {}',
+      'What is {}’s lip sync strength?', 'Was {} the favourite?', 'How many titles does {} have?'],
     season: ['Who won {}?', 'runner-up on {}', 'Who went home first on {}?', 'Who won Snatch Game on {}?', 'Who won the most challenges on {}?',
       'Miss Congeniality on {}', 'never in the bottom on {}', 'Who was in the bottom the most on {}?', 'the youngest queen on {}'],
     franchise: ['Who won {}?', 'the youngest winner on {}', 'the first winner on {}', 'Who won the most challenges on {}?',

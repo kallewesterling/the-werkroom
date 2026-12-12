@@ -1065,3 +1065,48 @@ Spare general questions fill the places of those dropped.
 Jinkx Monsoon lip sync against?": two cards that show the same thing. Taking the shape from
 the parse, not from the template text, also catches near-twins from different lists ("Who won
 the most challenges?" and "Who won the most Snatch Games?").
+
+## 2026-12-12 · The search reads the models too
+
+**Decision.** The search answers from four model outputs, loaded in the background (the
+search does not wait for them): lip sync strength (Bradley–Terry; the 179 ranked queens),
+the challenge model's 25 strongest queens, the placement model's favourite after each episode
+(the highest chance to win; "favourite going into the finale" is the last prediction
+episode), and its biggest comebacks (the `upsets` list the Models tab shows). Rankings by a
+model say so in a note after the answer. Lip sync strengths sit within a few hundredths of each
+other under the model's prior, so the answer ranks by strength but shows each queen's record.
+
+**Why.** "Who's the best lip syncer?" and "Was she the favourite?" are the questions fans ask,
+and the site already has the answers on the Models tab. Season-level questions (cast sizes,
+seasons with ties) stay out: the search finds queens.
+
+**Also.** A ranking with a season named ("the most challenges on UK 2") counted every season
+of the queens on it; it now counts the named seasons only.
+## 2026-12-12 · The tab row scrolls; the selected tab gets a bar; cards explain on hover
+
+**Decision.** The tabs keep their right alignment through the first tab's auto margin, so a
+row too long for the screen starts at the left and scrolls (fades mark the side with more).
+The selected tab drops the pill for a short accent bar under its word, inside the tab, clear
+of the pride stripe. Card text is not selectable. On desktop, pausing on a queen, season or
+franchise linked in a card shows its facts (the same ones phones get in the tap sheet), the
+headline tiles say what they count, and a question card unfolds its whole answer.
+
+**Why.** At widths between phone and desktop the first tabs were cut off and could not be
+reached. The pill read as a button outline; the bar is quieter. Cards are for reading at a
+glance, and the hover gives what a glance leaves out without a click.
+
+## 2026-12-12 · The menu in two groups, and the search in the bar
+
+**Decision.** The tabs read Overview · Franchises · Seasons · Queens, a thin divider, then
+Models · What if? · Data: browsing from the whole show down to one queen, then the analysis
+and the downloads. The search leaves the Queens tab for the menu bar, as a button "Who was the
+queen who…" (just "Ask" on narrower screens) that opens a panel under the bar with the
+suggestions; "/" opens it from anywhere. A question opens its answer on the Queens tab, which
+now heads it with "You asked …", Edit and Clear.
+
+**Options.** Kalle chose this over three menus (Explore ▾, Models ▾) and a separate Ask tab,
+and asked for the search in the bar, named in the show's voice.
+
+**Why.** The old order mixed browsing and models (What if? sat between Seasons and Queens). The
+search answers questions about every part of the show, so it belongs to no one tab; in the bar
+it is one keystroke from anywhere, and the Queens tab is left for the answers and her page.

@@ -452,7 +452,7 @@
       const name = document.createElement('span'); name.className = 'dr-gallery-name'; name.textContent = w.name;
       const where = document.createElement('span'); where.className = 'dr-gallery-season'; where.textContent = `${drSeasonTag(w.season_id)} · ${w.s.year}`;
       a.append(drPortrait(w.queen_id, w.name, 'md', { gold: true }), name, where);
-      a.title = `${w.name}, winner of ${drSeasonLabel(w.season_id)}`;
+      a.setAttribute('aria-label', `${w.name}, winner of ${drSeasonLabel(w.season_id)}`);
       return a;
     }));
     if (ws.length > GALLERY_FIRST) {
@@ -475,15 +475,6 @@
 
   // ---------- ask about the queens: random questions the search answers, and a box to ask one
   let askSeed = Math.floor(Math.random() * 2 ** 31);
-  dash.draw('ask-form', (form) => {
-    if (form._wired) return;
-    form._wired = true;
-    form.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const v = form.elements.q.value.trim();
-      if (v) dash.go({ tab: 'queens', find: v });
-    });
-  });
   dash.draw('ask-shuffle', (b) => {
     if (b._wired) return;
     b._wired = true;
