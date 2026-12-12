@@ -1051,3 +1051,17 @@ question to the Queens tab.
 answers, not just questions, makes the point at a glance that the data can answer things, and
 a fresh draw each visit makes the page worth a second look. The cards reuse the engine
 unchanged, so whatever a card says is exactly what the search says.
+
+## 2026-12-12 · One question of each kind in a set of starters
+
+**Decision.** The starters (the Overview's cards and the empty search box) keep one question
+per *shape*: the parser's reading with the names taken out. Questions about one queen are
+grouped by what they ask (her lip sync opponents, her Snatch Game, …), rankings into "the most
+…" of any count and "the youngest/first" by age or date, and searches by their kinds of
+condition ("won a roast and won the season" and "won a ball and won the season" are one shape).
+Spare general questions fill the places of those dropped.
+
+**Why.** Random picks gave sets such as "Who did Jimbo lip sync against?" next to "Who did
+Jinkx Monsoon lip sync against?": two cards that show the same thing. Taking the shape from
+the parse, not from the template text, also catches near-twins from different lists ("Who won
+the most challenges?" and "Who won the most Snatch Games?").

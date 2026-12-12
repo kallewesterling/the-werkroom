@@ -909,20 +909,24 @@
   function starters(idx, seed, fixed = true) {
     let x = (seed >>> 0) || 1;
     const rnd = () => { x ^= x << 13; x >>>= 0; x ^= x >>> 17; x ^= x << 5; x >>>= 0; return x / 4294967296; };
+    for (let i = 0; i < 8; i++) rnd();   // small seeds start small: warm up
     const pick = (xs) => xs[Math.floor(rnd() * xs.length)];
+    const shuffle = (xs) => { const a = [...xs]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
     const out = fixed ? [...STARTERS] : [pick(STARTERS)];
     const winners = [...idx.Q.values()].filter((q) => q.recs.some((r) => r.rank === 1));
-    for (let i = fixed ? 1 : 2; i > 0 && winners.length; i--) out.push(pick(ABOUT.queen.slice(0, 4)).replace('{}', pick(winners).name));
+    // two queen questions of different templates (one question of each shape is kept); not
+    // "when did she go home?", as winners didn't
+    if (winners.length) for (const tpl of shuffle(ABOUT.queen.slice(0, 6).filter((t) => !/go home/.test(t))).slice(0, fixed ? 1 : 2)) out.push(tpl.replace('{}', pick(winners).name));
     const recent = [...idx.S.values()].filter((s) => s.number != null && [...idx.Q.values()].some((q) => q.recs.some((r) => r.season_id === s.season_id && r.rank === 1)))
       .sort((a, b) => String(b.finale_date || b.premiere_date).localeCompare(String(a.finale_date || a.premiere_date))).slice(0, 6);
     if (recent.length) out.push(pick(ABOUT.season.slice(0, 4)).replace('{}', tag(idx, pick(recent).season_id)));
     const k = pick(KINDS.slice(0, 6)); out.push(fill(pick(ABOUT.kind.slice(0, 3)), k[2]));
-    for (let i = fixed ? 1 : 4; i > 0; i--) out.push(pick(GENERAL.slice(4)));
+    out.push(...shuffle(GENERAL.slice(4)).slice(0, fixed ? 1 : 12));   // spares, for shapes already taken
     return out;
   }
   function suggest(text, idx, { limit = 7, seed = 0, fixed = true } = {}) {
     const t = norm(text);
-    if (!t) return check(starters(idx, seed, fixed), idx, limit, new Set(), []);
+    if (!t) return check(starters(idx, seed, fixed), idx, limit, new Set(), [], new Set());
     if (t.length < 2) return [];
     const words = t.split(' '); const last = words[words.length - 1];
     const out = []; const seen = new Set();
@@ -967,7 +971,17 @@
     return check(cands, idx, limit, seen, out);
   }
   // keep the questions parse() reads in full and that have an answer, with how many queens
-  function check(cands, idx, limit, seen, out) {
+  // what a question asks, as the parser reads it: one about a queen by what it asks, a ranking
+  // by what it ranks, a search by its kinds of condition. Questions of one shape differ only in a
+  // name ("Who did Jimbo / Jinkx Monsoon lip sync against?").
+  function shape(p) {
+    if (p.about) return `about:${p.about.ask}`;
+    const kinds = p.conds.filter((c) => !c.loose).map((c) => c.kind).sort().join('+');
+    // rankings: one "who has the most …" (any count) and one by age or date
+    return p.sort ? (['age', 'date'].includes(p.sort.f) ? 'sort:when' : 'sort:count') : `find:${kinds}`;
+  }
+  // shapes: a set, to keep one question of each shape (the empty box), or null to keep all
+  function check(cands, idx, limit, seen, out, shapes = null) {
     for (const c of cands) {
       if (out.length >= limit) break;
       const k = norm(c); if (seen.has(k)) continue; seen.add(k);
@@ -975,6 +989,7 @@
       if (p.unknown.length || p.fixed.length || (!p.conds.length && !p.sort && !p.about)) continue;
       const n = p.about ? null : run(p.conds, idx, { sort: p.sort }).length;
       if (n === 0 && !p.sort) continue;   // offer questions with an answer
+      if (shapes) { const sh = shape(p); if (shapes.has(sh)) continue; shapes.add(sh); }
       if (p.about && p.about.ask === 'ep') { const q = idx.Q.get(p.about.id); if (!q.eps.some((e) => epOK(idx, q, e.season_id, e.episode, p.about.spec))) continue; }
       out.push({ kind: 'ask', text: c, n: p.sort ? null : n, ranked: !!p.sort });
     }
