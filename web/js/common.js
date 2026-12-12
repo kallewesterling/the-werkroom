@@ -92,10 +92,15 @@
   let askIdx = null, askKey = null;
   window.drAskIndex = () => {
     const ids = ['careers', 'season_records', 'lipsyncs', 'seasons', 'track_records', 'episodes'];
+    // the models' datasets: not waited for; asked for, and the index remade when they come
+    const extra = ['lipsync_ratings', 'strongest_queens', 'frontrunners', 'upsets'];
     if (drReady(...ids) !== 'ok') return null;
-    const key = ids.map((id) => dash.data(id).data);
+    const opt = extra.map((id) => { const d = dash.data(id); return d.status === 'ok' ? d.data : undefined; });
+    const key = [...ids.map((id) => dash.data(id).data), ...opt];
     if (!askIdx || key.some((d, i) => d !== askKey[i])) {
-      askIdx = drAsk.index({ careers: key[0], records: key[1], lipsyncs: key[2], seasons: key[3], track: key[4], episodes: key[5] }); askKey = key;
+      askIdx = drAsk.index({ careers: key[0], records: key[1], lipsyncs: key[2], seasons: key[3], track: key[4], episodes: key[5],
+        ratings: opt[0], strongest: opt[1], fronts: opt[2], upsets: opt[3] });
+      askKey = key;
     }
     return askIdx;
   };
