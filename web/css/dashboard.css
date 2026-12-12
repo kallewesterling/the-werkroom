@@ -462,3 +462,7 @@ html { background: radial-gradient(1200px 420px at 50% -120px, var(--dr-glow), t
   .dr-qnav-mid { grid-column: 1 / -1; grid-row: 1; }
   .dr-qnav-step .dr-face { display: none; }
 }
+
+/* a line of context under a tile's number */
+.dr-tile-note { color: var(--color-fg-muted); font-size: 12px; line-height: 1.35; margin-top: 2px; }
+.dr-tile-note:empty { display: none; }

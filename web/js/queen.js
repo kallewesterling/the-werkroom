@@ -203,10 +203,21 @@
     const q = queen();
     if (!q) { el.replaceChildren(); return; }
     const rs = records();
+    const all = dash.data('careers').data || [];
+    const among = (k, v = q[k]) => drStanding(all.map((c) => c[k]), v, 'queens');
+    const S = drBy('seasons', 'season_id');
+    const best = rs.filter((r) => r.final_rank != null && r.final_rank === q.best_rank);
+    const bestNote = best.length ? `${best.length > 1 ? `${best.length} times, first ` : ''}on ${drSeasonTag(best[0].season_id)}, of ${(S.get(best[0].season_id) || {}).n_queens ?? '?'} queens` : '';
+    const lsN = q.lipsync_wins + q.lipsync_losses;
+    const bottoms = d3.sum(rs, (r) => r.bottoms);
+    const winners = all.filter((c) => c.n_titles).length;
     drTiles(el, [
-      ['Seasons', q.n_seasons], ['Titles', q.n_titles, q.n_titles ? 'gold' : null], ['Best placement', drRankText(q.best_rank), drMetal(q.best_rank)],
-      ['Challenge wins', q.challenge_wins], ['Times in the bottom', d3.sum(rs, (r) => r.bottoms)],
-      ['Lip syncs won–lost', `${q.lipsync_wins}–${q.lipsync_losses}`],
+      ['Seasons', q.n_seasons, null, among('n_seasons')],
+      ['Titles', q.n_titles, q.n_titles ? 'gold' : null, q.n_titles ? among('n_titles') : `${drFmt(winners)} of ${drFmt(all.length)} queens have one`],
+      ['Best placement', drRankText(q.best_rank), drMetal(q.best_rank), bestNote],
+      ['Challenge wins', q.challenge_wins, null, among('challenge_wins')],
+      ['Times in the bottom', bottoms, null, among('bottoms', bottoms)],
+      ['Lip syncs won–lost', `${q.lipsync_wins}–${q.lipsync_losses}`, null, lsN ? `won ${drPct(q.lipsync_wins / lsN)} of ${lsN}` : 'never had to lip sync for her life'],
     ]);
   });
 
