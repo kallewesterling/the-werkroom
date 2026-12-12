@@ -231,6 +231,9 @@
         threeway: [...lsIds.values()].filter((n) => n > 2).length,
         winner: win ? win.q.id : null, winnerWins: win ? win.r.wins : null, winnerBottoms: win ? win.r.bottoms : null,
         fav: fav ? fav.id : null, favLost: fav && win ? fav.id !== win.q.id : null,
+        // how the wins were shared: queens with a win, and the most any other queen had
+        winners: cast.filter((x) => x.r.wins > 0).length,
+        rival: win ? cast.filter((x) => x !== win).sort((a, b) => b.r.wins - a.r.wins || (a.r.rank ?? 99) - (b.r.rank ?? 99) || a.q.name.localeCompare(b.q.name))[0] || null : null,
       });
     }
     const mains = [...S.values()].filter((x) => x.format === 'main').map((x) => x.season_id);
@@ -499,12 +502,17 @@
     const sq = seasonQ(t, found, idx);
     if (sq) return { conds: [], unknown: sq.unknown, names: [], sort: null, howMany: false, about: { id: null, ask: 'seasons', spec: sq } };
     // ---- two queens side by side: "Jinkx vs Alaska", "compare Jinkx and Alaska"
-    const two = (a, b) => { const A = ent(a), B = ent(b); if (A.type !== 'queen' || B.type !== 'queen' || A.key.length !== 1 || B.key.length !== 1 || A.key[0] === B.key[0]) return false; used.add(+a); used.add(+b); about = { id: null, ask: 'compare', ids: [A.key[0], B.key[0]] }; };
+    const two = (a, b) => {
+      const A = ent(a), B = ent(b);
+      // two seasons side by side: "US 5 vs UK 1"
+      if (A.type === 'season' && B.type === 'season' && A.key !== B.key && idx.SS.has(A.key) && idx.SS.has(B.key)) { used.add(+a); used.add(+b); about = { id: null, ask: 'compareSeasons', ids: [A.key, B.key] }; return; }
+      if (A.type !== 'queen' || B.type !== 'queen' || A.key.length !== 1 || B.key.length !== 1 || A.key[0] === B.key[0]) return false; used.add(+a); used.add(+b); about = { id: null, ask: 'compare', ids: [A.key[0], B.key[0]] }; };
     const CMPQ = [
       /^ (?:compare )?§(\d+) (?:vs|versus|v|against|compared to|compared with|or|head to head with) §(\d+)(?: (?:compared|head to head|stats|records|who (?:is|was|did) better))? $/,
       /^ compare §(\d+) (?:and|with|to) §(\d+) $/, /^ §(\d+) and §(\d+) (?:compared|side by side|head to head) $/,
       /^ who (?:is|was|did) better §(\d+) or §(\d+) $/, /^ (?:is|was) §(\d+) better than §(\d+) $/,
     ];
+    CMPQ.push(/^ (?:compare )?(?:the )?seasons? §(\d+) (?:and|vs|versus|with|to) §(\d+) $/, /^ which (?:season )?(?:is|was) better §(\d+) or §(\d+) $/);
     for (const re of CMPQ) { const m = t.match(re); if (m && two(m[1], m[2]) !== false) return { conds: [], unknown: [], names: [], sort: null, howMany: false, about }; }
 
     const rules = [
@@ -1060,6 +1068,21 @@
       const n = rows.length;
       return [`${n === 1 ? 'One season' : `${n} seasons`}${where}${which ? ` ${which}` : ''}: ${list(rows.slice(0, 10).map((r) => tag(idx, r.s.sid)))}${n > 10 ? ` and ${n - 10} more` : ''}.`];
     }
+    if (ask === 'compareSeasons') {
+      const out = [];
+      ids.forEach((sid, i) => {
+        const x = idx.SS.get(sid), s = idx.S.get(sid);
+        const w = x.winner ? idx.Q.get(x.winner) : null;
+        out.push(i ? ' ' : '', `${tag(idx, sid)}${s.year ? ` (${s.year})` : ''} had ${x.queens} queens over ${x.episodes ?? '?'} episodes and ${x.lipsyncs ?? '?'} lip syncs`);
+        if (w) {
+          out.push(', won by ', { queen: w }, ` with ${x.winnerWins} challenge win${x.winnerWins === 1 ? '' : 's'}`);
+          if (x.rival && x.rival.r.wins > x.winnerWins) out.push(', though ', { queen: x.rival.q }, ` won more (${x.rival.r.wins})`);
+          else if (x.rival && x.rival.r.wins === x.winnerWins && x.winnerWins > 0) out.push(', as many as ', { queen: x.rival.q });
+        } else out.push(', no winner yet');
+        out.push('.');
+      });
+      return out;
+    }
     if (ask === 'compare') {
       const [A, B] = ids.map((x) => idx.Q.get(x));
       const shared = A.recs.filter((r) => B.recs.some((b) => b.season_id === r.season_id));
@@ -1161,7 +1184,7 @@
     'Who won the most challenges?', 'Who won the most challenges in a single season?', 'Who won the most lip syncs?',
     'Who lip synced the most?', 'Who was in the bottom the most?', 'Who has been on the most seasons?', 'Who lasted the longest?',
     'the youngest winner', 'the oldest winner', 'the oldest queen', 'the first winner', 'the most recent winner',
-    'winners who never won a challenge', 'won without lip syncing', 'never in the bottom and won', 'never won a challenge',
+    'US 5 vs UK 1', 'winners who never won a challenge', 'won without lip syncing', 'never in the bottom and won', 'never won a challenge',
     'Who won the most Snatch Games?', 'won Snatch Game and won the season', 'in the bottom in Snatch Game', 'went home in a Rusical',
     'won the ball', 'won the premiere and won the season', 'won a challenge in her first episode', 'won 3 challenges in a row',
     'the longest winning streak', 'back to back wins', 'in the bottom 3 times in a row', 'double shantay', 'went home in a double sashay',

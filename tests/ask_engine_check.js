@@ -115,6 +115,9 @@ const supers = {
   season_not_for_queens: !A.parse('Who won the most challenges in a single season?', idx).about,
   compare: (() => { const p = A.parse('Jinkx Monsoon vs Alaska', idx); return p.about && p.about.ask === 'compare' && say('Jinkx Monsoon vs Alaska').includes('competed together on US 5'); })(),
   compare_names_only: A.parse('Jinkx Monsoon and Alaska', idx).names.length === 2,
+  // two seasons side by side; a queen and a season is not a comparison
+  compare_seasons: (() => { const p = A.parse('US 5 vs UK 1', idx); return p.about && p.about.ask === 'compareSeasons' && p.about.ids.join() === 'us-05,uk-01' && /^US 5 \(2013\) had \d+ queens/.test(say('US 5 vs UK 1')); })(),
+  compare_season_queen: !((A.parse('UK 1 vs Jinkx Monsoon', idx).about || {}).ask || '').startsWith('compare'),
   how_many: say('how many queens won UK?').startsWith(`${by((r) => S.get(r.season_id).franchise_id === 'uk' && +r.final_rank === 1).length} queens won UK`),
 };
 // suggestions: every question offered is read in full, and its count is what the search finds
