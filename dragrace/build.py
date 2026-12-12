@@ -22,7 +22,7 @@ from . import wikidata
 OUTPUT = Path("output")
 TABLES = [
     "franchises", "seasons", "queens", "queen_images", "appearances", "episodes", "results", "placement_codes",
-    "lipsyncs", "lipsync_participants", "judges", "episode_facts", "roles",
+    "lipsyncs", "lipsync_participants", "judges", "episode_facts", "roles", "places",
 ]
 
 
@@ -273,6 +273,8 @@ def build(registry: dict, out_dir: Path = OUTPUT, only: set[str] | None = None, 
               | {l["song_wiki"] for l in lipsyncs if l.get("song_wiki")}
               | {t for l in lipsyncs for t in (l.get("artist_wikis") or [])}
               | {a["hometown_wiki"] for a in appearances if a.get("hometown_wiki")}
+              # a hometown with no link: its own text, tried as a title ("Bangkok", "Santiago, Chile")
+              | {a["hometown"] for a in appearances if a.get("hometown") and not a.get("hometown_wiki")}
               | {t for v in net_links.values() for t in v})
     page_meta = resolve_titles(wanted, offline=offline)
     meta = lambda t: page_meta.get(t) or {}
@@ -327,6 +329,12 @@ def build(registry: dict, out_dir: Path = OUTPUT, only: set[str] | None = None, 
     song_item = one_each((song_key(l), l["song_qid"]) for l in lipsyncs)
     artist_item = one_each((norm_name(l.get("artist") or ""), (l["artist_qids"] or [None])[0])
                            for l in lipsyncs if l.get("artist_qids") and len(l["artist_qids"]) == 1)
+    # a hometown without a link: the item linked for the same text elsewhere, else its own text
+    # as a title, if that is a place
+    home_item = one_each((norm_name(a.get("hometown") or ""), a["hometown_qid"]) for a in appearances)
+    for a in appearances:
+        if not a["hometown_qid"] and a.get("hometown"):
+            a["hometown_qid"] = home_item.get(norm_name(a["hometown"])) or (typed(a["hometown"], "place") if not a.get("hometown_wiki") else None)
     for l in lipsyncs:
         if not l["song_qid"] and l.get("song"):
             l["song_qid"] = song_item.get(song_key(l))
@@ -431,6 +439,16 @@ def build(registry: dict, out_dir: Path = OUTPUT, only: set[str] | None = None, 
     for sid in sorted(missc_from_answer - {n["season_id"] for n in notes if n["field"] == "miss_congeniality"}):
         print(f"[WARN] {sid}: Miss Congeniality from the review app but no note in errata.yml")
 
+    # hometowns: where each is, and its country (Wikidata), for the map
+    home_qids = {a["hometown_qid"] for a in appearances if a.get("hometown_qid")}
+    where = wikidata.places(home_qids, offline=offline)
+    names = {}
+    for a in appearances:
+        if a.get("hometown_qid"):
+            names.setdefault(a["hometown_qid"], Counter())[a["hometown"]] += 1
+    place_rows = [{"place_qid": q, "name": names[q].most_common(1)[0][0], **(where.get(q) or {"lat": None, "lon": None, "country_qid": None, "country": None})}
+                  for q in sorted(home_qids)]
+
     tables = {
         "franchises": franchise_rows,
         "seasons": [{k: v for k, v in r.items() if k not in ("order", "sort_key")} for r in season_rows.values()],
@@ -448,6 +466,7 @@ def build(registry: dict, out_dir: Path = OUTPUT, only: set[str] | None = None, 
         "roles": [{"season_id": r["season_id"], "episode": r["episode"], "queen_id": qid(r["season_id"], r["cast_key"]),
                    "role": r["role"], "role_wiki": r["role_wiki"]}
                   for d in parsed.values() for r in d.roles if qid(r["season_id"], r["cast_key"])],
+        "places": place_rows,
     }
 
     report = {

@@ -7,6 +7,7 @@
   link queens who have no English Wikipedia article.
 - images(): each queen's picture (P18) on Wikimedia Commons, with a thumbnail, its author
   and its licence, so the site can show it with the credit the licence asks for.
+- places(): where each hometown is (P625 coordinates) and its country (P17), for the map.
 - COUNTRIES: franchise country codes -> Wikidata items.
 
 Every query is cached in cache/ (like the pages, re-asked after 7 days); offline builds
@@ -31,6 +32,7 @@ KINDS_CACHE = Path("cache/wikidata_kinds.json")
 PARTICIPANTS_CACHE = Path("cache/wikidata_participants.json")
 IMAGES_CACHE = Path("cache/wikidata_images.json")
 FILES_CACHE = Path("cache/commons_files.json")
+PLACES_CACHE = Path("cache/wikidata_places.json")
 COMMONS_API = "https://commons.wikimedia.org/w/api.php"
 THUMB_WIDTH = 240   # px; shown at up to 96 px, so sharp on 2x screens
 MAX_AGE = timedelta(days=7)
@@ -111,6 +113,49 @@ def kinds(qids: set[str], offline: bool = False, cache_file: Path = KINDS_CACHE)
         cache_file.parent.mkdir(parents=True, exist_ok=True)
         cache_file.write_text(json.dumps(cache, indent=1, sort_keys=True))
     return cache
+
+
+POINT = re.compile(r"^Point\(\s*(-?[\d.]+)\s+(-?[\d.]+)\s*\)$")
+
+
+def point(wkt: str | None) -> tuple[float, float] | None:
+    """Wikidata's "Point(lon lat)" -> (lat, lon), or None."""
+    m = POINT.match(wkt or "")
+    return (float(m.group(2)), float(m.group(1))) if m else None
+
+
+def places(qids: set[str], offline: bool = False, cache_file: Path = PLACES_CACHE) -> dict[str, dict | None]:
+    """qid -> {lat, lon, country_qid, country} (any of them None), or None for an item with
+    neither. Asked once per item: places don't move. An item with several coordinates or
+    countries (a historic border) gets the one Wikidata ranks first."""
+    cache = _load(cache_file)
+    todo = sorted(q for q in qids if q and q not in cache)
+    if todo and not offline:
+        s = _session()
+        for i in range(0, len(todo), 200):
+            batch = todo[i:i + 200]
+            vals = " ".join(f"wd:{q}" for q in batch)
+            rows = _sparql(s, f"""SELECT ?item ?coord ?country ?countryLabel WHERE {{ VALUES ?item {{ {vals} }}
+                OPTIONAL {{ ?item p:P625 ?cs . ?cs ps:P625 ?coord . ?cs wikibase:rank ?cr . FILTER(?cr != wikibase:DeprecatedRank) }}
+                OPTIONAL {{ ?item p:P17 ?ks . ?ks ps:P17 ?country . ?ks wikibase:rank ?kr . FILTER(?kr != wikibase:DeprecatedRank)
+                           FILTER NOT EXISTS {{ ?ks pq:P582 ?end }} }}
+                SERVICE wikibase:label {{ bd:serviceParam wikibase:language "en". }} }}""")
+            found: dict[str, dict | None] = {q: None for q in batch}
+            for r in rows:
+                q = r["item"]["value"].rsplit("/", 1)[1]
+                cur = found[q] or {"lat": None, "lon": None, "country_qid": None, "country": None}
+                pt = point(r.get("coord", {}).get("value"))
+                if pt and cur["lat"] is None:
+                    cur["lat"], cur["lon"] = round(pt[0], 4), round(pt[1], 4)
+                if "country" in r and cur["country_qid"] is None:
+                    cur["country_qid"] = r["country"]["value"].rsplit("/", 1)[1]
+                    cur["country"] = r.get("countryLabel", {}).get("value")
+                found[q] = cur if (cur["lat"] is not None or cur["country_qid"]) else None
+            cache.update(found)
+            time.sleep(1)
+        cache_file.parent.mkdir(parents=True, exist_ok=True)
+        cache_file.write_text(json.dumps(cache, indent=1, ensure_ascii=False, sort_keys=True))
+    return {q: cache.get(q) for q in qids if q}
 
 
 def participants(season_qids: dict[str, str], offline: bool = False,

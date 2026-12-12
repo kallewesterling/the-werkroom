@@ -33,9 +33,12 @@ if [ ! -d "$WORK/.git" ] && [ ! -f "$WORK/.git" ]; then
   cp -r "$REPO/cache" "$WORK/cache" 2>/dev/null || true
 fi
 cd "$WORK"
-git checkout -q --detach origin/main
-git reset -q --hard origin/main
+# throw away whatever an earlier run left (a run that stops early, e.g. "no data changed",
+# leaves its export behind), before switching: a dirty tree makes the checkout refuse
+git reset -q --hard
 git clean -qfd -e cache -e output -e .venv
+git checkout -q -f --detach origin/main
+git reset -q --hard origin/main
 [ -f "$REPO/settings.yml" ] && ln -sf "$REPO/settings.yml" settings.yml
 
 step=fetch
@@ -58,6 +61,7 @@ step=models; uv run --group analysis python analysis/placement_model.py >/dev/nu
              uv run --group analysis python analysis/lipsync_model.py >/dev/null
              uv run --group analysis python analysis/lipsync_extras.py >/dev/null   # after lipsync_model
 step=export; uv run python dashboard/export.py >/dev/null
+step=share;  uv run --with pillow --with fonttools python tools/share-card/pages.py >/dev/null   # share pages and cards
 step=tests;  uv run pytest -q
 
 step=diff
@@ -76,6 +80,8 @@ for p in sorted(pathlib.Path("web/data").glob("*.json")):
 print(" ".join(out))
 PY
 )
+# a card changes without the data when a season's results stop being spoilers
+[ -n "$(git status --porcelain web/share)" ] && changed="${changed:+$changed }share-cards"
 if [ -z "$changed" ]; then echo "no data changed"; exit 0; fi
 if [ -n "${DRY_RUN:-}" ]; then echo "dry run: data changed in $changed; not committing"; exit 0; fi
 

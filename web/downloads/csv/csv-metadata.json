@@ -432,6 +432,13 @@
        "resource": "queens.csv",
        "columnReference": "queen_id"
       }
+     },
+     {
+      "columnReference": "hometown_qid",
+      "reference": {
+       "resource": "places.csv",
+       "columnReference": "place_qid"
+      }
      }
     ]
    }
@@ -981,6 +988,48 @@
       }
      }
     ]
+   }
+  },
+  {
+   "url": "places.csv",
+   "dc:title": "places",
+   "dc:description": "One row per one hometown: where it is (latitude, longitude) and its country, from Wikidata.",
+   "tableSchema": {
+    "columns": [
+     {
+      "name": "place_qid",
+      "titles": "place_qid",
+      "datatype": "string",
+      "valueUrl": "http://www.wikidata.org/entity/{place_qid}"
+     },
+     {
+      "name": "name",
+      "titles": "name",
+      "datatype": "string"
+     },
+     {
+      "name": "lat",
+      "titles": "lat",
+      "datatype": "double"
+     },
+     {
+      "name": "lon",
+      "titles": "lon",
+      "datatype": "double"
+     },
+     {
+      "name": "country_qid",
+      "titles": "country_qid",
+      "datatype": "string",
+      "valueUrl": "http://www.wikidata.org/entity/{country_qid}"
+     },
+     {
+      "name": "country",
+      "titles": "country",
+      "datatype": "string"
+     }
+    ],
+    "primaryKey": "place_qid"
    }
   }
  ]

@@ -1,0 +1,275 @@
+"""Share pages and cards for every queen and season: web/share/{q,s}/<id>.{html,png}.
+
+    uv run --with pillow --with fonttools python tools/share-card/pages.py
+
+Link previews (messaging apps, social sites) don't run JavaScript, and every view of the site
+is the same index.html with a query string, so a link to a queen's page would preview as the
+whole site. Each queen and season gets a small page of its own instead: its own title,
+description and a 1200x630 card, and it sends the reader on to the real page at once.
+
+Read from web/data/ (run after dashboard/export.py). Results of seasons still airing, or whose
+finale aired in the last 14 days, are left out (as on the site: spoilers.js), so the refresh
+redraws a card when a season's results become public. A file is written only when its content
+changes, so unchanged cards don't churn in git. Cards have no photos (they would need credits).
+"""
+
+from __future__ import annotations
+
+import html
+import io
+import json
+import re
+from collections import defaultdict
+from datetime import date
+from pathlib import Path
+from urllib.parse import urlencode
+
+from fontTools.ttLib import TTFont
+from PIL import Image, ImageDraw, ImageFont
+
+ROOT = Path(__file__).resolve().parents[2]
+DATA = ROOT / "web" / "data"
+OUT = ROOT / "web" / "share"
+FONTS = Path(__file__).resolve().parent / "fonts"
+SITE = "https://westerling.nu/the-werkroom/"
+W, H = 1200, 630
+RECENT_DAYS = 14
+
+SANS = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
+SANS_BOLD = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
+# which characters each Abril file has (Pillow can't fall back from one file to another)
+CMAPS = [set(TTFont(str(FONTS / f)).getBestCmap()) for f in ("abril-fatface-latin.ttf", "abril-fatface-latin-ext.ttf")]
+
+BG, INK, MUTED, PINK, VIOLET, GOLD = "#120b15", "#f6eef6", "#cdbbd1", "#ff5fa8", "#b48cff", "#e8b830"
+PRIDE = ["#e5197e", "#f0661c", "#e0a400", "#2f9a45", "#3b87e6", "#6d33d9"]
+
+
+def rows(name: str) -> list[dict]:
+    return json.loads((DATA / f"{name}.json").read_text())["rows"]
+
+
+def hidden(seasons: list[dict], today: date) -> set[str]:
+    out = set()
+    for s in seasons:
+        f = s.get("finale_date")
+        if s.get("airing") or (f and 0 <= (today - date.fromisoformat(f)).days < RECENT_DAYS):
+            out.add(s["season_id"])
+    return out
+
+
+# ---------- drawing
+def sans(size: int, bold: bool = False):
+    try:
+        return ImageFont.truetype(SANS_BOLD if bold else SANS, size)
+    except OSError:   # no DejaVu: the display face for everything
+        return ImageFont.truetype(str(FONTS / "abril-fatface-latin.ttf"), size)
+
+
+def display_runs(text: str, size: int):
+    """The text in runs of one font each: Abril's Latin file, its Latin Extended file, or a
+    sans for anything neither has."""
+    fonts = [ImageFont.truetype(str(FONTS / f), size) for f in ("abril-fatface-latin.ttf", "abril-fatface-latin-ext.ttf")]
+    runs: list[list] = []
+    for ch in text:
+        i = 0 if ord(ch) in CMAPS[0] else 1 if ord(ch) in CMAPS[1] else 2
+        f = fonts[i] if i < 2 else sans(int(size * 0.8), True)
+        if runs and runs[-1][1] is f:
+            runs[-1][0] += ch
+        else:
+            runs.append([ch, f])
+    return runs
+
+
+def runs_width(d: ImageDraw.ImageDraw, runs) -> float:
+    return sum(d.textlength(t, font=f) for t, f in runs)
+
+
+def draw_display(d: ImageDraw.ImageDraw, xy, text: str, size: int, max_w: int, fill=INK, min_size: int = 56) -> int:
+    """The display face, shrunk to fit max_w; returns the size used."""
+    while size > min_size and runs_width(d, display_runs(text, size)) > max_w:
+        size -= 4
+    x, y = xy
+    for t, f in display_runs(text, size):
+        d.text((x, y), t, font=f, fill=fill)
+        x += d.textlength(t, font=f)
+    return size
+
+
+def wrap(d: ImageDraw.ImageDraw, text: str, font, max_w: int, max_lines: int = 2) -> list[str]:
+    words, lines, cur = text.split(), [], ""
+    for w in words:
+        t = f"{cur} {w}".strip()
+        if d.textlength(t, font=font) <= max_w or not cur:
+            cur = t
+        else:
+            lines.append(cur)
+            cur = w
+    if cur:
+        lines.append(cur)
+    if len(lines) > max_lines:
+        lines = lines[:max_lines]
+        lines[-1] = lines[-1].rstrip(" ,·") + "…"
+    return lines
+
+
+def card(title: str, line: str, stats: list[tuple[str, str]], kicker: str, gold: bool = False) -> bytes:
+    img = Image.new("RGB", (W, H), BG)
+    d = ImageDraw.Draw(img)
+    # a soft glow in the corners, in flat bands (flat colours keep the file small)
+    for r, col in ((520, "#2a1127"), (380, "#3a1433")):
+        d.ellipse((W - r, -r, W + r, r), fill=col)
+    for r, col in ((480, "#1d1233"), (330, "#251743")):
+        d.ellipse((-r, H - r * 0.6, r, H + r * 1.4), fill=col)
+    for i, c in enumerate(PRIDE):
+        d.rectangle((i * W / 6, H - 12, (i + 1) * W / 6, H), fill=c)
+    x = 80
+    d.text((x, 58), "✦", font=sans(30, True), fill=GOLD)
+    draw_display(d, (x + 40, 52), "The Werkroom", 40, 600, fill=PINK, min_size=40)
+    d.text((x, 128), kicker.upper(), font=sans(24, True), fill=GOLD if gold else VIOLET)
+    draw_display(d, (x, 160), title, 104, W - 2 * x)
+    f = sans(32)
+    for i, l in enumerate(wrap(d, line, f, W - 2 * x)):
+        d.text((x, 300 + i * 44), l, font=f, fill=MUTED)
+    # the numbers, in a row of boxes
+    if stats:
+        gap = 20
+        bw = (W - 2 * x - gap * (len(stats) - 1)) / len(stats)
+        for i, (label, value) in enumerate(stats):
+            bx = x + i * (bw + gap)
+            d.rounded_rectangle((bx, 410, bx + bw, 540), radius=16, fill="#1f1424", outline="#3a2a40", width=2)
+            d.rectangle((bx + 16, 410, bx + bw - 16, 414), fill=PINK if i % 2 == 0 else VIOLET)
+            d.text((bx + 22, 428), label, font=sans(22), fill=MUTED)
+            draw_display(d, (bx + 22, 458), value, 56, int(bw - 40), min_size=28)
+    d.text((W - x, 578), "westerling.nu/the-werkroom", font=sans(22), fill=MUTED, anchor="ra")
+    # a palette of 64 colours: the cards are flat, so this keeps each to a few tens of KB
+    buf = io.BytesIO()
+    img.quantize(colors=64, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE).save(buf, "PNG", optimize=True)
+    return buf.getvalue()
+
+
+# ---------- what each card says
+def rank_text(r) -> str:
+    if r is None:
+        return "–"
+    r = int(round(float(r)))
+    return {1: "Winner", 2: "Runner-up"}.get(r, f"{r}{'th' if 11 <= r % 100 <= 13 else {1: 'st', 2: 'nd', 3: 'rd'}.get(r % 10, 'th')}")
+
+
+def franchise_short(n: str) -> str:
+    """As the site says it (drFranchiseShort in common.js): "US", "All Stars", "UK", "Canada"."""
+    for a, b in ((r"^RuPaul's ", ""), (r"^Canada's Drag Race: ", ""), (r"^Canada's Drag Race", "Canada"), (r"^Drag Race: ", ""),
+                 (r"^Drag Race (Philippines|México): ", ""), (r"^Drag Race ", ""), (r"(?i) vs\. the World$", " vs the World"), (r"^Drag Race$", "US")):
+        n = re.sub(a, b, n)
+    return n
+
+
+def short(s: dict) -> str:
+    f = franchise_short(s["franchise"])
+    return f"{f} {s['number']}" if s.get("number") is not None else f
+
+
+def page(title: str, desc: str, image: str, target: str, alt: str) -> str:
+    e = lambda x: html.escape(x, quote=True)
+    url = SITE + target
+    return f"""<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>{e(title)} · The Werkroom</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="{e(desc)}">
+<link rel="canonical" href="{e(url)}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Werkroom: Drag Race in Data">
+<meta property="og:title" content="{e(title)}">
+<meta property="og:description" content="{e(desc)}">
+<meta property="og:image" content="{e(SITE + image)}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{e(alt)}">
+<meta name="twitter:card" content="summary_large_image">
+<meta http-equiv="refresh" content="0; url=../../{e(target)}">
+<script>location.replace("../../{target}" + location.hash)</script>
+</head><body><p><a href="../../{e(target)}">{e(title)} on The Werkroom</a></p></body></html>
+"""
+
+
+def write(path: Path, data: bytes | str) -> bool:
+    b = data.encode() if isinstance(data, str) else data
+    if path.exists() and path.read_bytes() == b:
+        return False
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_bytes(b)
+    return True
+
+
+def main() -> None:
+    seasons = rows("seasons")
+    S = {s["season_id"]: s for s in seasons}
+    off = hidden(seasons, date.today())
+    recs = [r for r in rows("season_records") if r["season_id"] in S]
+    by_queen = defaultdict(list)
+    for r in recs:
+        by_queen[r["queen_id"]].append(r)
+    ls = defaultdict(lambda: [0, 0])
+    for l in rows("lipsyncs"):
+        if l["season_id"] in off:
+            continue
+        for q in l.get("queens") or []:
+            if q.get("result") in ("won", "tie_won"):
+                ls[q["queen_id"]][0] += 1
+            elif q.get("result") in ("lost", "tie_lost"):
+                ls[q["queen_id"]][1] += 1
+    order = {s["season_id"]: s.get("premiere_date") or "" for s in seasons}
+    wanted, changed = set(), 0
+
+    for qid, rs in by_queen.items():
+        rs = sorted(rs, key=lambda r: order[r["season_id"]])
+        name = rs[-1]["name"]
+        shown = [r for r in rs if r["season_id"] not in off]
+        ranks = [float(r["final_rank"]) for r in shown if r.get("final_rank") is not None]
+        titles = sum(1 for r in shown if r.get("is_winner"))
+        wins = sum(int(r.get("wins") or 0) for r in shown)
+        parts = [f"{short(S[r['season_id']])}: {rank_text(r['final_rank']) if r['season_id'] not in off else 'results hidden'}" for r in rs]
+        line = " · ".join(parts)
+        w_, l_ = ls[qid]
+        stats = [("Seasons", str(len(rs))), ("Best placement", rank_text(min(ranks)) if ranks else "–"),
+                 ("Challenge wins", str(wins)), ("Lip syncs won–lost", f"{w_}–{l_}")]
+        kicker = f"{titles} title{'s' if titles > 1 else ''}" if titles else "Queen"
+        png = card(name, line, stats, kicker, gold=bool(titles))
+        desc = f"{name}: " + "; ".join(parts) + f". {wins} challenge win{'s' if wins != 1 else ''}, lip syncs {w_}–{l_}."
+        target = "?" + urlencode({"tab": "queens", "queen": qid})
+        for path, data in ((OUT / "q" / f"{qid}.png", png),
+                           (OUT / "q" / f"{qid}.html", page(name, desc, f"share/q/{qid}.png", target, f"{name}'s Drag Race record: {desc}"))):
+            wanted.add(path)
+            changed += write(path, data)
+
+    cast = defaultdict(list)
+    for r in recs:
+        cast[r["season_id"]].append(r)
+    for sid, s in S.items():
+        label = s["label"]
+        secret = sid in off
+        if secret:
+            line = f"{s.get('year')} · {s.get('n_queens')} queens · still airing or just ended: results on the site, behind a spoiler warning"
+            stats = [("Queens", str(s.get("n_queens") or "–")), ("Episodes", str(s.get("n_episodes") or "–"))]
+            desc = f"{label}: {s.get('n_queens')} queens. Results hidden as spoilers."
+        else:
+            line = f"{s.get('year')} · {s.get('n_queens')} queens · {s.get('n_episodes')} episodes" + (f" · Miss Congeniality: {s['miss_congeniality']}" if s.get("miss_congeniality") else "")
+            stats = [("Winner", s.get("winner") or "–"), ("Runner-up", (s.get("runner_up") or "–").split(",")[0]),
+                     ("Lip syncs", str(s.get("n_lipsyncs") or 0))]
+            desc = f"{label} ({s.get('year')}): won by {s.get('winner') or 'nobody yet'}" + (f", runner-up {s['runner_up']}" if s.get("runner_up") else "") + f". {s.get('n_queens')} queens, {s.get('n_episodes')} episodes, {s.get('n_lipsyncs')} lip syncs."
+        png = card(label, line, stats, f"{short(s)} · {s.get('year')}")
+        target = "?" + urlencode({"tab": "seasons", "season": sid})
+        for path, data in ((OUT / "s" / f"{sid}.png", png),
+                           (OUT / "s" / f"{sid}.html", page(label, desc, f"share/s/{sid}.png", target, desc))):
+            wanted.add(path)
+            changed += write(path, data)
+
+    stale = [p for p in OUT.glob("*/*") if p not in wanted]
+    for p in stale:
+        p.unlink()
+    size = sum(p.stat().st_size for p in OUT.glob("*/*"))
+    print(f"share pages: {len(wanted) // 2} ({changed} files written, {len(stale)} removed), {size / 1e6:.1f} MB")
+
+
+if __name__ == "__main__":
+    main()

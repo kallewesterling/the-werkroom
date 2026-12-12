@@ -1174,3 +1174,80 @@ tables fit and stay out of the tab order).
 **The map's dots are not focusable.** Hundreds of dots in the tab order would make the page a
 chore to cross; the lists under the map (commonest hometowns, countries) are the keyboard's and
 screen readers' way to the same facts, and the map itself is an image with a summary.
+## 2026-12-12 · Share cards: a page per queen and season
+
+**Decision.** A link to a queen or a season should preview as that queen or season, not as the
+site. Previewers don't run JavaScript and the site is one `index.html` with a query string,
+so each queen and season gets a small static page (`web/share/q/<queen_id>.html`,
+`web/share/s/<season_id>.html`) with its own title, description and card, which sends readers
+on to the real page at once (a meta refresh and `location.replace`; its canonical link is the
+real page). The share button gives that page's link; an episode or a search answer shares its
+own link, with the site's card.
+
+**The cards.** 1200×630, drawn with Pillow (not a browser, so the daily refresh can redraw them
+without Chromium) in the site's display face and a flat palette quantised to 64 colours: about
+20 KB each, 15.6 MB for all 894. No photos, which would need their credits on the image. A
+card is rewritten only when it changes, so the refresh doesn't churn them.
+
+**Spoilers.** As on the site, results of a season still airing or ended in the last 14 days are
+left out of its card and its queens' cards ("results hidden"). The refresh counts a changed card
+as a change, so cards are redrawn when the results become public even if no data row changed.
+
+**Considered.** Generating the image in the browser on demand (a previewer never would run it);
+an image service (outside the static site); cards only for winners (a share button that
+previews well for some queens and not others).
+## 2026-12-12 · A map of hometowns
+
+**Decision.** Each hometown, as billed on a queen's season, is placed by its Wikidata item's
+coordinates (P625) and given its current country (P17, ended statements left out); a new table
+`places`. Wikipedia links a place only at its first mention, so a quarter of the hometown cells
+had no link (New York City 37 times, Los Angeles 28, Toronto 19): those take the item linked for
+the exact same text elsewhere, and a text never linked anywhere is looked up as a Wikipedia
+title and kept only if Wikidata says it is a place. All 1,069 appearances are now placed; the 65
+hometown texts resolved without a link were checked by eye.
+
+**The map.** A dot per place, its area by the number of queens (a queen billed from two places
+counts at each, so the dots add up to more than the queens), on Natural Earth's 1:110m
+countries (public domain, via world-atlas). The view zooms to the Americas, Europe, or Asia and
+Oceania. The same places are listed under the map (the ten commonest hometowns, and countries),
+so the map is not the only way in. A dot opens "queens from …" in the search, whose count can
+differ by a queen or two: the search matches the text of the hometown, the map its item.
+
+**Caveat.** A hometown is what the show billed, often the city a queen lives in when cast rather
+than where she grew up; the map says "hometown as billed".
+## 2026-12-12 · Episode pages
+
+**Decision.** An episode's page lives inside the Seasons tab (`?season=us-05&episode=5`),
+replacing the season's page below the picker, rather than as a tab of its own: an episode
+belongs to its season, the picker and the spoiler gate stay in reach, and the URL still links
+straight to it. It shows the air date, the kind of challenge (read from its description; "other"
+isn't shown), the main challenge, the guest judges, every queen's placing grouped best first
+with the character she played (Snatch Game, acting parts), and the lip sync. It is built only
+from tables already exported (`episodes`, `track_records`, `lipsyncs`, `roles`), so it needs no
+new export. The guest judges are as Wikipedia lists them, which now and then names one person
+twice (US 5's Snatch Game: "Downtown Julie Brown, Julie Brown"); left as found.
+## 2026-12-12 · The search answers questions about seasons, and compares two queens
+
+**Seasons.** A question whose subject is a season ("which season", "seasons with", "the
+biggest cast") and that names no queen, song or judge is read as a question about seasons:
+ranked by a season's own numbers (cast, episodes, lip syncs, ties, lip syncs of three or more,
+returning queens, average age, the winner's challenge wins, date) or picked by them (a tie, a
+lip sync of three or more, the favourite after episode 1 lost or won, the winner never won a
+challenge or was never in the bottom, still airing). "Who won the most challenges in a single
+season?" stays a question about queens: a "who" makes it one. The answer is a sentence and a
+table of the seasons, sortable.
+
+**"The favourite lost."** Read from the frontrunners model: the queen with the highest chance
+to win after the season's first episode. That is an early and weak favourite; 60 of the
+seasons' favourites so defined did not win. The sentence says "the favourite after the first
+episode" so it isn't read as the favourite going into the finale (which the queen questions
+already cover).
+
+**Two queens.** "X vs Y", "compare X and Y", "who is better, X or Y" show them side by side:
+seasons, titles, best placement, challenge wins, highs, safes, lows, bottoms, lip syncs, lip
+sync strength, Snatch Game characters, age; the better of the two is marked where "better" is
+plain (more wins, fewer bottoms), not for seasons or safes. A sentence says where they met and
+any lip sync between them. "X and Y" alone still finds the two queens, with a link to compare.
+
+**Tables.** A list of queens can be shown as a table instead of cards (`?fview=table`), with
+the ranking's value, seasons and placings, wins, bottoms and lip syncs; sortable by any column.

@@ -19,6 +19,7 @@ meant to become blog posts, so **decisions and their reasons matter as much as c
 | `dashboard/export.py` | exports the dashboard's datasets from `output/` into `web/data/`, and the full tables and model outputs into `web/downloads/` (the Data tab) |
 | `dragrace/wikidata.py`, `wikidata.yml` | Wikidata links beyond Wikipedia's: kind checks, queens via season participants (cached, weekly), countries; hand-checked queen links |
 | `dashboard/linked.py` | linked-data descriptions: CSVW `csv-metadata.json` (types, keys, URIs, Wikidata links) and the schema.org Dataset JSON-LD put into `web/index.html` |
+| `tools/share-card/pages.py` | share pages and cards (`web/share/{q,s}/<id>.{html,png}`): a small page per queen and season with its own link preview, sending readers on to the site; run after the export (the refresh does) |
 | `CITATION.cff`, `.zenodo.json` | how to cite; Zenodo's metadata for the DOI minted on each GitHub release |
 | `web/` | the dashboard: a static site (HTML, CSS, JS, vendored d3, `data/*.json`), published to GitHub Pages by `.github/workflows/pages.yml` |
 | `tests/` | `uv run pytest` (cached-page tests skip when nothing is cached) |
@@ -74,7 +75,7 @@ python3 -m http.server -d web 8000 # preview the dashboard at http://localhost:8
   `whatif.js` (with `whatif-engine.js`), `queen.js` (with `ask-engine.js`, the search by
   description and questions: conditions, superlatives, facts about one queen, episodes
   (challenge kinds, episode numbers, runs, guest judges; `data/episodes.json`), hometowns,
-  roles (who a queen played in Snatch Game and elsewhere; `data/roles.json`), name typos, a written answer, suggestions as you type (`suggest`; random starters also on the Overview, "Ask about the queens", which shares the index via `drAskIndex` in `common.js`); fixed rules, no AI; tested by `tests/test_ask_engine.py`), `models.js`, `data.js`; shared
+  roles (who a queen played in Snatch Game and elsewhere; `data/roles.json`), questions about seasons (`seasonQ`, `seasonRows`: "the biggest cast", "seasons with a tie"; a table), two queens side by side ("Jinkx vs Alaska"), a Cards/Table switch for lists of queens (`?fview=table`), name typos, a written answer, suggestions as you type (`suggest`; random starters also on the Overview, "Ask about the queens", which shares the index via `drAskIndex` in `common.js`); fixed rules, no AI; tested by `tests/test_ask_engine.py`), `models.js`, `data.js`; shared
   helpers (tabs, links, tables, the track-record grid) in `common.js`.
 - `whatif-engine.js` re-implements the placement model's win-probability model (model B:
   `season_records` + the grouped logit, its calibration temperature and its 80% ranges
