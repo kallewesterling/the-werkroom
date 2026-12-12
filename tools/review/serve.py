@@ -16,6 +16,7 @@ from __future__ import annotations
 import argparse
 import gzip
 import json
+import re
 import os
 import threading
 from datetime import datetime, timezone
@@ -84,6 +85,12 @@ class Handler(BaseHTTPRequestHandler):
             return self.json(queue())
         if path == "/api/answers":
             return self.json(answers())
+        # the share cards, for the share_card items (web/share/{q,s}/<id>.png, nothing else)
+        m = re.fullmatch(r"/share/([qs])/([a-z0-9-]+)\.png", path)
+        if m:
+            f = ROOT / "web" / "share" / m[1] / f"{m[2]}.png"
+            if f.exists():
+                return self.send(200, f.read_bytes(), "image/png")
         self.send(404, b"not found", "text/plain")
 
     do_HEAD = do_GET
