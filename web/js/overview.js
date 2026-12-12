@@ -512,6 +512,55 @@
   });
   dash.draw('artists', songTable('artist'));
 
+  // ---------- on this day: the episodes that aired on today's date in earlier years (or, if
+  // none did, within three days of it), newest first; ?day=MM-DD shows another day
+  const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  const otd = () => {
+    const st = drReady('episodes', 'track_records', 'seasons');
+    if (st !== 'ok') return { st };
+    const now = new Date();
+    const m = /^(\d\d)-(\d\d)$/.exec(dash.params().day || '');
+    const month = m ? +m[1] : now.getMonth() + 1, day = m ? +m[2] : now.getDate();
+    const year = now.getFullYear();
+    const sBy = drBy('seasons', 'season_id');
+    const eps = dash.data('episodes').data.filter((e) => e.air_date && sBy.has(e.season_id) && +e.air_date.slice(0, 4) < year);
+    // days apart, on the calendar, ignoring the year
+    const off = (d) => { const a = Date.UTC(2000, +d.slice(5, 7) - 1, +d.slice(8, 10)), b = Date.UTC(2000, month - 1, day); const x = Math.round((a - b) / 864e5); return Math.min(Math.abs(x), 366 - Math.abs(x)); };
+    let span = 0, hits = eps.filter((e) => off(e.air_date) === 0);
+    if (!hits.length) { span = 3; hits = eps.filter((e) => off(e.air_date) <= 3); }
+    hits.sort((a, b) => b.air_date.localeCompare(a.air_date) || a.season_id.localeCompare(b.season_id));
+    return { st, hits, span, month, day, year };
+  };
+  dash.draw('otd-title', (el) => { const o = otd(); el.textContent = o.st === 'ok' ? `On this day, ${o.day} ${MONTHS[o.month - 1]}` : 'On this day'; });
+  dash.draw('otd-note', (el) => {
+    const o = otd(); if (o.st !== 'ok') { el.textContent = ''; return; }
+    const n = o.hits.length;
+    el.textContent = !n ? 'No episode aired within three days of today in any year.'
+      : o.span ? `No episode aired on this date, so here is this week: ${n} episode${n === 1 ? '' : 's'} within three days of it, in earlier years.`
+      : `${n} episode${n === 1 ? '' : 's'} aired on this date in earlier years. Open one for its challenge, judges and lip sync.`;
+  });
+  const OTD_FIRST = 6;
+  let otdAll = false;
+  dash.draw('on-this-day', (el) => {
+    const o = otd();
+    drMessage(el, o.st, 'On this day');
+    el.replaceChildren();
+    if (o.st !== 'ok' || !o.hits.length) return;
+    const ago = (e) => { const y = o.year - +e.air_date.slice(0, 4); return y === 1 ? 'a year ago' : `${y} years ago`; };
+    const when = (e) => (o.span ? new Date(e.air_date).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) : e.air_date.slice(0, 4));
+    const shown = otdAll ? o.hits : o.hits.slice(0, OTD_FIRST);
+    shown.forEach((e) => {
+      const rs = (drEpisodesOf(e.season_id).find((x) => x.n === +e.episode) || {}).rs || [];
+      el.append(drEpisodeCard(e.season_id, +e.episode, e, rs, `${when(e)} · ${ago(e)}`));
+    });
+    if (o.hits.length > OTD_FIRST) {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'dr-btn dr-otd-more';
+      b.textContent = otdAll ? 'Show fewer' : `Show all ${o.hits.length}`;
+      b.addEventListener('click', () => { otdAll = !otdAll; dash.setParams({}); });
+      el.append(b);
+    }
+  });
+
   // ---------- every winner: a gallery of faces in gold rings, in broadcast order
   const winners = () => {
     const recs = dash.data('season_records'), ss = dash.data('seasons');

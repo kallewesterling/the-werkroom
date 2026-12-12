@@ -121,17 +121,22 @@
     const sid = drSeason();
     if (st !== 'ok' || !sid) { el.replaceChildren(); return; }
     const all = episodesOf(sid);
-    el.replaceChildren(...all.map(({ n, e, rs }) => {
-      const a = drLink('', { tab: 'seasons', season: sid, episode: n }, 'dr-card dr-episode-card');
-      a.append(make('span', 'dr-episode-num', `Episode ${n}`), make('span', 'dr-episode-title', e && e.title ? e.title : '–'));
-      const what = [kindSay(e && e.challenge_type), e && e.main_challenge && e.main_challenge !== e.title ? e.main_challenge : null].filter(Boolean).join(' · ');
-      if (what) a.append(make('span', 'dr-episode-what dr-muted', what));
-      const won = who(rs, ['win', 'winner']).map((r) => r.queen); const out = who(rs, ['eliminated', 'quit', 'withdrew', 'disqualified']).map((r) => r.queen);
-      if (won.length) a.append(make('span', 'dr-episode-res', `${who(rs, ['winner']).length ? 'Crowned' : 'Won'}: ${won.join(', ')}`));
-      if (out.length) a.append(make('span', 'dr-episode-res dr-episode-out', `Out: ${out.join(', ')}`));
-      return a;
-    }));
+    el.replaceChildren(...all.map(({ n, e, rs }) => drEpisodeCard(sid, n, e, rs)));
   });
+  // one episode as a card linking to its page (the season's list, and "On this day" on the Overview);
+  // head: what goes above the number (the season and year, on the Overview)
+  window.drEpisodeCard = (sid, n, e, rs, head) => {
+    const a = drLink('', { tab: 'seasons', season: sid, episode: n }, 'dr-card dr-episode-card');
+    if (head) a.append(make('span', 'dr-episode-head', head));
+    a.append(make('span', 'dr-episode-num', head ? `${drSeasonTag(sid)}, episode ${n}` : `Episode ${n}`), make('span', 'dr-episode-title', e && e.title ? e.title : '–'));
+    const what = [kindSay(e && e.challenge_type), e && e.main_challenge && e.main_challenge !== e.title ? e.main_challenge : null].filter(Boolean).join(' · ');
+    if (what) a.append(make('span', 'dr-episode-what dr-muted', what));
+    const won = who(rs, ['win', 'winner']).map((r) => r.queen); const out = who(rs, ['eliminated', 'quit', 'withdrew', 'disqualified']).map((r) => r.queen);
+    if (won.length) a.append(make('span', 'dr-episode-res', `${who(rs, ['winner']).length ? 'Crowned' : 'Won'}: ${won.join(', ')}`));
+    if (out.length) a.append(make('span', 'dr-episode-res dr-episode-out', `Out: ${out.join(', ')}`));
+    return a;
+  };
+  window.drEpisodesOf = episodesOf;
 
   dash.draw('episode-page', (el) => {
     const n = epNum(); const sid = drSeason();
