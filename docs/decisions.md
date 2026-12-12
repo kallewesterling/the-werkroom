@@ -1065,3 +1065,20 @@ Spare general questions fill the places of those dropped.
 Jinkx Monsoon lip sync against?": two cards that show the same thing. Taking the shape from
 the parse, not from the template text, also catches near-twins from different lists ("Who won
 the most challenges?" and "Who won the most Snatch Games?").
+
+## 2026-12-12 · The search reads the models too
+
+**Decision.** The search answers from four model outputs, loaded in the background (the
+search does not wait for them): lip sync strength (Bradley–Terry; the 179 ranked queens),
+the challenge model's 25 strongest queens, the placement model's favourite after each episode
+(the highest chance to win; "favourite going into the finale" is the last prediction
+episode), and its biggest comebacks (the `upsets` list the Models tab shows). Rankings by a
+model say so in a note after the answer. Lip sync strengths sit within a few hundredths of each
+other under the model's prior, so the answer ranks by strength but shows each queen's record.
+
+**Why.** "Who's the best lip syncer?" and "Was she the favourite?" are the questions fans ask,
+and the site already has the answers on the Models tab. Season-level questions (cast sizes,
+seasons with ties) stay out: the search finds queens.
+
+**Also.** A ranking with a season named ("the most challenges on UK 2") counted every season
+of the queens on it; it now counts the named seasons only.

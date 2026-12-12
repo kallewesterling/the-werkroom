@@ -19,7 +19,7 @@
   function wireSearch(input, careers) {
     const list = document.getElementById('queen-suggest');
     let items = []; let active = -1; let timer = null; let head = null;
-    const seed = Math.floor(Math.random() * 2 ** 31);   // the empty box's questions change each visit
+    let seed = 0;   // the empty box's questions: drawn afresh each time the list opens on it
     const find = (v) => { if ((dash.params().find || '') !== v.trim()) dash.setParams({ find: v.trim() || null }); };
     const byName = (v) => careers.find((r) => r.name.toLowerCase() === v.trim().toLowerCase());
     const close = () => { clearTimeout(timer); items = []; active = -1; render(); };
@@ -57,8 +57,9 @@
       if (x.kind === 'queen') { input.value = ''; dash.go({ tab: 'queens', queen: x.queen.id }); input.blur(); return; }
       input.value = x.text; find(x.text);
     };
-    input.addEventListener('input', () => { clearTimeout(input._t); input._t = setTimeout(() => find(input.value), 300); update(); });
-    input.addEventListener('focus', update);
+    input.addEventListener('input', () => { if (!input.value.trim()) fresh(); clearTimeout(input._t); input._t = setTimeout(() => find(input.value), 300); update(); });
+    const fresh = () => { if (!input.value.trim()) seed = Math.floor(Math.random() * 2 ** 31); };
+    input.addEventListener('focus', () => { fresh(); update(); });
     input.addEventListener('blur', () => { clearTimeout(timer); setTimeout(close, 100); });
     input.addEventListener('keydown', (e) => {
       if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
