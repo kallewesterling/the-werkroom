@@ -425,20 +425,91 @@
     const nFranchises = (v) => new Set(v.map((l) => (sBy.get(l.season_id) || {}).franchise_id)).size;
     if (by === 'song') {
       const rows = d3.rollups(ls, (v) => ({ song: v[0].song, artist: v[0].artist || '–', n: v.length, last: v[v.length - 1].season_id }),
-        (l) => `${l.song}|${l.artist}`).map(([, v]) => v).filter((r) => r.n > 1);
+        (l) => drSongKey(l.song, l.artist)).map(([, v]) => v).filter((r) => r.n > 1);
       drTable(table, rows, [
-        { key: 'song', label: 'Song' }, { key: 'artist', label: 'Artist' }, { key: 'n', label: 'Times', num: true },
+        { key: 'song', label: 'Song', cell: (r) => drSongLink(r.song, r.artist === '–' ? '' : r.artist) }, { key: 'artist', label: 'Artist', cell: (r) => drArtistCredit(r.artist === '–' ? '' : r.artist) }, { key: 'n', label: 'Times', num: true },
         { key: 'last', label: 'Last used', cell: (r) => drSeasonLink(r.last, !!only), nosort: true },
       ], { sort: 'n', dir: -1, limit: 12, empty: 'No song was used twice.' });
     } else {
       const rows = d3.rollups(ls.filter((l) => l.artist), (v) => ({ artist: v[0].artist, n: v.length, franchises: nFranchises(v) }),
         (l) => l.artist).map(([, v]) => v);
       drTable(table, rows, [
-        { key: 'artist', label: 'Artist' }, { key: 'n', label: 'Lip syncs', num: true }, { key: 'franchises', label: 'Franchises', num: true },
+        { key: 'artist', label: 'Artist', cell: (r) => drArtistCredit(r.artist) }, { key: 'n', label: 'Lip syncs', num: true }, { key: 'franchises', label: 'Franchises', num: true },
       ], { sort: 'n', dir: -1, limit: 12, empty: 'No artists recorded.' });
     }
   };
   dash.draw('songs', songTable('song'));
+
+  // ---------- a song's page, or an artist's (?song=toxic--britney-spears, ?artist=britney-spears)
+  const mk = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+  const lsTable = (rows, withSong) => {
+    const wrap = mk('div', 'dr-table-wrap'); const t = mk('table', 'dr-table'); t.setAttribute('aria-label', 'The lip syncs'); wrap.append(t);
+    const sBy = drBy('seasons', 'season_id');
+    const cols = [
+      { key: 'date', label: 'Season', cell: (l) => drSeasonLink(l.season_id) },
+      { key: 'episode', label: 'Episode', num: true, cell: (l) => drLink(String(l.episode), { tab: 'seasons', season: l.season_id, episode: l.episode, song: null, artist: null }) },
+    ];
+    if (withSong) cols.push({ key: 'song', label: 'Song', cell: (l) => drSongLink(l.song, l.artist) });
+    cols.push({ key: 'queens', label: 'Queens', nosort: true, cell: (l) => {
+      const span = mk('span');
+      (l.queens || []).filter((q) => q.name).forEach((q, i) => {
+        if (i) span.append(' vs. ');
+        const a = drQueenLink(q.queen_id, q.name);
+        if (['won', 'tie_won'].includes(q.result)) { const b = mk('b'); b.append(a); span.append(b); } else span.append(a);
+        span.append(mk('span', 'dr-muted', ` (${drLipsyncResult(q)})`));
+      });
+      return span;
+    } });
+    drTable(t, rows.map((l) => ({ ...l, date: (sBy.get(l.season_id) || {}).premiere_date })), cols, { sort: 'date', dir: 1 });
+    return wrap;
+  };
+  dash.draw('song-page', (el) => {
+    const p = dash.params(); const open = !!(p.song || p.artist);
+    el.closest('.dr-panel').classList.toggle('dr-song-open', open);
+    if (!open) { el.replaceChildren(); return; }
+    const st = drReady('lipsyncs', 'seasons');
+    if (st !== 'ok') { el.replaceChildren(mk('p', 'dr-muted', st === 'error' ? 'The lip syncs could not be loaded.' : 'Loading…')); return; }
+    const sBy = drBy('seasons', 'season_id');
+    const all = dash.data('lipsyncs').data.filter((l) => l.song);
+    const nav = mk('nav', 'dr-episode-nav'); nav.setAttribute('aria-label', 'Songs');
+    nav.append(drLink('← The whole show', { tab: 'overview', song: null, artist: null }, 'dr-episode-back'));
+    const out = [nav];
+    const when = (l) => (sBy.get(l.season_id) || {}).premiere_date || '';
+    const span = (rows) => { const s = rows.slice().sort((a, b) => when(a).localeCompare(when(b))); return [s[0], s[s.length - 1]]; };
+    const franchises = (rows) => new Set(rows.map((l) => (sBy.get(l.season_id) || {}).franchise_id)).size;
+    // who won with it: a lip sync won (or a tie that kept both) with this song
+    const winners = (rows) => { const m = new Map(); rows.forEach((l) => (l.queens || []).forEach((q) => { if (['won', 'tie_won'].includes(q.result) && q.name) m.set(q.queen_id, q.name); })); return m; };
+    const sayWinners = (rows, what) => {
+      const w = winners(rows); if (!w.size) return null;
+      const pEl = mk('p', 'dr-songpage-won'); pEl.append(mk('b', null, `${what}${w.size > 8 ? ` (${w.size} queens)` : ''}: `));
+      [...w].slice(0, 12).forEach(([id, n], i) => { if (i) pEl.append(', '); pEl.append(drQueenLink(id, n)); });
+      if (w.size > 12) pEl.append(` and ${w.size - 12} more`);
+      return pEl;
+    };
+    if (p.song) {
+      const rows = all.filter((l) => drSongKey(l.song, l.artist) === p.song);
+      if (!rows.length) { out.push(mk('p', 'dr-muted', 'No lip sync to that song in the data shown.')); el.replaceChildren(...out); return; }
+      const h = mk('h2', 'dr-episode-h'); h.append(drSongCredit(rows[0].song, rows[0].artist)); out.push(h);
+      const [a, b] = span(rows);
+      out.push(mk('p', 'dr-muted dr-episode-meta', `Lip synced ${rows.length === 1 ? 'once' : `${rows.length} times`}${franchises(rows) > 1 ? `, in ${franchises(rows)} franchises` : ''}: ${rows.length === 1 ? `on ${drSeasonTag(a.season_id)}` : `first on ${drSeasonTag(a.season_id)}, last on ${drSeasonTag(b.season_id)}`}.`));
+      const w = sayWinners(rows, 'Won with it'); if (w) out.push(w);
+      out.push(lsTable(rows, false));
+    } else {
+      const rows = all.filter((l) => drArtists(l.artist).some((n) => drSlug(n) === p.artist));
+      if (!rows.length) { out.push(mk('p', 'dr-muted', 'No lip sync to that artist in the data shown.')); el.replaceChildren(...out); return; }
+      const name = drArtists(rows[0].artist).find((n) => drSlug(n) === p.artist);
+      out.push(mk('h2', 'dr-episode-h', name));
+      const songs = d3.rollups(rows, (v) => ({ song: v[0].song, artist: v[0].artist, n: v.length }), (l) => drSongKey(l.song, l.artist)).map(([, v]) => v).sort((x, y) => y.n - x.n || x.song.trim().localeCompare(y.song.trim()));
+      const [a, b] = span(rows);
+      out.push(mk('p', 'dr-muted dr-episode-meta', `${rows.length} lip sync${rows.length === 1 ? '' : 's'} to ${songs.length} song${songs.length === 1 ? '' : 's'}${franchises(rows) > 1 ? `, in ${franchises(rows)} franchises` : ''}; ${rows.length === 1 ? `on ${drSeasonTag(a.season_id)}` : `first on ${drSeasonTag(a.season_id)}, last on ${drSeasonTag(b.season_id)}`}.`));
+      const ul = mk('ul', 'dr-songpage-songs');
+      songs.forEach((s) => { const li = mk('li'); li.append(drSongLink(`“${s.song.trim()}”`, s.artist), mk('span', 'dr-muted', ` ${s.n === 1 ? 'once' : `${s.n} times`}`)); ul.append(li); });
+      out.push(mk('h3', 'dr-episode-sub', 'Songs'), ul);
+      const w = sayWinners(rows, `Won a lip sync to ${name}`); if (w) out.push(w);
+      out.push(mk('h3', 'dr-episode-sub', 'Every lip sync'), lsTable(rows, true));
+    }
+    el.replaceChildren(...out);
+  });
   dash.draw('artists', songTable('artist'));
 
   // ---------- on this day: the episodes that aired on today's date in earlier years (or, if

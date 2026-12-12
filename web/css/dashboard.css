@@ -522,3 +522,10 @@ html { background: radial-gradient(1200px 420px at 50% -120px, var(--dr-glow), t
 /* on this day (Overview): episode cards with the date above */
 .dr-episode-head { font-size: 12px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--dr-accent); }
 .dr-otd-more { grid-column: 1 / -1; justify-self: start; }
+/* a song's or an artist's page, on the Overview (it replaces the overview) */
+.dr-panel.dr-song-open > :not(header), .dr-panel.dr-song-open > header > :not(.dr-songpage) { display: none; }
+.dr-songpage:empty { display: none; }
+/* a grid item: without this its table would widen the header, the panel and the page */
+.dr-songpage, .dr-episode { min-width: 0; }
+.dr-songpage-songs { columns: 2 240px; padding-left: 1.2em; margin: 0; }
+.dr-songpage-won { margin: 16px 0 10px; }
