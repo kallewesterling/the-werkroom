@@ -7,7 +7,9 @@
   window.drPct = d3.format('.0%');
 
   // ---------- tabs
-  const TABS = [['overview', 'Overview'], ['franchises', 'Franchises'], ['seasons', 'Seasons'], ['whatif', 'What if?'], ['queens', 'Queens'], ['models', 'Models'], ['data', 'Data']];
+  // browsing, from the whole show down to one queen; then the models and the data (a gap between)
+  const TABS = [['overview', 'Overview'], ['franchises', 'Franchises'], ['seasons', 'Seasons'], ['queens', 'Queens'], ['models', 'Models'], ['whatif', 'What if?'], ['data', 'Data']];
+  const GROUP2 = 'models';
   window.drTab = () => {
     const p = dash.params();
     if (TABS.some(([k]) => k === p.tab)) return p.tab;
@@ -24,10 +26,18 @@
       a.setAttribute('role', 'tab');
       a.setAttribute('aria-selected', String(k === tab));
       if (k === tab) a.setAttribute('aria-current', 'page');
+      if (k === GROUP2) a.classList.add('dr-tab-group');
       return a;
     }));
     const cur = nav.querySelector('[aria-selected="true"]');
-    if (cur && cur.scrollIntoView && nav.scrollWidth > nav.clientWidth) cur.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    if (cur && nav.scrollWidth > nav.clientWidth) nav.scrollLeft = Math.max(0, cur.offsetLeft - nav.offsetLeft - (nav.clientWidth - cur.offsetWidth) / 2);
+    // the row scrolls when it does not fit: fade the side where more tabs are hidden
+    const fades = () => {
+      nav.classList.toggle('dr-more-l', nav.scrollLeft > 2);
+      nav.classList.toggle('dr-more-r', nav.scrollLeft + nav.clientWidth < nav.scrollWidth - 2);
+    };
+    if (!nav._fades) { nav._fades = true; nav.addEventListener('scroll', fades, { passive: true }); window.addEventListener('resize', fades); }
+    requestAnimationFrame(fades);
     const label = TABS.find(([k]) => k === tab)[1];
     document.title = tab === 'overview' ? 'The Werkroom: Drag Race in Data' : `${label} · The Werkroom`;
   });
@@ -85,10 +95,15 @@
   let askIdx = null, askKey = null;
   window.drAskIndex = () => {
     const ids = ['careers', 'season_records', 'lipsyncs', 'seasons', 'track_records', 'episodes'];
+    // the models' datasets: not waited for; asked for, and the index remade when they come
+    const extra = ['lipsync_ratings', 'strongest_queens', 'frontrunners', 'upsets'];
     if (drReady(...ids) !== 'ok') return null;
-    const key = ids.map((id) => dash.data(id).data);
+    const opt = extra.map((id) => { const d = dash.data(id); return d.status === 'ok' ? d.data : undefined; });
+    const key = [...ids.map((id) => dash.data(id).data), ...opt];
     if (!askIdx || key.some((d, i) => d !== askKey[i])) {
-      askIdx = drAsk.index({ careers: key[0], records: key[1], lipsyncs: key[2], seasons: key[3], track: key[4], episodes: key[5] }); askKey = key;
+      askIdx = drAsk.index({ careers: key[0], records: key[1], lipsyncs: key[2], seasons: key[3], track: key[4], episodes: key[5],
+        ratings: opt[0], strongest: opt[1], fronts: opt[2], upsets: opt[3] });
+      askKey = key;
     }
     return askIdx;
   };
@@ -487,6 +502,7 @@
     return null;
   };
 
+  window.drFacts = facts;
   let dlg;
   const sheet = (a, f) => {
     if (!dlg) {
@@ -520,4 +536,132 @@
     e.preventDefault(); e.stopPropagation();
     sheet(a, f);
   }, true);
+})();
+
+// ---------- hover cards (desktop): what a linked queen, season or franchise is (the facts the
+// phone sheet shows), or what a tile counts ([data-hint]); after a short pause, off on leaving
+(function () {
+  const hover = () => window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  let card = null; let timer = null; let cur = null;
+  const hide = () => { clearTimeout(timer); cur = null; if (card) card.classList.remove('dr-on'); };
+  const place = (el) => {
+    const r = el.getBoundingClientRect(); const w = card.offsetWidth; const h = card.offsetHeight;
+    const x = Math.min(Math.max(8, r.left), innerWidth - w - 8); let y = r.bottom + 8;
+    if (y + h > innerHeight - 8) y = Math.max(8, r.top - h - 8);
+    card.style.left = `${x}px`; card.style.top = `${y}px`;
+  };
+  const show = (el) => {
+    let parts = null;
+    if (el.dataset.hint) { const p = document.createElement('p'); p.textContent = el.dataset.hint; parts = [p]; }
+    else {
+      const f = window.drFacts && drFacts(Object.fromEntries(new URL(el.href, location.href).searchParams));
+      if (!f) return;
+      const h = document.createElement('h4'); h.textContent = f.title;
+      if (f.queen) h.prepend(drPortrait(f.queen, f.title, 'sm'));
+      const dl = document.createElement('dl');
+      f.items.forEach(([k, v]) => { const dt = document.createElement('dt'); dt.textContent = k; const dd = document.createElement('dd'); dd.textContent = v; dl.append(dt, dd); });
+      parts = [h, dl];
+    }
+    if (!card) { card = document.createElement('div'); card.className = 'dr-hovercard'; card.setAttribute('role', 'tooltip'); document.body.append(card); }
+    card.replaceChildren(...parts); place(el); card.classList.add('dr-on');
+  };
+  const SEL = '.dr-card a[data-nav], a.dr-gallery-item[data-nav], [data-hint]';
+  document.addEventListener('pointerover', (e) => {
+    if (!hover()) return;
+    const el = e.target.closest && e.target.closest(SEL);
+    if (el === cur) return;
+    hide(); if (!el) return;
+    cur = el; timer = setTimeout(() => { if (cur === el && el.matches(':hover')) show(el); }, 280);
+  });
+  // scrolling hides a card showing (it would float off its link); a card due shows only if the
+  // pointer is still on its link
+  document.addEventListener('scroll', () => { if (card && card.classList.contains('dr-on')) hide(); }, { passive: true, capture: true });
+  document.addEventListener('pointerdown', hide);
+})();
+
+// ---------- the search in the menu bar ("Who was the queen who…"): a panel under the bar with a
+// box and a list that suggests queens and questions as you type (drAsk.suggest). A queen opens
+// her page; a question opens its answer on the Queens tab (?find=). "/" opens it anywhere.
+(function () {
+  const make = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+  let panel, input, list, opener;
+  const isOpen = () => panel && !panel.hidden;
+  const close = () => { if (!isOpen()) return; panel.hidden = true; opener && opener.setAttribute('aria-expanded', 'false'); };
+  window.drAskOpen = (text = '') => {
+    if (!panel) wire(document.getElementById('ask-input'));   // set up on first open (it starts hidden)
+    if (!panel) return;
+    panel.hidden = false; opener && opener.setAttribute('aria-expanded', 'true');
+    input.value = text; input.focus(); if (text) input.select();
+    input.dispatchEvent(new Event('focus'));
+  };
+  dash.draw('ask-open', (btn) => {
+    if (btn._wired) return; btn._wired = true; opener = btn;
+    btn.addEventListener('click', () => (isOpen() ? close() : drAskOpen()));
+  });
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest && e.target.closest('[data-ask-open]');
+    if (b) { e.preventDefault(); drAskOpen(); return; }
+    if (isOpen() && !panel.contains(e.target) && !(opener && opener.contains(e.target))) close();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === '/' && !isOpen() && !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName) && !document.activeElement.isContentEditable) { e.preventDefault(); drAskOpen(); }
+    else if (e.key === 'Escape' && isOpen() && !list.children.length) { close(); opener && opener.focus(); }
+  });
+  function wire(el) {
+    if (!el || el._wired) return; el._wired = true;
+    input = el; panel = document.getElementById('ask-panel'); list = document.getElementById('ask-suggest');
+    let items = []; let active = -1; let timer = null; let head = null; let seed = 0;
+    const careers = () => { const d = dash.data('careers'); return d.status === 'ok' ? d.data : []; };
+    const done = () => { active = -1; renderList([]); close(); input.blur(); };
+    const ask = (v) => { v = v.trim(); if (!v) return; done(); dash.go({ tab: 'queens', find: v }); };
+    const queen = (id) => { done(); dash.go({ tab: 'queens', queen: id }); };
+    const renderList = (xs) => {
+      items = xs;
+      const h = head && items.length ? [make('li', 'dr-suggest-head', head)] : [];
+      h.forEach((x) => x.setAttribute('role', 'presentation'));
+      list.replaceChildren(...h, ...items.map((x, i) => {
+        const li = make('li', 'dr-suggest-item'); li.id = `ask-suggest-${i}`; li.setAttribute('role', 'option');
+        li.setAttribute('aria-selected', String(i === active));
+        if (x.kind === 'queen') li.append(drPortrait(x.queen.id, x.queen.name, 'sm'), make('span', 'dr-suggest-text', x.queen.name), make('span', 'dr-suggest-hint', 'her page'));
+        else li.append(make('span', 'dr-suggest-ask', '?'), make('span', 'dr-suggest-text', x.text), make('span', 'dr-suggest-hint', x.ranked ? 'ranked' : x.n == null ? 'answer' : `${drFmt(x.n)} ${x.n === 1 ? 'queen' : 'queens'}`));
+        li.addEventListener('mousedown', (e) => e.preventDefault());   // keep the focus in the box
+        li.addEventListener('click', () => choose(i));
+        return li;
+      }));
+      list.hidden = !items.length;
+      input.setAttribute('aria-expanded', String(!!items.length));
+      if (active >= 0) { input.setAttribute('aria-activedescendant', `ask-suggest-${active}`); document.getElementById(`ask-suggest-${active}`).scrollIntoView({ block: 'nearest' }); }
+      else input.removeAttribute('aria-activedescendant');
+    };
+    const update = () => {
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        if (document.activeElement !== input) return;
+        const idx = drAskIndex();
+        if (!idx) { update(); return; }   // the datasets are still loading (drAskIndex asked for them)
+        head = input.value.trim() ? null : 'Try asking';
+        active = -1; renderList(drAsk.suggest(input.value, idx, { seed }));
+      }, 120);
+    };
+    const choose = (i) => { const x = items[i]; if (!x) return; if (x.kind === 'queen') queen(x.queen.id); else ask(x.text); };
+    const fresh = () => { if (!input.value.trim()) seed = Math.floor(Math.random() * 2 ** 31); };   // new starters each time
+    input.addEventListener('input', () => { fresh(); update(); });
+    input.addEventListener('focus', () => { fresh(); update(); });
+    input.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        if (!items.length) { update(); return; }
+        e.preventDefault();
+        active = e.key === 'ArrowDown' ? (active + 1) % items.length : (active <= 0 ? items.length - 1 : active - 1);
+        renderList(items);
+      } else if (e.key === 'Enter') {
+        e.preventDefault();
+        if (active >= 0) { choose(active); return; }
+        const hit = careers().find((r) => r.name.toLowerCase() === input.value.trim().toLowerCase());
+        if (hit) queen(hit.queen_id); else ask(input.value);
+      } else if (e.key === 'Escape') {
+        e.preventDefault();
+        if (items.length) { active = -1; renderList([]); } else { close(); opener && opener.focus(); }
+      }
+    });
+  }
 })();

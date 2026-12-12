@@ -66,6 +66,9 @@ python3 -m http.server -d web 8000 # preview the dashboard at http://localhost:8
   runtime (`dash.draw`, `dash.data`, `dash.calc`, `dash.params`, `dash.go`); each
   `[data-draw]` name has exactly one draw function. Colours and type are tokens in
   `web/css/tokens.css`.
+- The menu: Overview · Franchises · Seasons · Queens, then Models · What if? · Data (`TABS` in
+  `common.js`), and the search in the bar ("Who was the queen who…", `drAskOpen`, `/` opens it): a
+  panel with suggestions; questions open on the Queens tab (`?find=`).
 - Tabs, one script each: `overview.js` (whole show; its records and songs draws also
   serve the Franchises tab via `data-scope="franchise"`), `franchise.js`, `season.js`,
   `whatif.js` (with `whatif-engine.js`), `queen.js` (with `ask-engine.js`, the search by

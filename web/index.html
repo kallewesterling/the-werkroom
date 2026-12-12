@@ -191,7 +191,19 @@
   <div class="dr-top-inner">
     <a class="dr-brand" href="?" data-nav>The Werkroom</a>
     <nav class="dr-tabs" role="tablist" aria-label="Sections" data-draw="tabs"></nav>
+    <button type="button" class="dr-ask-open" data-draw="ask-open" aria-haspopup="dialog" aria-controls="ask-panel" aria-expanded="false" title="Ask about the queens (press /)">
+      <svg class="dr-ask-icon" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 4.5 4.5"/></svg>
+      <span class="dr-ask-open-long">Who was the queen who…</span><span class="dr-ask-open-short">Ask</span>
+    </button>
     <button type="button" class="dr-theme" data-draw="theme-toggle"></button>
+  </div>
+  <div id="ask-panel" class="dr-ask-panel" role="dialog" aria-label="Ask about the queens" hidden>
+    <div class="dr-suggest-wrap">
+      <input type="search" class="dash-select dr-search" aria-label="Find a queen, or ask a question" placeholder="Who was the queen who…" autocomplete="off"
+             role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="ask-suggest" id="ask-input">
+      <ul id="ask-suggest" class="dr-suggest" role="listbox" aria-label="Suggestions" hidden></ul>
+    </div>
+    <p class="dr-muted dr-ask-panel-note">A queen's name opens her page; anything else is a question, read by fixed rules (no AI).</p>
   </div>
 </header>
 <main class="dr" id="content">
@@ -203,21 +215,20 @@
     <p class="dr-lede"><b data-draw="n-seasons" data-source="summary" data-field="seasons" data-row="0" class="dash-skeleton"></b> seasons in <b data-draw="n-franchises" data-source="summary" data-field="franchises" data-row="0" class="dash-skeleton"></b> franchises from <span data-draw="first-year" data-source="summary" data-field="first_year" data-row="0" class="dash-skeleton"></span> to <span data-draw="last-year" data-source="summary" data-field="last_year" data-row="0" class="dash-skeleton"></span>: <b data-draw="n-queens" data-source="summary" data-field="queens" data-row="0" class="dash-skeleton"></b> queens, <span data-draw="n-lipsyncs2" data-source="summary" data-field="lipsyncs" data-row="0" class="dash-skeleton"></span> lip syncs, and <b data-draw="n-multi" data-source="summary" data-field="multi_franchise_queens" data-row="0" class="dash-skeleton"></b> queens who competed in more than one franchise.</p>
   </header>
   <div class="dr-tiles" id="headline">
-    <div class="dr-card"><div class="dr-tile-label">Seasons</div><div class="dr-tile-value dash-skeleton" data-draw="t-seasons" data-source="summary" data-field="seasons" data-row="0"></div></div>
-    <div class="dr-card"><div class="dr-tile-label">Franchises</div><div class="dr-tile-value dash-skeleton" data-draw="t-franchises" data-source="summary" data-field="franchises" data-row="0"></div></div>
-    <div class="dr-card"><div class="dr-tile-label">Queens</div><div class="dr-tile-value dash-skeleton" data-draw="t-queens" data-source="summary" data-field="queens" data-row="0"></div></div>
-    <div class="dr-card"><div class="dr-tile-label">Episodes</div><div class="dr-tile-value dash-skeleton" data-draw="t-episodes" data-source="summary" data-field="episodes" data-row="0"></div></div>
-    <div class="dr-card"><div class="dr-tile-label">Lip syncs</div><div class="dr-tile-value dash-skeleton" data-draw="t-lipsyncs" data-source="summary" data-field="lipsyncs" data-row="0"></div></div>
+    <div class="dr-card" data-hint="Every season in the data: main seasons, All Stars, and the versus-the-world and royale seasons, in every franchise. Seasons still airing count; their results are hidden unless you show them."><div class="dr-tile-label">Seasons</div><div class="dr-tile-value dash-skeleton" data-draw="t-seasons" data-source="summary" data-field="seasons" data-row="0"></div></div>
+    <div class="dr-card" data-hint="Countries or formats with their own Drag Race: the US, the UK, Canada and the rest, each with its own seasons."><div class="dr-tile-label">Franchises</div><div class="dr-tile-value dash-skeleton" data-draw="t-franchises" data-source="summary" data-field="franchises" data-row="0"></div></div>
+    <div class="dr-card" data-hint="Each queen counted once, however many seasons or franchises she was on."><div class="dr-tile-label">Queens</div><div class="dr-tile-value dash-skeleton" data-draw="t-queens" data-source="summary" data-field="queens" data-row="0"></div></div>
+    <div class="dr-card" data-hint="Episodes listed on the seasons’ Wikipedia pages."><div class="dr-tile-label">Episodes</div><div class="dr-tile-value dash-skeleton" data-draw="t-episodes" data-source="summary" data-field="episodes" data-row="0"></div></div>
+    <div class="dr-card" data-hint="Every lip sync for your life, including ties and double sashays."><div class="dr-tile-label">Lip syncs</div><div class="dr-tile-value dash-skeleton" data-draw="t-lipsyncs" data-source="summary" data-field="lipsyncs" data-row="0"></div></div>
   </div>
 
   <section class="dr-section" id="ask">
     <h2>Ask about the queens</h2>
     <p class="dr-muted">A few questions picked at random, answered from the data. Open one for the full answer, or ask your own: the search reads it by fixed rules, not AI.</p>
-    <form class="dr-controls dr-ask-form" data-draw="ask-form" role="search">
-      <input type="search" class="dash-select dr-search" name="q" aria-label="Ask a question about the queens" placeholder="Who won the most challenges?" autocomplete="off">
-      <button type="submit" class="dr-btn">Ask</button>
+    <div class="dr-controls dr-ask-form">
+      <button type="button" class="dr-btn" data-ask-open>Ask your own</button>
       <button type="button" class="dr-btn" data-draw="ask-shuffle">Other questions</button>
-    </form>
+    </div>
     <div class="dr-ask-cards" data-draw="ask-cards" aria-live="polite"></div>
   </section>
 
@@ -422,13 +433,6 @@
 
 <div data-panel="queens" class="dr-panel" hidden>
   <header class="dr-section">
-    <div class="dr-controls">
-      <div class="dr-suggest-wrap">
-        <input type="search" class="dash-select dr-search" aria-label="Find a queen, or ask a question" data-draw="queen-search" autocomplete="off"
-               role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="queen-suggest">
-        <ul id="queen-suggest" class="dr-suggest" role="listbox" aria-label="Suggestions" hidden></ul>
-      </div>
-    </div>
     <div data-draw="queen-find" class="dr-find" aria-live="polite"></div>
     <div data-draw="spoiler-gate" data-scope="queen"></div>
     <div class="dr-queen-head">

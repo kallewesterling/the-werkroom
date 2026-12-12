@@ -8,7 +8,9 @@ const rows = (n) => require(path.join(root, `web/data/${n}.json`)).rows;
 const recs = rows('season_records'), lipsyncs = rows('lipsyncs'), seasons = rows('seasons');
 const names = new Map(recs.map((r) => [r.queen_id, r.name]));
 const track = rows('track_records'), episodes = rows('episodes');
-const idx = A.index({ careers: [...names].map(([queen_id, name]) => ({ queen_id, name })), records: recs, lipsyncs, seasons, track, episodes });
+const model = rows;
+const idx = A.index({ careers: [...names].map(([queen_id, name]) => ({ queen_id, name })), records: recs, lipsyncs, seasons, track, episodes,
+  ratings: model('lipsync_ratings'), strongest: model('strongest_queens'), fronts: model('frontrunners'), upsets: model('upsets') });
 const ids = (q) => { const p = A.parse(q, idx); return { p, got: A.run(p.conds, idx).map((h) => h.queen.id).sort() }; };
 const same = (a, b) => a.length === b.length && a.every((x, i) => x === b[i]);
 const by = (f) => [...new Set(recs.filter(f).map((r) => r.queen_id))].sort();
@@ -22,8 +24,19 @@ const EP = new Map(episodes.map((e) => [`${e.season_id}:${e.episode}`, e]));
 const tr = (f) => [...new Set(track.filter(f).map((t) => t.queen_id))].sort();
 const runOf = (q, pl) => { let best = 0, cur = 0, last = null; for (const t of track.filter((x) => x.queen_id === q).sort((a, b) => a.season_id.localeCompare(b.season_id) || a.episode - b.episode)) { if (t.season_id !== last) { cur = 0; last = t.season_id; } cur = pl.includes(t.placement) ? cur + 1 : 0; best = Math.max(best, cur); } return best; };
 const firstEp = (q, sid) => Math.min(...track.filter((t) => t.queen_id === q && t.season_id === sid).map((t) => t.episode));
+// the favourite after each episode (the highest chance to win), and going into the finale
+const lead = new Map(); for (const r of model('frontrunners')) { const k = `${r.season_id}:${r.episode}`; const b = lead.get(k); if (!b || +r.p_win > b.p) lead.set(k, { id: r.queen_id, p: +r.p_win, sid: r.season_id, ep: +r.episode }); }
+const lastEp = new Map(); for (const b of lead.values()) lastEp.set(b.sid, Math.max(lastEp.get(b.sid) || 0, b.ep));
+const favIds = [...new Set([...lead.values()].map((b) => b.id))].sort();
+const favFinal = [...lead.values()].filter((b) => b.ep === lastEp.get(b.sid));
 const cases = [
   ['won UK 2', by((r) => r.season_id === 'uk-02' && +r.final_rank === 1)],
+  ['queens with 2 titles', [...new Set(recs.map((r) => r.queen_id))].filter((q) => recs.filter((r) => r.queen_id === q && +r.final_rank === 1).length === 2).sort()],
+  ['comeback winners', [...new Set(model('upsets').map((u) => u.queen_id))].sort()],
+  ['a 3-way lip sync', [...new Set(lipsyncs.filter((l) => l.queens.length === 3).flatMap((l) => l.queens.map((q) => q.queen_id)))].filter((q) => names.has(q)).sort()],
+  ['tied a lip sync', [...new Set(lipsyncs.flatMap((l) => l.queens.filter((q) => /^tie_/.test(q.result || '')).map((q) => q.queen_id)))].filter((q) => names.has(q)).sort()],
+  ['was the favourite', favIds.filter((q) => names.has(q))],
+  ['the favourite going into the finale who did not win', [...new Set(favFinal.filter((b) => !recs.some((r) => r.queen_id === b.id && r.season_id === b.sid && +r.final_rank === 1)).map((b) => b.id))].filter((q) => !recs.some((r) => r.queen_id === q && +r.final_rank === 1)).sort()],
   ['runner-up on US 6', by((r) => r.season_id === 'us-06' && +r.final_rank === 2)],
   ['first out on UK 1', by((r) => r.season_id === 'uk-01' && +r.final_rank === Math.max(...recs.filter((x) => x.season_id === 'uk-01').map((x) => +x.final_rank)))],
   ['never in the bottom on season 6', by((r) => r.season_id === 'us-06' && +r.bottoms === 0)],
@@ -78,6 +91,14 @@ const supers = {
   typo_read: A.parse('jinx monsoon', idx).fixed.some((x) => x.to === 'Jinkx Monsoon'),
   wins_list: say('which challenges did Jinkx win?').startsWith(`Jinkx Monsoon won ${track.filter((t) => t.queen_id === 'jinkx-monsoon' && t.placement === 'win').length} challenges`),
   snatch_most: same(top('who won the most snatch games'), (() => { const c = new Map(); for (const t of track) if (t.placement === 'win' && (EP.get(`${t.season_id}:${t.episode}`) || {}).challenge_type === 'snatch_game') c.set(t.queen_id, (c.get(t.queen_id) || 0) + 1); const m = Math.max(...c.values()); return [...c].filter(([, v]) => v === m).map(([k]) => k).sort(); })()),
+  // the models and the newer questions, against the rows
+  most_titles: same(top('Who has the most titles?'), (() => { const c = new Map(); for (const r of recs) if (+r.final_rank === 1) c.set(r.queen_id, (c.get(r.queen_id) || 0) + 1); const m = Math.max(...c.values()); return [...c].filter(([, v]) => v === m).map(([k]) => k).sort(); })()),
+  won_most_seasons: same(top('Who won the most seasons?'), top('Who has the most titles?')),
+  scoped_most: same(top('Who won the most challenges on UK 2?'), (() => { const r = recs.filter((x) => x.season_id === 'uk-02'); const m = Math.max(...r.map((x) => +x.wins)); return r.filter((x) => +x.wins === m).map((x) => x.queen_id).sort(); })()),
+  best_lipsyncer: same(top('the best lip syncer'), [model('lipsync_ratings').filter((r) => r.ranked === true || r.ranked === 'true').sort((a, b) => b.rating - a.rating)[0].queen_id]),
+  strongest: same(top('the strongest queen'), [model('strongest_queens').slice().sort((a, b) => b.general - a.general)[0].queen_id]),
+  biggest_comeback: same(top('the biggest comeback'), [model('upsets').slice().sort((a, b) => a.min_p_win - b.min_p_win)[0].queen_id]),
+  fact_titles: say('How many titles does Jinkx Monsoon have?') === `Jinkx Monsoon has ${by((r) => r.queen_id === 'jinkx-monsoon' && +r.final_rank === 1).length ? recs.filter((r) => r.queen_id === 'jinkx-monsoon' && +r.final_rank === 1).length : 0} titles: US 5 and All Stars 7.`,
   how_many: say('how many queens won UK?').startsWith(`${by((r) => S.get(r.season_id).franchise_id === 'uk' && +r.final_rank === 1).length} queens won UK`),
 };
 // suggestions: every question offered is read in full, and its count is what the search finds
