@@ -914,8 +914,9 @@
     const shuffle = (xs) => { const a = [...xs]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
     const out = fixed ? [...STARTERS] : [pick(STARTERS)];
     const winners = [...idx.Q.values()].filter((q) => q.recs.some((r) => r.rank === 1));
-    // two queen questions of different templates (the page shows one question of each shape)
-    if (winners.length) for (const tpl of shuffle(ABOUT.queen.slice(0, 6).filter((t) => !/go home/.test(t))).slice(0, fixed ? 1 : 2))   // winners didn't go home out.push(tpl.replace('{}', pick(winners).name));
+    // two queen questions of different templates (one question of each shape is kept); not
+    // "when did she go home?", as winners didn't
+    if (winners.length) for (const tpl of shuffle(ABOUT.queen.slice(0, 6).filter((t) => !/go home/.test(t))).slice(0, fixed ? 1 : 2)) out.push(tpl.replace('{}', pick(winners).name));
     const recent = [...idx.S.values()].filter((s) => s.number != null && [...idx.Q.values()].some((q) => q.recs.some((r) => r.season_id === s.season_id && r.rank === 1)))
       .sort((a, b) => String(b.finale_date || b.premiere_date).localeCompare(String(a.finale_date || a.premiere_date))).slice(0, 6);
     if (recent.length) out.push(pick(ABOUT.season.slice(0, 4)).replace('{}', tag(idx, pick(recent).season_id)));
