@@ -634,18 +634,21 @@
 (function () {
   const FOCUSABLE = 'a[href], button, input, select, textarea, [tabindex]:not([tabindex="-1"])';
   const mark = () => {
-    const used = new Map();   // names given this pass: a second box in one section gets a number
+    const used = new Map();   // a second box with the same name gets a number
     document.querySelectorAll('.dr-table-wrap, .dr-gridwrap').forEach((el) => {
-      const over = el.scrollWidth > el.clientWidth + 1;
       const own = el.dataset.drScroll === '1';
-      if (over && !own && !el.querySelector(FOCUSABLE)) {
+      const over = el.scrollWidth > el.clientWidth + 1;
+      const inside = [...el.querySelectorAll(FOCUSABLE)].some((x) => x !== el);
+      if (over && !inside) {
         const h = el.closest('section, .dr-section')?.querySelector('h2, h3');
         const t = el.querySelector('table[aria-label], svg[aria-label]');
         let name = (t && t.getAttribute('aria-label')) || (h ? h.textContent.trim() : 'Table');
         const k = (used.get(name) || 0) + 1; used.set(name, k);
         if (k > 1) name += ` (${k})`;
-        el.tabIndex = 0; el.setAttribute('role', 'region'); el.setAttribute('aria-label', `${name}, scrolls sideways`); el.dataset.drScroll = '1';
-      } else if (!over && own) {
+        const label = `${name}, scrolls sideways`;
+        if (el.getAttribute('aria-label') !== label) el.setAttribute('aria-label', label);
+        if (!own) { el.tabIndex = 0; el.setAttribute('role', 'region'); el.dataset.drScroll = '1'; }
+      } else if (own) {
         el.removeAttribute('tabindex'); el.removeAttribute('role'); el.removeAttribute('aria-label'); delete el.dataset.drScroll;
       }
     });
