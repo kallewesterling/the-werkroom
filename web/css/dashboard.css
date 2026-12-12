@@ -411,11 +411,15 @@ html { background: radial-gradient(1200px 420px at 50% -120px, var(--dr-glow), t
 .dr-ask-open-long { font-style: italic; }
 .dr-ask-open-short { display: none; }
 .dr-ask-icon { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
-.dr-ask-panel { max-width: 1280px; margin: 0 auto; padding: 0 var(--cds-pad-lg) 14px; display: grid; justify-items: end; gap: 6px; }
+/* the panel floats over the page under the bar: in the header's flow it would make the sticky
+   header taller and push its stripe down */
+.dr-ask-panel { position: absolute; top: calc(100% + 6px); left: 0; right: 0; max-width: 1280px; margin: 0 auto; box-sizing: border-box;
+  padding: 0 var(--cds-pad-lg); display: grid; justify-items: end; gap: 6px; pointer-events: none; }
+.dr-ask-panel > * { pointer-events: auto; }
+.dr-ask-panel .dr-search { box-shadow: 0 8px 28px rgb(0 0 0 / .12); }
 .dr-ask-panel[hidden] { display: none; }
 .dr-ask-panel .dr-suggest-wrap { width: min(560px, 100%); flex: none; }
 .dr-ask-panel .dr-search { font-size: 16px; padding: 10px 12px; }
-.dr-ask-panel-note { font-size: 12px; margin: 0; width: min(560px, 100%); }
 .dr-theme { flex: none; }
 @media (max-width: 1320px) {
   .dr-tabs a { padding-left: 9px; padding-right: 9px; }
@@ -428,8 +432,8 @@ html { background: radial-gradient(1200px 420px at 50% -120px, var(--dr-glow), t
 }
 @media (max-width: 700px) {
   .dr-ask-open { padding: 7px 10px; }
-  .dr-ask-panel { padding: 0 8px 10px; justify-items: stretch; }
-  .dr-ask-panel .dr-suggest-wrap, .dr-ask-panel-note { width: 100%; }
+  .dr-ask-panel { padding: 0 8px; justify-items: stretch; }
+  .dr-ask-panel .dr-suggest-wrap { width: 100%; }
 }
 
 /* Queens tab: what was asked, set apart from the answer and the queen's page */
