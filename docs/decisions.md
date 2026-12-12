@@ -1161,6 +1161,19 @@ it sits near, so ranks are kept for the top.
 among queens with a photo (a page without one looks broken as a landing page). The pick holds
 for the visit, so moving between tabs doesn't change her.
 
+## 2026-12-12 · Accessibility pass
+
+**Decision.** Checked with axe-core over every tab and the new views (an episode, a comparison,
+a season question, a table of queens, the search panel), in light and dark, at desktop and
+phone widths, plus by keyboard. The hover cards, which add context for a mouse, now also show
+on keyboard focus and are announced as their link's description; the overview tiles that carry
+a hint are focusable for that. A box that scrolls sideways is made focusable, and named after
+its table or section, only while it overflows and has nothing inside to focus (on a desktop the
+tables fit and stay out of the tab order).
+
+**The map's dots are not focusable.** Hundreds of dots in the tab order would make the page a
+chore to cross; the lists under the map (commonest hometowns, countries) are the keyboard's and
+screen readers' way to the same facts, and the map itself is an image with a summary.
 ## 2026-12-12 · Share cards: a page per queen and season
 
 **Decision.** A link to a queen or a season should preview as that queen or season, not as the
