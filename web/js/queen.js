@@ -105,8 +105,7 @@
     const clear = drLink('Clear', { tab: 'queens', find: null }, 'dr-find-clear');
     // the page's main heading while the answer replaces her page (her name is hidden then)
     const h1 = make('h1', 'dr-sr', `Answer to: ${f}`);
-    asked.append(h1, make('span', 'dr-find-asked-label', 'You asked'), make('q', 'dr-find-asked-q', f), ed, clear);
-    asked.append(make('span', 'dr-find-asked-label', 'You asked'), make('q', 'dr-find-asked-q', f), ed, drShareButton(location.href, `“${f}”`), clear);
+    asked.append(h1, make('span', 'dr-find-asked-label', 'You asked'), make('q', 'dr-find-asked-q', f), ed, drShareButton(location.href, `“${f}”`), clear);
     el.append(asked);
     const idx = askIndex();
     if (!idx) { el.append(make('p', 'dr-muted', 'Loading…')); return; }
