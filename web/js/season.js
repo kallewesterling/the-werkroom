@@ -40,12 +40,16 @@
     const r = season();
     if (!r) { el.replaceChildren(); return; }
     const d = (x) => (x ? new Date(x).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : '…');
+    const sameKind = (dash.data('seasons').data || []).filter((s) => s.franchise_id === r.franchise_id);
+    const w = r.winner_id && (drGroup('season_records', 'season_id').get(r.season_id) || []).find((x) => x.queen_id === r.winner_id);
+    const winNote = w ? `${w.wins} challenge win${w.wins === 1 ? '' : 's'}, ${w.bottoms ? `${w.bottoms} time${w.bottoms === 1 ? '' : 's'} in the bottom` : 'never in the bottom'}` : '';
     drTiles(el, [
-      ['Winner', r.winner ? drQueenLink(r.winner_id, r.winner) : 'Still airing', r.winner ? 'gold' : null],
+      ['Winner', r.winner ? drQueenLink(r.winner_id, r.winner) : 'Still airing', r.winner ? 'gold' : null, winNote],
       ['Runner-up', r.runner_up || '–', r.runner_up ? 'silver' : null],
       ['Miss Congeniality', r.miss_congeniality ? drNoted(r.miss_congeniality, r.miss_congeniality_note) : '–'],
-      ['Aired', `${d(r.premiere_date)} – ${d(r.finale_date)}`],
-      ['Lip syncs', `${r.n_lipsyncs}${r.n_ties ? ` (${r.n_ties} tied)` : ''}`],
+      ['Aired', `${d(r.premiere_date)} – ${d(r.finale_date)}`, null, `${r.n_episodes} episodes, ${r.n_queens} queens`],
+      ['Lip syncs', `${r.n_lipsyncs}${r.n_ties ? ` (${r.n_ties} tied)` : ''}`, null,
+        r.n_episodes ? `${(r.n_lipsyncs / r.n_episodes).toFixed(1)} an episode; ${drStanding(sameKind.map((s) => s.n_lipsyncs), r.n_lipsyncs, 'seasons in its franchise')}` : ''],
     ]);
   });
 

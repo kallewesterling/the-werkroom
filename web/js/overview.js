@@ -21,6 +21,18 @@
    ['t-seasons', 'seasons'], ['t-franchises', 'franchises'], ['t-queens', 'queens'], ['t-episodes', 'episodes'],
    ['t-lipsyncs', 'lipsyncs']].forEach(([name, field]) => dash.draw(name, one(field)));
 
+  // a line of context under each headline number
+  const note = (fn) => (el) => {
+    const d = dash.data('summary'), ss = dash.data('seasons');
+    el.textContent = d.status === 'ok' && ss.status === 'ok' && d.data.length ? fn(d.data[0], ss.data) : '';
+  };
+  const perYear = (s) => d3.rollup(s, (v) => v.length, (r) => String(r.premiere_date).slice(0, 4));
+  dash.draw('tn-seasons', note((x, s) => { const y = perYear(s); const [by, bn] = [...y].sort((a, b) => b[1] - a[1])[0]; return `${x.first_year}–${x.last_year}; the most in a year: ${bn}, in ${by}`; }));
+  dash.draw('tn-franchises', note((x, s) => `in ${new Set(s.map((r) => r.country).filter(Boolean)).size} countries`));
+  dash.draw('tn-queens', note((x) => { const c = dash.data('careers').data || []; return `${drFmt(c.filter((q) => q.n_seasons > 1).length)} came back for another season`; }));
+  dash.draw('tn-episodes', note((x) => `about ${Math.round(x.episodes / x.seasons)} a season`));
+  dash.draw('tn-lipsyncs', note((x, s) => { const t = d3.sum(s, (r) => r.n_ties); return `${drFmt(t)} ended in a tie (${drPct(t / x.lipsyncs)})`; }));
+
   const legend = (el) => el.replaceChildren(...formats.map(([, label], i) => {
     const s = document.createElement('span'); const sw = document.createElement('i');
     sw.className = 'dr-swatch'; sw.style.background = dash.colors[i];

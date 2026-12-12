@@ -36,9 +36,20 @@
     const queens = recs.status === 'ok' ? new Set(recs.data.filter((r) => ids.has(r.season_id)).map((r) => r.queen_id)).size : null;
     const first = d3.min(ss, (s) => s.year), last = d3.max(ss, (s) => s.year);
     const nls = d3.sum(ss, (s) => s.n_lipsyncs);
+    // the same counts for every franchise, to say where this one stands
+    const allS = dash.data('seasons').data || [];
+    const byF = d3.groups(allS, (s) => s.franchise_id);
+    const fQueens = recs.status === 'ok' ? d3.rollup(recs.data, (v) => new Set(v.map((r) => r.queen_id)).size, (r) => (allS.find((s) => s.season_id === r.season_id) || {}).franchise_id) : new Map();
+    const fid = ss[0].franchise_id;
+    const eps = d3.sum(ss, (s) => s.n_episodes), ties = d3.sum(ss, (s) => s.n_ties);
+    const span = last - first + 1;
     drTiles(el, [
-      ['Seasons', ss.length], ['Years', first === last ? String(first) : `${first}–${last}`], ['Queens', queens],
-      ['Episodes', d3.sum(ss, (s) => s.n_episodes)], ['Lip syncs', nls], ['Ended in a tie', nls ? pct(d3.sum(ss, (s) => s.n_ties) / nls) : '–'],
+      ['Seasons', ss.length, null, drStanding(byF.map(([, v]) => v.length), ss.length, 'franchises')],
+      ['Years', first === last ? String(first) : `${first}–${last}`, null, span > 1 ? `${span} years, ${ss.length === span ? 'a season a year' : `${(ss.length / span).toFixed(1)} seasons a year`}` : 'one year so far'],
+      ['Queens', queens, null, queens != null ? drStanding([...fQueens.values()], fQueens.get(fid) ?? queens, 'franchises') : ''],
+      ['Episodes', eps, null, `about ${Math.round(eps / ss.length)} a season`],
+      ['Lip syncs', nls, null, eps ? `${(nls / eps).toFixed(1)} an episode` : ''],
+      ['Ended in a tie', nls ? pct(ties / nls) : '–', null, nls ? `${ties} of ${drFmt(nls)} lip syncs` : ''],
     ]);
   });
 

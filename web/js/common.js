@@ -177,7 +177,16 @@
     const c = dash.data('careers');
     if (c.status !== 'ok') return null;
     const p = dash.params().queen;
-    return p && c.data.some((r) => r.queen_id === p) ? p : c.data[0].queen_id;
+    if (p && c.data.some((r) => r.queen_id === p)) return p;
+    // no queen asked for: a random one, picked once per visit, among those with a photo
+    const f = dash.data('queen_images');
+    if (f.status === 'loading') return null;
+    if (!window._drRandomQueen || !c.data.some((r) => r.queen_id === window._drRandomQueen)) {
+      const faces = f.status === 'ok' ? new Set(f.data.map((r) => r.queen_id)) : null;
+      const pool = c.data.filter((r) => !faces || faces.has(r.queen_id));
+      window._drRandomQueen = (pool.length ? pool : c.data)[Math.floor(Math.random() * (pool.length || c.data.length))].queen_id;
+    }
+    return window._drRandomQueen;
   };
 
   // ---------- tables: drTable(tableEl, rows, cols, {sort, dir, limit, empty})
@@ -308,14 +317,31 @@
 
   // a third item, 'gold' | 'silver' | 'bronze', dresses the tile as a medal (a shimmering strip)
   window.drMetal = (rank) => ({ 1: 'gold', 2: 'silver', 3: 'bronze' })[Math.round(+rank)] || null;
+  // a fourth item is a line of context under the number: how it compares, or what it is made of
   window.drTiles = (el, items) => {
-    el.replaceChildren(...items.map(([label, value, metal]) => {
+    el.replaceChildren(...items.map(([label, value, metal, note]) => {
       const card = document.createElement('div'); card.className = 'dr-card' + (metal ? ` dr-medal dr-medal-${metal}` : '');
       const l = document.createElement('div'); l.className = 'dr-tile-label'; l.textContent = label;
       const v = document.createElement('div'); v.className = 'dr-tile-value' + (typeof value === 'string' && value.length > 8 ? ' dr-tile-text' : '');
       if (value instanceof Node) { v.classList.add('dr-tile-text'); v.append(value); } else v.textContent = value == null ? '–' : (typeof value === 'number' ? fmt(value) : value);
-      card.append(l, v); return card;
+      card.append(l, v);
+      if (note) { const n = document.createElement('div'); n.className = 'dr-tile-note'; n.textContent = note; card.append(n); }
+      return card;
     }));
+  };
+  const ordinal = (n) => n + ((n % 100 >= 11 && n % 100 <= 13) ? 'th' : ({ 1: 'st', 2: 'nd', 3: 'rd' })[n % 10] || 'th');
+  window.drOrdinal = ordinal;
+  // where a value stands among others: "the most of 22 franchises", "joint 8th of 779 queens"
+  // near the top, "as for 58% of queens" at the bottom (often 0), else "median 2 across 779 queens"
+  window.drStanding = (values, v, noun) => {
+    const xs = values.filter((x) => x != null && !Number.isNaN(+x)).map(Number);
+    if (v == null || !xs.length) return '';
+    const n = xs.length, above = xs.filter((x) => x > v).length, same = xs.filter((x) => x === v).length, below = n - above - same;
+    const of = `of ${fmt(n)} ${noun}`;
+    if (!above) return same > 1 ? `joint most ${of}` : `the most ${of}`;
+    if (!below) return `as for ${drPct(same / n)} of ${noun}`;
+    if (above < Math.max(10, n * 0.05)) return `${same > 1 ? 'joint ' : ''}${ordinal(above + 1)} ${of}`;
+    return `median ${fmt(d3.median(xs))} across ${fmt(n)} ${noun}`;
   };
 
   // ---------- tooltips

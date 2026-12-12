@@ -1142,3 +1142,21 @@ search is in the menu bar now.
 from the search. A–Z is the predictable walk; a season's cast in placing order is the
 interesting one, and keeping the season in the URL stops the walk jumping to another cast
 when a queen has a later season.
+
+## 2026-12-12 · Context under the numbers; a random queen
+
+**Decision.** Every tile with a raw number gets a short line under it saying where the number
+stands. A queen's counts are set against all queens: her rank when she is near the top ("joint
+6th of 779 queens"), the share who share it when it is the lowest value ("as for 72% of
+queens"), and otherwise the median. A franchise's counts are ranked among franchises, and a
+season's lip syncs are set against the other seasons of its franchise. The Overview's totals
+are given as rates or breakdowns: seasons a year, countries, queens who came back, ties.
+Ratios ("1.0 an episode") are given where a rank would say little.
+
+**Why.** Kalle found the bare numbers hard to read: "7 challenge wins" means little unless
+you know that puts her 6th of 779. A middling rank such as "412th" reads worse than the median
+it sits near, so ranks are kept for the top.
+
+**Random queen.** With no queen in the URL, the Queens tab picks one at random each visit,
+among queens with a photo (a page without one looks broken as a landing page). The pick holds
+for the visit, so moving between tabs doesn't change her.
