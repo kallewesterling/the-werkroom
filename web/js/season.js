@@ -115,6 +115,24 @@
   const who = (rs, pls) => rs.filter((r) => pls.includes(r.placement));
   const ORDER = ['winner', 'runner_up', 'win', 'high', 'safe', 'low', 'bottom', 'eliminated', 'quit', 'withdrew', 'disqualified', 'returned', 'returned_lost', 'other'];
 
+  // compare with another season: opens the search's side-by-side ("US 5 vs UK 1")
+  dash.draw('season-compare', (el) => {
+    const sid = drSeason();
+    const ss = dash.data('seasons');
+    if (ss.status !== 'ok' || !sid || dash.params().episode) { el.replaceChildren(); return; }
+    const label = make('label'); label.htmlFor = 'dr-season-compare'; label.textContent = 'Compare with ';
+    const sel = make('select'); sel.id = 'dr-season-compare';
+    sel.append(new Option('another season…', ''));
+    const byF = d3.groups(ss.data.filter((s) => s.season_id !== sid), (s) => s.franchise);
+    byF.forEach(([f, list]) => {
+      const g = document.createElement('optgroup'); g.label = drFranchiseShort(f);
+      list.forEach((s) => g.append(new Option(drSeasonTag(s.season_id), s.season_id)));
+      sel.append(g);
+    });
+    sel.addEventListener('change', () => { if (sel.value) dash.go({ tab: 'queens', find: `${drSeasonTag(sid)} vs ${drSeasonTag(sel.value)}` }); });
+    label.append(sel); el.replaceChildren(label);
+  });
+
   dash.draw('season-episodes', (el) => {
     const st = drReady('episodes', 'track_records');
     drMessage(el, st, 'The episodes');
