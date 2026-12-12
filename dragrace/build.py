@@ -22,7 +22,7 @@ from . import wikidata
 OUTPUT = Path("output")
 TABLES = [
     "franchises", "seasons", "queens", "queen_images", "appearances", "episodes", "results", "placement_codes",
-    "lipsyncs", "lipsync_participants", "judges", "episode_facts",
+    "lipsyncs", "lipsync_participants", "judges", "episode_facts", "roles",
 ]
 
 
@@ -444,6 +444,10 @@ def build(registry: dict, out_dir: Path = OUTPUT, only: set[str] | None = None, 
         "lipsync_participants": participants,
         "judges": judges,
         "episode_facts": [x for d in parsed.values() for x in d.facts],
+        # who each queen played: Snatch Game's celebrities, acting challenges' parts
+        "roles": [{"season_id": r["season_id"], "episode": r["episode"], "queen_id": qid(r["season_id"], r["cast_key"]),
+                   "role": r["role"], "role_wiki": r["role_wiki"]}
+                  for d in parsed.values() for r in d.roles if qid(r["season_id"], r["cast_key"])],
     }
 
     report = {

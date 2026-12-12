@@ -43,6 +43,7 @@ PRIMARY_KEYS = {
     "lipsyncs": ["lipsync_id"],
     "episodes": ["season_id", "episode"],
     "placement_codes": ["season_id", "code"],
+    "roles": ["season_id", "episode", "queen_id", "role"],
 }
 # column(s) -> (table, column(s)); only declared where they hold (checked)
 FOREIGN_KEYS = [

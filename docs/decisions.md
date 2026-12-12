@@ -1110,3 +1110,22 @@ and asked for the search in the bar, named in the show's voice.
 **Why.** The old order mixed browsing and models (What if? sat between Seasons and Queens). The
 search answers questions about every part of the show, so it belongs to no one tab; in the bar
 it is one keystroke from anywhere, and the Queens tab is left for the answers and her page.
+
+## 2026-12-12 · Roles: who a queen played
+
+**Decision.** A new table `roles` (season, episode, queen, role, the role's Wikipedia page)
+from the plain lists in Wikipedia's episode summaries: "Alaska as [[Lady Bunny]]". It is kept
+general: Snatch Game's celebrities and the parts in acting challenges and Rusicals come from
+the same pattern, and `episodes.challenge_type` (or the `snatch_game` view) tells them apart.
+A list item counts only when the name before " as " is one of that season's queens. Two
+characters in one item ("Prince and The Lady Chablis", All Stars 7) are two rows; notes in
+brackets are left out of the role.
+
+**Coverage.** 76 of 84 Snatch Game episodes; the rest (some newer non-US seasons, All Stars 8
+and 10) have no list on their page. Absent, not zero: the search says a queen "has no Snatch
+Game role in the data shown".
+
+**Search.** A role's name is a name the parser knows unless a queen, song, artist or judge has
+it; the role rules accept those too ("who played Cher": Cher the artist), and a short name
+counts after a role verb. "Who did X in Snatch Game?" reads X as a queen when she played
+Snatch Game herself, otherwise as the character.

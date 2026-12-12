@@ -13,7 +13,7 @@
  },
  "dc:source": "English Wikipedia's Drag Race season pages, by their contributors",
  "dc:modified": {
-  "@value": "2026-12-11",
+  "@value": "2026-12-12",
   "@type": "xsd:date"
  },
  "dc:description": "Column meanings and known gaps: https://github.com/kallewesterling/the-werkroom/blob/main/SCHEMA.md",
@@ -920,6 +920,64 @@
       "reference": {
        "resource": "seasons.csv",
        "columnReference": "season_id"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "url": "roles.csv",
+   "dc:title": "roles",
+   "dc:description": "One row per one role a queen played in an episode: a Snatch Game celebrity, a part in an acting challenge or Rusical.",
+   "tableSchema": {
+    "columns": [
+     {
+      "name": "season_id",
+      "titles": "season_id",
+      "datatype": "string",
+      "valueUrl": "https://westerling.nu/the-werkroom/?tab=seasons&season={season_id}"
+     },
+     {
+      "name": "episode",
+      "titles": "episode",
+      "datatype": "integer"
+     },
+     {
+      "name": "queen_id",
+      "titles": "queen_id",
+      "datatype": "string",
+      "valueUrl": "https://westerling.nu/the-werkroom/?tab=queens&queen={queen_id}"
+     },
+     {
+      "name": "role",
+      "titles": "role",
+      "datatype": "string"
+     },
+     {
+      "name": "role_wiki",
+      "titles": "role_wiki",
+      "datatype": "string"
+     }
+    ],
+    "primaryKey": [
+     "season_id",
+     "episode",
+     "queen_id",
+     "role"
+    ],
+    "foreignKeys": [
+     {
+      "columnReference": "season_id",
+      "reference": {
+       "resource": "seasons.csv",
+       "columnReference": "season_id"
+      }
+     },
+     {
+      "columnReference": "queen_id",
+      "reference": {
+       "resource": "queens.csv",
+       "columnReference": "queen_id"
       }
      }
     ]

@@ -36,6 +36,7 @@ class SeasonData:
     facts: list[dict] = field(default_factory=list)         # bullet points under each episode
     judges: list[dict] = field(default_factory=list)
     critiques: list[dict] = field(default_factory=list)     # queen x episode, from summaries
+    roles: list[dict] = field(default_factory=list)         # who a queen played: "Alaska as Lady Bunny"
     lipsyncs: list[dict] = field(default_factory=list)
     lipsync_participants: list[dict] = field(default_factory=list)
     warnings: list[str] = field(default_factory=list)
@@ -535,6 +536,7 @@ def parse_episodes(tables: list[Tag], data: SeasonData, resolver: CastResolver) 
                 paras = [clean_text(p) for p in box.find_all("p") if p.find_parent("li") is None]
                 current["summary"] = "\n\n".join(p for p in paras if p) or None
                 _parse_facts(box, current, data, resolver)
+                _parse_roles(box, current, data, resolver)
                 if current["summary"]:
                     for key, label in extract_critiques(current["summary"], resolver).items():
                         data.critiques.append({
@@ -570,6 +572,56 @@ def _parse_facts(box: Tag, episode: dict, data: SeasonData, resolver: CastResolv
                     "name": name,
                     "wiki_title": anchors.get(name),
                 })
+
+
+ROLE_RE = re.compile(r"^(?P<queen>.+?)\s+as\s+(?P<role>.+?)\s*$")
+
+
+def _parse_roles(box: Tag, episode: dict, data: SeasonData, resolver: CastResolver) -> None:
+    """The roles queens played, from the summary's plain lists: in Snatch Game the celebrity
+    ("Alaska as Lady Bunny"), in acting challenges the part. A list item counts when its name
+    before " as " is one of the season's queens; the role's Wikipedia page is kept when linked."""
+    for li in box.find_all("li"):
+        if li.find("b") is not None or li.find_parent("li") is not None:
+            continue
+        m = ROLE_RE.match(clean_text(li))
+        if not m:
+            continue
+        key = resolver.resolve(m["queen"])
+        if key is None:
+            continue
+        anchors = [(clean_text(a), wiki_title(a)) for a in li.find_all("a") if wiki_title(a) and clean_text(a)]
+        for part in _split_roles(re.sub(r"\s*\[\d+\]$", "", m["role"])):
+            role = re.sub(r"\s*\([^()]*\)", "", part).strip(" ,.")
+            if not role:
+                continue
+            link = next((t for txt, t in anchors if txt in part), None)
+            data.roles.append({
+                "season_id": data.season_id,
+                "episode": episode["episode"],
+                "cast_key": key,
+                "role": role,
+                "role_wiki": link,
+            })
+
+
+def _split_roles(text: str) -> list[str]:
+    """Two characters in one ("Prince and The Lady Chablis"): split on "and" or "&" outside
+    parentheses. One name with "and" in it stays whole only when nothing else splits it, which
+    the summaries' lists rarely need."""
+    parts, depth, cur = [], 0, ""
+    for tok in re.split(r"(\(|\)|\s+(?:and|&)\s+)", text):
+        if tok == "(":
+            depth += 1
+        elif tok == ")":
+            depth -= 1
+        if depth == 0 and re.fullmatch(r"\s+(?:and|&)\s+", tok or ""):
+            parts.append(cur)
+            cur = ""
+        else:
+            cur += tok or ""
+    parts.append(cur)
+    return [p.strip() for p in parts if p.strip()]
 
 
 # --------------------------------------------------------------------------- ratings

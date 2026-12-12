@@ -10,7 +10,7 @@ const names = new Map(recs.map((r) => [r.queen_id, r.name]));
 const track = rows('track_records'), episodes = rows('episodes');
 const model = rows;
 const idx = A.index({ careers: [...names].map(([queen_id, name]) => ({ queen_id, name })), records: recs, lipsyncs, seasons, track, episodes,
-  ratings: model('lipsync_ratings'), strongest: model('strongest_queens'), fronts: model('frontrunners'), upsets: model('upsets') });
+  ratings: model('lipsync_ratings'), strongest: model('strongest_queens'), fronts: model('frontrunners'), upsets: model('upsets'), roles: model('roles') });
 const ids = (q) => { const p = A.parse(q, idx); return { p, got: A.run(p.conds, idx).map((h) => h.queen.id).sort() }; };
 const same = (a, b) => a.length === b.length && a.every((x, i) => x === b[i]);
 const by = (f) => [...new Set(recs.filter(f).map((r) => r.queen_id))].sort();
@@ -31,6 +31,10 @@ const favIds = [...new Set([...lead.values()].map((b) => b.id))].sort();
 const favFinal = [...lead.values()].filter((b) => b.ep === lastEp.get(b.sid));
 const cases = [
   ['won UK 2', by((r) => r.season_id === 'uk-02' && +r.final_rank === 1)],
+  ['who played Cher', [...new Set(model('roles').filter((r) => r.role === 'Cher').map((r) => r.queen_id))].sort()],
+  ['Who impersonated Cardi B in Snatch Game?', [...new Set(model('roles').filter((r) => r.role === 'Cardi B' && (EP.get(`${r.season_id}:${r.episode}`) || {}).challenge_type === 'snatch_game').map((r) => r.queen_id))].sort()],
+  ['Who left first on Drag Race Espana Season 1?', by((r) => r.season_id === 'es-01' && +r.final_rank === Math.max(...recs.filter((x) => x.season_id === 'es-01').map((x) => +x.final_rank)))],
+  ['who left second on UK 2', by((r) => r.season_id === 'uk-02' && +r.final_rank === [...new Set(recs.filter((x) => x.season_id === 'uk-02').map((x) => +x.final_rank))].sort((a, b) => b - a)[1])],
   ['queens with 2 titles', [...new Set(recs.map((r) => r.queen_id))].filter((q) => recs.filter((r) => r.queen_id === q && +r.final_rank === 1).length === 2).sort()],
   ['comeback winners', [...new Set(model('upsets').map((u) => u.queen_id))].sort()],
   ['a 3-way lip sync', [...new Set(lipsyncs.filter((l) => l.queens.length === 3).flatMap((l) => l.queens.map((q) => q.queen_id)))].filter((q) => names.has(q)).sort()],
@@ -99,10 +103,12 @@ const supers = {
   strongest: same(top('the strongest queen'), [model('strongest_queens').slice().sort((a, b) => b.general - a.general)[0].queen_id]),
   biggest_comeback: same(top('the biggest comeback'), [model('upsets').slice().sort((a, b) => a.min_p_win - b.min_p_win)[0].queen_id]),
   fact_titles: say('How many titles does Jinkx Monsoon have?') === `Jinkx Monsoon has ${by((r) => r.queen_id === 'jinkx-monsoon' && +r.final_rank === 1).length ? recs.filter((r) => r.queen_id === 'jinkx-monsoon' && +r.final_rank === 1).length : 0} titles: US 5 and All Stars 7.`,
+  fact_roles: say('Who did Jinkx Monsoon play in Snatch Game?').startsWith('Jinkx Monsoon played Little Edie in Snatch Game on US 5'),
+  roles_not_ls: A.parse('Who did Alyssa Edwards lip sync against?', idx).conds.every((c) => c.kind === 'ls'),
   how_many: say('how many queens won UK?').startsWith(`${by((r) => S.get(r.season_id).franchise_id === 'uk' && +r.final_rank === 1).length} queens won UK`),
 };
 // suggestions: every question offered is read in full, and its count is what the search finds
-const SUGGEST_INPUTS = ['jin', 'jinkx', 'who won', 'snatch', 'uk 2', 'texas', 'britney', 'the you', 'lady gaga', 'most', 'dou', 'all stars 7', 'won a lip sync aga', 'won snatch game', 'ginger', 'beat jujubee', 'uk'];
+const SUGGEST_INPUTS = ['cher', 'cardi b', 'little edie', 'jin', 'jinkx', 'who won', 'snatch', 'uk 2', 'texas', 'britney', 'the you', 'lady gaga', 'most', 'dou', 'all stars 7', 'won a lip sync aga', 'won snatch game', 'ginger', 'beat jujubee', 'uk'];
 const suggestBad = [];
 for (const [x, seed] of [...SUGGEST_INPUTS.map((x) => [x, 0]), ...[1, 42, 999, 123456789, 2024].map((n) => ['', n])]) {
   const sug = A.suggest(x, idx, { seed });

@@ -71,3 +71,23 @@ def test_one_off_codes():
     lot = classify("LOT", "the contestant was eliminated but saved by the judges using the Lotería Twist", "versus")
     assert lot.outcome == "bottom" and lot.in_bottom
     assert classify("LOT", None, "versus").outcome == "bottom"
+
+
+def test_roles_from_summary_lists():
+    from bs4 import BeautifulSoup
+    from dragrace.names import CastResolver
+    from dragrace.parse import SeasonData, _parse_roles, _split_roles
+    box = BeautifulSoup(
+        "<div><p>The queens play the Snatch Game.</p><ul>"
+        "<li>Alaska as <a href='./Lady_Bunny'>Lady Bunny</a></li>"
+        "<li>Jaida Essence Hall as <a href='./Prince_(musician)'>Prince</a> and <a href='./The_Lady_Chablis'>The Lady Chablis</a></li>"
+        "<li>The Vivienne as <a href='./Joanna_Lumley'>Joanna Lumley</a> (as Patsy Stone from Absolutely Fabulous)</li>"
+        "<li>Nobody Known as Somebody</li>"
+        "<li><b>Main Challenge</b>: Snatch Game</li></ul></div>", "html.parser")
+    r = CastResolver({"Alaska": ["Alaska"], "Jaida Essence Hall": ["Jaida Essence Hall"], "The Vivienne": ["The Vivienne"]})
+    d = SeasonData("x")
+    _parse_roles(box, {"episode": 5}, d, r)
+    assert [(x["cast_key"], x["role"]) for x in d.roles] == [
+        ("Alaska", "Lady Bunny"), ("Jaida Essence Hall", "Prince"), ("Jaida Essence Hall", "The Lady Chablis"),
+        ("The Vivienne", "Joanna Lumley")]
+    assert _split_roles("Joanna Lumley (as Patsy and Edina) and Catherine Tate") == ["Joanna Lumley (as Patsy and Edina)", "Catherine Tate"]
