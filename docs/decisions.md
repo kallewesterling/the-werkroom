@@ -1224,8 +1224,9 @@ straight to it. It shows the air date, the kind of challenge (read from its desc
 isn't shown), the main challenge, the guest judges, every queen's placing grouped best first
 with the character she played (Snatch Game, acting parts), and the lip sync. It is built only
 from tables already exported (`episodes`, `track_records`, `lipsyncs`, `roles`), so it needs no
-new export. The guest judges are as Wikipedia lists them, which now and then names one person
-twice (US 5's Snatch Game: "Downtown Julie Brown, Julie Brown"); left as found.
+new export. The guest judges are as Wikipedia lists them. (US 5's Snatch Game lists "Downtown Julie
+Brown, Julie Brown": not a duplicate, but the two Julie Browns, judging together as a joke;
+checked 2026-12-12, it is the only such pair.)
 ## 2026-12-12 · The search answers questions about seasons, and compares two queens
 
 **Seasons.** A question whose subject is a season ("which season", "seasons with", "the
