@@ -212,6 +212,7 @@
   <header>
     <h1>The Werkroom: Drag Race in Data</h1>
     <p class="dr-lede"><b data-draw="n-seasons" data-source="summary" data-field="seasons" data-row="0" class="dash-skeleton"></b> seasons in <b data-draw="n-franchises" data-source="summary" data-field="franchises" data-row="0" class="dash-skeleton"></b> franchises from <span data-draw="first-year" data-source="summary" data-field="first_year" data-row="0" class="dash-skeleton"></span> to <span data-draw="last-year" data-source="summary" data-field="last_year" data-row="0" class="dash-skeleton"></span>: <b data-draw="n-queens" data-source="summary" data-field="queens" data-row="0" class="dash-skeleton"></b> queens, <span data-draw="n-lipsyncs2" data-source="summary" data-field="lipsyncs" data-row="0" class="dash-skeleton"></span> lip syncs, and <b data-draw="n-multi" data-source="summary" data-field="multi_franchise_queens" data-row="0" class="dash-skeleton"></b> queens who competed in more than one franchise.</p>
+    <div data-draw="song-page" class="dr-songpage" aria-live="polite"></div>
   </header>
   <div class="dr-tiles" id="headline">
     <div class="dr-card" tabindex="0" data-hint="Every season in the data: main seasons, All Stars, and the versus-the-world and royale seasons, in every franchise. Seasons still airing count; their results are hidden unless you show them."><div class="dr-tile-label">Seasons</div><div class="dr-tile-value dash-skeleton" data-draw="t-seasons" data-source="summary" data-field="seasons" data-row="0"></div><div class="dr-tile-note" data-draw="tn-seasons"></div></div>
@@ -220,6 +221,12 @@
     <div class="dr-card" tabindex="0" data-hint="Episodes listed on the seasons’ Wikipedia pages."><div class="dr-tile-label">Episodes</div><div class="dr-tile-value dash-skeleton" data-draw="t-episodes" data-source="summary" data-field="episodes" data-row="0"></div><div class="dr-tile-note" data-draw="tn-episodes"></div></div>
     <div class="dr-card" tabindex="0" data-hint="Every lip sync for your life, including ties and double sashays."><div class="dr-tile-label">Lip syncs</div><div class="dr-tile-value dash-skeleton" data-draw="t-lipsyncs" data-source="summary" data-field="lipsyncs" data-row="0"></div><div class="dr-tile-note" data-draw="tn-lipsyncs"></div></div>
   </div>
+
+  <section class="dr-section" id="on-this-day">
+    <h2 data-draw="otd-title">On this day</h2>
+    <p class="dr-muted" data-draw="otd-note"></p>
+    <div class="dr-episode-list" data-draw="on-this-day"></div>
+  </section>
 
   <section class="dr-section" id="ask">
     <h2>Ask about the queens</h2>
@@ -370,6 +377,7 @@
     <div data-draw="spoiler-gate" data-scope="season"></div>
     <p class="dr-muted" data-draw="season-caption"></p>
     <div class="dr-share-row" data-draw="share" data-share="season"></div>
+    <div class="dr-season-compare" data-draw="season-compare"></div>
     <div data-draw="episode-page" class="dr-episode" aria-live="polite"></div>
   </header>
   <div class="dr-tiles" data-draw="season-tiles"></div>
@@ -476,6 +484,12 @@
     <div class="dr-table-wrap"><table class="dr-table dr-table-sticky" data-draw="queen-seasons"></table></div>
     <div class="dr-legend" data-draw="placement-legend"></div>
     <div class="dr-chart dr-gridwrap" data-draw="queen-grid" style="min-height:60px"></div>
+  </section>
+
+  <section class="dr-section">
+    <h2>Her story</h2>
+    <p class="dr-muted">Her seasons in the order they aired, with the time between them, and what happened in each: challenge wins, lip syncs and how it ended. Highs, safes and lows are in the strip of squares and the grid above.</p>
+    <ol class="dr-story" data-draw="queen-story"></ol>
   </section>
 
   <section class="dr-section">

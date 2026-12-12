@@ -83,7 +83,7 @@
       const rec = { season_id: r.season_id, franchise_id: s.franchise_id, year: s.year, date: Date.parse(s.finale_date || s.premiere_date) || null, rank: num(r.final_rank),
         winner: bool(r.is_winner), age: num(r.age), wins: num(r.wins) || 0, highs: num(r.highs) || 0, lows: num(r.lows) || 0,
         bottoms: num(r.bottoms) || 0, safes: num(r.safes) || 0, episodes: num(r.episodes) || 0, ls_won: num(r.ls_won) || 0, ls_lost: num(r.ls_lost) || 0, mc: bool(r.miss_congeniality),
-        hometown: r.hometown || null, home: new Set(String(r.hometown || '').split(',').map((x) => norm(x)).filter(Boolean)) };
+        hometown: r.hometown || null, place: r.hometown_qid || null, home: new Set(String(r.hometown || '').split(',').map((x) => norm(x)).filter(Boolean)) };
       q.recs.push(rec);
       if (rec.rank != null) maxRank.set(r.season_id, Math.max(maxRank.get(r.season_id) || 0, rec.rank));
     }
@@ -198,7 +198,15 @@
     // hometowns: each part of "Seattle, Washington" is a place ("from Texas")
     const places = new Map();
     for (const q of Q.values()) for (const r of q.recs) for (const part of String(r.hometown || '').split(',')) { const k = norm(part); if (k.length >= 4) places.set(k, part.trim()); }
-    for (const [k, n] of places) if (!known.has(k) && !STOP.has(k) && !COMMON.has(k)) add(n, { type: 'place', key: k, label: n });
+    // a name only some queens share as a first or last word ("Paris") doesn't keep a place out:
+    // the queens' reading needs words around it ("against Paris"), the place's "from Paris"
+    const sharedOnly = new Set(ents.filter(([, e]) => e.multi).map(([a]) => a).filter((a) => ents.every(([b, e]) => b !== a || e.multi)));
+    for (const [k, n] of places) if ((!known.has(k) || sharedOnly.has(k)) && !STOP.has(k) && !COMMON.has(k)) add(n, { type: 'place', key: k, label: n });
+    // a place by name also takes in hometowns billed otherwise for the same Wikidata item
+    // ("New York, New York" is New York City); the item of the whole hometown, so a state's name
+    // ("Texas") takes in only what already says Texas
+    const placeItems = new Map();   // key -> items of the hometowns whose first part it is
+    for (const q of Q.values()) for (const r of q.recs) if (r.place) { const k = norm(String(r.hometown || '').split(',')[0]); if (k) (placeItems.get(k) || placeItems.set(k, new Set()).get(k)).add(r.place); }
     for (const [k, n] of roleNames) if (k.length >= 4 && !known.has(k) && !places.has(k) && !STOP.has(k) && !COMMON.has(k) && !kindOf(k)) add(n, { type: 'role', key: k, label: n });
     // each season's final placings, lowest first: the order the queens went home
     const outOrder = new Map();
@@ -223,6 +231,9 @@
         threeway: [...lsIds.values()].filter((n) => n > 2).length,
         winner: win ? win.q.id : null, winnerWins: win ? win.r.wins : null, winnerBottoms: win ? win.r.bottoms : null,
         fav: fav ? fav.id : null, favLost: fav && win ? fav.id !== win.q.id : null,
+        // how the wins were shared: queens with a win, and the most any other queen had
+        winners: cast.filter((x) => x.r.wins > 0).length,
+        rival: win ? cast.filter((x) => x !== win).sort((a, b) => b.r.wins - a.r.wins || (a.r.rank ?? 99) - (b.r.rank ?? 99) || a.q.name.localeCompare(b.q.name))[0] || null : null,
       });
     }
     const mains = [...S.values()].filter((x) => x.format === 'main').map((x) => x.season_id);
@@ -230,7 +241,7 @@
       add(a, { type: 'franchise', key: 'main', label: 'a main season', seasons: mains });
     ents.sort((a, b) => b[0].length - a[0].length);
     const names = [...Q.values()].map((q) => [norm(q.name), q]);
-    return { Q, S, SS, maxRank, outOrder, ents, names, E, judges, premiere, finale, places, roleNames, rated: rated.length, models: { ratings: ratings.length > 0, strongest: strongest.length > 0, fronts: fronts.length > 0, upsets: upsets.length > 0 } };
+    return { Q, S, SS, placeItems, maxRank, outOrder, ents, names, E, judges, premiere, finale, places, roleNames, rated: rated.length, models: { ratings: ratings.length > 0, strongest: strongest.length > 0, fronts: fronts.length > 0, upsets: upsets.length > 0 } };
   }
 
 
@@ -447,7 +458,7 @@
         if (e.multi && !QUEEN_CONTEXT.test(before)) continue;
         // a short name alone: a queen's ("Jinkx") where the sentence makes it a queen, a song's or an
         // artist's ("Toxic") where it makes it a song
-        if (isWeak(alias) && !e.seasons && !(e.type === 'queen' ? QUEEN_CONTEXT.test(before) || at === 0 || t.trim() === alias : e.type === 'place' ? / (from|in|of) $/.test(before) || at === 0 : LS_CONTEXT.test(before.replace(/§\d+/g, 'x')) || (idx.roleNames && idx.roleNames.has(alias) && ROLE_CONTEXT.test(before)))) continue;
+        if (isWeak(alias) && !e.seasons && !(e.type === 'queen' ? QUEEN_CONTEXT.test(before) || at === 0 || t.trim() === alias : e.type === 'place' ? / (from|in|of) $/.test(before) || at === 0 : LS_CONTEXT.test(before.replace(/§\d+/g, 'x')) || (idx.roleNames && idx.roleNames.has(alias) && ROLE_CONTEXT.test(before)) || (idx.places && idx.places.has(alias) && / (from|born in|based in|lives in|living in|hometown is|hometown of) $/.test(before)))) continue;
         // a short franchise name ("us", "uk") after a word that places it: "on US", "won UK 3"
         if (e.type === 'franchise' && alias.length < 4 && !/ (on|in|of|from|won|the|for|than|and|or|which|what|each|every|a|all) $/.test(t.slice(0, at + 1))) continue;
         const i = found.length;
@@ -491,12 +502,17 @@
     const sq = seasonQ(t, found, idx);
     if (sq) return { conds: [], unknown: sq.unknown, names: [], sort: null, howMany: false, about: { id: null, ask: 'seasons', spec: sq } };
     // ---- two queens side by side: "Jinkx vs Alaska", "compare Jinkx and Alaska"
-    const two = (a, b) => { const A = ent(a), B = ent(b); if (A.type !== 'queen' || B.type !== 'queen' || A.key.length !== 1 || B.key.length !== 1 || A.key[0] === B.key[0]) return false; used.add(+a); used.add(+b); about = { id: null, ask: 'compare', ids: [A.key[0], B.key[0]] }; };
+    const two = (a, b) => {
+      const A = ent(a), B = ent(b);
+      // two seasons side by side: "US 5 vs UK 1"
+      if (A.type === 'season' && B.type === 'season' && A.key !== B.key && idx.SS.has(A.key) && idx.SS.has(B.key)) { used.add(+a); used.add(+b); about = { id: null, ask: 'compareSeasons', ids: [A.key, B.key] }; return; }
+      if (A.type !== 'queen' || B.type !== 'queen' || A.key.length !== 1 || B.key.length !== 1 || A.key[0] === B.key[0]) return false; used.add(+a); used.add(+b); about = { id: null, ask: 'compare', ids: [A.key[0], B.key[0]] }; };
     const CMPQ = [
       /^ (?:compare )?§(\d+) (?:vs|versus|v|against|compared to|compared with|or|head to head with) §(\d+)(?: (?:compared|head to head|stats|records|who (?:is|was|did) better))? $/,
       /^ compare §(\d+) (?:and|with|to) §(\d+) $/, /^ §(\d+) and §(\d+) (?:compared|side by side|head to head) $/,
       /^ who (?:is|was|did) better §(\d+) or §(\d+) $/, /^ (?:is|was) §(\d+) better than §(\d+) $/,
     ];
+    CMPQ.push(/^ (?:compare )?(?:the )?seasons? §(\d+) (?:and|vs|versus|with|to) §(\d+) $/, /^ which (?:season )?(?:is|was) better §(\d+) or §(\d+) $/);
     for (const re of CMPQ) { const m = t.match(re); if (m && two(m[1], m[2]) !== false) return { conds: [], unknown: [], names: [], sort: null, howMany: false, about }; }
 
     const rules = [
@@ -846,7 +862,7 @@
         }
         else if (c.kind === 'year') pass = q.recs.some((r) => r.year != null && cmp(r.year, c.o, c.n));
         else if (c.kind === 'with') pass = c.q.some((id) => id !== q.id && (idx.Q.get(id)?.recs || []).some((o) => q.recs.some((r) => r.season_id === o.season_id)));
-        else if (c.kind === 'home') pass = q.recs.some((r) => r.home.has(c.key));
+        else if (c.kind === 'home') { const items = idx.placeItems && idx.placeItems.get(c.key); pass = q.recs.some((r) => r.home.has(c.key) || (items && r.place && items.has(r.place))); }
         else if (c.kind === 'role') pass = q.roles.some((r) => r.key === c.key && (!c.scope || c.scope.includes(r.season_id)) && (!c.spec || epOK(idx, q, r.season_id, r.episode, c.spec)));
         else if (c.kind === 'ep') {
           const eps = q.eps.filter((e) => (!c.scope || c.scope.includes(e.season_id)) && epOK(idx, q, e.season_id, e.episode, c.spec));
@@ -1052,6 +1068,21 @@
       const n = rows.length;
       return [`${n === 1 ? 'One season' : `${n} seasons`}${where}${which ? ` ${which}` : ''}: ${list(rows.slice(0, 10).map((r) => tag(idx, r.s.sid)))}${n > 10 ? ` and ${n - 10} more` : ''}.`];
     }
+    if (ask === 'compareSeasons') {
+      const out = [];
+      ids.forEach((sid, i) => {
+        const x = idx.SS.get(sid), s = idx.S.get(sid);
+        const w = x.winner ? idx.Q.get(x.winner) : null;
+        out.push(i ? ' ' : '', `${tag(idx, sid)}${s.year ? ` (${s.year})` : ''} had ${x.queens} queens over ${x.episodes ?? '?'} episodes and ${x.lipsyncs ?? '?'} lip syncs`);
+        if (w) {
+          out.push(', won by ', { queen: w }, ` with ${x.winnerWins} challenge win${x.winnerWins === 1 ? '' : 's'}`);
+          if (x.rival && x.rival.r.wins > x.winnerWins) out.push(', though ', { queen: x.rival.q }, ` won more (${x.rival.r.wins})`);
+          else if (x.rival && x.rival.r.wins === x.winnerWins && x.winnerWins > 0) out.push(', as many as ', { queen: x.rival.q });
+        } else out.push(', no winner yet');
+        out.push('.');
+      });
+      return out;
+    }
     if (ask === 'compare') {
       const [A, B] = ids.map((x) => idx.Q.get(x));
       const shared = A.recs.filter((r) => B.recs.some((b) => b.season_id === r.season_id));
@@ -1153,7 +1184,7 @@
     'Who won the most challenges?', 'Who won the most challenges in a single season?', 'Who won the most lip syncs?',
     'Who lip synced the most?', 'Who was in the bottom the most?', 'Who has been on the most seasons?', 'Who lasted the longest?',
     'the youngest winner', 'the oldest winner', 'the oldest queen', 'the first winner', 'the most recent winner',
-    'winners who never won a challenge', 'won without lip syncing', 'never in the bottom and won', 'never won a challenge',
+    'US 5 vs UK 1', 'winners who never won a challenge', 'won without lip syncing', 'never in the bottom and won', 'never won a challenge',
     'Who won the most Snatch Games?', 'won Snatch Game and won the season', 'in the bottom in Snatch Game', 'went home in a Rusical',
     'won the ball', 'won the premiere and won the season', 'won a challenge in her first episode', 'won 3 challenges in a row',
     'the longest winning streak', 'back to back wins', 'in the bottom 3 times in a row', 'double shantay', 'went home in a double sashay',

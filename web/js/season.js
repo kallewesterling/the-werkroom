@@ -115,23 +115,46 @@
   const who = (rs, pls) => rs.filter((r) => pls.includes(r.placement));
   const ORDER = ['winner', 'runner_up', 'win', 'high', 'safe', 'low', 'bottom', 'eliminated', 'quit', 'withdrew', 'disqualified', 'returned', 'returned_lost', 'other'];
 
+  // compare with another season: opens the search's side-by-side ("US 5 vs UK 1")
+  dash.draw('season-compare', (el) => {
+    const sid = drSeason();
+    const ss = dash.data('seasons');
+    if (ss.status !== 'ok' || !sid || dash.params().episode) { el.replaceChildren(); return; }
+    const label = make('label'); label.htmlFor = 'dr-season-compare'; label.textContent = 'Compare with ';
+    const sel = make('select'); sel.id = 'dr-season-compare';
+    sel.append(new Option('another season…', ''));
+    const byF = d3.groups(ss.data.filter((s) => s.season_id !== sid), (s) => s.franchise);
+    byF.forEach(([f, list]) => {
+      const g = document.createElement('optgroup'); g.label = drFranchiseShort(f);
+      list.forEach((s) => g.append(new Option(drSeasonTag(s.season_id), s.season_id)));
+      sel.append(g);
+    });
+    sel.addEventListener('change', () => { if (sel.value) dash.go({ tab: 'queens', find: `${drSeasonTag(sid)} vs ${drSeasonTag(sel.value)}` }); });
+    label.append(sel); el.replaceChildren(label);
+  });
+
   dash.draw('season-episodes', (el) => {
     const st = drReady('episodes', 'track_records');
     drMessage(el, st, 'The episodes');
     const sid = drSeason();
     if (st !== 'ok' || !sid) { el.replaceChildren(); return; }
     const all = episodesOf(sid);
-    el.replaceChildren(...all.map(({ n, e, rs }) => {
-      const a = drLink('', { tab: 'seasons', season: sid, episode: n }, 'dr-card dr-episode-card');
-      a.append(make('span', 'dr-episode-num', `Episode ${n}`), make('span', 'dr-episode-title', e && e.title ? e.title : '–'));
-      const what = [kindSay(e && e.challenge_type), e && e.main_challenge && e.main_challenge !== e.title ? e.main_challenge : null].filter(Boolean).join(' · ');
-      if (what) a.append(make('span', 'dr-episode-what dr-muted', what));
-      const won = who(rs, ['win', 'winner']).map((r) => r.queen); const out = who(rs, ['eliminated', 'quit', 'withdrew', 'disqualified']).map((r) => r.queen);
-      if (won.length) a.append(make('span', 'dr-episode-res', `${who(rs, ['winner']).length ? 'Crowned' : 'Won'}: ${won.join(', ')}`));
-      if (out.length) a.append(make('span', 'dr-episode-res dr-episode-out', `Out: ${out.join(', ')}`));
-      return a;
-    }));
+    el.replaceChildren(...all.map(({ n, e, rs }) => drEpisodeCard(sid, n, e, rs)));
   });
+  // one episode as a card linking to its page (the season's list, and "On this day" on the Overview);
+  // head: what goes above the number (the season and year, on the Overview)
+  window.drEpisodeCard = (sid, n, e, rs, head) => {
+    const a = drLink('', { tab: 'seasons', season: sid, episode: n }, 'dr-card dr-episode-card');
+    if (head) a.append(make('span', 'dr-episode-head', head));
+    a.append(make('span', 'dr-episode-num', head ? `${drSeasonTag(sid)}, episode ${n}` : `Episode ${n}`), make('span', 'dr-episode-title', e && e.title ? e.title : '–'));
+    const what = [kindSay(e && e.challenge_type), e && e.main_challenge && e.main_challenge !== e.title ? e.main_challenge : null].filter(Boolean).join(' · ');
+    if (what) a.append(make('span', 'dr-episode-what dr-muted', what));
+    const won = who(rs, ['win', 'winner']).map((r) => r.queen); const out = who(rs, ['eliminated', 'quit', 'withdrew', 'disqualified']).map((r) => r.queen);
+    if (won.length) a.append(make('span', 'dr-episode-res', `${who(rs, ['winner']).length ? 'Crowned' : 'Won'}: ${won.join(', ')}`));
+    if (out.length) a.append(make('span', 'dr-episode-res dr-episode-out', `Out: ${out.join(', ')}`));
+    return a;
+  };
+  window.drEpisodesOf = episodesOf;
 
   dash.draw('episode-page', (el) => {
     const n = epNum(); const sid = drSeason();
@@ -152,11 +175,30 @@
     if (all[i + 1]) { const a = drLink(`Episode ${all[i + 1].n} ›`, { tab: 'seasons', season: sid, episode: all[i + 1].n }); a.rel = 'next'; step.append(a); }
     nav.append(step); out.push(nav);
     const h = make('h2', 'dr-episode-h', `Episode ${n}${e && e.title ? `: “${e.title}”` : ''}`); out.push(h);
-    const meta = [dateSay(e && e.air_date) ? `Aired ${dateSay(e.air_date)}` : null, kindSay(e && e.challenge_type)].filter(Boolean).join(' · ');
-    if (meta) out.push(make('p', 'dr-muted dr-episode-meta', meta));
+    // the kind of challenge opens the search for it ("won Snatch Game"); a judge, what they judged
+    const meta = make('p', 'dr-muted dr-episode-meta');
+    if (e && e.air_date) meta.append(`Aired ${dateSay(e.air_date)}`);
+    const kind = kindSay(e && e.challenge_type);
+    if (kind) {
+      if (meta.childNodes.length) meta.append(' · ');
+      const a = drLink(kind, { tab: 'queens', find: `won ${kind}`, season: null, episode: null });
+      a.title = `Every queen who won a ${kind} challenge`; meta.append(a);
+    }
+    if (meta.childNodes.length) out.push(meta);
     if (e && e.main_challenge) { const p = make('p', 'dr-episode-challenge'); p.append(make('b', null, 'Main challenge: '), e.main_challenge); out.push(p); }
     const judges = (e && e.guest_judges) || [];
-    if (judges.length) { const p = make('p', 'dr-episode-judges'); p.append(make('b', null, `Guest judge${judges.length > 1 ? 's' : ''}: `), judges.join(', ')); out.push(p); }
+    if (judges.length) {
+      const p = make('p', 'dr-episode-judges'); p.append(make('b', null, `Guest judge${judges.length > 1 ? 's' : ''}: `));
+      // a link only where the search knows the judge (a few one-word names it can't tell apart)
+      const idx = drAskIndex();
+      const known = (j) => idx && drAsk.parse(`won a challenge judged by ${j}`, idx).conds.some((c) => /judged/.test(c.text || ''));
+      judges.forEach((j, i) => {
+        if (i) p.append(', ');
+        if (!known(j)) { p.append(j); return; }
+        const a = drLink(j, { tab: 'queens', find: `won a challenge judged by ${j}`, season: null, episode: null }); a.title = `Who won a challenge ${j} judged`; p.append(a);
+      });
+      out.push(p);
+    }
     // the characters played this episode (Snatch Game, acting parts)
     const roles = new Map();
     const rd = dash.data('roles');
@@ -183,7 +225,7 @@
       out.push(make('h3', 'dr-episode-sub', ls.length > 1 ? 'Lip syncs' : 'Lip sync'));
       const ul = make('ul', 'dr-episode-ls');
       ls.forEach((l) => {
-        const li = make('li'); li.append(make('b', null, l.song ? `“${l.song}”` : 'Song not recorded'), l.artist ? ` by ${l.artist}: ` : ': ');
+        const li = make('li'); const b = make('b'); b.append(l.song ? drSongCredit(l.song, l.artist) : 'Song not recorded'); li.append(b, ': ');
         (l.queens || []).filter((q) => q.name).forEach((q, j) => {
           if (j) li.append(' vs. ');
           li.append(drQueenLink(q.queen_id, q.name)); li.append(make('span', 'dr-muted', ` (${drLipsyncResult(q)})`));
@@ -211,7 +253,7 @@
     const rows = drGroup('lipsyncs', 'season_id').get(drSeason()) || [];
     drTable(table, rows, [
       { key: 'episode', label: 'Ep.', num: true },
-      { key: 'song', label: 'Song', cell: (l) => (l.song ? `${l.song}${l.artist ? ` — ${l.artist}` : ''}` : '–') },
+      { key: 'song', label: 'Song', cell: (l) => drSongCredit(l.song, l.artist, false) },
       { key: 'queens', label: 'Queens', nosort: true, cell: (l) => {
         const span = document.createElement('span');
         (l.queens || []).filter((q) => q.name).forEach((q, i) => {

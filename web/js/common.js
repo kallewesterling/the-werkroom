@@ -190,6 +190,39 @@
     return window._drRandomQueen;
   };
 
+  // ---------- songs and artists: a page for each on the Overview tab (?song=… or ?artist=…),
+  // keyed by a slug of the song and its artist ("toxic--britney-spears") or of the artist
+  window.drSlug = (s) => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  // by the lead artist, so "RuPaul" and "RuPaul ft. Myah Marie" are one "Adrenaline"
+  window.drSongKey = (song, artist) => `${drSlug(song)}--${drSlug((drArtists(artist)[0]) || '')}`;
+  // the artists in a credit: "Lady Gaga & Beyoncé" -> both; "Cher" -> Cher
+  window.drArtists = (artist) => {
+    const a = String(artist || '').trim(); if (!a) return [];
+    return [...new Set(a.split(/\s*(?:,|&| and | ft\.? | feat\.? | featuring | x | with | vs\.? )\s*/i).map((x) => x.trim()).filter(Boolean))];
+  };
+  window.drSongLink = (song, artist) => drLink(String(song).trim(), { tab: 'overview', song: drSongKey(song, artist), artist: null });
+  // the song in words, linked: “Toxic” by Britney Spears (each artist linked too)
+  window.drSongCredit = (song, artist, quotes = true) => {
+    const span = document.createElement('span');
+    if (!song) { span.textContent = '–'; return span; }
+    const t = String(song).trim(); const a = drSongLink(quotes ? `“${t}”` : t, artist); span.append(a);
+    if (artist) span.append(' by ', drArtistCredit(artist));
+    return span;
+  };
+  // a credit as written, each artist's name in it a link to her page
+  window.drArtistCredit = (artist) => {
+    const span = document.createElement('span');
+    if (!artist) { span.textContent = '–'; return span; }
+    let rest = artist;
+    for (const n of drArtists(artist)) {
+      const i = rest.indexOf(n); if (i < 0) continue;
+      if (i) span.append(rest.slice(0, i));
+      span.append(drLink(n, { tab: 'overview', artist: drSlug(n), song: null })); rest = rest.slice(i + n.length);
+    }
+    if (rest) span.append(rest);
+    return span;
+  };
+
   // ---------- sharing: a button that shares a link (the phone's share sheet where there is
   // one, else copies it). A queen or a season shares its own small page (web/share/, made by
   // tools/share-card/pages.py), which previews with her or its card and sends readers on.

@@ -515,6 +515,8 @@ html { background: radial-gradient(1200px 420px at 50% -120px, var(--dr-glow), t
 .dr-compare th[scope="row"] { color: var(--color-fg-muted); font-weight: 400; white-space: nowrap; }
 .dr-compare td { width: 40%; }
 .dr-compare td.dr-better { font-weight: 700; }
+/* on a phone both columns fit: the labels and the values wrap */
+@media (max-width: 600px) { .dr-compare th[scope], .dr-compare td { white-space: normal; } .dr-compare th[scope="row"] { width: 34%; } .dr-compare td { width: 33%; } .dr-compare th[scope="col"] * { white-space: normal; overflow-wrap: anywhere; } }
 .dr-compare td.dr-better::after { content: " ▲"; font-size: 10px; color: var(--dr-accent); }
 
 .dr-sr { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
@@ -544,3 +546,29 @@ html { background: radial-gradient(1200px 420px at 50% -120px, var(--dr-glow), t
   .dr-bars li { grid-template-columns: 1fr auto; row-gap: 3px; }
   .dr-bars-track { grid-column: 1 / -1; grid-row: 2; }
 }
+/* compare with another season (season page) */
+.dr-season-compare { margin: 6px 0 0; font-size: 14px; color: var(--color-fg-muted); }
+.dr-season-compare select { font: inherit; margin-left: 4px; max-width: 100%; }
+/* her story (queen page): a rail with a node per season, the gaps between them */
+.dr-story { list-style: none; margin: 0 0 0 9px; padding: 0 0 0 22px; border-left: 2px solid var(--color-border-line); }
+.dr-story-season { position: relative; margin: 0 0 6px; }
+.dr-story-season::before { content: ''; position: absolute; left: -30px; top: 6px; width: 12px; height: 12px; border-radius: 50%;
+  background: var(--color-bg); border: 2px solid var(--dr-accent); }
+.dr-story-won::before { background: var(--dr-accent); }
+.dr-story-h { margin: 0; font-size: 1.05rem; }
+.dr-story-meta { margin: 2px 0 6px; }
+.dr-story-strip { display: flex; flex-wrap: wrap; gap: 2px; margin: 0 0 8px; }
+.dr-story-strip i { width: 12px; height: 12px; border-radius: 3px; }
+.dr-story-evs { list-style: disc; margin: 0 0 4px; padding-left: 1.1em; display: grid; gap: 4px; }
+.dr-story-gap { margin: 10px 0 14px -22px; padding-left: 22px; font-size: 13px; font-weight: 600; color: var(--color-fg-muted, var(--dr-muted, #777));
+  font-style: italic; }
+/* on this day (Overview): episode cards with the date above */
+.dr-episode-head { font-size: 12px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--dr-accent); }
+.dr-otd-more { grid-column: 1 / -1; justify-self: start; }
+/* a song's or an artist's page, on the Overview (it replaces the overview) */
+.dr-panel.dr-song-open > :not(header), .dr-panel.dr-song-open > header > :not(.dr-songpage) { display: none; }
+.dr-songpage:empty { display: none; }
+/* a grid item: without this its table would widen the header, the panel and the page */
+.dr-songpage, .dr-episode { min-width: 0; }
+.dr-songpage-songs { columns: 2 240px; padding-left: 1.2em; margin: 0; }
+.dr-songpage-won { margin: 16px 0 10px; }

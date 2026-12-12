@@ -35,6 +35,9 @@ const cases = [
   ['Who impersonated Cardi B in Snatch Game?', [...new Set(model('roles').filter((r) => r.role === 'Cardi B' && (EP.get(`${r.season_id}:${r.episode}`) || {}).challenge_type === 'snatch_game').map((r) => r.queen_id))].sort()],
   ['Who left first on Drag Race Espana Season 1?', by((r) => r.season_id === 'es-01' && +r.final_rank === Math.max(...recs.filter((x) => x.season_id === 'es-01').map((x) => +x.final_rank)))],
   ['who left second on UK 2', by((r) => r.season_id === 'uk-02' && +r.final_rank === [...new Set(recs.filter((x) => x.season_id === 'uk-02').map((x) => +x.final_rank))].sort((a, b) => b - a)[1])],
+  // a place by its Wikidata item: "New York, New York" counts as New York City; "Paris" is also a song and a queen's name
+  ['queens from New York City', by((r) => r.hometown_qid && r.hometown_qid === (recs.find((x) => /^New York City/.test(x.hometown || '')) || {}).hometown_qid)],
+  ['queens from Paris', by((r) => String(r.hometown || '').split(',').map((x) => x.trim()).includes('Paris'))],   // Paris, France and Paris, Texas: the name
   ['queens with 2 titles', [...new Set(recs.map((r) => r.queen_id))].filter((q) => recs.filter((r) => r.queen_id === q && +r.final_rank === 1).length === 2).sort()],
   ['comeback winners', [...new Set(model('upsets').map((u) => u.queen_id))].sort()],
   ['a 3-way lip sync', [...new Set(lipsyncs.filter((l) => l.queens.length === 3).flatMap((l) => l.queens.map((q) => q.queen_id)))].filter((q) => names.has(q)).sort()],
@@ -112,6 +115,9 @@ const supers = {
   season_not_for_queens: !A.parse('Who won the most challenges in a single season?', idx).about,
   compare: (() => { const p = A.parse('Jinkx Monsoon vs Alaska', idx); return p.about && p.about.ask === 'compare' && say('Jinkx Monsoon vs Alaska').includes('competed together on US 5'); })(),
   compare_names_only: A.parse('Jinkx Monsoon and Alaska', idx).names.length === 2,
+  // two seasons side by side; a queen and a season is not a comparison
+  compare_seasons: (() => { const p = A.parse('US 5 vs UK 1', idx); return p.about && p.about.ask === 'compareSeasons' && p.about.ids.join() === 'us-05,uk-01' && /^US 5 \(2013\) had \d+ queens/.test(say('US 5 vs UK 1')); })(),
+  compare_season_queen: !((A.parse('UK 1 vs Jinkx Monsoon', idx).about || {}).ask || '').startsWith('compare'),
   how_many: say('how many queens won UK?').startsWith(`${by((r) => S.get(r.season_id).franchise_id === 'uk' && +r.final_rank === 1).length} queens won UK`),
 };
 // suggestions: every question offered is read in full, and its count is what the search finds

@@ -34,6 +34,43 @@
   }
 
   // ---------- two queens side by side: their numbers, the better one marked
+  // two seasons side by side ("US 5 vs UK 1"): facts, not better or worse
+  function compareSeasons(el, ids, idx) {
+    const S = drBy('seasons', 'season_id');
+    const [A, B] = ids.map((sid) => ({ s: S.get(sid), x: idx.SS.get(sid) }));
+    if (!A.s || !B.s) return;
+    const who = (id) => { const q = id && idx.Q.get(id); return q ? drQueenLink(q.id, q.name) : '–'; };
+    const lines = [
+      ['Year', (v) => String(v.s.year ?? '–')],
+      ['Queens', (v) => drFmt(v.x.queens)],
+      ['Episodes', (v) => (v.x.episodes == null ? '–' : drFmt(v.x.episodes))],
+      ['Lip syncs', (v) => (v.x.lipsyncs == null ? '–' : drFmt(v.x.lipsyncs))],
+      ['Tied lip syncs', (v) => drFmt(v.x.ties)],
+      ['Lip syncs with 3 or more queens', (v) => drFmt(v.x.threeway)],
+      ['Queens back from an earlier season', (v) => drFmt(v.x.returning)],
+      ['Average age', (v) => (v.x.age == null ? '–' : String(v.x.age))],
+      ['Winner', (v) => who(v.x.winner)],
+      ['Her challenge wins', (v) => (v.x.winnerWins == null ? '–' : drFmt(v.x.winnerWins))],
+      ['Her times in the bottom', (v) => (v.x.winnerBottoms == null ? '–' : drFmt(v.x.winnerBottoms))],
+      ['Most wins by another queen', (v) => { if (!v.x.rival) return '–'; const sp = make('span'); sp.append(who(v.x.rival.q.id), ` (${v.x.rival.r.wins})`); return sp; }],
+      ['Queens who won a challenge', (v) => drFmt(v.x.winners)],
+      ['Favourite after episode 1', (v) => { if (!v.x.fav) return '–'; const sp = make('span'); sp.append(who(v.x.fav), v.x.favLost == null ? '' : v.x.favLost ? ' (did not win)' : ' (won)'); return sp; }],
+      ['Miss Congeniality', (v) => v.s.miss_congeniality || '–'],
+    ];
+    const t = make('table', 'dr-table dr-compare'); t.setAttribute('aria-label', `${drSeasonTag(A.s.season_id)} and ${drSeasonTag(B.s.season_id)} side by side`);
+    const head = make('tr'); const corner = make('th'); corner.scope = 'col'; corner.append(make('span', 'dr-sr', 'Measure')); head.append(corner);
+    [A, B].forEach((v) => { const th = make('th'); th.scope = 'col'; const a = drLink(drSeasonTag(v.s.season_id), { tab: 'seasons', season: v.s.season_id, find: null }); a.title = v.s.label; th.append(a); head.append(th); });
+    const thead = make('thead'); thead.append(head);
+    const tbody = make('tbody');
+    for (const [label, show] of lines) {
+      const tr = make('tr'); const th = make('th', null, label); th.scope = 'row'; tr.append(th);
+      [A, B].forEach((v) => { const td = make('td'); const c = show(v); td.append(c); tr.append(td); });
+      tbody.append(tr);
+    }
+    t.append(thead, tbody);
+    const wrap = make('div', 'dr-table-wrap dr-find-table'); wrap.append(t); el.append(wrap);
+  }
+
   function compare(el, ids, idx) {
     const C = drBy('careers', 'queen_id');
     const [A, B] = ids.map((id) => ({ c: C.get(id), q: idx.Q.get(id) }));
@@ -126,6 +163,7 @@
       el.append(p);
     }
     if (q.about && q.about.ask === 'seasons') { say(drAsk.answer(q, [], idx)); seasonTable(el, q.about.spec, idx); note(); return; }
+    if (q.about && q.about.ask === 'compareSeasons') { say(drAsk.answer(q, [], idx)); compareSeasons(el, q.about.ids, idx); note(); return; }
     if (q.about && q.about.ask === 'compare') { say(drAsk.answer(q, [], idx)); compare(el, q.about.ids, idx); note(); return; }
     if (q.about && !q.about.id) { say(drAsk.answer(q, [], idx)); return; }   // about no one queen ("the most played characters")
     if (q.about) {   // a question about one queen: the answer, her card, her page
@@ -350,6 +388,85 @@
     drGrid(el, groups, `Track records of ${(queen() || {}).name}: one row per season, one column per episode, coloured by placement.`);
   });
 
+  // ---------- her story: seasons in airing order, the gaps between them, the moments in each
+  const mk = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+  const longAgo = (a, b) => {   // the time between two dates, in words
+    const m = (new Date(b) - new Date(a)) / (864e5 * 30.44);
+    if (m < 1) return 'Weeks later';
+    if (m < 12) return `${Math.round(m)} month${Math.round(m) === 1 ? '' : 's'} later`;
+    const y = Math.floor(m / 12), r = Math.round(m - y * 12);
+    return `${y} year${y === 1 ? '' : 's'}${r >= 1 && r < 12 ? ` and ${r} month${r === 1 ? '' : 's'}` : ''} later`;
+  };
+  const OUT = { eliminated: 'Eliminated', quit: 'Quit the competition', withdrew: 'Withdrew', disqualified: 'Disqualified' };
+  dash.draw('queen-story', (el) => {
+    const st = drReady('season_records', 'track_records', 'lipsyncs', 'episodes', 'seasons');
+    drMessage(el, st, 'Her story');
+    el.replaceChildren();
+    if (st !== 'ok') return;
+    const qid = drQueen();
+    const sBy = drBy('seasons', 'season_id');
+    const epsBy = drGroup('episodes', 'season_id');
+    const mine = drGroup('track_records', 'queen_id').get(qid) || [];
+    const ls = dash.data('lipsyncs').data.filter((l) => (l.queens || []).some((q) => q.queen_id === qid));
+    const dateOf = (sid, n) => ((epsBy.get(sid) || []).find((e) => +e.episode === +n) || {}).air_date || null;
+    const seasons = records().map((r) => {
+      const tr = mine.filter((t) => t.season_id === r.season_id).sort((a, b) => a.episode - b.episode);
+      const dates = tr.map((t) => dateOf(r.season_id, t.episode)).filter(Boolean).sort();
+      const s = sBy.get(r.season_id) || {};
+      return { r, tr, first: dates[0] || s.premiere_date || null, last: dates[dates.length - 1] || s.premiere_date || null };
+    }).sort((a, b) => String(a.first).localeCompare(String(b.first)));
+    const fmt = (d) => (d ? new Date(d).toLocaleDateString('en-GB', { month: 'long', year: 'numeric' }) : null);
+    seasons.forEach((x, i) => {
+      if (i && x.first && seasons[i - 1].last) el.append(mk('li', 'dr-story-gap', x.first <= seasons[i - 1].last ? 'At the same time' : longAgo(seasons[i - 1].last, x.first)));
+      const { r, tr } = x; const sid = r.season_id;
+      const li = mk('li', 'dr-story-season' + (r.is_winner ? ' dr-story-won' : ''));
+      const h = mk('h3', 'dr-story-h'); h.append(drSeasonLink(sid));
+      const span = [fmt(x.first), fmt(x.last)].filter(Boolean); const when = span[0] === span[1] ? span[0] : span.join(' – ');
+      const end = r.is_winner ? 'Winner' : r.final_rank != null ? `${drOrdinal(Math.round(r.final_rank))} place` : null;
+      li.append(h, mk('p', 'dr-muted dr-story-meta', [when, end].filter(Boolean).join(' · ')));
+      // a strip of squares, one per episode, coloured as in the grid
+      if (tr.length) {
+        const strip = mk('div', 'dr-story-strip'); strip.setAttribute('aria-hidden', 'true');
+        tr.forEach((t) => { const c = mk('i'); c.style.background = drPlacement.fill(t.placement); c.title = `Episode ${t.episode}: ${drPlacement.label[t.placement] || t.placement}`; strip.append(c); });
+        li.append(strip);
+      }
+      const ev = [];   // [episode, node]
+      const epLink = (n) => drLink(`Episode ${n}`, { tab: 'seasons', season: sid, episode: n });
+      const epTitle = (n) => { const e = (epsBy.get(sid) || []).find((y) => +y.episode === +n); return e && e.title ? ` (“${e.title}”)` : ''; };
+      const lsHere = ls.filter((l) => l.season_id === sid);
+      const outBySync = new Set(lsHere.filter((l) => (l.queens.find((q) => q.queen_id === qid) || {}).eliminated).map((l) => +l.episode));
+      // back after going home: the episode she is next in, when it doesn't say so itself
+      let wasOut = false;
+      tr.forEach((t) => {
+        const n = +t.episode;
+        if (wasOut && t.placement !== 'returned' && !OUT[t.placement]) { const b = mk('li', 'dr-story-ev dr-story-returned'); b.append(epLink(n), ': back in the competition.'); ev.push([n, -1, b]); }
+        wasOut = !!OUT[t.placement] || (t.placement === 'returned_lost');
+        if (t.placement === 'returned') wasOut = false;
+        const p = mk('li', `dr-story-ev dr-story-${t.placement}`);
+        if (t.placement === 'win') p.append(epLink(n), `: won the challenge${epTitle(n)}.`);
+        else if (t.placement === 'winner') p.append(epLink(n), ': crowned the winner.');
+        else if (t.placement === 'runner_up') p.append(epLink(n), ': runner-up.');
+        else if (t.placement === 'returned') p.append(epLink(n), ': came back into the competition.');
+        else if (OUT[t.placement] && !outBySync.has(n)) p.append(epLink(n), `: ${OUT[t.placement].toLowerCase()}.`);
+        else return;
+        ev.push([n, 0, p]);
+      });
+      lsHere.forEach((l) => {
+        const me = l.queens.find((q) => q.queen_id === qid); const others = l.queens.filter((q) => q.queen_id !== qid && q.name);
+        const p = mk('li', `dr-story-ev dr-story-ls dr-story-ls-${['won', 'tie_won'].includes(me.result) ? 'won' : me.eliminated ? 'out' : 'other'}`);
+        p.append(epLink(l.episode), ': lip synced');
+        if (l.song) p.append(' to ', window.drSongCredit ? drSongCredit(l.song, l.artist) : `“${l.song.trim()}”${l.artist ? ` by ${l.artist}` : ''}`);   // linked once song pages exist
+        if (others.length) { p.append(' against '); others.forEach((q, j) => { if (j) p.append(j === others.length - 1 ? ' and ' : ', '); p.append(drQueenLink(q.queen_id, q.name)); }); }
+        p.append(': ', mk('b', null, me.eliminated ? (me.result === 'tie_lost' ? 'tie, both went home' : 'lost and went home') : drLipsyncResult(me)), '.');
+        ev.push([+l.episode, 1, p]);
+      });
+      ev.sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+      if (ev.length) { const ol = mk('ol', 'dr-story-evs'); ol.append(...ev.map((e) => e[2])); li.append(ol); }
+      else li.append(mk('p', 'dr-muted', 'No wins or lip syncs recorded that season.'));
+      el.append(li);
+    });
+  });
+
   dash.draw('queen-lipsyncs', (table) => {
     const st = drReady('lipsyncs');
     drMessage(table.parentElement, st, 'Her lip syncs');
@@ -362,7 +479,7 @@
     drTable(table, rows, [
       { key: 'date', label: 'Season', cell: (l) => drSeasonLink(l.season_id) },
       { key: 'episode', label: 'Ep.', num: true },
-      { key: 'song', label: 'Song', cell: (l) => (l.song ? `${l.song}${l.artist ? ` — ${l.artist}` : ''}` : '–') },
+      { key: 'song', label: 'Song', cell: (l) => drSongCredit(l.song, l.artist, false) },
       { key: 'others', label: 'Against', nosort: true, cell: (l) => {
         const span = document.createElement('span');
         l.others.forEach((q, i) => { if (i) span.append(', '); span.append(drQueenLink(q.queen_id, q.name)); });
