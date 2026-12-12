@@ -1,0 +1,219 @@
+// Stories: short walkthroughs built from the data, a step at a time (the Stories tab,
+// ?tab=stories&story=frontrunners). Every number is worked out here from the datasets the page
+// has, so seasons hidden as spoilers are left out and the numbers follow each refresh. Each story
+// copies as Markdown (a draft for a blog post).
+(() => {
+  const mk = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+  const pct = (k, n) => (n ? Math.round((100 * k) / n) : 0);
+  const FORMAT = { main: 'Main seasons', all_stars: 'All Stars', versus: 'Versus seasons' };
+  const seasonA = (sid) => drLink(drSeasonTag(sid), { tab: 'seasons', season: sid, story: null });
+  const queenA = (id, name) => drLink(name, { tab: 'queens', queen: id, story: null });
+  const plural = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
+
+  // a list of bars: [{ label: node or text, value, text }], bars scaled to the largest value
+  const bars = (rows, { max } = {}) => {
+    const ol = mk('ol', 'dr-bars');
+    const top = max ?? Math.max(...rows.map((r) => r.value), 0);
+    rows.forEach((r) => {
+      const li = mk('li');
+      const label = mk('span', 'dr-bars-label'); label.append(r.label);
+      const track = mk('span', 'dr-bars-track'); track.setAttribute('aria-hidden', 'true');
+      const fill = mk('span', 'dr-bars-fill'); fill.style.width = `${top ? Math.max(1.5, (100 * r.value) / top) : 0}%`; track.append(fill);
+      li.append(label, track, mk('span', 'dr-bars-value', r.text));
+      ol.append(li);
+    });
+    return ol;
+  };
+  const para = (...parts) => { const p = mk('p'); p.append(...parts); return p; };
+  const names = (list) => { const s = mk('span'); list.forEach((x, i) => { if (i) s.append(i === list.length - 1 ? ' and ' : ', '); s.append(x); }); return s; };
+
+  // the finished seasons: those with a winner in the data shown
+  const finished = () => {
+    const recs = dash.data('season_records').data;
+    const by = d3.group(recs, (r) => r.season_id);
+    return [...by].filter(([, rs]) => rs.some((r) => r.is_winner)).map(([sid, rs]) => ({ sid, rs, s: drBy('seasons', 'season_id').get(sid) })).filter((x) => x.s);
+  };
+  const byFormat = (list, ok) => Object.entries(FORMAT).map(([f, label]) => {
+    const xs = list.filter((x) => x.s.format === f); const k = xs.filter(ok).length;
+    return { label, value: pct(k, xs.length), text: `${k} of ${xs.length} (${pct(k, xs.length)}%)`, n: xs.length };
+  }).filter((r) => r.n);
+
+  const STORIES = [
+    {
+      id: 'frontrunners', title: 'Do frontrunners win?',
+      lede: 'Whether the queen who leads the race is the one who takes the crown: by challenge wins, by the placement model’s favourite, and the winners nobody saw coming.',
+      needs: ['season_records', 'seasons'],
+      steps: () => {
+        const fin = finished();
+        const leads = (x) => { const m = Math.max(...x.rs.map((r) => r.wins || 0)); return m > 0 && x.rs.some((r) => r.is_winner && (r.wins || 0) === m); };
+        const k = fin.filter(leads).length;
+        const out = [{
+          h: 'The queen with the most challenge wins',
+          say: [`In ${k} of ${fin.length} finished seasons (${pct(k, fin.length)}%), the crown went to a queen with the most challenge wins, or tied for the most. The rest of the time, someone with fewer wins took it.`],
+          viz: bars(byFormat(fin, leads), { max: 100 }),
+          note: 'The share of seasons in each format where the winner had the most challenge wins (or tied for it).',
+        }];
+        const fr = dash.data('frontrunners');
+        if (fr.status === 'ok') {
+          const first = d3.rollups(fr.data, (v) => { const e = d3.min(v, (r) => r.episode); return v.filter((r) => r.episode === e).sort((a, b) => b.p_win - a.p_win)[0]; }, (r) => r.season_id);
+          const favs = new Map(first);
+          const withFav = fin.filter((x) => favs.has(x.sid));
+          const favWon = (x) => x.rs.some((r) => r.is_winner && r.queen_id === favs.get(x.sid).queen_id);
+          const kf = withFav.filter(favWon).length;
+          out.push({
+            h: 'The favourite after the first episode',
+            // what picking a queen at random would give: one in the cast, on average over these seasons
+            say: [`After each season’s first episode, the placement model picks a favourite from the track records so far. That queen went on to win ${kf} of ${withFav.length} seasons (${pct(kf, withFav.length)}%). A queen picked at random would win about ${pct(d3.mean(withFav, (x) => 1 / x.rs.length), 1)}% of the time, so one episode says a good deal, but most seasons are still won by someone else.`],
+            viz: bars(byFormat(withFav, favWon), { max: 100 }),
+            note: 'The share of seasons in each format won by the model’s favourite after episode 1.',
+          });
+        }
+        const up = dash.data('upsets');
+        if (up.status === 'ok' && up.data.length) {
+          const rows = up.data.slice().sort((a, b) => a.min_p_win - b.min_p_win).slice(0, 6);
+          out.push({
+            h: 'Against the odds',
+            say: ['The winners the model gave the least chance at their lowest point, from the track record up to that episode:'],
+            viz: bars(rows.map((r) => { const l = mk('span'); l.append(queenA(r.queen_id, r.name), ', ', seasonA(r.season_id)); return { label: l, value: r.min_p_win, text: `${(100 * r.min_p_win).toFixed(1)}% after episode ${r.episode}` }; })),
+            note: 'The model’s chance of winning at her lowest point in the season.',
+          });
+        }
+        return out;
+      },
+      ask: ['seasons where the favourite lost', 'Who won the most challenges in a single season?', 'winners who never won a challenge'],
+      more: { label: 'The placement model, in full', to: { tab: 'models' } },
+    },
+    {
+      id: 'dominant', title: 'The most dominant winners',
+      lede: 'The winners who won the most challenges, those who never had to lip sync for their life, and those who won the crown without winning a challenge at all.',
+      needs: ['season_records', 'seasons'],
+      steps: () => {
+        const ws = dash.data('season_records').data.filter((r) => r.is_winner && drBy('seasons', 'season_id').has(r.season_id));
+        const label = (r) => { const l = mk('span'); l.append(queenA(r.queen_id, r.name), ', ', seasonA(r.season_id)); return l; };
+        const top = ws.slice().sort((a, b) => b.wins - a.wins || a.bottoms - b.bottoms || a.name.localeCompare(b.name)).slice(0, 8);
+        const clean = ws.filter((r) => !r.bottoms);
+        const none = ws.filter((r) => !r.wins).sort((a, b) => a.name.localeCompare(b.name));
+        const best = top.filter((r) => r.wins === top[0].wins);
+        const who = (r) => { const sp = mk('span'); sp.append(queenA(r.queen_id, r.name), ' (', seasonA(r.season_id), ')'); return sp; };
+        const out = [{
+          h: 'The most challenge wins',
+          say: best.length === 1
+            ? [`Of ${plural(ws.length, 'winner')}, `, who(best[0]), ` won the most challenges on the way to the crown: ${best[0].wins}.`]
+            : [`Of ${plural(ws.length, 'winner')}, ${best.length} share the record of ${best[0].wins} challenge wins on the way to the crown: `, names(best.map(who)), '.'],
+          viz: bars(top.map((r) => ({ label: label(r), value: r.wins, text: `${r.wins} in ${plural(r.episodes, 'episode')}` }))),
+          note: 'Challenge wins in the season she won.',
+        }, {
+          h: 'Never in the bottom',
+          say: [`${clean.length} of ${ws.length} winners (${pct(clean.length, ws.length)}%) never landed in the bottom in the season they won: `, names(clean.slice(0, 12).map((r) => { const s = mk('span'); s.append(queenA(r.queen_id, r.name), ' (', seasonA(r.season_id), ')'); return s; })), clean.length > 12 ? ` and ${clean.length - 12} more.` : '.'],
+        }];
+        out.push(none.length ? {
+          h: 'Winning without a win',
+          say: [`${plural(none.length, 'winner')} took the crown without winning a single challenge: `, names(none.map((r) => { const s = mk('span'); s.append(queenA(r.queen_id, r.name), ' (', seasonA(r.season_id), ')'); return s; })), '. The finale can outweigh the weeks before it.'],
+        } : { h: 'Winning without a win', say: ['Every winner in the data won at least one challenge.'] });
+        return out;
+      },
+      ask: ['the winner with the most challenge wins', 'never in the bottom and won', 'winners who never won a challenge'],
+      more: { label: 'Every winner', to: { tab: 'overview' }, hash: 'winners' },
+    },
+    {
+      id: 'lipsyncs', title: 'Lip sync for your life',
+      lede: 'The queens who won the most lip syncs, what landing in the bottom means for a winner, and the songs the show keeps coming back to.',
+      needs: ['careers', 'season_records', 'seasons', 'lipsyncs'],
+      steps: () => {
+        const cs = dash.data('careers').data.slice().sort((a, b) => b.lipsync_wins - a.lipsync_wins || a.lipsync_losses - b.lipsync_losses || a.name.localeCompare(b.name)).slice(0, 8);
+        const ws = dash.data('season_records').data.filter((r) => r.is_winner && drBy('seasons', 'season_id').has(r.season_id));
+        const fought = ws.filter((r) => r.bottoms > 0);
+        const most = ws.slice().sort((a, b) => b.bottoms - a.bottoms || a.name.localeCompare(b.name)).slice(0, 5);
+        const ls = dash.data('lipsyncs').data.filter((l) => l.song);
+        const key = (l) => (window.drSongKey ? drSongKey(l.song, l.artist) : `${l.song.trim()}|${l.artist}`);
+        const songs = d3.rollups(ls, (v) => ({ song: v[0].song.trim(), artist: v[0].artist, n: v.length }), key).map(([, v]) => v).sort((a, b) => b.n - a.n || a.song.localeCompare(b.song)).slice(0, 8);
+        return [{
+          h: 'The most lip syncs won',
+          say: (() => {
+            const best = cs.filter((c) => c.lipsync_wins === cs[0].lipsync_wins);
+            if (best.length === 1) return [queenA(cs[0].queen_id, cs[0].name), ` has won the most lip syncs: ${cs[0].lipsync_wins}, against ${plural(cs[0].lipsync_losses, 'loss', 'losses')}.`];
+            return [`${best.length} queens share the record of ${best[0].lipsync_wins} lip syncs won: `, names(best.map((c) => queenA(c.queen_id, c.name))), `. Of them, `, queenA(best[0].queen_id, best[0].name), ` lost the fewest (${best[0].lipsync_losses}).`];
+          })(),
+          viz: bars(cs.map((c) => ({ label: queenA(c.queen_id, c.name), value: c.lipsync_wins, text: `${c.lipsync_wins} won, ${c.lipsync_losses} lost` }))),
+          note: 'Lip syncs won across every season, any kind (for her life, for the win, for her legacy).',
+        }, {
+          h: 'The bottom is not the end',
+          say: [`${fought.length} of ${ws.length} winners (${pct(fought.length, ws.length)}%) landed in the bottom at least once in the season they won. The most, on the way to the crown:`],
+          viz: bars(most.map((r) => { const l = mk('span'); l.append(queenA(r.queen_id, r.name), ', ', seasonA(r.season_id)); return { label: l, value: r.bottoms, text: plural(r.bottoms, 'time') }; })),
+          note: 'Times in the bottom in the season she won.',
+        }, {
+          h: 'The songs that keep coming back',
+          say: [`Of ${ls.length} lip syncs with a song recorded, these songs were used most often:`],
+          viz: bars(songs.map((s) => ({ label: window.drSongLink ? drSongLink(`“${s.song}”`, s.artist) : `“${s.song}”`, value: s.n, text: `${s.n} times · ${s.artist || '–'}` }))),
+          note: 'Lip syncs to each song, in every franchise.',
+        }];
+      },
+      ask: ['Who won the most lip syncs?', 'won without lip syncing', 'Who lip synced the most?'],
+      more: { label: 'Is anyone a better lip syncer? (the model)', to: { tab: 'models' } },
+    },
+  ];
+  const byId = new Map(STORIES.map((s) => [s.id, s]));
+
+  // the story as Markdown, from what is on the page: headings, paragraphs (links kept) and lists
+  const markdown = (root) => {
+    const inline = (n) => [...n.childNodes].map((c) => (c.nodeType === 3 ? c.textContent : c.tagName === 'A' ? `[${c.textContent}](${c.href})` : c.classList && c.classList.contains('dr-bars-track') ? '' : c.classList && c.classList.contains('dr-bars-value') ? `: ${c.textContent}` : inline(c))).join('');
+    let out = '';
+    root.querySelectorAll('h2, h3, p, li').forEach((n) => {
+      if (n.closest('.dr-story-tools, nav')) return;
+      const li = n.tagName === 'LI';
+      const line = n.tagName === 'H2' ? `# ${n.textContent}` : n.tagName === 'H3' ? `## ${n.textContent}` : li ? `- ${inline(n).trim()}` : inline(n).trim();
+      // list items one to a line; everything else a paragraph of its own
+      out += out ? (li && out.endsWith('\u0000') ? '\n' : '\n\n') : '';
+      out = out.replace(/\u0000/g, '') + line + (li ? '\u0000' : '');
+    });
+    return out.replace(/\u0000/g, '');
+  };
+
+  dash.draw('stories', (el) => {
+    const id = dash.params().story;
+    const st = byId.get(id);
+    el.replaceChildren();
+    if (!st) {
+      const list = mk('div', 'dr-story-list');
+      STORIES.forEach((s) => {
+        const a = drLink('', { tab: 'stories', story: s.id }, 'dr-card dr-story-card');
+        a.append(mk('span', 'dr-story-card-h', s.title), mk('span', 'dr-muted', s.lede));
+        list.append(a);
+      });
+      el.append(list);
+      return;
+    }
+    const ready = drReady(...st.needs);
+    const nav = mk('nav', 'dr-episode-nav'); nav.setAttribute('aria-label', 'Stories');
+    nav.append(drLink('← All stories', { tab: 'stories', story: null }, 'dr-episode-back'));
+    const art = mk('article', 'dr-story-article');
+    art.append(mk('h2', 'dr-story-title', st.title), mk('p', 'dr-lede', st.lede));
+    if (ready !== 'ok') { art.append(mk('p', 'dr-muted', ready === 'error' ? 'The data could not be loaded.' : 'Loading…')); el.append(nav, art); return; }
+    st.steps().forEach((x, i) => {
+      const sec = mk('section', 'dr-story-step');
+      sec.append(mk('h3', null, `${i + 1}. ${x.h}`), para(...x.say));
+      if (x.viz) { sec.append(x.viz); if (x.note) sec.append(mk('p', 'dr-muted dr-story-note', x.note)); }
+      art.append(sec);
+    });
+    const next = mk('section', 'dr-story-step');
+    next.append(mk('h3', null, 'Ask next'));
+    const ul = mk('ul', 'dr-story-ask');
+    st.ask.forEach((q) => { const li = mk('li'); li.append(drLink(q, { tab: 'queens', find: q, story: null })); ul.append(li); });
+    next.append(ul);
+    if (st.more) { const p = mk('p'); const a = drLink(st.more.label, { ...st.more.to, story: null }); if (st.more.hash) a.href += `#${st.more.hash}`; p.append(a); next.append(p); }
+    art.append(next);
+    // tools: share, copy as Markdown, the next story
+    const tools = mk('div', 'dr-story-tools');
+    tools.append(drShareButton(location.href, st.title));
+    const copy = mk('button', 'dr-btn', 'Copy as Markdown'); copy.type = 'button';
+    copy.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(`${markdown(art)}\n\n_From The Werkroom: Drag Race in Data, ${location.href}_\n`); copy.textContent = 'Copied'; } catch (e) { copy.textContent = 'Could not copy'; }
+      setTimeout(() => { copy.textContent = 'Copy as Markdown'; }, 1800);
+    });
+    tools.append(copy);
+    const after = STORIES[(STORIES.indexOf(st) + 1) % STORIES.length];
+    tools.append(drLink(`Next story: ${after.title} →`, { tab: 'stories', story: after.id }, 'dr-story-next'));
+    el.append(nav, art, tools);
+    window._drStoryMarkdown = () => markdown(art);   // for checks
+  });
+})();

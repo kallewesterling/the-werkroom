@@ -67,7 +67,7 @@ python3 -m http.server -d web 8000 # preview the dashboard at http://localhost:8
   runtime (`dash.draw`, `dash.data`, `dash.calc`, `dash.params`, `dash.go`); each
   `[data-draw]` name has exactly one draw function. Colours and type are tokens in
   `web/css/tokens.css`.
-- The menu: Overview · Franchises · Seasons · Queens, then Models · What if? · Data (`TABS` in
+- The menu: Overview · Franchises · Seasons · Queens · Stories, then Models · What if? · Data (`TABS` in
   `common.js`), and the search in the bar ("Who was the queen who…", `drAskOpen`, `/` opens it): a
   panel with suggestions; questions open on the Queens tab (`?find=`).
 - Tabs, one script each: `overview.js` (whole show; its records and songs draws also
@@ -75,7 +75,7 @@ python3 -m http.server -d web 8000 # preview the dashboard at http://localhost:8
   `whatif.js` (with `whatif-engine.js`), `queen.js` (with `ask-engine.js`, the search by
   description and questions: conditions, superlatives, facts about one queen, episodes
   (challenge kinds, episode numbers, runs, guest judges; `data/episodes.json`), hometowns,
-  roles (who a queen played in Snatch Game and elsewhere; `data/roles.json`), questions about seasons (`seasonQ`, `seasonRows`: "the biggest cast", "seasons with a tie"; a table), two queens side by side ("Jinkx vs Alaska"), a Cards/Table switch for lists of queens (`?fview=table`), name typos, a written answer, suggestions as you type (`suggest`; random starters also on the Overview, "Ask about the queens", which shares the index via `drAskIndex` in `common.js`); fixed rules, no AI; tested by `tests/test_ask_engine.py`), `models.js`, `data.js`; shared
+  roles (who a queen played in Snatch Game and elsewhere; `data/roles.json`), questions about seasons (`seasonQ`, `seasonRows`: "the biggest cast", "seasons with a tie"; a table), two queens side by side ("Jinkx vs Alaska"), a Cards/Table switch for lists of queens (`?fview=table`), name typos, a written answer, suggestions as you type (`suggest`; random starters also on the Overview, "Ask about the queens", which shares the index via `drAskIndex` in `common.js`); fixed rules, no AI; tested by `tests/test_ask_engine.py`), `models.js`, `data.js`, `stories.js` (guided stories: steps worked out from the datasets in the page, so spoiler-safe and current; each copies as Markdown, a blog draft); shared
   helpers (tabs, links, tables, the track-record grid) in `common.js`.
 - `whatif-engine.js` re-implements the placement model's win-probability model (model B:
   `season_records` + the grouped logit, its calibration temperature and its 80% ranges

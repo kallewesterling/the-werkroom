@@ -8,11 +8,12 @@
 
   // ---------- tabs
   // browsing, from the whole show down to one queen; then the models and the data (a gap between)
-  const TABS = [['overview', 'Overview'], ['franchises', 'Franchises'], ['seasons', 'Seasons'], ['queens', 'Queens'], ['models', 'Models'], ['whatif', 'What if?'], ['data', 'Data']];
+  const TABS = [['overview', 'Overview'], ['franchises', 'Franchises'], ['seasons', 'Seasons'], ['queens', 'Queens'], ['stories', 'Stories'], ['models', 'Models'], ['whatif', 'What if?'], ['data', 'Data']];
   const GROUP2 = 'models';
   window.drTab = () => {
     const p = dash.params();
     if (TABS.some(([k]) => k === p.tab)) return p.tab;
+    if (p.story) return 'stories';
     if (p.season) return 'seasons';
     if (p.queen) return 'queens';
     if (p.franchise) return 'franchises';
