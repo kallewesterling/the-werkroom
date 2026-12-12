@@ -20,7 +20,9 @@
     const asked = make('div', 'dr-find-asked');
     const ed = make('button', 'dr-btn dr-find-edit', 'Edit'); ed.type = 'button'; ed.onclick = () => drAskOpen(f);
     const clear = drLink('Clear', { tab: 'queens', find: null }, 'dr-find-clear');
-    asked.append(make('span', 'dr-find-asked-label', 'You asked'), make('q', 'dr-find-asked-q', f), ed, clear);
+    // the page's main heading while the answer replaces her page (her name is hidden then)
+    const h1 = make('h1', 'dr-sr', `Answer to: ${f}`);
+    asked.append(h1, make('span', 'dr-find-asked-label', 'You asked'), make('q', 'dr-find-asked-q', f), ed, clear);
     el.append(asked);
     const idx = askIndex();
     if (!idx) { el.append(make('p', 'dr-muted', 'Loading…')); return; }

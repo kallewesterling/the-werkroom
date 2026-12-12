@@ -578,7 +578,11 @@
 (function () {
   const hover = () => window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   let card = null; let timer = null; let cur = null;
-  const hide = () => { clearTimeout(timer); cur = null; if (card) card.classList.remove('dr-on'); };
+  const hide = () => {
+    clearTimeout(timer);
+    if (cur && cur.getAttribute('aria-describedby') === 'dr-hovercard') cur.removeAttribute('aria-describedby');
+    cur = null; if (card) card.classList.remove('dr-on');
+  };
   const place = (el) => {
     const r = el.getBoundingClientRect(); const w = card.offsetWidth; const h = card.offsetHeight;
     const x = Math.min(Math.max(8, r.left), innerWidth - w - 8); let y = r.bottom + 8;
@@ -597,8 +601,9 @@
       f.items.forEach(([k, v]) => { const dt = document.createElement('dt'); dt.textContent = k; const dd = document.createElement('dd'); dd.textContent = v; dl.append(dt, dd); });
       parts = [h, dl];
     }
-    if (!card) { card = document.createElement('div'); card.className = 'dr-hovercard'; card.setAttribute('role', 'tooltip'); document.body.append(card); }
+    if (!card) { card = document.createElement('div'); card.className = 'dr-hovercard'; card.id = 'dr-hovercard'; card.setAttribute('role', 'tooltip'); document.body.append(card); }
     card.replaceChildren(...parts); place(el); card.classList.add('dr-on');
+    if (!el.hasAttribute('aria-describedby')) el.setAttribute('aria-describedby', 'dr-hovercard');
   };
   const SEL = '.dr-card a[data-nav], a.dr-gallery-item[data-nav], [data-hint]';
   document.addEventListener('pointerover', (e) => {
@@ -612,6 +617,37 @@
   // pointer is still on its link
   document.addEventListener('scroll', () => { if (card && card.classList.contains('dr-on')) hide(); }, { passive: true, capture: true });
   document.addEventListener('pointerdown', hide);
+  // the keyboard: a card for the link or tile in focus (focus-visible: not after a click);
+  // Escape puts it away
+  document.addEventListener('focusin', (e) => {
+    const el = e.target.closest && e.target.closest(SEL);
+    if (!el || el === cur || !el.matches(':focus-visible')) return;
+    hide(); cur = el; timer = setTimeout(() => { if (cur === el && document.activeElement === el) show(el); }, 280);
+  });
+  document.addEventListener('focusout', (e) => { if (cur && e.target === cur) hide(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && card && card.classList.contains('dr-on')) hide(); });
+})();
+
+// ---------- a box that scrolls sideways (a wide table or track record on a phone) can be
+// reached and scrolled by keyboard: focusable, and named after its section, while it overflows
+// and holds nothing else to focus
+(function () {
+  const FOCUSABLE = 'a[href], button, input, select, textarea, [tabindex]:not([tabindex="-1"])';
+  const mark = () => {
+    document.querySelectorAll('.dr-table-wrap, .dr-gridwrap').forEach((el) => {
+      const over = el.scrollWidth > el.clientWidth + 1;
+      const own = el.dataset.drScroll === '1';
+      if (over && !own && !el.querySelector(FOCUSABLE)) {
+        const h = el.closest('section, .dr-section')?.querySelector('h2, h3');
+        el.tabIndex = 0; el.setAttribute('role', 'region'); el.setAttribute('aria-label', `${h ? h.textContent.trim() : 'Table'} (scrolls sideways)`); el.dataset.drScroll = '1';
+      } else if (!over && own) {
+        el.removeAttribute('tabindex'); el.removeAttribute('role'); el.removeAttribute('aria-label'); delete el.dataset.drScroll;
+      }
+    });
+  };
+  let t = null; const later = () => { clearTimeout(t); t = setTimeout(mark, 200); };
+  new MutationObserver(later).observe(document.documentElement, { childList: true, subtree: true });
+  window.addEventListener('resize', later);
 })();
 
 // ---------- the search in the menu bar ("Who was the queen who…"): a panel under the bar with a
