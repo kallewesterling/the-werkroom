@@ -179,6 +179,16 @@ default table otherwise. Each season's legend is in `placement_codes`.
 `season_id`, `episode`, `role` (`guest_judge`, `alternating_judge`, `special_guest`,
 `guest_host`, `coach`), `name`, `wiki_title`, `wikidata_qid`
 
+### `roles`: who a queen played in an episode
+`season_id`, `episode`, `queen_id`, `role`, `role_wiki` (the role's Wikipedia page, where linked)
+
+From the plain lists in the episode summaries ("Alaska as [[Lady Bunny]]"): Snatch Game's
+celebrities (join `episodes` on `challenge_type = 'snatch_game'`, or use the `snatch_game`
+view), and parts in acting challenges, Rusicals and other performances. Two characters in one
+item ("Prince and The Lady Chablis") are two rows; notes in brackets ("as Patsy Stone from
+Absolutely Fabulous") are left out of `role`. A season page without such a list has no rows:
+a few Snatch Games (newer non-US seasons and some All Stars) are not covered.
+
 ### `lipsyncs`
 `lipsync_id`, `season_id`, `episode`, `seq`, `song`, `artist`, `song_wiki`,
 `artist_wikis`, `participant_header`, `winner_text`, `eliminated_text`, `other` (JSON),
@@ -208,6 +218,7 @@ eliminated; her elimination is in `results`.
 
 - `track_records`: competitive `results` joined with season, queen, final rank and challenge type
 - `lipsync_pairs`: one row per (winner_id, loser_id) pair, ready for Bradley–Terry or Elo
+- `snatch_game`: `roles` in Snatch Game episodes, with the queen's name and her placement
 - `queen_careers`: seasons, franchises, best rank, titles, challenge wins and bottoms per queen
 
 ## Corrections and the audit

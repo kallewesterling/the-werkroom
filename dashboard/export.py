@@ -40,6 +40,7 @@ TABLES = {
     "episode_facts": "one bullet from an episode summary on Wikipedia",
     "judges": "one judge on one episode",
     "placement_codes": "one code in a season's progress-table legend, as Wikipedia defines it",
+    "roles": "one role a queen played in an episode: a Snatch Game celebrity, a part in an acting challenge or Rusical",
 }
 MODELS = {
     "placement.json": "Placement and casting models: coefficients, cross-validation, win probabilities per episode",
@@ -169,6 +170,12 @@ def main() -> None:
         if not r["guest_judges"]:
             r["guest_judges"] = []
     write("episodes", episodes, db, built_at)
+
+    # -- roles: who each queen played (Snatch Game's celebrities, acting parts), for the search
+    roles = rows_of(con, """
+        SELECT season_id, episode, queen_id, role, role_wiki FROM roles
+        ORDER BY season_id, episode, queen_id, role""")
+    write("roles", roles, db, built_at)
 
     # -- one row per queen per season: her record in that season
     records = rows_of(con, """
