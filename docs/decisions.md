@@ -1160,3 +1160,26 @@ it sits near, so ranks are kept for the top.
 **Random queen.** With no queen in the URL, the Queens tab picks one at random each visit,
 among queens with a photo (a page without one looks broken as a landing page). The pick holds
 for the visit, so moving between tabs doesn't change her.
+
+## 2026-12-12 · Share cards: a page per queen and season
+
+**Decision.** A link to a queen or a season should preview as that queen or season, not as the
+site. Previewers don't run JavaScript and the site is one `index.html` with a query string,
+so each queen and season gets a small static page (`web/share/q/<queen_id>.html`,
+`web/share/s/<season_id>.html`) with its own title, description and card, which sends readers
+on to the real page at once (a meta refresh and `location.replace`; its canonical link is the
+real page). The share button gives that page's link; an episode or a search answer shares its
+own link, with the site's card.
+
+**The cards.** 1200×630, drawn with Pillow (not a browser, so the daily refresh can redraw them
+without Chromium) in the site's display face and a flat palette quantised to 64 colours: about
+20 KB each, 15.6 MB for all 894. No photos, which would need their credits on the image. A
+card is rewritten only when it changes, so the refresh doesn't churn them.
+
+**Spoilers.** As on the site, results of a season still airing or ended in the last 14 days are
+left out of its card and its queens' cards ("results hidden"). The refresh counts a changed card
+as a change, so cards are redrawn when the results become public even if no data row changed.
+
+**Considered.** Generating the image in the browser on demand (a previewer never would run it);
+an image service (outside the static site); cards only for winners (a share button that
+previews well for some queens and not others).

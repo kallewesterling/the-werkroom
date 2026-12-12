@@ -189,6 +189,44 @@
     return window._drRandomQueen;
   };
 
+  // ---------- sharing: a button that shares a link (the phone's share sheet where there is
+  // one, else copies it). A queen or a season shares its own small page (web/share/, made by
+  // tools/share-card/pages.py), which previews with her or its card and sends readers on.
+  window.drShareUrl = (kind, id) => {
+    const base = location.origin + location.pathname.replace(/[^/]*$/, '');
+    return kind && id ? `${base}share/${kind === 'queen' ? 'q' : 's'}/${encodeURIComponent(id)}.html` : location.href;
+  };
+  window.drShareButton = (url, title, label = 'Share') => {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'dr-btn dr-share';
+    const say = (t) => { b.textContent = t; };
+    say(label); b.setAttribute('aria-label', `${label}: ${title}`);
+    const live = document.createElement('span'); live.className = 'dr-sr'; live.setAttribute('aria-live', 'polite');
+    b.onclick = async () => {
+      const coarse = window.matchMedia && matchMedia('(pointer: coarse)').matches;
+      if (navigator.share && coarse) {
+        try { await navigator.share({ title: `${title} · The Werkroom`, url }); } catch (e) { /* closed */ }
+        return;
+      }
+      try { await navigator.clipboard.writeText(url); say('Link copied'); live.textContent = 'Link copied'; }
+      catch (e) { window.prompt('Copy this link:', url); }
+      setTimeout(() => { say(label); live.textContent = ''; }, 2000);
+    };
+    const wrap = document.createElement('span'); wrap.className = 'dr-share-wrap'; wrap.append(b, live);
+    return wrap;
+  };
+  dash.draw('share', (el) => {
+    const kind = el.dataset.share;
+    if (kind === 'queen') {
+      const q = drQueen() && drBy('careers', 'queen_id').get(drQueen());
+      el.replaceChildren(...(q ? [drShareButton(drShareUrl('queen', q.queen_id), q.name)] : []));
+    } else if (kind === 'season') {
+      const sid = drSeason(); const ep = dash.params().episode;
+      if (!sid) { el.replaceChildren(); return; }
+      // an episode has no card of its own: its link, as it is
+      el.replaceChildren(ep ? drShareButton(location.href, `${drSeasonLabel(sid)}, episode ${ep}`, 'Share this episode') : drShareButton(drShareUrl('season', sid), drSeasonLabel(sid)));
+    }
+  });
+
   // ---------- tables: drTable(tableEl, rows, cols, {sort, dir, limit, empty})
   // cols: [{key, label, num, cell(r) -> string | Node, sortValue(r)}]; click a header to sort.
   window.drTable = (table, rows, cols, opts = {}) => {

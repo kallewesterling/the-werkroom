@@ -58,6 +58,7 @@ step=models; uv run --group analysis python analysis/placement_model.py >/dev/nu
              uv run --group analysis python analysis/lipsync_model.py >/dev/null
              uv run --group analysis python analysis/lipsync_extras.py >/dev/null   # after lipsync_model
 step=export; uv run python dashboard/export.py >/dev/null
+step=share;  uv run --with pillow --with fonttools python tools/share-card/pages.py >/dev/null   # share pages and cards
 step=tests;  uv run pytest -q
 
 step=diff
@@ -76,6 +77,8 @@ for p in sorted(pathlib.Path("web/data").glob("*.json")):
 print(" ".join(out))
 PY
 )
+# a card changes without the data when a season's results stop being spoilers
+[ -n "$(git status --porcelain web/share)" ] && changed="${changed:+$changed }share-cards"
 if [ -z "$changed" ]; then echo "no data changed"; exit 0; fi
 if [ -n "${DRY_RUN:-}" ]; then echo "dry run: data changed in $changed; not committing"; exit 0; fi
 
