@@ -1180,3 +1180,39 @@ differ by a queen or two: the search matches the text of the hometown, the map i
 
 **Caveat.** A hometown is what the show billed, often the city a queen lives in when cast rather
 than where she grew up; the map says "hometown as billed".
+## 2026-12-12 · Episode pages
+
+**Decision.** An episode's page lives inside the Seasons tab (`?season=us-05&episode=5`),
+replacing the season's page below the picker, rather than as a tab of its own: an episode
+belongs to its season, the picker and the spoiler gate stay in reach, and the URL still links
+straight to it. It shows the air date, the kind of challenge (read from its description; "other"
+isn't shown), the main challenge, the guest judges, every queen's placing grouped best first
+with the character she played (Snatch Game, acting parts), and the lip sync. It is built only
+from tables already exported (`episodes`, `track_records`, `lipsyncs`, `roles`), so it needs no
+new export. The guest judges are as Wikipedia lists them, which now and then names one person
+twice (US 5's Snatch Game: "Downtown Julie Brown, Julie Brown"); left as found.
+## 2026-12-12 · The search answers questions about seasons, and compares two queens
+
+**Seasons.** A question whose subject is a season ("which season", "seasons with", "the
+biggest cast") and that names no queen, song or judge is read as a question about seasons:
+ranked by a season's own numbers (cast, episodes, lip syncs, ties, lip syncs of three or more,
+returning queens, average age, the winner's challenge wins, date) or picked by them (a tie, a
+lip sync of three or more, the favourite after episode 1 lost or won, the winner never won a
+challenge or was never in the bottom, still airing). "Who won the most challenges in a single
+season?" stays a question about queens: a "who" makes it one. The answer is a sentence and a
+table of the seasons, sortable.
+
+**"The favourite lost."** Read from the frontrunners model: the queen with the highest chance
+to win after the season's first episode. That is an early and weak favourite; 60 of the
+seasons' favourites so defined did not win. The sentence says "the favourite after the first
+episode" so it isn't read as the favourite going into the finale (which the queen questions
+already cover).
+
+**Two queens.** "X vs Y", "compare X and Y", "who is better, X or Y" show them side by side:
+seasons, titles, best placement, challenge wins, highs, safes, lows, bottoms, lip syncs, lip
+sync strength, Snatch Game characters, age; the better of the two is marked where "better" is
+plain (more wins, fewer bottoms), not for seasons or safes. A sentence says where they met and
+any lip sync between them. "X and Y" alone still finds the two queens, with a link to compare.
+
+**Tables.** A list of queens can be shown as a table instead of cards (`?fview=table`), with
+the ranking's value, seasons and placings, wins, bottoms and lip syncs; sortable by any column.

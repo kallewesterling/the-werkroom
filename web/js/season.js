@@ -19,7 +19,7 @@
         });
         return g;
       }));
-      sel.onchange = () => dash.setParams({ season: sel.value });
+      sel.onchange = () => dash.setParams({ season: sel.value, episode: null });
     }
     const p = dash.params().season;
     sel.value = p && hidden.has(p) ? p : drSeason();
@@ -67,7 +67,8 @@
     const rows = drGroup('track_records', 'season_id').get(sid) || [];
     const groups = d3.groups(rows, (r) => r.queen_id).map(([, rs]) => ({ label: rs[0].queen, side: rs[0].final_rank == null ? '–' : String(Math.round(rs[0].final_rank)), rank: rs[0].final_rank, rs }))
       .sort((a, b) => (a.rank ?? 99) - (b.rank ?? 99) || d3.max(b.rs, (r) => +r.episode) - d3.max(a.rs, (r) => +r.episode));
-    drGrid(el, groups, `Track record grid for ${drSeasonLabel(sid)}: one row per queen in final order, one column per episode, coloured by placement.`);
+    drGrid(el, groups, `Track record grid for ${drSeasonLabel(sid)}: one row per queen in final order, one column per episode, coloured by placement.`,
+      { openEp: (ep) => dash.setParams({ episode: ep }), action: 'open the episode' });
   });
 
   dash.draw('season-queens', (table) => {
@@ -94,6 +95,113 @@
       { key: 'ls_won', label: 'Lip syncs', num: true, cell: (r) => `${r.ls_won}–${r.ls_lost}` },
       { key: 'age', label: 'Age', num: true },
     ], { sort: 'final_rank', dir: 1 });
+  });
+
+  // ---------- episodes: a list on the season's page, and a page for one (?episode=5)
+  const epNum = () => { const e = +dash.params().episode; return Number.isFinite(e) && e > 0 ? e : null; };
+  const make = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+  const KIND_SAY = { snatch_game: 'Snatch Game', rusical: 'Rusical', ball: 'Ball', makeover: 'Makeover', acting: 'Acting', girl_groups: 'Girl groups', design: 'Design',
+    roast: 'Roast', talent_show: 'Talent show', ad: 'Advert', comedy: 'Comedy', dance: 'Dance', singing: 'Singing', finale: 'Finale', premiere: 'Premiere', reunion: 'Reunion' };
+  const kindSay = (k) => (k && k !== 'other' ? KIND_SAY[k] || k.replace(/_/g, ' ').replace(/^./, (c) => c.toUpperCase()) : null);
+  const dateSay = (x) => (x ? new Date(x).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) : null);
+  // the episodes of a season, with each queen's placing in each, from the track records
+  const episodesOf = (sid) => {
+    const eps = (drGroup('episodes', 'season_id').get(sid) || []).slice().sort((a, b) => a.episode - b.episode);
+    const tr = drGroup('track_records', 'season_id').get(sid) || [];
+    const byEp = d3.group(tr, (r) => +r.episode);
+    const nums = [...new Set([...eps.map((e) => +e.episode), ...byEp.keys()])].sort((a, b) => a - b);
+    return nums.map((n) => ({ n, e: eps.find((e) => +e.episode === n) || null, rs: byEp.get(n) || [] }));
+  };
+  const who = (rs, pls) => rs.filter((r) => pls.includes(r.placement));
+  const ORDER = ['winner', 'runner_up', 'win', 'high', 'safe', 'low', 'bottom', 'eliminated', 'quit', 'withdrew', 'disqualified', 'returned', 'returned_lost', 'other'];
+
+  dash.draw('season-episodes', (el) => {
+    const st = drReady('episodes', 'track_records');
+    drMessage(el, st, 'The episodes');
+    const sid = drSeason();
+    if (st !== 'ok' || !sid) { el.replaceChildren(); return; }
+    const all = episodesOf(sid);
+    el.replaceChildren(...all.map(({ n, e, rs }) => {
+      const a = drLink('', { tab: 'seasons', season: sid, episode: n }, 'dr-card dr-episode-card');
+      a.append(make('span', 'dr-episode-num', `Episode ${n}`), make('span', 'dr-episode-title', e && e.title ? e.title : '–'));
+      const what = [kindSay(e && e.challenge_type), e && e.main_challenge && e.main_challenge !== e.title ? e.main_challenge : null].filter(Boolean).join(' · ');
+      if (what) a.append(make('span', 'dr-episode-what dr-muted', what));
+      const won = who(rs, ['win', 'winner']).map((r) => r.queen); const out = who(rs, ['eliminated', 'quit', 'withdrew', 'disqualified']).map((r) => r.queen);
+      if (won.length) a.append(make('span', 'dr-episode-res', `${who(rs, ['winner']).length ? 'Crowned' : 'Won'}: ${won.join(', ')}`));
+      if (out.length) a.append(make('span', 'dr-episode-res dr-episode-out', `Out: ${out.join(', ')}`));
+      return a;
+    }));
+  });
+
+  dash.draw('episode-page', (el) => {
+    const n = epNum(); const sid = drSeason();
+    el.closest('.dr-panel').classList.toggle('dr-ep-open', !!n);
+    if (!n || !sid) { el.replaceChildren(); return; }
+    const st = drReady('episodes', 'track_records', 'lipsyncs');
+    if (st !== 'ok') { el.replaceChildren(make('p', 'dr-muted', st === 'error' ? 'The episode could not be loaded.' : 'Loading…')); return; }
+    const all = episodesOf(sid);
+    const i = all.findIndex((x) => x.n === n);
+    if (i < 0) { el.replaceChildren(make('p', 'dr-muted', `${drSeasonTag(sid)} has no episode ${n} in the data.`), drLink('Back to the season', { tab: 'seasons', season: sid, episode: null })); return; }
+    const { e, rs } = all[i];
+    const out = [];
+    // where we are: back to the season, the episodes either side
+    const nav = make('nav', 'dr-episode-nav'); nav.setAttribute('aria-label', 'Episodes');
+    nav.append(drLink(`← ${drSeasonTag(sid)}, all episodes`, { tab: 'seasons', season: sid, episode: null }, 'dr-episode-back'));
+    const step = make('span', 'dr-episode-steps');
+    if (all[i - 1]) { const a = drLink(`‹ Episode ${all[i - 1].n}`, { tab: 'seasons', season: sid, episode: all[i - 1].n }); a.rel = 'prev'; step.append(a); }
+    if (all[i + 1]) { const a = drLink(`Episode ${all[i + 1].n} ›`, { tab: 'seasons', season: sid, episode: all[i + 1].n }); a.rel = 'next'; step.append(a); }
+    nav.append(step); out.push(nav);
+    const h = make('h2', 'dr-episode-h', `Episode ${n}${e && e.title ? `: “${e.title}”` : ''}`); out.push(h);
+    const meta = [dateSay(e && e.air_date) ? `Aired ${dateSay(e.air_date)}` : null, kindSay(e && e.challenge_type)].filter(Boolean).join(' · ');
+    if (meta) out.push(make('p', 'dr-muted dr-episode-meta', meta));
+    if (e && e.main_challenge) { const p = make('p', 'dr-episode-challenge'); p.append(make('b', null, 'Main challenge: '), e.main_challenge); out.push(p); }
+    const judges = (e && e.guest_judges) || [];
+    if (judges.length) { const p = make('p', 'dr-episode-judges'); p.append(make('b', null, `Guest judge${judges.length > 1 ? 's' : ''}: `), judges.join(', ')); out.push(p); }
+    // the characters played this episode (Snatch Game, acting parts)
+    const roles = new Map();
+    const rd = dash.data('roles');
+    if (rd.status === 'ok') for (const r of rd.data) if (r.season_id === sid && +r.episode === n) (roles.get(r.queen_id) || roles.set(r.queen_id, []).get(r.queen_id)).push(r.role);
+    // every queen's placing, best first
+    const groups = d3.groups(rs, (r) => r.placement).sort((a, b) => (ORDER.indexOf(a[0]) + 99) % 99 - (ORDER.indexOf(b[0]) + 99) % 99);
+    const res = make('div', 'dr-episode-results');
+    for (const [pl, qs] of groups) {
+      const g = make('div', 'dr-episode-group');
+      const head = make('h3', 'dr-episode-pl'); const sw = make('i', 'dr-swatch'); sw.style.background = drPlacement.fill(pl);
+      head.append(sw, `${drPlacement.label[pl] || pl}`); g.append(head);
+      const ul = make('ul', 'dr-episode-queens');
+      qs.sort((a, b) => (a.final_rank ?? 99) - (b.final_rank ?? 99)).forEach((r) => {
+        const li = make('li'); li.append(drQueenFaced(r.queen_id, r.queen, 'sm'));
+        if (roles.has(r.queen_id)) li.append(make('span', 'dr-muted dr-episode-role', `as ${roles.get(r.queen_id).join(' and ')}`));
+        ul.append(li);
+      });
+      g.append(ul); res.append(g);
+    }
+    if (groups.length) out.push(res); else out.push(make('p', 'dr-muted', 'No placings recorded for this episode.'));
+    // the lip sync(s)
+    const ls = (drGroup('lipsyncs', 'season_id').get(sid) || []).filter((l) => +l.episode === n).sort((a, b) => (a.seq || 0) - (b.seq || 0));
+    if (ls.length) {
+      out.push(make('h3', 'dr-episode-sub', ls.length > 1 ? 'Lip syncs' : 'Lip sync'));
+      const ul = make('ul', 'dr-episode-ls');
+      ls.forEach((l) => {
+        const li = make('li'); li.append(make('b', null, l.song ? `“${l.song}”` : 'Song not recorded'), l.artist ? ` by ${l.artist}: ` : ': ');
+        (l.queens || []).filter((q) => q.name).forEach((q, j) => {
+          if (j) li.append(' vs. ');
+          li.append(drQueenLink(q.queen_id, q.name)); li.append(make('span', 'dr-muted', ` (${drLipsyncResult(q)})`));
+        });
+        ul.append(li);
+      });
+      out.push(ul);
+    }
+    el.replaceChildren(...out);
+  });
+  // ← and → step through the episodes on an episode's page
+  document.addEventListener('keydown', (ev) => {
+    if ((ev.key !== 'ArrowLeft' && ev.key !== 'ArrowRight') || ev.altKey || ev.ctrlKey || ev.metaKey || ev.shiftKey) return;
+    if (drTab() !== 'seasons' || !epNum()) return;
+    const a = document.activeElement;
+    if (a && (/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) || a.isContentEditable)) return;
+    const link = document.querySelector(`.dr-episode-nav a[rel="${ev.key === 'ArrowLeft' ? 'prev' : 'next'}"]`);
+    if (link) { ev.preventDefault(); link.click(); }
   });
 
   dash.draw('season-lipsyncs', (table) => {

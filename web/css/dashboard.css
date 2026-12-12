@@ -477,3 +477,35 @@ html { background: radial-gradient(1200px 420px at 50% -120px, var(--dr-glow), t
 .dr-map-col h3 { font-size: 15px; margin: 0 0 6px; }
 .dr-map-col ol { margin: 0; padding-left: 1.4em; display: grid; gap: 3px; }
 [data-draw="hometown-region"] { margin-bottom: 8px; }
+/* Seasons tab: the episodes, and one episode's page (it replaces the season's page) */
+.dr-panel.dr-ep-open > :not(header), .dr-panel.dr-ep-open > header > [data-draw="season-caption"] { display: none; }
+.dr-episode:empty { display: none; }
+.dr-episode-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: var(--cds-gap-sm); }
+.dr-episode-card { display: grid; gap: 3px; align-content: start; color: var(--color-fg); text-decoration: none; padding: 12px 14px; }
+.dr-episode-card:hover, .dr-episode-card:focus-visible { box-shadow: 0 2px 14px var(--dr-glow); }
+.dr-episode-num { font-size: 12px; color: var(--color-fg-muted); }
+.dr-episode-title { font-weight: var(--cds-font-weight-medium); }
+.dr-episode-what, .dr-episode-res { font-size: 13px; }
+.dr-episode-out { color: var(--color-fg-muted); }
+.dr-episode-nav { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 8px; padding: 8px 0;
+  border-top: 1px solid var(--color-border-line); border-bottom: 1px solid var(--color-border-line); }
+.dr-episode-steps { display: flex; gap: 16px; }
+.dr-episode-h { margin: 18px 0 4px; }
+.dr-episode-meta, .dr-episode-challenge, .dr-episode-judges { margin: 4px 0; }
+.dr-episode-results { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: var(--cds-gap-md); margin-top: 16px; }
+.dr-episode-pl { font-size: 14px; margin: 0 0 6px; display: flex; align-items: center; gap: 6px; }
+.dr-episode-queens, .dr-episode-ls { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.dr-episode-role { display: block; font-size: 13px; padding-left: 34px; margin-top: -2px; }
+.dr-episode-sub { margin: 22px 0 8px; }
+.dr-grid-ep { cursor: pointer; text-decoration: underline; text-decoration-color: var(--color-border-line); }
+.dr-grid-ep:hover, .dr-grid-ep:focus-visible { fill: var(--dr-accent); outline: none; }
+/* search results: a table of seasons or queens, two queens side by side, the cards/table switch */
+.dr-find-view { margin: 4px 0 10px; justify-self: start; width: max-content; }
+.dr-find-table { margin-top: 10px; }
+.dr-compare th[scope="col"] { text-align: left; font-weight: var(--cds-font-weight-medium); }
+.dr-compare th[scope="row"] { color: var(--color-fg-muted); font-weight: 400; white-space: nowrap; }
+.dr-compare td { width: 40%; }
+.dr-compare td.dr-better { font-weight: 700; }
+.dr-compare td.dr-better::after { content: " ▲"; font-size: 10px; color: var(--dr-accent); }
+
+.dr-sr { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
