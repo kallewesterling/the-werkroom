@@ -39,6 +39,13 @@ SANS = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
 SANS_BOLD = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
 # which characters each Abril file has (Pillow can't fall back from one file to another)
 CMAPS = [set(TTFont(str(FONTS / f)).getBestCmap()) for f in ("abril-fatface-latin.ttf", "abril-fatface-latin-ext.ttf")]
+try:
+    SANS_CMAP = set(TTFont(SANS_BOLD).getBestCmap()) | set(TTFont(SANS).getBestCmap())
+except OSError:
+    SANS_CMAP = set()
+# cards that may not read well, for a look in the review app (review/share_flags.json)
+FLAGS = ROOT / "review" / "share_flags.json"
+ISSUES: list[str] = []   # filled while one card is drawn
 
 BG, INK, MUTED, PINK, VIOLET, GOLD = "#120b15", "#f6eef6", "#cdbbd1", "#ff5fa8", "#b48cff", "#e8b830"
 PRIDE = ["#e5197e", "#f0661c", "#e0a400", "#2f9a45", "#3b87e6", "#6d33d9"]
@@ -84,15 +91,52 @@ def runs_width(d: ImageDraw.ImageDraw, runs) -> float:
     return sum(d.textlength(t, font=f) for t, f in runs)
 
 
-def draw_display(d: ImageDraw.ImageDraw, xy, text: str, size: int, max_w: int, fill=INK, min_size: int = 56) -> int:
+def draw_display(d: ImageDraw.ImageDraw, xy, text: str, size: int, max_w: int, fill=INK, min_size: int = 56, what: str = "") -> int:
     """The display face, shrunk to fit max_w; returns the size used."""
     while size > min_size and runs_width(d, display_runs(text, size)) > max_w:
         size -= 4
+    if what:
+        if runs_width(d, display_runs(text, size)) > max_w:
+            ISSUES.append(f"{what} runs past the edge even at the smallest size")
+        odd = sorted({ch for ch in text if ord(ch) not in CMAPS[0] and ord(ch) not in CMAPS[1] and not ch.isspace()})
+        missing = [ch for ch in odd if ord(ch) not in SANS_CMAP]
+        if missing:
+            ISSUES.append(f"{what}: no font has {' '.join(missing)} (drawn as boxes)")
+        elif odd:
+            ISSUES.append(f"{what}: {' '.join(odd)} in the plain face (the display face lacks it)")
     x, y = xy
     for t, f in display_runs(text, size):
         d.text((x, y), t, font=f, fill=fill)
         x += d.textlength(t, font=f)
     return size
+
+
+def draw_fit(d: ImageDraw.ImageDraw, xy, text: str, size: int, max_w: int, one_min: int, two_min: int,
+             what: str, fill=INK, two_start: int | None = None, two_dy: int = 0) -> int:
+    """The display face on one line, shrunk no smaller than one_min; if it still doesn't fit, on
+    two lines split where the longer line is shortest, shrunk no smaller than two_min. Returns
+    the y below the text. Two lines start at two_start (a size) and two_dy higher."""
+    x, y = xy
+    w = lambda t, sz: runs_width(d, display_runs(t, sz))
+    sz = size
+    while sz > one_min and w(text, sz) > max_w:
+        sz -= 4
+    words = text.split()
+    if w(text, sz) <= max_w or len(words) < 2:
+        draw_display(d, (x, y), text, sz, max_w, fill=fill, min_size=sz, what=what)
+        return y + int(sz * 1.2)
+    splits = [(" ".join(words[:i]), " ".join(words[i:])) for i in range(1, len(words))]
+    sz = two_start or min(size, one_min)
+    y -= two_dy
+    while True:
+        best = min(splits, key=lambda ab: max(w(ab[0], sz), w(ab[1], sz)))
+        if max(w(best[0], sz), w(best[1], sz)) <= max_w or sz <= two_min:
+            break
+        sz -= 2
+    lh = int(sz * 1.12)
+    for i, part in enumerate(best):
+        draw_display(d, (x, y + i * lh), part, sz, max_w, fill=fill, min_size=sz, what=what)
+    return y + 2 * lh
 
 
 def wrap(d: ImageDraw.ImageDraw, text: str, font, max_w: int, max_lines: int = 2) -> list[str]:
@@ -107,6 +151,7 @@ def wrap(d: ImageDraw.ImageDraw, text: str, font, max_w: int, max_lines: int = 2
     if cur:
         lines.append(cur)
     if len(lines) > max_lines:
+        ISSUES.append("the line under the name is cut short (…)")
         lines = lines[:max_lines]
         lines[-1] = lines[-1].rstrip(" ,·") + "…"
     return lines
@@ -126,10 +171,11 @@ def card(title: str, line: str, stats: list[tuple[str, str]], kicker: str, gold:
     d.text((x, 58), "✦", font=sans(30, True), fill=GOLD)
     draw_display(d, (x + 40, 52), "The Werkroom", 40, 600, fill=PINK, min_size=40)
     d.text((x, 128), kicker.upper(), font=sans(24, True), fill=GOLD if gold else VIOLET)
-    draw_display(d, (x, 160), title, 104, W - 2 * x)
+    below = draw_fit(d, (x, 160), title, 104, W - 2 * x, one_min=56, two_min=44, what="the name", two_start=58)
     f = sans(32)
-    for i, l in enumerate(wrap(d, line, f, W - 2 * x)):
-        d.text((x, 300 + i * 44), l, font=f, fill=MUTED)
+    ly = max(300, below + 14)
+    for i, l in enumerate(wrap(d, line, f, W - 2 * x, max_lines=2 if ly + 84 <= 408 else 1)):
+        d.text((x, ly + i * 44), l, font=f, fill=MUTED)
     # the numbers, in a row of boxes
     if stats:
         gap = 20
@@ -139,7 +185,7 @@ def card(title: str, line: str, stats: list[tuple[str, str]], kicker: str, gold:
             d.rounded_rectangle((bx, 410, bx + bw, 540), radius=16, fill="#1f1424", outline="#3a2a40", width=2)
             d.rectangle((bx + 16, 410, bx + bw - 16, 414), fill=PINK if i % 2 == 0 else VIOLET)
             d.text((bx + 22, 428), label, font=sans(22), fill=MUTED)
-            draw_display(d, (bx + 22, 458), value, 56, int(bw - 40), min_size=28)
+            draw_fit(d, (bx + 22, 458), value, 56, int(bw - 40), one_min=28, two_min=22, what=f"“{label}”", two_start=30, two_dy=6)
     d.text((W - x, 578), "westerling.nu/the-werkroom", font=sans(22), fill=MUTED, anchor="ra")
     # a palette of 64 colours: the cards are flat, so this keeps each to a few tens of KB
     buf = io.BytesIO()
@@ -219,7 +265,7 @@ def main() -> None:
             elif q.get("result") in ("lost", "tie_lost"):
                 ls[q["queen_id"]][1] += 1
     order = {s["season_id"]: s.get("premiere_date") or "" for s in seasons}
-    wanted, changed = set(), 0
+    wanted, changed, flags = set(), 0, []
 
     for qid, rs in by_queen.items():
         rs = sorted(rs, key=lambda r: order[r["season_id"]])
@@ -234,7 +280,10 @@ def main() -> None:
         stats = [("Seasons", str(len(rs))), ("Best placement", rank_text(min(ranks)) if ranks else "–"),
                  ("Challenge wins", str(wins)), ("Lip syncs won–lost", f"{w_}–{l_}")]
         kicker = f"{titles} title{'s' if titles > 1 else ''}" if titles else "Queen"
+        ISSUES.clear()
         png = card(name, line, stats, kicker, gold=bool(titles))
+        if ISSUES:
+            flags.append({"kind": "q", "id": qid, "title": name, "issues": list(dict.fromkeys(ISSUES))})
         desc = f"{name}: " + "; ".join(parts) + f". {wins} challenge win{'s' if wins != 1 else ''}, lip syncs {w_}–{l_}."
         target = "?" + urlencode({"tab": "queens", "queen": qid})
         for path, data in ((OUT / "q" / f"{qid}.png", png),
@@ -257,7 +306,10 @@ def main() -> None:
             stats = [("Winner", s.get("winner") or "–"), ("Runner-up", (s.get("runner_up") or "–").split(",")[0]),
                      ("Lip syncs", str(s.get("n_lipsyncs") or 0))]
             desc = f"{label} ({s.get('year')}): won by {s.get('winner') or 'nobody yet'}" + (f", runner-up {s['runner_up']}" if s.get("runner_up") else "") + f". {s.get('n_queens')} queens, {s.get('n_episodes')} episodes, {s.get('n_lipsyncs')} lip syncs."
+        ISSUES.clear()
         png = card(label, line, stats, f"{short(s)} · {s.get('year')}")
+        if ISSUES:
+            flags.append({"kind": "s", "id": sid, "title": label, "issues": list(dict.fromkeys(ISSUES))})
         target = "?" + urlencode({"tab": "seasons", "season": sid})
         for path, data in ((OUT / "s" / f"{sid}.png", png),
                            (OUT / "s" / f"{sid}.html", page(label, desc, f"share/s/{sid}.png", target, desc))):
@@ -268,7 +320,10 @@ def main() -> None:
     for p in stale:
         p.unlink()
     size = sum(p.stat().st_size for p in OUT.glob("*/*"))
-    print(f"share pages: {len(wanted) // 2} ({changed} files written, {len(stale)} removed), {size / 1e6:.1f} MB")
+    FLAGS.parent.mkdir(exist_ok=True)
+    FLAGS.write_text(json.dumps(flags, ensure_ascii=False, indent=1))
+    print(f"share pages: {len(wanted) // 2} ({changed} files written, {len(stale)} removed), {size / 1e6:.1f} MB; "
+          f"{len(flags)} cards to look at -> {FLAGS.relative_to(ROOT)}")
 
 
 if __name__ == "__main__":

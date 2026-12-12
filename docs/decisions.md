@@ -1253,6 +1253,19 @@ any lip sync between them. "X and Y" alone still finds the two queens, with a li
 **Tables.** A list of queens can be shown as a table instead of cards (`?fview=table`), with
 the ranking's value, seasons and placings, wins, bottoms and lip syncs; sortable by any column.
 
+## 2026-12-13: Share cards wrap rather than overflow; the review app spot-checks them
+
+**Decision:** a card's title or number-box value that won't fit on one line at the old smallest
+size goes on two lines (split where the longer line is shortest), and the summary line moves
+down to make room. Cards that fitted before are left byte-for-byte as they were. Every run lists
+cards that still may not read well; the review app shows those and a fixed spot check.
+
+**Options:** shrink further (unreadable in a small preview); cut with "…" (loses a winner's
+name); check all 894 cards by eye (too many, and they change daily).
+
+**Why:** the automatic check found what a look at a few cards had missed: 12 season cards ran
+off the edge. A spot check covers what a program can't judge (does "Kornbread "The Snack" Jeté"
+look right?).
 ## 2026-12-13: Song and artist pages: a song is its title and its lead artist
 
 **Decision:** a song's page (`?song=`) gathers the lip syncs whose title and lead artist (the
