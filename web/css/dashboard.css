@@ -466,3 +466,14 @@ html { background: radial-gradient(1200px 420px at 50% -120px, var(--dr-glow), t
 /* a line of context under a tile's number */
 .dr-tile-note { color: var(--color-fg-muted); font-size: 12px; line-height: 1.35; margin-top: 2px; }
 .dr-tile-note:empty { display: none; }
+
+/* the map of hometowns */
+.dr-map { display: block; max-width: 100%; }
+.dr-map-sphere { fill: color-mix(in srgb, var(--color-panel) 60%, transparent); stroke: var(--color-border-line); }
+.dr-map-land { fill: var(--cds-chart-grid); stroke: var(--color-page); stroke-width: 0.6; }
+.dr-map-dot { fill: var(--dr-accent); fill-opacity: 0.72; stroke: var(--color-page); stroke-width: 1; cursor: pointer; }
+.dr-map-dot:hover, .dr-map-dot:focus-visible { fill-opacity: 1; stroke: var(--color-fg); outline: none; }
+.dr-map-lists { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: var(--cds-gap-md); margin-top: 12px; }
+.dr-map-col h3 { font-size: 15px; margin: 0 0 6px; }
+.dr-map-col ol { margin: 0; padding-left: 1.4em; display: grid; gap: 3px; }
+[data-draw="hometown-region"] { margin-bottom: 8px; }

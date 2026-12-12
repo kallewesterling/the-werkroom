@@ -155,14 +155,14 @@
   {
    "@type": "DataDownload",
    "name": "drag-race-csv.zip",
-   "description": "All 13 tables as CSV",
+   "description": "All 14 tables as CSV",
    "contentUrl": "https://westerling.nu/the-werkroom/downloads/drag-race-csv.zip",
    "encodingFormat": "application/zip"
   },
   {
    "@type": "DataDownload",
    "name": "drag-race-parquet.zip",
-   "description": "All 13 tables as Parquet",
+   "description": "All 14 tables as Parquet",
    "contentUrl": "https://westerling.nu/the-werkroom/downloads/drag-race-parquet.zip",
    "encodingFormat": "application/zip"
   },
@@ -288,6 +288,14 @@
     <p class="dr-muted dr-footnote" data-draw="franchise-net-list"></p>
   </section>
 
+  <section class="dr-section" id="hometowns">
+    <h2>Where the queens come from</h2>
+    <p class="dr-muted">Each queen's hometown as billed on her season, placed from Wikidata; a dot per place, bigger for more queens (a queen billed from two places counts at each). Point at (tap) a dot for its queens, or open it to list them.</p>
+    <div data-draw="hometown-region"></div>
+    <div class="dr-chart dr-map-wrap" data-draw="hometown-map" data-source="hometowns" style="min-height:300px"></div>
+    <div class="dr-map-lists" data-draw="hometown-list"></div>
+  </section>
+
   <section class="dr-section" id="records">
     <h2>Records</h2>
     <p class="dr-muted">Excluding <i>The Switch</i> (Chile), whose duel format makes its counts incomparable; its records are on its franchise page.</p>
@@ -329,6 +337,14 @@
   <section class="dr-section">
     <h2>Records</h2>
     <div class="dr-records" data-draw="records" data-scope="franchise"></div>
+  </section>
+
+  <section class="dr-section" id="hometowns-f">
+    <h2>Where the queens come from</h2>
+    <p class="dr-muted">The hometowns of this franchise's queens, as billed, placed from Wikidata; bigger dots for more queens. Point at (tap) a dot for its queens.</p>
+    <div data-draw="hometown-region"></div>
+    <div class="dr-chart dr-map-wrap" data-draw="hometown-map" data-scope="franchise" data-source="hometowns" style="min-height:300px"></div>
+    <div class="dr-map-lists" data-draw="hometown-list" data-scope="franchise"></div>
   </section>
 
   <section class="dr-section">
@@ -639,6 +655,7 @@
 <script src="js/ask-engine.js"></script>
 <script src="js/queen.js"></script>
 <script src="js/network.js"></script>
+<script src="js/map.js"></script>
 <script src="js/whatif-engine.js"></script>
 <script src="js/whatif.js"></script>
 <script src="js/models.js"></script>
