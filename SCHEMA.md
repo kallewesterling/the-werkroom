@@ -179,6 +179,16 @@ default table otherwise. Each season's legend is in `placement_codes`.
 `season_id`, `episode`, `role` (`guest_judge`, `alternating_judge`, `special_guest`,
 `guest_host`, `coach`), `name`, `wiki_title`, `wikidata_qid`
 
+### `places`: where a hometown is
+`place_qid` (Wikidata item, the key `appearances.hometown_qid` points to), `name` (the hometown
+as billed most often), `lat`, `lon` (Wikidata's coordinates, P625), `country_qid`, `country`
+(its current country, P17, ignoring ended statements)
+
+One row per hometown item. A hometown cell without a link takes the item linked for the same
+text elsewhere, or, with no link anywhere, its own text looked up as a Wikipedia title if that
+is a place ("Bangkok", "Santiago, Chile"). Coordinates are a point for the whole place (a
+city's centre), good for a map, not for distances.
+
 ### `roles`: who a queen played in an episode
 `season_id`, `episode`, `queen_id`, `role`, `role_wiki` (the role's Wikipedia page, where linked)
 

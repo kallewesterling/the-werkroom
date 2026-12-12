@@ -1161,6 +1161,25 @@ it sits near, so ranks are kept for the top.
 among queens with a photo (a page without one looks broken as a landing page). The pick holds
 for the visit, so moving between tabs doesn't change her.
 
+## 2026-12-12 · A map of hometowns
+
+**Decision.** Each hometown, as billed on a queen's season, is placed by its Wikidata item's
+coordinates (P625) and given its current country (P17, ended statements left out); a new table
+`places`. Wikipedia links a place only at its first mention, so a quarter of the hometown cells
+had no link (New York City 37 times, Los Angeles 28, Toronto 19): those take the item linked for
+the exact same text elsewhere, and a text never linked anywhere is looked up as a Wikipedia
+title and kept only if Wikidata says it is a place. All 1,069 appearances are now placed; the 65
+hometown texts resolved without a link were checked by eye.
+
+**The map.** A dot per place, its area by the number of queens (a queen billed from two places
+counts at each, so the dots add up to more than the queens), on Natural Earth's 1:110m
+countries (public domain, via world-atlas). The view zooms to the Americas, Europe, or Asia and
+Oceania. The same places are listed under the map (the ten commonest hometowns, and countries),
+so the map is not the only way in. A dot opens "queens from …" in the search, whose count can
+differ by a queen or two: the search matches the text of the hometown, the map its item.
+
+**Caveat.** A hometown is what the show billed, often the city a queen lives in when cast rather
+than where she grew up; the map says "hometown as billed".
 ## 2026-12-12 · Episode pages
 
 **Decision.** An episode's page lives inside the Seasons tab (`?season=us-05&episode=5`),
