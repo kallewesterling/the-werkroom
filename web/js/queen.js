@@ -56,7 +56,7 @@
       ['Age, first season', null, null, 0, (x) => { const r = x.q.recs.slice().sort((a, b) => (a.date || 0) - (b.date || 0))[0]; return r && r.age != null ? String(r.age) : '–'; }],
     ];
     const t = make('table', 'dr-table dr-compare'); t.setAttribute('aria-label', `${A.c.name} and ${B.c.name} side by side`);
-    const head = make('tr'); head.append(make('th'));
+    const head = make('tr'); const corner = make('th'); corner.scope = 'col'; corner.append(make('span', 'dr-sr', 'Measure')); head.append(corner);
     [A, B].forEach((x) => { const th = make('th'); th.scope = 'col'; th.append(drQueenFaced(x.c.queen_id, x.c.name, 'md')); head.append(th); });
     const thead = make('thead'); thead.append(head);
     const tbody = make('tbody');
