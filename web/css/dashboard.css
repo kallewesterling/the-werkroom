@@ -467,6 +467,12 @@ html { background: radial-gradient(1200px 420px at 50% -120px, var(--dr-glow), t
 .dr-tile-note { color: var(--color-fg-muted); font-size: 12px; line-height: 1.35; margin-top: 2px; }
 .dr-tile-note:empty { display: none; }
 
+.dr-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* share buttons */
+.dr-share-row:empty { display: none; }
+.dr-share-row { margin-top: 4px; }
+.dr-share::before { content: "↗ "; }
 /* the map of hometowns */
 .dr-map { display: block; max-width: 100%; }
 .dr-map-sphere { fill: color-mix(in srgb, var(--color-panel) 60%, transparent); stroke: var(--color-border-line); }
