@@ -463,7 +463,8 @@
 
   // ---------- track-record grid: one row per group (a queen, or one of a queen's seasons)
   // groups: [{label, side, rs: [{episode, placement, letter}]}]
-  window.drGrid = (el, groups, aria) => {
+  // opts.openEp(episode): a column's number, and its cells, open that episode
+  window.drGrid = (el, groups, aria, opts = {}) => {
     el.querySelectorAll('svg').forEach((n) => n.remove());
     if (!groups.length) return;
     const eps = [...new Set(groups.flatMap((g) => g.rs.map((r) => +r.episode)))].sort((a, b) => a - b);
@@ -475,10 +476,16 @@
     const m = { t: 22, l: nameW + sideW + 20 };
     const W = m.l + eps.length * cell + 4, H = m.t + groups.length * cell + 4;
     const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('width', W).attr('height', H)
-      .style('width', W + 'px').attr('role', 'img').attr('aria-label', aria);
-    svg.append('g').selectAll('text').data(eps).join('text').attr('class', 'dr-axis-label')
+      .style('width', W + 'px').attr('role', opts.openEp ? 'group' : 'img').attr('aria-label', aria);   // a group when its episode numbers are links
+    const heads = svg.append('g').selectAll('text').data(eps).join('text').attr('class', 'dr-axis-label' + (opts.openEp ? ' dr-grid-ep' : ''))
       .attr('x', (e, i) => m.l + i * cell + cell / 2).attr('y', 14).attr('text-anchor', 'middle')
       .style('font-size', cell < 20 ? '10px' : null).text((e) => e);
+    if (opts.openEp) {
+      heads.attr('tabindex', 0).attr('role', 'link').attr('aria-label', (e) => `Episode ${e}`)
+        .on('click', (event, e) => opts.openEp(e))
+        .on('keydown', (event, e) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); opts.openEp(e); } });
+      heads.append('title').text((e) => `Open episode ${e}`);
+    }
     svg.append('g').selectAll('text').data(groups).join('text').attr('class', 'dr-axis-label')
       .attr('x', 0).attr('y', (g, i) => m.t + i * cell + cell / 2 + 4).text((g) => g.label);
     svg.append('g').selectAll('text').data(groups).join('text').attr('class', 'dr-axis-label')
@@ -490,8 +497,10 @@
         .attr('x', (r) => m.l + eps.indexOf(+r.episode) * cell + 1).attr('y', m.t + i * cell + 1)
         .attr('width', cell - 2).attr('height', cell - 2).attr('rx', 3)
         .style('fill', (r) => drPlacement.fill(r.placement))
-        .on('pointermove', (event, r) => tip.show(event, [g.label, `Episode ${r.episode}: ${drPlacement.label[r.placement] || r.placement}`]))
-        .on('pointerleave', () => tip.hide());
+        .on('pointermove', (event, r) => tip.show(event, [g.label, `Episode ${r.episode}: ${drPlacement.label[r.placement] || r.placement}`], opts.openEp ? { action: opts.action || 'open the episode' } : {}))
+        .on('pointerleave', () => tip.hide())
+        .on('click', (event, r) => { if (opts.openEp) tip.go(event, () => opts.openEp(+r.episode)); })
+        .style('cursor', opts.openEp ? 'pointer' : null);
       row.selectAll('text').data(g.rs).join('text')
         .attr('x', (r) => m.l + eps.indexOf(+r.episode) * cell + cell / 2).attr('y', m.t + i * cell + cell / 2 + 4)
         .attr('text-anchor', 'middle').attr('pointer-events', 'none')

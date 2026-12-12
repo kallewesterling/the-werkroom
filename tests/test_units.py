@@ -91,3 +91,10 @@ def test_roles_from_summary_lists():
         ("Alaska", "Lady Bunny"), ("Jaida Essence Hall", "Prince"), ("Jaida Essence Hall", "The Lady Chablis"),
         ("The Vivienne", "Joanna Lumley")]
     assert _split_roles("Joanna Lumley (as Patsy and Edina) and Catherine Tate") == ["Joanna Lumley (as Patsy and Edina)", "Catherine Tate"]
+
+
+def test_wikidata_point():
+    from dragrace.wikidata import point
+    assert point("Point(-122.33 47.605)") == (47.605, -122.33)
+    assert point("Point(2.3522 48.8567)") == (48.8567, 2.3522)
+    assert point(None) is None and point("nonsense") is None

@@ -41,6 +41,7 @@ TABLES = {
     "judges": "one judge on one episode",
     "placement_codes": "one code in a season's progress-table legend, as Wikipedia defines it",
     "roles": "one role a queen played in an episode: a Snatch Game celebrity, a part in an acting challenge or Rusical",
+    "places": "one hometown: where it is (latitude, longitude) and its country, from Wikidata",
 }
 MODELS = {
     "placement.json": "Placement and casting models: coefficients, cross-validation, win probabilities per episode",
@@ -176,6 +177,14 @@ def main() -> None:
         SELECT season_id, episode, queen_id, role, role_wiki FROM roles
         ORDER BY season_id, episode, queen_id, role""")
     write("roles", roles, db, built_at)
+
+    # -- hometowns on a map: each queen's hometown in each season, where it is
+    hometowns = rows_of(con, """
+        SELECT a.season_id, a.queen_id, p.place_qid, p.name AS place, p.lat, p.lon, p.country
+        FROM appearances a JOIN places p ON p.place_qid = a.hometown_qid
+        WHERE p.lat IS NOT NULL
+        ORDER BY a.season_id, a.queen_id""")
+    write("hometowns", hometowns, db, built_at)
 
     # -- one row per queen per season: her record in that season
     records = rows_of(con, """

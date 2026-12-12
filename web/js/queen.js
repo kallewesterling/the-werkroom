@@ -10,6 +10,89 @@
   const off = { find: null, ids: new Set() };   // the chips switched off, for the question shown
   const askIndex = () => drAskIndex();
   const make = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+  const tableIn = (el, label) => {
+    const wrap = make('div', 'dr-table-wrap dr-find-table'); const t = make('table', 'dr-table');
+    t.setAttribute('aria-label', label); wrap.append(t); el.append(wrap); return t;
+  };
+
+  // ---------- a question about seasons: the seasons it picks, as a table, its measure first
+  const SCOL = { queens: 'Queens', episodes: 'Episodes', lipsyncs: 'Lip syncs', ties: 'Ties', returning: 'Returning queens', age: 'Average age', threeway: '3+ queen lip syncs', winnerWins: 'Winner’s wins' };
+  function seasonTable(el, spec, idx) {
+    const rows = drAsk.seasonRows(spec, idx);
+    if (!rows.length) return;
+    const data = rows.map((r, i) => ({ ...r.s, n: i + 1, year: new Date(r.s.date).getFullYear() }));
+    const cols = [
+      { key: 'date', label: 'Season', cell: (r) => drLink(drSeasonTag(r.sid), { tab: 'seasons', season: r.sid, find: null }) },
+      { key: 'year', label: 'Year', num: true, cell: (r) => String(r.year) },
+    ];
+    if (spec.ranked && SCOL[spec.field] && !['queens', 'episodes', 'lipsyncs', 'ties'].includes(spec.field)) cols.push({ key: spec.field, label: SCOL[spec.field], num: true });
+    cols.push({ key: 'queens', label: 'Queens', num: true }, { key: 'episodes', label: 'Episodes', num: true }, { key: 'lipsyncs', label: 'Lip syncs', num: true }, { key: 'ties', label: 'Ties', num: true },
+      { key: 'winner', label: 'Winner', cell: (r) => (r.winner ? drQueenLink(r.winner, idx.Q.get(r.winner).name) : (r.airing ? 'airing' : '–')), sortValue: (r) => (r.winner ? idx.Q.get(r.winner).name : '') });
+    if (spec.filters.some((x) => /favourite/.test(x.say))) cols.push({ key: 'fav', label: 'Favourite after episode 1', cell: (r) => (r.fav ? drQueenLink(r.fav, idx.Q.get(r.fav).name) : '–'), sortValue: (r) => (r.fav ? idx.Q.get(r.fav).name : '') });
+    const sortKey = spec.ranked ? spec.field : 'date';
+    drTable(tableIn(el, 'The seasons the question picks'), data, cols, { sort: sortKey, dir: spec.ranked ? spec.dir : 1 });
+  }
+
+  // ---------- two queens side by side: their numbers, the better one marked
+  function compare(el, ids, idx) {
+    const C = drBy('careers', 'queen_id');
+    const [A, B] = ids.map((id) => ({ c: C.get(id), q: idx.Q.get(id) }));
+    if (!A.c || !B.c) return;
+    const sum = (x, k) => x.q.recs.reduce((a, r) => a + (r[k] || 0), 0);
+    const roles = (x) => (x.q.roles || []).filter((r) => (idx.E.get(`${r.season_id}:${r.episode}`) || {}).type === 'snatch_game').map((r) => r.role);
+    // [label, value A, value B, which is better: 1 more, -1 less, 0 neither]
+    const lines = [
+      ['Seasons', A.c.n_seasons, B.c.n_seasons, 0, (x) => x.q.recs.map((r) => drSeasonTag(r.season_id)).join(', ')],
+      ['Titles', A.c.n_titles, B.c.n_titles, 1],
+      ['Best placement', A.c.best_rank, B.c.best_rank, -1, (x) => drRankText(x.c.best_rank)],
+      ['Challenge wins', A.c.challenge_wins, B.c.challenge_wins, 1],
+      ['Highs', sum(A, 'highs'), sum(B, 'highs'), 1],
+      ['Safe', sum(A, 'safes'), sum(B, 'safes'), 0],
+      ['Lows', sum(A, 'lows'), sum(B, 'lows'), -1],
+      ['Times in the bottom', sum(A, 'bottoms'), sum(B, 'bottoms'), -1],
+      ['Lip syncs won–lost', A.c.lipsync_wins - A.c.lipsync_losses, B.c.lipsync_wins - B.c.lipsync_losses, 1, (x) => `${x.c.lipsync_wins}–${x.c.lipsync_losses}`],
+      ['Lip sync strength', A.q.rating ? -A.q.rating.rank : null, B.q.rating ? -B.q.rating.rank : null, 1, (x) => (x.q.rating ? `#${x.q.rating.rank} of ${idx.rated}` : '–')],
+      ['Snatch Game', null, null, 0, (x) => roles(x).join(', ') || '–'],
+      ['Age, first season', null, null, 0, (x) => { const r = x.q.recs.slice().sort((a, b) => (a.date || 0) - (b.date || 0))[0]; return r && r.age != null ? String(r.age) : '–'; }],
+    ];
+    const t = make('table', 'dr-table dr-compare'); t.setAttribute('aria-label', `${A.c.name} and ${B.c.name} side by side`);
+    const head = make('tr'); const corner = make('th'); corner.scope = 'col'; corner.append(make('span', 'dr-sr', 'Measure')); head.append(corner);
+    [A, B].forEach((x) => { const th = make('th'); th.scope = 'col'; th.append(drQueenFaced(x.c.queen_id, x.c.name, 'md')); head.append(th); });
+    const thead = make('thead'); thead.append(head);
+    const tbody = make('tbody');
+    for (const [label, a, b, better, show] of lines) {
+      const tr = make('tr'); const th = make('th', null, label); th.scope = 'row'; tr.append(th);
+      [[A, a, b], [B, b, a]].forEach(([x, v, o]) => {
+        const td = make('td', null, show ? show(x) : (v == null ? '–' : drFmt(v)));
+        if (better && v != null && o != null && (better > 0 ? v > o : v < o)) { td.classList.add('dr-better'); td.title = 'the better of the two'; }
+        tr.append(td);
+      });
+      tbody.append(tr);
+    }
+    t.append(thead, tbody);
+    const wrap = make('div', 'dr-table-wrap dr-find-table'); wrap.append(t); el.append(wrap);
+    const links = make('p', 'dr-find-more');
+    links.append(drLink(`${A.c.name}’s page`, { tab: 'queens', queen: A.c.queen_id, find: null }), ' · ', drLink(`${B.c.name}’s page`, { tab: 'queens', queen: B.c.queen_id, find: null }));
+    el.append(links);
+  }
+
+  // ---------- the queens a question finds, as a table
+  function queenTable(el, hits, q) {
+    const unit = q.sort ? q.sort.text.replace(/^the (most|fewest|oldest|youngest|most recent|first) ?/, '') : '';
+    const C = drBy('careers', 'queen_id');
+    const rows = hits.map((h, i) => { const c = C.get(h.queen.id) || {}; return { ...c, id: h.queen.id, name: h.queen.name, n: i + 1, value: h.value, recs: h.recs }; });
+    const cols = [];
+    if (q.sort) cols.push({ key: 'n', label: '#', num: true });
+    cols.push({ key: 'name', label: 'Queen', cell: (r) => drQueenLink(r.id, r.name) });
+    if (q.sort && q.sort.f !== 'date') cols.push({ key: 'value', label: q.sort.f === 'age' ? 'Age' : unit.replace(/^./, (c) => c.toUpperCase()) || 'Value', num: true });
+    cols.push(
+      { key: 'seasons', label: 'Seasons', cell: (r) => r.recs.map((x) => `${drSeasonTag(x.season_id)}: ${drRankText(x.rank)}`).join(' · '), sortValue: (r) => r.n_seasons },
+      { key: 'best_rank', label: 'Best', num: true, cell: (r) => drRankText(r.best_rank), sortValue: (r) => -(r.best_rank ?? 99) },
+      { key: 'challenge_wins', label: 'Wins', num: true }, { key: 'bottoms', label: 'Bottoms', num: true },
+      { key: 'lipsync_wins', label: 'Lip syncs', num: true, cell: (r) => `${r.lipsync_wins ?? 0}–${r.lipsync_losses ?? 0}` },
+    );
+    drTable(tableIn(el, 'The queens the question finds'), rows, cols, { sort: q.sort ? 'n' : 'name', dir: 1 });
+  }
 
   dash.draw('queen-find', (el) => {
     const f = (dash.params().find || '').trim();
@@ -33,12 +116,15 @@
       parts.forEach((x) => p.append(typeof x === 'string' ? x : drQueenLink(x.queen.id, x.queen.name)));
       el.append(p);
     };
+    const note = () => el.append(make('p', 'dr-muted dr-find-note', 'Answered by fixed rules from the data, not by AI.'));
     const card = (id, name) => { const c = make('div', 'dr-find-card'); c.append(drQueenFaced(id, name, 'md')); return c; };
     if (q.fixed.length) {
       const p = make('p', 'dr-find-unknown');
       p.append('Read ', ...q.fixed.flatMap((x, i) => [i ? ', ' : '', make('q', null, x.from), ` as ${x.to}`]), '.');
       el.append(p);
     }
+    if (q.about && q.about.ask === 'seasons') { say(drAsk.answer(q, [], idx)); seasonTable(el, q.about.spec, idx); note(); return; }
+    if (q.about && q.about.ask === 'compare') { say(drAsk.answer(q, [], idx)); compare(el, q.about.ids, idx); note(); return; }
     if (q.about && !q.about.id) { say(drAsk.answer(q, [], idx)); return; }   // about no one queen ("the most played characters")
     if (q.about) {   // a question about one queen: the answer, her card, her page
       say(drAsk.answer(q, [], idx));
@@ -52,7 +138,9 @@
       el.append(make('p', 'dr-find-head', q.names.length === 1 ? 'One queen by that name:' : `${q.names.length} queens by that name:`));
       const list = make('div', 'dr-find-list');
       q.names.slice(0, 30).forEach((n) => list.append(card(n.id, n.name)));
-      el.append(list); return;
+      el.append(list);
+      if (q.names.length === 2) el.append(drLink(`Compare ${q.names[0].name} and ${q.names[1].name}`, { tab: 'queens', find: `${q.names[0].name} vs ${q.names[1].name}` }, 'dr-find-more'));
+      return;
     }
     const hits = q.conds.length || q.sort ? drAsk.run(q.conds, idx, { off: off.ids, sort: q.sort }) : [];
     if (q.conds.length || q.sort) say(drAsk.answer(q, hits, idx, { off: off.ids }));
@@ -77,6 +165,19 @@
     }
     if (!q.conds.length && !q.sort) {
       el.append(make('p', 'dr-muted', 'No queen by that name, and nothing I can search for. Try a name, or a question like “who won the most challenges on UK?”'));
+      return;
+    }
+    // the matches as cards or as a table (?fview=table), the choice kept in the URL
+    const asTable = dash.params().fview === 'table';
+    const sw = make('div', 'dr-seg dr-find-view'); sw.setAttribute('role', 'group'); sw.setAttribute('aria-label', 'Show the queens as');
+    [['cards', 'Cards'], ['table', 'Table']].forEach(([k, label]) => {
+      const b = make('button', null, label); b.type = 'button'; b.setAttribute('aria-pressed', String(asTable === (k === 'table')));
+      b.onclick = () => dash.setParams({ fview: k === 'table' ? 'table' : null }); sw.append(b);
+    });
+    if (hits.length > 1) el.append(sw);
+    if (asTable && hits.length) {
+      queenTable(el, hits, q);
+      el.append(make('p', 'dr-muted dr-find-note', 'Answered by fixed rules from the data, not by AI. Click a column to sort by it.'));
       return;
     }
     const all = el._all === f;

@@ -44,6 +44,7 @@ PRIMARY_KEYS = {
     "episodes": ["season_id", "episode"],
     "placement_codes": ["season_id", "code"],
     "roles": ["season_id", "episode", "queen_id", "role"],
+    "places": ["place_qid"],
 }
 # column(s) -> (table, column(s)); only declared where they hold (checked)
 FOREIGN_KEYS = [
@@ -52,6 +53,7 @@ FOREIGN_KEYS = [
     (["queen_id"], "queens", ["queen_id"]),
     (["lipsync_id"], "lipsyncs", ["lipsync_id"]),
     (["winner_queen_id"], "queens", ["queen_id"]),
+    (["hometown_qid"], "places", ["place_qid"]),
 ]
 
 TYPES = {"BIGINT": "integer", "INTEGER": "integer", "DOUBLE": "double", "BOOLEAN": "boolean", "VARCHAR": "string"}

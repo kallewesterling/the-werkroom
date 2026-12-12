@@ -33,9 +33,12 @@ if [ ! -d "$WORK/.git" ] && [ ! -f "$WORK/.git" ]; then
   cp -r "$REPO/cache" "$WORK/cache" 2>/dev/null || true
 fi
 cd "$WORK"
-git checkout -q --detach origin/main
-git reset -q --hard origin/main
+# throw away whatever an earlier run left (a run that stops early, e.g. "no data changed",
+# leaves its export behind), before switching: a dirty tree makes the checkout refuse
+git reset -q --hard
 git clean -qfd -e cache -e output -e .venv
+git checkout -q -f --detach origin/main
+git reset -q --hard origin/main
 [ -f "$REPO/settings.yml" ] && ln -sf "$REPO/settings.yml" settings.yml
 
 step=fetch
