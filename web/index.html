@@ -353,6 +353,7 @@
     </div>
     <div data-draw="spoiler-gate" data-scope="season"></div>
     <p class="dr-muted" data-draw="season-caption"></p>
+    <div data-draw="episode-page" class="dr-episode" aria-live="polite"></div>
   </header>
   <div class="dr-tiles" data-draw="season-tiles"></div>
   <p class="dr-muted dr-footnote" data-draw="season-missc-note"></p>
@@ -362,6 +363,12 @@
     <p class="dr-muted">Each row is a queen, in her final order; each column an episode. HIGH and LOW are recovered from the episode summaries' critiques, so a grey SAFE means "safe, or no critique recorded".</p>
     <div class="dr-legend" data-draw="placement-legend"></div>
     <div class="dr-chart dr-gridwrap" data-draw="track-grid" style="min-height:200px"></div>
+  </section>
+
+  <section class="dr-section" id="episodes">
+    <h2>Episodes</h2>
+    <p class="dr-muted">Each episode's challenge, who won it and who went home. Open one for its guest judges, every queen's placing, the lip sync and any characters played. A column of the track record opens its episode too.</p>
+    <div class="dr-episode-list" data-draw="season-episodes"></div>
   </section>
 
   <section class="dr-section">
