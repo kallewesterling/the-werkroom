@@ -77,6 +77,7 @@ python3 -m http.server -d web 8000 # preview the dashboard at http://localhost:8
   (challenge kinds, episode numbers, runs, guest judges; `data/episodes.json`), hometowns,
   roles (who a queen played in Snatch Game and elsewhere; `data/roles.json`), questions about seasons (`seasonQ`, `seasonRows`: "the biggest cast", "seasons with a tie"; a table), two queens side by side ("Jinkx vs Alaska"), a Cards/Table switch for lists of queens (`?fview=table`), name typos, a written answer, suggestions as you type (`suggest`; random starters also on the Overview, "Ask about the queens", which shares the index via `drAskIndex` in `common.js`); fixed rules, no AI; tested by `tests/test_ask_engine.py`), `models.js`, `data.js`; shared
   helpers (tabs, links, tables, the track-record grid) in `common.js`.
+- Songs and artists have pages on the Overview tab (`?song=<title>--<lead artist>`, `?artist=`; slugs from `drSlug`/`drSongKey` in `common.js`, the `song-page` draw in `overview.js`); every song and artist on the site links there.
 - `whatif-engine.js` re-implements the placement model's win-probability model (model B:
   `season_records` + the grouped logit, its calibration temperature and its 80% ranges
   from seeded coefficient draws) and the season simulation (`analysis/season_sim.py`).
