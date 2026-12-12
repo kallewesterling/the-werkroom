@@ -1224,8 +1224,9 @@ straight to it. It shows the air date, the kind of challenge (read from its desc
 isn't shown), the main challenge, the guest judges, every queen's placing grouped best first
 with the character she played (Snatch Game, acting parts), and the lip sync. It is built only
 from tables already exported (`episodes`, `track_records`, `lipsyncs`, `roles`), so it needs no
-new export. The guest judges are as Wikipedia lists them, which now and then names one person
-twice (US 5's Snatch Game: "Downtown Julie Brown, Julie Brown"); left as found.
+new export. The guest judges are as Wikipedia lists them. (US 5's Snatch Game lists "Downtown Julie
+Brown, Julie Brown": not a duplicate, but the two Julie Browns, judging together as a joke;
+checked 2026-12-12, it is the only such pair.)
 ## 2026-12-12 · The search answers questions about seasons, and compares two queens
 
 **Seasons.** A question whose subject is a season ("which season", "seasons with", "the
@@ -1265,3 +1266,21 @@ name); check all 894 cards by eye (too many, and they change daily).
 **Why:** the automatic check found what a look at a few cards had missed: 12 season cards ran
 off the edge. A spot check covers what a program can't judge (does "Kornbread "The Snack" Jeté"
 look right?).
+## 2026-12-13: Song and artist pages: a song is its title and its lead artist
+
+**Decision:** a song's page (`?song=`) gathers the lip syncs whose title and lead artist (the
+first name in the credit) match, after removing accents, case and punctuation. An artist's page
+(`?artist=`) gathers every lip sync whose credit names her, wherever she is in it.
+
+**Options:** the credit as written (splits "Adrenaline" by "RuPaul" from "RuPaul ft. Myah Marie",
+and "Celine" from "Céline Dion"); the title alone (merges different songs: "Green Light" by Lorde
+and by Beyoncé, "Physical" by Olivia Newton-John and by Dua Lipa).
+
+**Why:** of 20 titles with more than one credit, the lead artist keeps apart the 14 that are
+different songs or covers and joins the 6 that differ only by a featured singer, a fourth name
+or an accent (Geronimo, Born Naked, Adrenaline, Lady Marmalade, and two Céline Dion songs).
+Left apart: "P!nk" and "Pink" on Lady Marmalade (both lead with Christina Aguilera, so it is one
+song page, but Pink has two artist pages).
+
+**Consequences:** a cover is a separate song ("Holding Out for a Hero" by Bonnie Tyler and by
+Adam Lambert); the songs table on the Overview groups songs the same way.
