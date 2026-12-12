@@ -452,7 +452,7 @@
       const name = document.createElement('span'); name.className = 'dr-gallery-name'; name.textContent = w.name;
       const where = document.createElement('span'); where.className = 'dr-gallery-season'; where.textContent = `${drSeasonTag(w.season_id)} · ${w.s.year}`;
       a.append(drPortrait(w.queen_id, w.name, 'md', { gold: true }), name, where);
-      a.title = `${w.name}, winner of ${drSeasonLabel(w.season_id)}`;
+      a.setAttribute('aria-label', `${w.name}, winner of ${drSeasonLabel(w.season_id)}`);
       return a;
     }));
     if (ws.length > GALLERY_FIRST) {

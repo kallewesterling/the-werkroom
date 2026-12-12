@@ -1065,3 +1065,16 @@ Spare general questions fill the places of those dropped.
 Jinkx Monsoon lip sync against?": two cards that show the same thing. Taking the shape from
 the parse, not from the template text, also catches near-twins from different lists ("Who won
 the most challenges?" and "Who won the most Snatch Games?").
+
+## 2026-12-12 · The tab row scrolls; the selected tab gets a bar; cards explain on hover
+
+**Decision.** The tabs keep their right alignment through the first tab's auto margin, so a
+row too long for the screen starts at the left and scrolls (fades mark the side with more).
+The selected tab drops the pill for a short accent bar under its word, inside the tab, clear
+of the pride stripe. Card text is not selectable. On desktop, pausing on a queen, season or
+franchise linked in a card shows its facts (the same ones phones get in the tap sheet), the
+headline tiles say what they count, and a question card unfolds its whole answer.
+
+**Why.** At widths between phone and desktop the first tabs were cut off and could not be
+reached. The pill read as a button outline; the bar is quieter. Cards are for reading at a
+glance, and the hover gives what a glance leaves out without a click.

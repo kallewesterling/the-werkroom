@@ -27,7 +27,14 @@
       return a;
     }));
     const cur = nav.querySelector('[aria-selected="true"]');
-    if (cur && cur.scrollIntoView && nav.scrollWidth > nav.clientWidth) cur.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    if (cur && nav.scrollWidth > nav.clientWidth) nav.scrollLeft = Math.max(0, cur.offsetLeft - nav.offsetLeft - (nav.clientWidth - cur.offsetWidth) / 2);
+    // the row scrolls when it does not fit: fade the side where more tabs are hidden
+    const fades = () => {
+      nav.classList.toggle('dr-more-l', nav.scrollLeft > 2);
+      nav.classList.toggle('dr-more-r', nav.scrollLeft + nav.clientWidth < nav.scrollWidth - 2);
+    };
+    if (!nav._fades) { nav._fades = true; nav.addEventListener('scroll', fades, { passive: true }); window.addEventListener('resize', fades); }
+    requestAnimationFrame(fades);
     const label = TABS.find(([k]) => k === tab)[1];
     document.title = tab === 'overview' ? 'The Werkroom: Drag Race in Data' : `${label} · The Werkroom`;
   });
@@ -487,6 +494,7 @@
     return null;
   };
 
+  window.drFacts = facts;
   let dlg;
   const sheet = (a, f) => {
     if (!dlg) {
@@ -520,4 +528,45 @@
     e.preventDefault(); e.stopPropagation();
     sheet(a, f);
   }, true);
+})();
+
+// ---------- hover cards (desktop): what a linked queen, season or franchise is (the facts the
+// phone sheet shows), or what a tile counts ([data-hint]); after a short pause, off on leaving
+(function () {
+  const hover = () => window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  let card = null; let timer = null; let cur = null;
+  const hide = () => { clearTimeout(timer); cur = null; if (card) card.classList.remove('dr-on'); };
+  const place = (el) => {
+    const r = el.getBoundingClientRect(); const w = card.offsetWidth; const h = card.offsetHeight;
+    const x = Math.min(Math.max(8, r.left), innerWidth - w - 8); let y = r.bottom + 8;
+    if (y + h > innerHeight - 8) y = Math.max(8, r.top - h - 8);
+    card.style.left = `${x}px`; card.style.top = `${y}px`;
+  };
+  const show = (el) => {
+    let parts = null;
+    if (el.dataset.hint) { const p = document.createElement('p'); p.textContent = el.dataset.hint; parts = [p]; }
+    else {
+      const f = window.drFacts && drFacts(Object.fromEntries(new URL(el.href, location.href).searchParams));
+      if (!f) return;
+      const h = document.createElement('h4'); h.textContent = f.title;
+      if (f.queen) h.prepend(drPortrait(f.queen, f.title, 'sm'));
+      const dl = document.createElement('dl');
+      f.items.forEach(([k, v]) => { const dt = document.createElement('dt'); dt.textContent = k; const dd = document.createElement('dd'); dd.textContent = v; dl.append(dt, dd); });
+      parts = [h, dl];
+    }
+    if (!card) { card = document.createElement('div'); card.className = 'dr-hovercard'; card.setAttribute('role', 'tooltip'); document.body.append(card); }
+    card.replaceChildren(...parts); place(el); card.classList.add('dr-on');
+  };
+  const SEL = '.dr-card a[data-nav], a.dr-gallery-item[data-nav], [data-hint]';
+  document.addEventListener('pointerover', (e) => {
+    if (!hover()) return;
+    const el = e.target.closest && e.target.closest(SEL);
+    if (el === cur) return;
+    hide(); if (!el) return;
+    cur = el; timer = setTimeout(() => { if (cur === el && el.matches(':hover')) show(el); }, 280);
+  });
+  // scrolling hides a card showing (it would float off its link); a card due shows only if the
+  // pointer is still on its link
+  document.addEventListener('scroll', () => { if (card && card.classList.contains('dr-on')) hide(); }, { passive: true, capture: true });
+  document.addEventListener('pointerdown', hide);
 })();
