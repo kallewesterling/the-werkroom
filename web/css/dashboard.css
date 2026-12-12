@@ -466,3 +466,14 @@ html { background: radial-gradient(1200px 420px at 50% -120px, var(--dr-glow), t
 /* a line of context under a tile's number */
 .dr-tile-note { color: var(--color-fg-muted); font-size: 12px; line-height: 1.35; margin-top: 2px; }
 .dr-tile-note:empty { display: none; }
+
+/* search results: a table of seasons or queens, two queens side by side, the cards/table switch */
+.dr-find-view { margin: 4px 0 10px; justify-self: start; width: max-content; }
+.dr-find-table { margin-top: 10px; }
+.dr-compare th[scope="col"] { text-align: left; font-weight: var(--cds-font-weight-medium); }
+.dr-compare th[scope="row"] { color: var(--color-fg-muted); font-weight: 400; white-space: nowrap; }
+.dr-compare td { width: 40%; }
+.dr-compare td.dr-better { font-weight: 700; }
+.dr-compare td.dr-better::after { content: " ▲"; font-size: 10px; color: var(--dr-accent); }
+
+.dr-sr { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }

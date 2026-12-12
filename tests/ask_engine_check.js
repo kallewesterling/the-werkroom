@@ -105,6 +105,13 @@ const supers = {
   fact_titles: say('How many titles does Jinkx Monsoon have?') === `Jinkx Monsoon has ${by((r) => r.queen_id === 'jinkx-monsoon' && +r.final_rank === 1).length ? recs.filter((r) => r.queen_id === 'jinkx-monsoon' && +r.final_rank === 1).length : 0} titles: US 5 and All Stars 7.`,
   fact_roles: say('Who did Jinkx Monsoon play in Snatch Game?').startsWith('Jinkx Monsoon played Little Edie in Snatch Game on US 5'),
   roles_not_ls: A.parse('Who did Alyssa Edwards lip sync against?', idx).conds.every((c) => c.kind === 'ls'),
+  // questions about seasons: ranked by a season's own numbers, or picked by them
+  season_ties: (() => { const top = Math.max(...seasons.map((x) => +x.n_ties || 0)); const p = A.parse('Which season had the most ties?', idx); const r = A.seasonRows(p.about.spec, idx); return p.about.ask === 'seasons' && r[0].v === top && say('Which season had the most ties?').includes(`the most tied lip syncs: ${top} ties`); })(),
+  season_cast_scoped: (() => { const p = A.parse('the smallest cast on UK', idx); const r = A.seasonRows(p.about.spec, idx); const min = Math.min(...seasons.filter((x) => x.franchise_id === 'uk').map((x) => +x.n_queens)); return r.every((x) => S.get(x.s.sid).franchise_id === 'uk') && r[0].v === min; })(),
+  season_filter: (() => { const p = A.parse('seasons with a tie', idx); return A.seasonRows(p.about.spec, idx).length === seasons.filter((x) => +x.n_ties > 0).length; })(),
+  season_not_for_queens: !A.parse('Who won the most challenges in a single season?', idx).about,
+  compare: (() => { const p = A.parse('Jinkx Monsoon vs Alaska', idx); return p.about && p.about.ask === 'compare' && say('Jinkx Monsoon vs Alaska').includes('competed together on US 5'); })(),
+  compare_names_only: A.parse('Jinkx Monsoon and Alaska', idx).names.length === 2,
   how_many: say('how many queens won UK?').startsWith(`${by((r) => S.get(r.season_id).franchise_id === 'uk' && +r.final_rank === 1).length} queens won UK`),
 };
 // suggestions: every question offered is read in full, and its count is what the search finds
