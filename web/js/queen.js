@@ -570,6 +570,112 @@
 
   const LETTERS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ#'.split('');
   const letterOf = (name) => { const c = String(name).normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/^the /i, '').charAt(0).toUpperCase(); return /[A-Z]/.test(c) ? c : '#'; };
+  // ---------- guess the queen: clues from hardest to easiest, a wrong guess shows the next one.
+  // From the spoiler-filtered rows, so a hidden season gives nothing away. One node, kept across
+  // the index's redraws, so a game survives a click on a letter.
+  const G = { started: false, fr: localStorage.getItem('dr-guess-f') || '', q: null };
+  const guessNode = make('section', 'dr-qindex-sec dr-guess');
+  const fold = (x) => String(x).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]/g, '');
+  const tally = () => { try { return JSON.parse(localStorage.getItem('dr-guess')) || { played: 0, won: 0, points: 0 }; } catch { return { played: 0, won: 0, points: 0 }; } };
+  const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+  const newRound = () => {
+    const S = drBy('seasons', 'season_id');
+    const inF = (c) => !G.fr || String(c.seasons || '').split(' ').some((sid) => (S.get(sid) || {}).franchise_id === G.fr);
+    const pool = dash.data('careers').data.filter((c) => inF(c) && c.seasons);
+    if (!pool.length) { G.q = null; return; }
+    const c = pool[Math.floor(Math.random() * pool.length)];
+    const sids = String(c.seasons).split(' ').filter((sid) => S.has(sid))
+      .sort((a, b) => String(S.get(a).premiere_date || '').localeCompare(String(S.get(b).premiere_date || '')));
+    const first = S.get(sids[0]) || {};
+    const home = (dash.data('hometowns').data || []).find((h) => h.queen_id === c.queen_id);
+    const roles = (dash.data('roles').data || []).filter((r) => r.queen_id === c.queen_id);
+    const role = roles.length ? roles[Math.floor(Math.random() * roles.length)].role : null;
+    const initials = c.name.split(/\s+/).filter((w) => /\p{L}/u.test(w)).map((w) => w.match(/\p{L}/u)[0].toUpperCase() + '.').join(' ');
+    const clues = [
+      `She first competed in ${first.year || String(first.premiere_date || '').slice(0, 4) || 'an unknown year'}` + (sids.length > 1 ? `, and has been on ${sids.length} seasons.` : ', on one season only.'),
+      home && home.country ? `She is from ${/^(United|Netherlands|Philippines|Czech Republic|Dominican Republic)/.test(home.country) ? 'the ' : ''}${home.country.replace("People's Republic of China", 'China')}.` : null,
+      `Her record: ${plural(+c.challenge_wins || 0, 'challenge win')} and ${plural(+c.bottoms || 0, 'time')} in the bottom; lip syncs ${+c.lipsync_wins || 0}–${+c.lipsync_losses || 0}.`,
+      +c.n_titles ? `She has won ${+c.n_titles === 1 ? 'a crown' : `${c.n_titles} crowns`}.` : c.best_rank != null ? `Her best finish: ${drRankText(c.best_rank)}.` : null,
+      role ? `In one episode she played ${role}.` : null,
+      home && home.place ? `Her hometown: ${home.place}.` : null,
+      `Her season${sids.length > 1 ? 's' : ''}: ${sids.map((sid) => drSeasonTag(sid)).join(', ')}.`,
+      `Her initials: ${initials}`,
+    ].filter(Boolean);
+    G.q = { id: c.queen_id, name: c.name, clues, shown: 1, wrong: [], done: null };
+  };
+  const finish = (won) => {
+    const t = tally(); t.played += 1;
+    if (won) { t.won += 1; t.points += G.q.clues.length - G.q.shown + 1; }
+    localStorage.setItem('dr-guess', JSON.stringify(t));
+    G.q.done = won ? 'won' : 'lost';
+  };
+  const renderGuess = (focus) => {
+    const head = [make('h2', null, 'Guess the queen'),
+      make('p', 'dr-muted', 'Clues from her record, one at a time, from hard to easy. Each wrong guess (or a click on "Another clue") shows the next. The fewer clues you need, the more points.')];
+    const ctl = make('div', 'dr-controls');
+    const fl = make('label'); fl.htmlFor = 'dr-guess-f'; fl.append('Queens from ');
+    const sel = make('select'); sel.id = 'dr-guess-f'; sel.append(new Option('every franchise', ''));
+    d3.groups(dash.data('seasons').data, (x) => x.franchise_id).forEach(([f, ss]) => sel.append(new Option(drFranchiseShort(ss[0].franchise), f)));
+    sel.value = G.fr;
+    sel.addEventListener('change', () => { G.fr = sel.value; localStorage.setItem('dr-guess-f', G.fr); newRound(); renderGuess(); });
+    fl.append(sel); ctl.append(fl);
+    const q = G.q;
+    if (!q) { guessNode.replaceChildren(...head, ctl, make('p', 'dr-muted', 'No queens to guess from here.')); return; }
+    const ol = make('ol', 'dr-guess-clues');
+    q.clues.slice(0, q.done ? q.clues.length : q.shown).forEach((c, i) => {
+      const li = make('li', i >= q.shown ? 'dr-guess-late' : null, c); ol.append(li);
+    });
+    const body = [ol];
+    if (q.wrong.length) body.push(make('p', 'dr-muted dr-guess-wrong', `Not ${q.wrong.join(', not ')}.`));
+    const t = tally();
+    if (!q.done) {
+      const form = make('form', 'dr-guess-form');
+      const lab = make('label', 'dr-sr', 'Your guess'); lab.htmlFor = 'dr-guess-in';
+      const inp = make('input'); inp.id = 'dr-guess-in'; inp.type = 'text'; inp.autocomplete = 'off'; inp.setAttribute('list', 'dr-guess-names');
+      inp.placeholder = 'Her name…';
+      const dl = make('datalist'); dl.id = 'dr-guess-names';
+      dash.data('careers').data.map((c) => c.name).sort((a, b) => a.localeCompare(b)).forEach((n) => dl.append(new Option(n)));
+      const go = make('button', 'dr-btn', 'Guess'); go.type = 'submit';
+      const more = make('button', 'dr-btn', 'Another clue'); more.type = 'button'; more.disabled = q.shown >= q.clues.length;
+      const quit = make('button', 'dr-linkbtn', 'Give up'); quit.type = 'button';
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const g = inp.value.trim(); if (!g) return;
+        if (fold(g) === fold(q.name)) finish(true);
+        else { q.wrong.push(g); if (q.shown < q.clues.length) q.shown += 1; else finish(false); }
+        renderGuess(true);
+      });
+      more.addEventListener('click', () => { q.shown = Math.min(q.clues.length, q.shown + 1); renderGuess(true); });
+      quit.addEventListener('click', () => { finish(false); renderGuess(); });
+      form.append(lab, inp, dl, go, more, quit);
+      body.push(form, make('p', 'dr-muted dr-guess-count', `Clue ${q.shown} of ${q.clues.length}.`));
+    } else {
+      const res = make('div', 'dr-guess-result'); res.setAttribute('role', 'status');
+      const pts = q.clues.length - q.shown + 1;
+      res.append(make('strong', null, q.done === 'won' ? `Yes! ${plural(pts, 'point')}, after ${plural(q.shown, 'clue')}.` : 'It was:'), ' ', drQueenFaced(q.id, q.name, 'sm'));
+      const next = make('button', 'dr-btn', 'Another queen'); next.type = 'button';
+      next.addEventListener('click', () => { newRound(); renderGuess(true); });
+      body.push(res, next);
+    }
+    body.push(make('p', 'dr-muted dr-guess-tally', t.played ? `You've guessed ${t.won} of ${t.played} (${plural(t.points, 'point')}). Kept in this browser.` : ''));
+    guessNode.replaceChildren(...head, ctl, ...body);
+    if (focus) (guessNode.querySelector('#dr-guess-in') || guessNode.querySelector('.dr-guess-result + .dr-btn'))?.focus();
+  };
+  const guessSection = () => {
+    if (!G.started) {
+      const b = make('button', 'dr-btn', 'Play'); b.type = 'button';
+      b.addEventListener('click', () => { G.started = true; dash.setParams({}); });
+      guessNode.replaceChildren(make('h2', null, 'Guess the queen'),
+        make('p', 'dr-muted', 'A queen picked at random, and clues from her record one at a time. How few do you need?'), b);
+      return guessNode;
+    }
+    const st = drReady('careers', 'seasons', 'roles', 'hometowns');
+    if (st !== 'ok') { guessNode.replaceChildren(make('h2', null, 'Guess the queen'), make('p', 'dr-muted', st === 'error' ? 'The clues could not be loaded.' : 'Picking a queen…')); return guessNode; }
+    if (!G.q) { newRound(); renderGuess(true); }
+    else if (!guessNode.querySelector('.dr-guess-clues')) renderGuess();
+    return guessNode;
+  };
+
   dash.draw('queen-index', (el) => {
     const p = dash.params();
     const on = !p.queen && !p.find;
@@ -602,6 +708,7 @@
       cmp.append(t);
     }
     out.push(cmp);
+    out.push(guessSection());
 
     // every queen, A to Z (one letter at a time), in one franchise or all
     const az = make('section', 'dr-qindex-sec');
