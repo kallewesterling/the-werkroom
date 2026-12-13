@@ -137,11 +137,16 @@ def build(con, built_at: str, downloads: list[dict]) -> str:
 
     # queens, their pictures, and their appearances in seasons
     pics = {r["queen_id"]: r for r in rows(con, "SELECT queen_id, file_page_url FROM queen_images")}
+    # her pages elsewhere (external_links; Wikidata itself is already owl:sameAs above)
+    elsewhere = {}
+    for r in rows(con, "SELECT subject_id, url FROM external_links WHERE subject = 'queen' AND site <> 'Wikidata' ORDER BY subject_id, position"):
+        elsewhere.setdefault(r["subject_id"], []).append(r["url"])
     for q in rows(con, "SELECT * FROM queens ORDER BY queen_id"):
         others = [n for n in (q["names"] or []) if n != q["name"]] if present(q["names"]) else []
         t.thing(queen(q["queen_id"]), ("a", "schema:Person"), ("schema:name", lit(q["name"])), same(q["wikidata_qid"]),
                 ("schema:alternateName", ", ".join(lit(n) for n in others) if others else None),
                 ("schema:image", iri(pics[q["queen_id"]]["file_page_url"]) if q["queen_id"] in pics and present(pics[q["queen_id"]]["file_page_url"]) else None),
+                ("schema:sameAs", ", ".join(iri(u) for u in elsewhere[q["queen_id"]]) if q["queen_id"] in elsewhere else None),
                 ("schema:url", iri(queen(q["queen_id"]))))
     for a in rows(con, "SELECT * FROM appearances WHERE queen_id IS NOT NULL ORDER BY season_id, queen_id"):
         t.thing(f"{queen(a['queen_id'])}#{a['season_id']}", ("a", "wr:Appearance"),

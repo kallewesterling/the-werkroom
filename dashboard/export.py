@@ -33,6 +33,7 @@ TABLES = {
     "franchises": "one franchise: a country's show, an All Stars series or a versus series",
     "queens": "one queen, across all her seasons and franchises",
     "queen_images": "a queen's picture on Wikimedia Commons (from Wikidata), with its author and licence",
+    "external_links": "a queen's or a season's page elsewhere: Wikipedia, Wikidata, Fandom, IMDb, social accounts",
     "appearances": "one queen in one season (age, hometown, final placement)",
     "results": "one queen in one episode: the track record (per stage in multi-round finales)",
     "lipsyncs": "one lip sync (episode, song, artist)",
@@ -285,6 +286,12 @@ def main() -> None:
         SELECT queen_id, thumb_url, file_page_url, author, license, license_url
         FROM queen_images ORDER BY queen_id""")
     write("queen_images", queen_images, db, built_at)
+
+    # -- pages elsewhere (Wikipedia, Wikidata and Wikidata's identifiers): the Elsewhere row
+    elsewhere = rows_of(con, """
+        SELECT subject AS s, subject_id AS id, site, handle, url
+        FROM external_links ORDER BY subject, subject_id, position""")
+    write("elsewhere", elsewhere, db, built_at)
 
     # -- model outputs, when present
     lip = ANALYSIS / "lipsync.json"

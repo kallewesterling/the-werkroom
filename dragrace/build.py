@@ -7,6 +7,7 @@ import re
 from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
+from urllib.parse import quote
 
 import duckdb
 import pandas as pd
@@ -22,7 +23,7 @@ from . import wikidata
 
 OUTPUT = Path("output")
 TABLES = [
-    "franchises", "seasons", "queens", "queen_images", "appearances", "episodes", "results", "placement_codes",
+    "franchises", "seasons", "queens", "queen_images", "external_links", "appearances", "episodes", "results", "placement_codes",
     "lipsyncs", "lipsync_participants", "judges", "episode_facts", "roles", "places", "songs", "artists",
 ]
 
@@ -447,6 +448,23 @@ def build(registry: dict, out_dir: Path = OUTPUT, only: set[str] | None = None, 
                 "license": p["license"], "license_url": p["license_url"], "source": src}
     queen_images = [row for q in sorted(queens, key=lambda q: q["queen_id"]) if (row := image_row(q))]
 
+    # her pages elsewhere, and each season's: Wikipedia, Wikidata, then what Wikidata's identifiers
+    # give (Fandom, IMDb, social accounts, her website; a season's "official website" is left out,
+    # as Wikidata's are mostly dead network pages)
+    ext = wikidata.external_ids({q["wikidata_qid"] for q in queens if q.get("wikidata_qid")}
+                                | {r["wikidata_qid"] for r in season_rows.values() if r.get("wikidata_qid")}, offline=offline)
+    wiki_url = lambda t: "https://en.wikipedia.org/wiki/" + quote(t.replace(" ", "_"), safe="_(),'!:")
+    def ext_rows(subject, sid, title, qid, drop=()):
+        found = ([{"site": "Wikipedia", "handle": None, "url": wiki_url(title)}] if title else []) \
+            + ([{"site": "Wikidata", "handle": None, "url": f"https://www.wikidata.org/wiki/{qid}"}] if qid else []) \
+            + [x for x in wikidata.links(ext.get(qid) or {}) if x["site"] not in drop]
+        return [{"subject": subject, "subject_id": sid, "position": i, **x,
+                 "source": "wikipedia" if x["site"] == "Wikipedia" else "wikidata"} for i, x in enumerate(found)]
+    external_links = [row for q in sorted(queens, key=lambda q: q["queen_id"])
+                      for row in ext_rows("queen", q["queen_id"], q.get("wiki_title"), q.get("wikidata_qid"))] \
+        + [row for sid, r in sorted(season_rows.items())
+           for row in ext_rows("season", sid, r.get("wiki_page"), r.get("wikidata_qid"), drop=("Website",))]
+
     # Miss Congeniality from the review app, where the progress table doesn't show it:
     # set on the queen's last row in the season. A tie is "id1,id2,id3".
     missc_from_answer = set()
@@ -527,6 +545,7 @@ def build(registry: dict, out_dir: Path = OUTPUT, only: set[str] | None = None, 
         "seasons": [{k: v for k, v in r.items() if k not in ("order", "sort_key")} for r in season_rows.values()],
         "queens": queens,
         "queen_images": queen_images,
+        "external_links": external_links,
         "appearances": appearances,
         "episodes": episodes,
         "results": results,
@@ -578,6 +597,7 @@ def build(registry: dict, out_dir: Path = OUTPUT, only: set[str] | None = None, 
                           and (typed(r["role_wiki"], "person") or typed(r["role_wiki"], "character") or typed(r["role_wiki"], "performer"))),
                       sum(1 for d in parsed.values() for r in d.roles if qid(r["season_id"], r["cast_key"]))],
         },
+        "external_links": dict(Counter(f"{r['subject']}: {r['site']}" for r in external_links).most_common()),
         "queen_image_licenses": dict(Counter(r["license"] for r in queen_images).most_common()),
         "errata_applied": errata_applied,
         "unresolved_original_seasons": unresolved_originals,

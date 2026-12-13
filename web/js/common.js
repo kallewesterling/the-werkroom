@@ -424,6 +424,32 @@
     const base = location.origin + location.pathname.replace(/[^/]*$/, '');
     return kind && id ? `${base}share/${({ queen: 'q', season: 's', pair: 'c' })[kind]}/${encodeURIComponent(id)}.html` : location.href;
   };
+  // Elsewhere: a queen's or a season's pages on other sites (Wikipedia, Wikidata, Fandom, IMDb,
+  // social accounts; data/elsewhere.json, from external_links), as one row of links
+  const AT = new Set(['Instagram', 'TikTok', 'X', 'YouTube']);
+  window.drElsewhere = (el, subject, id) => {
+    const d = dash.data('elsewhere');
+    const rows = d.status === 'ok' && id ? d.data.filter((r) => r.s === subject && r.id === id) : [];
+    if (!rows.length) { el.replaceChildren(); return; }
+    const list = document.createElement('ul');
+    rows.forEach((r) => {
+      const li = document.createElement('li');
+      const a = document.createElement('a');
+      a.href = r.url; a.rel = 'noopener';
+      a.append(r.site);
+      if (r.handle) {
+        const h = document.createElement('span'); h.className = 'dr-elsewhere-handle';
+        h.textContent = ` ${AT.has(r.site) ? '@' : ''}${r.handle}`;
+        a.append(h);
+      }
+      li.append(a); list.append(li);
+    });
+    const label = document.createElement('span'); label.className = 'dr-elsewhere-label'; label.textContent = 'Elsewhere';
+    el.replaceChildren(label, list);
+  };
+  dash.draw('queen-elsewhere', (el) => drElsewhere(el, 'queen', drQueen()));
+  dash.draw('season-elsewhere', (el) => drElsewhere(el, 'season', drSeason()));
+
   window.drShareButton = (url, title, label = 'Share') => {
     const b = document.createElement('button'); b.type = 'button'; b.className = 'dr-btn dr-share';
     const say = (t) => { b.textContent = t; };

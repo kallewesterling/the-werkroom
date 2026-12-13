@@ -87,6 +87,20 @@ infobox's network row links to) and `network_qids` (their items, in the same ord
 that name as a participant in her season, 107), `reviewed` (checked by hand, in
 `wikidata.yml`, 10), or null (no item found, 158). No item is linked to two queens.
 
+### `external_links`: a queen's or a season's pages elsewhere
+One row per link, for each queen and season, in the order the site lists them (`position`,
+from 0): `subject` (`queen` or `season`), `subject_id` (a `queen_id` or `season_id`), `site`
+(`Wikipedia`, `Wikidata`, `Fandom`, `IMDb`, `Instagram`, `TikTok`, `X`, `YouTube`,
+`Facebook`, `Website`), `handle` (the account name on a social site, else null), `url`,
+`source` (`wikipedia`: her article, from `wiki_title`, or the season's page; `wikidata`:
+the item itself, or one of its identifiers). Identifiers come from `dragrace/wikidata.py`
+(`external_ids()`, cached in `cache/wikidata_external.json` and re-asked weekly; `links()`
+makes the URLs). Fandom is only the English RuPaul's Drag Race wiki, one page each; a
+YouTube handle (P11245) stands in for channel ids (P2397); a season's official website is
+left out (Wikidata's are mostly dead network pages). Links are as Wikidata has them and are
+not checked: an account may have been renamed or closed. See `report.json`'s
+`external_links` for the counts.
+
 ### `queen_images`: a queen's picture, with its credit
 One row per queen whose Wikidata item has a picture (P18; the first by file name if it has
 several), looked up on Wikimedia Commons (`dragrace/wikidata.py`, `images()`, cached in

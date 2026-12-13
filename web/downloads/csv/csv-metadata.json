@@ -331,6 +331,55 @@
    }
   },
   {
+   "url": "external_links.csv",
+   "dc:title": "external_links",
+   "dc:description": "One row per a queen's or a season's page elsewhere: Wikipedia, Wikidata, Fandom, IMDb, social accounts.",
+   "tableSchema": {
+    "columns": [
+     {
+      "name": "subject",
+      "titles": "subject",
+      "datatype": "string"
+     },
+     {
+      "name": "subject_id",
+      "titles": "subject_id",
+      "datatype": "string"
+     },
+     {
+      "name": "position",
+      "titles": "position",
+      "datatype": "integer"
+     },
+     {
+      "name": "site",
+      "titles": "site",
+      "datatype": "string"
+     },
+     {
+      "name": "handle",
+      "titles": "handle",
+      "datatype": "string"
+     },
+     {
+      "name": "url",
+      "titles": "url",
+      "datatype": "string"
+     },
+     {
+      "name": "source",
+      "titles": "source",
+      "datatype": "string"
+     }
+    ],
+    "primaryKey": [
+     "subject",
+     "subject_id",
+     "position"
+    ]
+   }
+  },
+  {
    "url": "appearances.csv",
    "dc:title": "appearances",
    "dc:description": "One row per one queen in one season (age, hometown, final placement).",
