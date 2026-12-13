@@ -20,6 +20,7 @@ meant to become blog posts, so **decisions and their reasons matter as much as c
 | `dragrace/wikidata.py`, `wikidata.yml` | Wikidata links beyond Wikipedia's: kind checks, queens via season participants (cached, weekly), countries; hand-checked queen links |
 | `dashboard/linked.py` | linked-data descriptions: CSVW `csv-metadata.json` (types, keys, URIs, Wikidata links) and the schema.org Dataset JSON-LD put into `web/index.html` |
 | `tools/share-card/pages.py` | share pages and cards (`web/share/{q,s}/<id>.{html,png}`): a small page per queen and season with its own link preview, sending readers on to the site; run after the export (the refresh does) |
+| `tools/youtube/videos.py` | official YouTube videos: every upload of the show's channels (YouTube Data API, key in `~/.config/werkroom/youtube.key`, fetched weekly into `cache/youtube/`), matched to queens, seasons, episodes and lip syncs → `web/data/videos.json`; linked on queen, season, episode and song pages and as ▶ Watch beside lip syncs, never embedded; run after the export (the refresh does) |
 | `CITATION.cff`, `.zenodo.json` | how to cite; Zenodo's metadata for the DOI minted on each GitHub release |
 | `web/` | the dashboard: a static site (HTML, CSS, JS, vendored d3, `data/*.json`), published to GitHub Pages by `.github/workflows/pages.yml` |
 | `tests/` | `uv run pytest` (cached-page tests skip when nothing is cached) |

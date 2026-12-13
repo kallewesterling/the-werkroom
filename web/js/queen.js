@@ -455,9 +455,10 @@
         const me = l.queens.find((q) => q.queen_id === qid); const others = l.queens.filter((q) => q.queen_id !== qid && q.name);
         const p = mk('li', `dr-story-ev dr-story-ls dr-story-ls-${['won', 'tie_won'].includes(me.result) ? 'won' : me.eliminated ? 'out' : 'other'}`);
         p.append(epLink(l.episode), ': lip synced');
-        if (l.song) p.append(' to ', window.drSongCredit ? drSongCredit(l.song, l.artist) : `“${l.song.trim()}”${l.artist ? ` by ${l.artist}` : ''}`);   // linked once song pages exist
+        if (l.song) p.append(' to ', drSongCredit(l.song, l.artist));
         if (others.length) { p.append(' against '); others.forEach((q, j) => { if (j) p.append(j === others.length - 1 ? ' and ' : ', '); p.append(drQueenLink(q.queen_id, q.name)); }); }
         p.append(': ', mk('b', null, me.eliminated ? (me.result === 'tie_lost' ? 'tie, both went home' : 'lost and went home') : drLipsyncResult(me)), '.');
+        const clip = drClip(l.lipsync_id); if (clip) p.append(clip);
         ev.push([+l.episode, 1, p]);
       });
       ev.sort((a, b) => a[0] - b[0] || a[1] - b[1]);
@@ -465,6 +466,14 @@
       else li.append(mk('p', 'dr-muted', 'No wins or lip syncs recorded that season.'));
       el.append(li);
     });
+  });
+
+  dash.draw('queen-videos', (el) => {
+    const V = drVideos();
+    // her lip syncs first, then the rest, newest first
+    const vs = V && V.byQueen.get(drQueen());
+    const ordered = vs && [...vs.filter((v) => v.lipsync_id), ...vs.filter((v) => !v.lipsync_id)];
+    drVideoSection(el, ordered, 'No video from the official channels names her in its title.');
   });
 
   dash.draw('queen-lipsyncs', (table) => {
@@ -479,7 +488,7 @@
     drTable(table, rows, [
       { key: 'date', label: 'Season', cell: (l) => drSeasonLink(l.season_id) },
       { key: 'episode', label: 'Ep.', num: true },
-      { key: 'song', label: 'Song', cell: (l) => drSongCredit(l.song, l.artist, false) },
+      { key: 'song', label: 'Song', cell: (l) => { const s = drSongCredit(l.song, l.artist, false); const c = drClip(l.lipsync_id); if (c) s.append(c); return s; } },
       { key: 'others', label: 'Against', nosort: true, cell: (l) => {
         const span = document.createElement('span');
         l.others.forEach((q, i) => { if (i) span.append(', '); span.append(drQueenLink(q.queen_id, q.name)); });

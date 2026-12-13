@@ -49,46 +49,140 @@
     el.replaceChildren(seg);
   });
 
+  // ---------- the map: drawn once per size and data, then zoomed and stepped through time in place
+  // (no redraw of the page), so a region change can animate and the slider can play smoothly
+  const reduced = () => window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  const mIndex = (iso) => { const y = +iso.slice(0, 4), m = +iso.slice(5, 7); return y * 12 + m - 1; };
+  const mSay = (i) => `${MONTHS[i % 12]} ${Math.floor(i / 12)}`;
+
   dash.draw('hometown-map', (el) => {
-    el.querySelectorAll('svg, .dr-map-msg').forEach((n) => n.remove());
     const ps = places(el.dataset.scope);
-    drMessage(el, drReady('hometowns', 'careers'), 'The hometowns');
-    if (!ps) return;
+    const st = drReady('hometowns', 'careers', 'seasons');
+    if (st !== 'ok' || !ps) { el.querySelectorAll('.dr-map-box, .dr-map-time, .dr-map-msg').forEach((n) => n.remove()); el._map = null; drMessage(el, st, 'The hometowns'); return; }
+    drMessage(el, 'ok', 'The hometowns');
     if (!world) { loadWorld(); return; }
     const W = el.clientWidth; if (!W) return;
     const key = dash.params().region || 'world';
-    const box = (REGIONS.find((r) => r[0] === key) || REGIONS[0])[2];
-    const shown = box ? ps.filter((p) => p.lon >= box[0] && p.lon <= box[2] && p.lat >= box[1] && p.lat <= box[3]) : ps;
-    const H = Math.round(Math.min(560, Math.max(260, W * (box ? 0.62 : 0.52))));
-    const proj = d3.geoNaturalEarth1();
-    // fit the world, or the hometowns shown in the region (with a margin)
-    if (!box || !shown.length) proj.fitExtent([[4, 4], [W - 4, H - 4]], { type: 'Sphere' });
-    else {
-      const xs = shown.map((p) => p.lon), ys = shown.map((p) => p.lat), pad = 3;
-      const bb = { type: 'MultiPoint', coordinates: [[Math.min(...xs) - pad, Math.min(...ys) - pad], [Math.max(...xs) + pad, Math.max(...ys) + pad]] };
-      proj.fitExtent([[16, 16], [W - 16, H - 16]], bb);
-    }
+    const S = drBy('seasons', 'season_id');
+    const dataKey = [W, dash.data('hometowns').data, el.dataset.scope === 'franchise' ? drFranchise() : ''].join('|');
+    let m = el._map;
+    if (!m || m.dataKey !== dataKey) m = el._map = build(el, ps, W, S, dataKey);
+    zoomTo(m, key, !m.region || reduced() ? 0 : 900);
+  });
+
+  function build(el, ps, W, S, dataKey) {
+    el.querySelectorAll('.dr-map-box, .dr-map-time, .dr-map-msg').forEach((n) => n.remove());
+    const H = Math.round(Math.min(560, Math.max(260, W * 0.56)));
+    const proj = d3.geoNaturalEarth1().fitExtent([[4, 4], [W - 4, H - 4]], { type: 'Sphere' });
     const path = d3.geoPath(proj);
-    const n = d3.sum(ps, (p) => p.queens.size);
-    const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('width', W).attr('height', H).attr('class', 'dr-map')
-      .attr('role', 'img').attr('aria-label', `Map: the queens' hometowns, ${ps.length} places; the largest dots are ${ps.slice(0, 3).map((p) => `${short(p.name)} (${p.queens.size})`).join(', ')}. The same places are listed below the map.`);
-    svg.append('path').attr('class', 'dr-map-sphere').attr('d', path({ type: 'Sphere' }));
-    svg.append('g').selectAll('path').data(world.features).join('path').attr('class', 'dr-map-land').attr('d', path);
-    const max = d3.max(ps, (p) => p.queens.size) || 1;
+    // each place: its queens with the month her first season there premiered
+    const rows = d3.group(dash.data('hometowns').data.filter((r) => S.has(r.season_id)), (r) => r.place_qid);
+    const pts = ps.map((p) => {
+      const first = new Map();
+      for (const r of rows.get(p.qid) || []) {
+        if (!p.queens.has(r.queen_id)) continue;
+        const d = (S.get(r.season_id) || {}).premiere_date; if (!d) continue;
+        const i = mIndex(d); if (!first.has(r.queen_id) || i < first.get(r.queen_id)) first.set(r.queen_id, i);
+      }
+      const xy = proj([p.lon, p.lat]);
+      return { ...p, x: xy[0], y: xy[1], when: [...first.values()].sort((a, b) => a - b) };
+    }).filter((p) => p.when.length);
+    const t0 = d3.min(pts, (p) => p.when[0]), t1 = Math.max(d3.max(pts, (p) => p.when[p.when.length - 1]), t0);
+    // the franchises by the month they began, for the caption
+    const fr = d3.rollups([...S.values()].filter((s) => s.premiere_date), (v) => d3.min(v, (s) => mIndex(s.premiere_date)), (s) => s.franchise)
+      .sort((a, b) => a[1] - b[1]);
+
+    const box = make('div', 'dr-map-box');
+    const svg = d3.select(box).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('width', W).attr('height', H).attr('class', 'dr-map').attr('role', 'img');
+    const g = svg.append('g');
+    g.append('path').attr('class', 'dr-map-sphere').attr('d', path({ type: 'Sphere' }));
+    g.append('g').selectAll('path').data(world.features).join('path').attr('class', 'dr-map-land').attr('d', path);
+    const max = d3.max(pts, (p) => p.when.length) || 1;
     const r = d3.scaleSqrt().domain([1, max]).range([W < 560 ? 2.5 : 3.5, W < 560 ? 14 : 22]);
     const tip = drTip(el);
-    svg.append('g').selectAll('circle').data(shown.slice().sort((a, b) => b.queens.size - a.queens.size)).join('circle')
-      .attr('class', 'dr-map-dot').attr('cx', (p) => proj([p.lon, p.lat])[0]).attr('cy', (p) => proj([p.lon, p.lat])[1]).attr('r', (p) => r(p.queens.size))
+    const dots = g.append('g').selectAll('circle').data(pts.slice().sort((a, b) => b.when.length - a.when.length)).join('circle')
+      .attr('class', 'dr-map-dot').attr('cx', (p) => p.x).attr('cy', (p) => p.y)
       .on('pointermove', (event, p) => {
+        const n = p.when.filter((w) => w <= m.t).length;
         const qs = [...p.queens.values()].sort();
-        tip.show(event, [`${p.name}${p.country && !p.name.includes(p.country) ? `, ${p.country}` : ''}`, `${p.queens.size} queen${p.queens.size === 1 ? '' : 's'}: ${qs.slice(0, 8).join(', ')}${qs.length > 8 ? ` and ${qs.length - 8} more` : ''}`], { action: 'list them' });
+        tip.show(event, [`${p.name}${p.country && !p.name.includes(p.country) ? `, ${p.country}` : ''}`, `${n} queen${n === 1 ? '' : 's'}${m.t < t1 ? ` by ${mSay(m.t)}` : ''}: ${qs.slice(0, 8).join(', ')}${qs.length > 8 ? ` and ${qs.length - 8} more` : ''}`], { action: 'list them' });
       })
       .on('pointerleave', () => tip.hide())
       // not focusable (hundreds of dots in the tab order): the lists below are the keyboard's way in
       .on('click', (event, p) => tip.go(event, () => dash.go({ tab: 'queens', find: `queens from ${short(p.name)}` })));
+
+    // the time slider: the map as of a month, from the first season to now
+    const time = make('div', 'dr-map-time');
+    const play = make('button', 'dr-btn dr-map-play', '▶ Play'); play.type = 'button';
+    const range = make('input'); range.type = 'range'; range.min = t0; range.max = t1; range.step = 1; range.value = t1;
+    range.id = `dr-map-when-${el.dataset.scope || 'all'}`; range.setAttribute('aria-label', 'Show the map as of');
+    const say = make('p', 'dr-map-when'); say.setAttribute('aria-live', 'polite');
+    time.append(play, range);
+    el.append(time, say, box);
     if (world.failed) el.append(make('p', 'dr-muted dr-map-msg', 'The world outline could not be loaded; the dots are still in place.'));
-    el.dataset.n = n;
-  });
+
+    const m = { dataKey, W, H, proj, g, dots, r, k: 1, x: 0, y: 0, region: null, t: t1, pts };
+    const setTime = (t, animate) => {
+      m.t = t; range.value = t; range.setAttribute('aria-valuetext', mSay(t));
+      const n = (p) => p.when.filter((w) => w <= t).length;
+      (animate ? dots.transition().duration(180) : dots).attr('r', (p) => (n(p) ? r(n(p)) / m.k : 0));
+      dots.classed('dr-map-dot-off', (p) => !n(p));
+      const queens = d3.sum(pts, n), placesN = pts.filter((p) => n(p)).length;
+      const countries = new Set(pts.filter((p) => n(p)).map((p) => p.country)).size;
+      const begun = fr.filter((f) => f[1] <= t);
+      const newest = begun[begun.length - 1];
+      say.textContent = t >= t1
+        ? `Now: ${drFmt(queens)} queens from ${drFmt(placesN)} places in ${countries} countries.`
+        : `${mSay(t)}: ${drFmt(queens)} queen${queens === 1 ? '' : 's'} from ${drFmt(placesN)} place${placesN === 1 ? '' : 's'} in ${countries} countr${countries === 1 ? 'y' : 'ies'}; ${begun.length} franchise${begun.length === 1 ? '' : 's'} so far${newest ? `, the newest ${newest[0]} (${mSay(newest[1])})` : ''}.`;
+      svg.attr('aria-label', `Map: the queens' hometowns ${t >= t1 ? 'now' : `as of ${mSay(t)}`}, ${placesN} places; the same places are listed below the map.`);
+    };
+    m.setTime = setTime;
+    range.addEventListener('input', () => { stop(); setTime(+range.value, false); });
+    let timer = null;
+    const stop = () => { if (timer) { clearInterval(timer); timer = null; play.textContent = '▶ Play'; } };
+    play.addEventListener('click', () => {
+      if (timer) { stop(); return; }
+      let t = m.t >= t1 ? t0 : m.t;
+      play.textContent = '❚❚ Pause';
+      setTime(t, false);
+      // about 12 seconds from the first season to now, whatever the span
+      const step = Math.max(1, Math.round((t1 - t0) / 160));
+      timer = setInterval(() => { t = Math.min(t1, t + step); setTime(t, !reduced()); if (t >= t1) stop(); }, 75);
+    });
+    m.stop = stop;
+    setTime(t1, false);
+    return m;
+  }
+
+  // zoom to a region: to the hometowns inside it (with a margin), moving the view in an arc
+  // (out and back in, d3.interpolateZoom); dots and borders keep their size on screen
+  function zoomTo(m, key, duration) {
+    if (m.region === key) return;
+    const reg = (REGIONS.find((r) => r[0] === key) || REGIONS[0])[2];
+    let view = [m.W / 2, m.H / 2, m.W];
+    if (reg) {
+      const inside = m.pts.filter((p) => p.lon >= reg[0] && p.lon <= reg[2] && p.lat >= reg[1] && p.lat <= reg[3]);
+      const corners = inside.length ? inside.map((p) => [p.x, p.y]) : [m.proj([reg[0], reg[1]]), m.proj([reg[2], reg[3]])];
+      const xs = corners.map((c) => c[0]), ys = corners.map((c) => c[1]);
+      const pad = 24;
+      const x0 = Math.min(...xs) - pad, x1 = Math.max(...xs) + pad, y0 = Math.min(...ys) - pad, y1 = Math.max(...ys) + pad;
+      const w = Math.max(x1 - x0, (y1 - y0) * (m.W / m.H));   // the view keeps the box's shape
+      view = [(x0 + x1) / 2, (y0 + y1) / 2, Math.min(m.W, w)];
+    }
+    const cur = [(m.W / 2 - m.x) / m.k, (m.H / 2 - m.y) / m.k, m.W / m.k];
+    const apply = (v) => {
+      m.k = m.W / v[2]; m.x = m.W / 2 - v[0] * m.k; m.y = m.H / 2 - v[1] * m.k;
+      m.g.attr('transform', `translate(${m.x},${m.y}) scale(${m.k})`);
+      m.setTime(m.t, false);   // dot sizes for the new scale
+    };
+    m.region = key;
+    m.g.interrupt();
+    if (!duration) { apply(view); return; }
+    const i = d3.interpolateZoom(cur, view);
+    m.g.transition().duration(Math.min(1400, Math.max(500, i.duration * 0.7))).ease(d3.easeCubicInOut)
+      .tween('zoom', () => (t) => apply(i(t)));
+  }
 
   // the same places in words: the commonest hometowns and countries
   dash.draw('hometown-list', (el) => {

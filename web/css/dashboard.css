@@ -477,7 +477,14 @@ html { background: radial-gradient(1200px 420px at 50% -120px, var(--dr-glow), t
 .dr-share-row { margin-top: 4px; }
 .dr-share::before { content: "↗ "; }
 /* the map of hometowns */
-.dr-map { display: block; max-width: 100%; }
+.dr-map { display: block; max-width: 100%; overflow: hidden; }
+.dr-map-box { overflow: hidden; border-radius: 8px; }
+.dr-map-land, .dr-map-sphere, .dr-map-dot { vector-effect: non-scaling-stroke; }
+.dr-map-dot-off { pointer-events: none; }
+.dr-map-time { display: flex; align-items: center; gap: 10px; margin: 10px 0 2px; }
+.dr-map-time input[type=range] { flex: 1; accent-color: var(--dr-accent); }
+.dr-map-play { flex: none; min-width: 6.5em; }
+.dr-map-when { margin: 2px 0 8px; font-size: 14px; color: var(--color-fg-muted); min-height: 2.6em; }
 .dr-map-sphere { fill: color-mix(in srgb, var(--color-panel) 60%, transparent); stroke: var(--color-border-line); }
 .dr-map-land { fill: var(--cds-chart-grid); stroke: var(--color-page); stroke-width: 0.6; }
 .dr-map-dot { fill: var(--dr-accent); fill-opacity: 0.72; stroke: var(--color-page); stroke-width: 1; cursor: pointer; }
@@ -563,7 +570,7 @@ html { background: radial-gradient(1200px 420px at 50% -120px, var(--dr-glow), t
 .dr-story-gap { margin: 10px 0 14px -22px; padding-left: 22px; font-size: 13px; font-weight: 600; color: var(--color-fg-muted, var(--dr-muted, #777));
   font-style: italic; }
 /* on this day (Overview): episode cards with the date above */
-.dr-episode-head { font-size: 12px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--dr-accent); }
+.dr-episode-head { font-size: 12px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--color-link); }
 .dr-otd-more { grid-column: 1 / -1; justify-self: start; }
 /* a song's or an artist's page, on the Overview (it replaces the overview) */
 .dr-panel.dr-song-open > :not(header), .dr-panel.dr-song-open > header > :not(.dr-songpage) { display: none; }
@@ -572,3 +579,8 @@ html { background: radial-gradient(1200px 420px at 50% -120px, var(--dr-glow), t
 .dr-songpage, .dr-episode { min-width: 0; }
 .dr-songpage-songs { columns: 2 240px; padding-left: 1.2em; margin: 0; }
 .dr-songpage-won { margin: 16px 0 10px; }
+
+/* official YouTube videos: lists, and a ▶ Watch beside a lip sync with a clip */
+.dr-video-list { margin: 0 0 10px; padding-left: 1.2em; display: grid; gap: 5px; }
+.dr-video-list .dr-muted { font-size: 13px; }
+.dr-clip { white-space: nowrap; font-size: 13px; font-weight: 600; }

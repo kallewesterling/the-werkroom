@@ -1303,3 +1303,33 @@ song page, but Pink has two artist pages).
 
 **Consequences:** a cover is a separate song ("Holding Out for a Hero" by Bonnie Tyler and by
 Adam Lambert); the songs table on the Overview groups songs the same way.
+
+## 2026-12-13: Official YouTube videos, linked by their titles
+
+**Decision:** link videos from the show's official YouTube channels (RuPaul's Drag Race,
+WOWPresents, Drag Race On Crave, Drag Race España, and VH1 and MTV where the video is about
+Drag Race), matched to queens, seasons, episodes and lip syncs by reading their titles. Links
+only, never embedded players. Every upload is fetched through the YouTube Data API (about 430
+units the first time, a few a week after; the free quota is 10,000 a day) and kept in
+`cache/youtube/`; the matches go to `web/data/videos.json`.
+
+**Options:** a "Search YouTube" link on every lip sync (no fetching, but no verified clip, and it
+can land on fan uploads); fan channels, which hold far more lip syncs (taken down often, and not
+ours to send readers to); embedding (loads YouTube and its cookies on every page).
+
+**Matching:** a queen by any name she competed under (a name two queens share is skipped; a
+one-word name only as written as a name, so "Jan" the queen but not "FRIDAY JAN 8"); a season
+by its franchise's words and number ("All Stars 7", "S12 E1"); a lip sync by its song and one of
+its queens, its artist and a queen in a lip sync title, or two of its queens in a lip sync title,
+best evidence first. "Living for the Lipsync" (a commentary series) is not a lip sync, and
+"RuPaul's Drag Race" in a title is not the artist RuPaul. A sample of 40 lip sync matches read
+by eye had one error, fixed (a queen named Cheryl taken for Cheryl the singer).
+
+**What there is:** 21,310 uploads; 7,939 name a queen or a season; 219 of the 1,047 lip syncs have
+an official clip (the channels post clips of recent US seasons mostly). Other franchises'
+broadcasters have no official channel found (BBC Three included); much of theirs is on WOWPresents.
+
+**Spoilers:** every row has a season_id, so the page's spoiler filter hides it with its season.
+A video naming a queen but no season gets the season she was on when it was published (or her
+next, for a video from before it aired); only videos whose season is certain are listed on the
+season's page.
