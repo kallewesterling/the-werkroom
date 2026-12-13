@@ -321,7 +321,7 @@
     if ((e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
     if (drTab() !== 'queens' || dash.params().find) return;
     const a = document.activeElement;
-    if (a && (/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) || a.isContentEditable || a.closest('.dr-tabs, [role="tablist"], .dr-table-wrap'))) return;
+    if (a && (/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) || a.isContentEditable || a.closest('.dr-mm, [role="tablist"], .dr-table-wrap'))) return;
     const link = document.querySelector(`.dr-queen-nav a[rel="${e.key === 'ArrowLeft' ? 'prev' : 'next'}"]`);
     if (link) { e.preventDefault(); link.click(); }
   });

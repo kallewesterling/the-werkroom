@@ -152,6 +152,7 @@
       more: { label: 'Is anyone a better lip syncer? (the model)', to: { tab: 'models' } },
     },
   ];
+  window.drStories = STORIES.map((st) => ({ id: st.id, title: st.title }));   // the menu lists them
   const byId = new Map(STORIES.map((s) => [s.id, s]));
 
   // the story as Markdown, from what is on the page: headings, paragraphs (links kept) and lists

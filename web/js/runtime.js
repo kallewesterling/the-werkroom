@@ -136,7 +136,13 @@
     const a = e.target.closest && e.target.closest('a[data-nav]');
     if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     e.preventDefault();
-    window.dash.go(Object.fromEntries(new URL(a.href, location.href).searchParams));
+    const u = new URL(a.href, location.href);
+    window.dash.go(Object.fromEntries(u.searchParams));
+    // a link to a section (?tab=data#cite): keep the #part and scroll to it once the page is drawn
+    if (u.hash) {
+      history.replaceState(null, '', location.search + u.hash);
+      setTimeout(() => { const t = document.getElementById(decodeURIComponent(u.hash.slice(1))); if (t) t.scrollIntoView(); }, 350);
+    }
   });
 
   // redraw on width changes (charts size themselves to their container) and scheme changes
