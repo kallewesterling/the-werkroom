@@ -1333,3 +1333,28 @@ broadcasters have no official channel found (BBC Three included); much of theirs
 A video naming a queen but no season gets the season she was on when it was published (or her
 next, for a video from before it aired); only videos whose season is certain are listed on the
 season's page.
+
+## 2026-12-13: A settings dialog, a spoiler banner you can put away, a menu button on phones
+
+**Decision:** the theme button becomes ⚙ Settings, a small dialog (not a tab) holding the colour
+theme, the spoiler choice (hide, or show everything; seasons shown one at a time can be hidden
+again) and the spoiler banner. The banner is now a large card at the top of every page while a
+season is hidden or just shown. "Got it" puts it away for 30 days, or until the set of airing or
+just-ended seasons changes, whichever is first; the dialog can bring it back. All of it is kept in
+the browser (localStorage), never in the URL. Below 700 px the tabs fold behind a ☰ button and the
+logo stays.
+
+**Options:** a Settings tab (rejected: three settings, and a tab sits among the content); a banner
+that can never be dismissed (Kalle wanted to click it away); a dismissal that lasts forever (a new
+season would then go unannounced).
+## 2026-12-13: The Queens tab opens on an index, not a random queen
+
+**Decision:** with no queen chosen, the Queens tab shows an index (like the Seasons and
+Franchises tabs' own pages): a "random queen" button, a form to compare two queens, every queen
+A to Z (one letter at a time, filtered by franchise), and "Queens with the most seasons", which
+used to sit at the foot of every queen's page. Each queen's page links back ("All queens") and
+has its own "Compare with another queen".
+
+**Replaces:** the random queen on arrival (2026-12-12, above); kept as the button. Kalle's
+reasoning: the table belonged to no particular queen, and the tab should follow the structure of
+the others.

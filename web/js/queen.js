@@ -302,7 +302,7 @@
       b.onclick = () => dash.setParams({ qorder: k === 'az' ? null : k, qseason: null });
       seg.append(b);
     });
-    mid.append(seg, make('span', 'dr-qnav-where', n.where));
+    mid.append(drLink('All queens', { tab: 'queens', queen: null, qorder: null, qseason: null }, 'dr-qnav-all'), seg, make('span', 'dr-qnav-where', n.where));
     el.replaceChildren(step(n.prev, 'prev'), mid, step(n.next, 'next'));
   });
   document.addEventListener('keydown', (e) => {
@@ -507,6 +507,124 @@
     }
     el.textContent = `Estimated lip sync strength ${f2(r.rating)} (95% interval ${f2(r.lo)} to ${f2(r.hi)}), on a scale where 0 is an average queen. `
       + 'Like every queen’s, the interval includes 0: the model finds no clear lip sync talent (see Models).';
+  });
+
+  // ---------- the index: the Queens tab with no queen chosen (and no question asked)
+  const queenNames = () => {   // a datalist of every queen's name, for the compare boxes
+    let dl = document.getElementById('dr-queen-names');
+    const c = dash.data('careers');
+    if (!dl) { dl = document.createElement('datalist'); dl.id = 'dr-queen-names'; document.body.append(dl); }
+    if (c.status === 'ok' && dl._key !== c.data) {
+      dl._key = c.data;
+      dl.replaceChildren(...c.data.slice().sort((a, b) => a.name.localeCompare(b.name)).map((r) => { const o = document.createElement('option'); o.value = r.name; return o; }));
+    }
+    return dl.id;
+  };
+  const byName = (s) => { const n = String(s || '').trim().toLowerCase(); return n ? dash.data('careers').data.find((r) => r.name.toLowerCase() === n) : null; };
+  // two boxes and a button: opens the search's side-by-side ("Jinkx Monsoon vs Alaska")
+  const compareForm = (first) => {
+    const form = make('form', 'dr-qcompare');
+    const box = (id, label, value) => {
+      const l = make('label', 'dr-qcompare-field'); l.htmlFor = id; l.append(make('span', null, label));
+      const i = make('input'); i.id = id; i.type = 'text'; i.autocomplete = 'off'; i.setAttribute('list', queenNames()); i.placeholder = 'Type a name'; if (value) i.value = value;
+      l.append(i); return [l, i];
+    };
+    const uid = first ? 'q' : 'i';
+    const [la, a] = box(`dr-cmp-a-${uid}`, first ? 'Her' : 'First queen', first ? first.name : '');
+    const [lb, b] = box(`dr-cmp-b-${uid}`, first ? 'Compare with' : 'Second queen');
+    if (first) la.hidden = true;
+    const go = make('button', 'dr-btn', 'Compare'); go.type = 'submit';
+    const msg = make('p', 'dr-muted dr-qcompare-msg'); msg.setAttribute('aria-live', 'polite');
+    form.append(la, lb, go, msg);
+    form.addEventListener('submit', (ev) => {
+      ev.preventDefault();
+      const A = byName(a.value), B = byName(b.value);
+      if (!A || !B) { msg.textContent = `No queen called “${(!A ? a : b).value.trim() || '…'}”. Pick a name from the list as you type.`; return; }
+      if (A.queen_id === B.queen_id) { msg.textContent = 'Pick two different queens.'; return; }
+      dash.go({ tab: 'queens', find: `${A.name} vs ${B.name}`, queen: null });
+    });
+    return form;
+  };
+
+  const LETTERS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ#'.split('');
+  const letterOf = (name) => { const c = String(name).normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/^the /i, '').charAt(0).toUpperCase(); return /[A-Z]/.test(c) ? c : '#'; };
+  dash.draw('queen-index', (el) => {
+    const p = dash.params();
+    const on = !p.queen && !p.find;
+    el.closest('.dr-panel').classList.toggle('dr-index', on);
+    if (!on) { el.replaceChildren(); return; }
+    const st = drReady('careers', 'seasons', 'season_records');
+    if (st !== 'ok') { el.replaceChildren(make('p', 'dr-muted', st === 'error' ? 'The queens could not be loaded.' : 'Loading the queens…')); return; }
+    const cs = dash.data('careers').data;
+    const S = drBy('seasons', 'season_id');
+    const out = [];
+    out.push(make('h1', null, 'Queens'));
+    const nf = new Set(dash.data('seasons').data.map((s) => s.franchise_id)).size;
+    out.push(make('p', 'dr-lede', `${drFmt(cs.length)} queens from ${nf} franchises. Find one below, ask a question about them, or let chance decide.`));
+    const row = make('div', 'dr-controls');
+    const rnd = make('button', 'dr-btn', 'A random queen'); rnd.type = 'button';
+    rnd.addEventListener('click', () => { const id = drRandomQueen(); if (id) dash.go({ tab: 'queens', queen: id }); });
+    const ask = make('button', 'dr-btn', 'Ask about the queens'); ask.type = 'button'; ask.setAttribute('data-ask-open', '');
+    row.append(rnd, ask); out.push(row);
+
+    // compare two queens
+    const cmp = make('section', 'dr-qindex-sec');
+    cmp.append(make('h2', null, 'Compare two queens'), make('p', 'dr-muted', 'Their seasons side by side, whether they met, and their lip syncs against each other.'), compareForm(null));
+    const tries = [['Jinkx Monsoon', 'Alaska'], ['Bianca Del Rio', 'Adore Delano'], ['Trixie Mattel', 'Katya Zamolodchikova'], ['The Vivienne', 'Lawrence Chaney']]
+      .filter(([a, b]) => byName(a) && byName(b));
+    if (tries.length) {
+      const t = make('p', 'dr-qcompare-try'); t.append('Or try: ');
+      tries.forEach(([a, b], i) => { if (i) t.append(' · '); t.append(drLink(`${a} vs ${b}`, { tab: 'queens', find: `${a} vs ${b}` })); });
+      cmp.append(t);
+    }
+    out.push(cmp);
+
+    // every queen, A to Z (one letter at a time), in one franchise or all
+    const az = make('section', 'dr-qindex-sec');
+    az.append(make('h2', null, 'Every queen, A to Z'));
+    const fr = p.qf || '';
+    const inF = (r) => !fr || r.seasons && String(r.seasons).split(' ').some((sid) => (S.get(sid) || {}).franchise_id === fr);
+    const list = cs.filter(inF).sort((a, b) => a.name.localeCompare(b.name));
+    const have = new Set(list.map((r) => letterOf(r.name)));
+    const letter = LETTERS.includes(p.letter) && have.has(p.letter) ? p.letter : LETTERS.find((l) => have.has(l));
+    const ctl = make('div', 'dr-controls dr-qindex-ctl');
+    const fl = make('label'); fl.htmlFor = 'dr-qindex-f'; fl.append('Franchise ');
+    const sel = make('select'); sel.id = 'dr-qindex-f';
+    sel.append(new Option('All franchises', ''));
+    d3.groups(dash.data('seasons').data, (s) => s.franchise_id).forEach(([f, ss]) => sel.append(new Option(drFranchiseShort(ss[0].franchise), f)));
+    sel.value = fr;
+    sel.addEventListener('change', () => dash.setParams({ qf: sel.value || null, letter: null }));
+    fl.append(sel); ctl.append(fl);
+    const bar = make('div', 'dr-letters'); bar.setAttribute('role', 'group'); bar.setAttribute('aria-label', 'First letter');
+    LETTERS.forEach((l) => {
+      const b = make('button', null, l); b.type = 'button'; b.disabled = !have.has(l); b.setAttribute('aria-pressed', String(l === letter));
+      if (l === '#') b.setAttribute('aria-label', 'Other (numbers and symbols)');
+      b.addEventListener('click', () => dash.setParams({ letter: l }));
+      bar.append(b);
+    });
+    az.append(ctl, bar);
+    const mine = list.filter((r) => letterOf(r.name) === letter);
+    az.append(make('p', 'dr-muted', `${mine.length} queen${mine.length === 1 ? '' : 's'} under ${letter === '#' ? 'other characters' : letter}${fr ? ` on ${sel.options[sel.selectedIndex].text}` : ''}${fr ? '' : ''}; ${drFmt(list.length)} in all.`));
+    const grid = make('ul', 'dr-qindex-grid');
+    mine.forEach((r) => {
+      const li = make('li'); li.append(drQueenFaced(r.queen_id, r.name, 'sm'));
+      const tags = String(r.seasons || '').split(' ').filter((sid) => S.has(sid)).map((sid) => drSeasonTag(sid));
+      if (tags.length) li.append(make('span', 'dr-muted dr-qindex-seasons', tags.join(', ')));
+      grid.append(li);
+    });
+    az.append(grid);
+    out.push(az);
+    el.replaceChildren(...out);
+  });
+
+  // compare with another queen, from her page
+  dash.draw('queen-compare', (el) => {
+    const q = queen();
+    if (!q || dash.params().find) { el.replaceChildren(); return; }
+    const det = make('details', 'dr-qcompare-wrap');
+    const sum = make('summary', null, `Compare ${q.name} with another queen`);
+    det.append(sum, compareForm(q));
+    el.replaceChildren(det);
   });
 
   dash.draw('careers-body', (table) => {
