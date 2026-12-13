@@ -3,7 +3,7 @@
   "method": "The win model (placement_model.py, model B) answers one question: given the record so\nfar, who wins? This adds a model of each episode and plays the rest of a season out:",
   "n_sims": 4000,
   "seed": 20261210,
-  "fitted_at": "2026-12-11T12:31:31+00:00",
+  "fitted_at": "2026-12-13T19:21:44+00:00",
   "tier_rule": "One winner; bottom k + 1 (two when nobody goes home); up to two highs and two lows from\nthe rest, half each. Same rule in the engine."
  },
  "coefficients": {
@@ -10428,7 +10428,7 @@
     },
     {
      "episode": 0,
-     "queen_id": "laca-udilla-es",
+     "queen_id": "laca-udilla",
      "p_finale": 0.3255,
      "p_out_next": 0.0,
      "p_win_sim": 0.0767
@@ -10512,7 +10512,7 @@
     },
     {
      "episode": 1,
-     "queen_id": "laca-udilla-es",
+     "queen_id": "laca-udilla",
      "p_finale": 0.3125,
      "p_out_next": 0.1003,
      "p_win_sim": 0.0687
@@ -10596,7 +10596,7 @@
     },
     {
      "episode": 2,
-     "queen_id": "laca-udilla-es",
+     "queen_id": "laca-udilla",
      "p_finale": 0.3305,
      "p_out_next": 0.0,
      "p_win_sim": 0.0732
@@ -10673,7 +10673,7 @@
     },
     {
      "episode": 3,
-     "queen_id": "laca-udilla-es",
+     "queen_id": "laca-udilla",
      "p_finale": 0.3625,
      "p_out_next": 0.174,
      "p_win_sim": 0.0817
@@ -10736,7 +10736,7 @@
     },
     {
      "episode": 4,
-     "queen_id": "laca-udilla-es",
+     "queen_id": "laca-udilla",
      "p_finale": 0.6055,
      "p_out_next": 0.0508,
      "p_win_sim": 0.2108
@@ -10792,7 +10792,7 @@
     },
     {
      "episode": 5,
-     "queen_id": "laca-udilla-es",
+     "queen_id": "laca-udilla",
      "p_finale": 0.6305,
      "p_out_next": 0.066,
      "p_win_sim": 0.2152
@@ -10841,7 +10841,7 @@
     },
     {
      "episode": 6,
-     "queen_id": "laca-udilla-es",
+     "queen_id": "laca-udilla",
      "p_finale": 0.6915,
      "p_out_next": 0.0887,
      "p_win_sim": 0.2598
@@ -10883,7 +10883,7 @@
     },
     {
      "episode": 7,
-     "queen_id": "laca-udilla-es",
+     "queen_id": "laca-udilla",
      "p_finale": 0.7157,
      "p_out_next": 0.1258,
      "p_win_sim": 0.1485
@@ -10918,7 +10918,7 @@
     },
     {
      "episode": 8,
-     "queen_id": "laca-udilla-es",
+     "queen_id": "laca-udilla",
      "p_finale": 0.8175,
      "p_out_next": 0.1825,
      "p_win_sim": 0.155
@@ -10946,7 +10946,7 @@
     },
     {
      "episode": 9,
-     "queen_id": "laca-udilla-es",
+     "queen_id": "laca-udilla",
      "p_finale": 1.0,
      "p_out_next": null,
      "p_win_sim": 0.3457

@@ -225,7 +225,7 @@ def build(registry: dict, out_dir: Path = OUTPUT, only: set[str] | None = None, 
             k = (e["season_id"], e["episode"])
             main = first_fact.get((*k, "main_challenge"))
             episodes.append({
-                **{x: e.get(x) for x in ("season_id", "episode", "episode_overall", "title", "air_date",
+                **{x: e.get(x) for x in ("season_id", "episode", "episode_overall", "title", "title_alt", "air_date",
                                          "air_date_text", "viewers", "viewers_unit", "summary")},
                 "main_challenge": main,
                 "challenge_type": challenge_type(main),
