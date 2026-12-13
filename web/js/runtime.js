@@ -4,6 +4,8 @@
 //
 //   dash.draw(name, fn)      fn(el) fills every element with data-draw="name"
 //   dash.data(id)            {status: 'loading' | 'ok' | 'error', data: rows}; loads data/<id>.json
+//   dash.peek(id)            the same if already loaded, else {status: 'none'}; never loads
+//   <section data-lazy>      its draws wait until it is within about a screen of view
 //   dash.calc(id, {inputs, fn})  a dataset computed from others: fn(...inputRows)
 //   dash.params()            the page's parameters, kept in the URL (?season=us-16)
 //   dash.setParams(obj)      change parameters and redraw (replaces the history entry)
@@ -38,10 +40,26 @@
     setTimeout(go, 100);
   }
 
+  // [data-lazy]: drawn (and its data loaded) only once it comes within about a screen of view.
+  // Judged only when no dataset is loading: before the content above it arrives, the page is
+  // short and everything looks near.
+  let pending = 0;
+  const near = new WeakSet();
+  const isNear = (el) => { const b = el.getBoundingClientRect(); return b.top < window.innerHeight + 900 && b.bottom > -900; };
+  const waiting = () => [...document.querySelectorAll('[data-lazy]')].filter((el) => !near.has(el) && !el.closest('[hidden]'));
+  let ticking = false;
+  window.addEventListener('scroll', () => {
+    if (ticking || pending) return;
+    ticking = true;
+    requestAnimationFrame(() => { ticking = false; if (waiting().some(isNear)) schedule(); });
+  }, { passive: true });
   function run() {
+    if (!pending) waiting().forEach((el) => { if (isNear(el)) near.add(el); });
     for (const [name, fn] of draws) {
       document.querySelectorAll(`[data-draw="${CSS.escape(name)}"]`).forEach((el) => {
         if (el.closest('[hidden]')) return;
+        const lazy = el.closest('[data-lazy]');
+        if (lazy && !near.has(lazy)) return;
         try { fn(el); } catch (e) { console.error(`draw "${name}" failed`, e); }
       });
     }
@@ -50,11 +68,12 @@
   function load(id) {
     const entry = { status: 'loading', data: [] };
     loaded.set(id, entry);
-    fetch(`data/${encodeURIComponent(id)}.json`)
+    pending++;
+    fetch(`data/${id.split('/').map(encodeURIComponent).join('/')}.json`)   // an id can name a folder: videos/us-05
       .then((r) => { if (!r.ok) throw new Error(`${r.status} ${r.statusText}`); return r.json(); })
       .then((j) => { entry.status = 'ok'; entry.data = j.rows; entry.meta = j.meta; })
       .catch((e) => { entry.status = 'error'; entry.error = e; console.error(`dataset "${id}" failed to load`, e); })
-      .finally(schedule);
+      .finally(() => { pending--; schedule(); });
     return entry;
   }
 
@@ -74,6 +93,8 @@
   }
 
   function raw(id) { return loaded.get(id) || load(id); }
+  // the rows if the dataset is already loaded, without loading it (status 'none' if not)
+  function peek(id) { const e = loaded.get(id); return e ? view(id, e) : { status: 'none', data: [] }; }
 
   // the filtered rows, cached until the raw rows or the filter change (so caches keyed on
   // the rows array, such as drBy and dash.calc, stay valid in between)
@@ -93,6 +114,7 @@
     draw(name, fn) { draws.push([name, fn]); schedule(); },
     data,
     raw,
+    peek,
     setFilter(fn) { filter = fn; filterVersion += 1; schedule(); },
     calc(id, { inputs, fn }) { calcs.set(id, { inputs, fn, key: [], value: null }); },
     params: () => ({ ...params }),

@@ -236,15 +236,15 @@
       out.push(ul);
     }
     // the episode's videos from the official channels (its lip sync's clip is linked above)
-    const V = drVideos();
+    const V = drVideos([sid]);
     const vs = V && (V.byEp.get(`${sid}:${n}`) || []);
     if (vs && vs.length) { out.push(make('h3', 'dr-episode-sub', 'Videos'), drVideoList(vs, 5)); }
     el.replaceChildren(...out);
   });
 
   dash.draw('season-videos', (el) => {
-    const sid = drSeason(); const V = drVideos();
-    drVideoSection(el, V && V.bySeason.get(sid), 'No video from the official channels names this season in its title.');
+    const sid = drSeason(); const V = sid ? drVideos([sid]) : null;
+    drVideoSection(el, V && (V.bySeason.get(sid) || []), 'No video from the official channels names this season in its title.');
   });
   // ← and → step through the episodes on an episode's page
   document.addEventListener('keydown', (ev) => {

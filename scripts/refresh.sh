@@ -70,7 +70,7 @@ step=diff
 changed=$(python3 - <<'PY'
 import json, subprocess, pathlib
 out = []
-for p in sorted(pathlib.Path("web/data").glob("*.json")):
+for p in sorted(pathlib.Path("web/data").rglob("*.json")):   # with subfolders (videos/<season>.json)
     try:
         old = json.loads(subprocess.run(["git", "show", f"HEAD:{p}"], capture_output=True, text=True, check=True).stdout)["rows"]
     except Exception:
@@ -78,7 +78,7 @@ for p in sorted(pathlib.Path("web/data").glob("*.json")):
     new = json.loads(p.read_text())["rows"]
     key = lambda rows: sorted(json.dumps(r, sort_keys=True) for r in rows) if isinstance(rows, list) else rows
     if p.name != "downloads.json" and key(old) != key(new):   # row order alone is not a change
-        out.append(p.stem)
+        out.append(str(p.relative_to("web/data").with_suffix("")))
 print(" ".join(out))
 PY
 )

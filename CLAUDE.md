@@ -20,7 +20,7 @@ meant to become blog posts, so **decisions and their reasons matter as much as c
 | `dragrace/wikidata.py`, `wikidata.yml` | Wikidata links beyond Wikipedia's: kind checks, queens via season participants (cached, weekly), countries; hand-checked queen links |
 | `dashboard/linked.py` | linked-data descriptions: CSVW `csv-metadata.json` (types, keys, URIs, Wikidata links) and the schema.org Dataset JSON-LD put into `web/index.html` |
 | `tools/share-card/pages.py` | share pages and cards (`web/share/{q,s}/<id>.{html,png}`): a small page per queen and season with its own link preview, sending readers on to the site; run after the export (the refresh does) |
-| `tools/youtube/videos.py` | official YouTube videos: every upload of the show's channels (YouTube Data API, key in `~/.config/werkroom/youtube.key`, fetched weekly into `cache/youtube/`), matched to queens, seasons, episodes and lip syncs → `web/data/videos.json`; linked on queen, season, episode and song pages and as ▶ Watch beside lip syncs, never embedded; run after the export (the refresh does) |
+| `tools/youtube/videos.py` | official YouTube videos: every upload of the show's channels (YouTube Data API, key in `~/.config/werkroom/youtube.key`, fetched weekly into `cache/youtube/`), matched to queens, seasons, episodes and lip syncs → `web/data/videos/<season_id>.json` and `videos/index.json` (the seasons naming each queen), so a page loads only the seasons it shows; linked on queen, season, episode and song pages and as ▶ Watch beside lip syncs, never embedded; run after the export (the refresh does) |
 | `tools/feed/feed.py` | the what's-new feed (`web/feed.xml`, entries in `web/feed/entries.json`): what each refresh added compared with main (episodes, lip syncs, seasons, finales, videos), never a result (`tests/test_feed.py` checks no queen is named); run by the refresh |
 | `CITATION.cff`, `.zenodo.json` | how to cite; Zenodo's metadata for the DOI minted on each GitHub release |
 | `web/` | the dashboard: a static site (HTML, CSS, JS, vendored d3, `data/*.json`), published to GitHub Pages by `.github/workflows/pages.yml` |
@@ -61,11 +61,12 @@ uv run python analysis/audit.py    # completeness audit → output/analysis/audi
 uv run pytest
 uv run python dashboard/export.py  # datasets → web/data/, downloads → web/downloads/ (commit both)
 python3 -m http.server -d web 8000 # preview the dashboard at http://localhost:8000
+uv run --with playwright python tests/smoke/smoke.py [--quick]  # browser smoke test (also on every PR: console errors, sideways scroll, axe)
 ```
 
 ## The web dashboard
 
-- `web/` is plain files: no build step, no framework. `web/js/runtime.js` is a small
+- `web/` is plain files: no build step, no framework. Pages load only what they show: `<section data-lazy>` waits until it is near the screen, `dash.peek(id)` reads a dataset only if already loaded, and the search's model datasets load only when a question is answered. `web/js/runtime.js` is a small
   runtime (`dash.draw`, `dash.data`, `dash.calc`, `dash.params`, `dash.go`); each
   `[data-draw]` name has exactly one draw function. Colours and type are tokens in
   `web/css/tokens.css`.
@@ -86,14 +87,14 @@ python3 -m http.server -d web 8000 # preview the dashboard at http://localhost:8
   Change one, change the other: `tests/test_whatif_engine.py` fails if they disagree
   (exactly for model B, within simulation noise for the simulation). The tab and the chosen franchise, season, queen and measure live in the URL
   (`?tab=queens&queen=alyssa-edwards`), so every view can be linked.
-- Check changes with a phone-width screenshot as well as a desktop one.
+- Check changes with a phone-width screenshot as well as a desktop one. `tests/smoke/smoke.py` (the Smoke test workflow, on every PR touching `web/`) opens every tab at 390 and 1200 px, light and dark, and fails on console errors, sideways scroll and axe violations; add a view to its `VIEWS` when you add a page.
 - A dataset a chart reads must be exported by `dashboard/export.py`; a field renamed there
   must be renamed in `web/js/`.
 - `web/data/` is committed: the site is published from the repo, and the scraper's
   `output/` is not. The data are derived from Wikipedia and published under CC BY-SA 4.0
   with attribution (page footer, and `meta.license` in each file); keep both.
 - **Spoilers** (`spoilers.js`, loaded before `common.js`; the banner, which "Got it" puts away for 30 days, and the spoiler part of the ⚙ Settings dialog, `settings-spoilers`): seasons airing or with a finale
-  in the last 14 days are hidden by default through `dash.setFilter`, which filters every
+  in the last 14 days, and seasons on the reader's "haven't seen yet" list (`behind`), are hidden by default through `dash.setFilter`, which filters every
   dataset by `season_id` (or a `seasons` list). So: any new dataset with season rows needs a
   `season_id` column, and anything summed across seasons must be summed in the page from
   per-season rows (as `careers` and `summary` are, from `career_seasons` and `seasons`), not

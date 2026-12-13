@@ -147,6 +147,24 @@ main.dr { padding-top: var(--cds-gap-md); }
 .dr-btn:disabled { opacity: 0.45; cursor: default; }
 .dr-btn-primary { background: linear-gradient(120deg, var(--dr-accent), var(--dr-accent-2)); border-color: transparent; color: #fff; font-weight: var(--cds-font-weight-medium); }
 .dr-whatif-status { font-weight: var(--cds-font-weight-medium); margin-bottom: var(--cds-gap-sm) !important; }
+/* the What if? controls stick under the top bar, so Back and Undo are at hand further down */
+.dr-whatif-bar { position: sticky; top: calc(var(--dr-top-h, 56px) + 6px); z-index: 4; align-self: start; padding: 10px 14px; border-radius: 12px;
+                 background: color-mix(in srgb, var(--color-page) 94%, transparent); backdrop-filter: blur(6px);
+                 border: 1px solid var(--color-border-line); box-shadow: 0 6px 18px rgb(0 0 0 / .08); }
+.dr-whatif-bar:empty { display: none; }
+.dr-whatif-bar .dr-whatif-status { margin-bottom: 6px !important; }
+.dr-whatif-bar .dr-controls { gap: 6px; }
+.dr-short { display: none; }
+@media (max-width: 700px) {
+  .dr-long { display: none; } .dr-short { display: inline; }
+  .dr-whatif-bar { padding: 8px 10px; }
+  .dr-whatif-bar .dr-whatif-status { font-size: 13px; }
+  .dr-whatif-bar .dr-btn { padding: 6px 10px; min-width: 38px; }
+  .dr-whatif-bar .dr-controls { flex-wrap: nowrap; }
+}
+.dr-rule { stroke: var(--color-fg-muted); stroke-width: 1; stroke-dasharray: 3 3; pointer-events: none; }
+.dr-tip-row { display: inline-flex; align-items: center; gap: 6px; }
+.dr-tip-real { opacity: .75; }
 .dr-whatif { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--cds-gap-xl); align-items: start; }
 .dr-chances { display: grid; gap: 6px; }
 .dr-chance { display: grid; grid-template-columns: minmax(7em, 11em) 1fr 3.2em 3.4em; gap: 8px; align-items: center; font-size: var(--cds-font-size-caption); }
@@ -665,3 +683,15 @@ html { background: radial-gradient(1200px 420px at 50% -120px, var(--dr-glow), t
 .dr-qindex-grid li { display: grid; gap: 2px; }
 .dr-qindex-seasons { font-size: 12px; padding-left: 2px; }
 .dr-qnav-all { font-size: 13px; }
+
+/* settings: seasons you haven't seen */
+.dr-settings .dr-set-sub { margin-top: 16px; font-size: 15px; }
+.dr-set-behind { display: flex; gap: 8px; margin: 8px 0 4px; }
+.dr-set-behind select { flex: 1; min-width: 0; width: auto; }
+.dr-set-later { margin-top: 2px !important; font-size: 14px !important; }
+.dr-set-chips { list-style: none; padding: 0; margin: 10px 0 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.dr-chip { display: inline-flex; align-items: center; gap: 4px; padding: 3px 4px 3px 10px; border-radius: 999px; font-size: 13px;
+           background: var(--color-panel); border: 1px solid var(--color-border-line); }
+.dr-chip-x { font: inherit; font-size: 15px; line-height: 1; width: 22px; height: 22px; padding: 0; border: 0; border-radius: 50%; cursor: pointer;
+             background: transparent; color: var(--color-fg-muted); }
+.dr-chip-x:hover, .dr-chip-x:focus-visible { background: var(--color-border-line); color: var(--color-fg); }

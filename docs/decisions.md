@@ -1381,3 +1381,48 @@ can't apply a reader's spoiler settings, so the entries only point to the site, 
 **Options:** a full changelog with results (rejected: spoils airing seasons for every subscriber);
 results only for seasons outside the spoiler window (rejected: readers behind on a season are the
 ones a feed reaches, and the "haven't seen" list lives in their browser).
+## 2026-12-13: Load only what a page shows
+
+**Measured first** (compressed data on arrival, phone): the Overview 414 KB, a queen 508 KB,
+a season 611 KB, the Queens index 508 KB. The code, CSS and fonts are another ~240 KB, mostly
+d3 (90 KB) and the search engine (31 KB), left as they are.
+
+**Decision:** four changes, each from a measured cause.
+- The videos (255 KB) are one file per season plus an index of the seasons whose videos name each
+  queen (hosts and judges are named outside their own seasons: 1,518 mentions).
+- The search index asks for its five model datasets (250 KB) only when a question is answered or
+  the search is open; the Overview's starters and the season pages' judge links don't need them.
+- The queen page's draws do nothing without a queen, so the Queens index loads only its own data.
+- `<section data-lazy>` draws when it comes within about a screen of view, judged once no dataset
+  is loading (before then the page is short and everything looks near). Used for the season
+  page's favourites chart (121 KB).
+
+**Result:** the Overview 256 KB, a queen 333 KB, a season 244 KB, the Queens index 98 KB.
+
+**Found on the way:** the video matcher was not deterministic (franchise words of equal length
+were tried in set order, which changes per run), so 11 videos flipped between runs. The US show's
+words now come last ("RuPaul's Drag Race" is in nearly every title as branding), which also moved
+83 videos from a US season to the All Stars season their titles name ("All Stars 10 Episode 1" had
+been US 10). One video ("All Stars 5 Queens Pick Their Favorite Season 12 Looks") no longer links.
+## 2026-12-13: Seasons you haven't seen yet
+
+**Decision:** besides the automatic rule (airing, or finale in the last 14 days), readers can list
+seasons they haven't seen; those are hidden whatever their dates, by the same filter, so nothing
+from them reaches any count or page. Adding a season can take the later seasons of the same series
+with it (by premiere date, within the id's series: `uk-`, `us-as-`…), since being behind usually
+means the latest seasons. "Show them" on the banner reveals only the airing seasons; "Show every
+season" on a gate clears the list too. Kept in the browser (`behind` in `dr-spoilers`), never in
+the URL. `tests/test_spoilers.py` checks a listed season leaks nowhere.
+## 2026-12-13: A browser smoke test on every pull request
+
+**Decision:** `tests/smoke/smoke.py`, run by `.github/workflows/smoke.yml` on pull requests that
+change `web/`, opens every tab and the main pages (a queen, a season, an episode, a comparison, the
+search, Settings, the phone menu) at 390 px and 1200 px, light and dark, and fails on any console
+error, a page wider than the screen, or an axe-core violation.
+
+**Why:** in one day, four bugs reached Kalle's eyes that this would have caught: labels under the
+track-record cells, a zoom that stopped, a page 4 px too wide, a contrast failure. The pytest suite
+checks the engines and the data, not the page.
+
+**Not chosen:** screenshot diffing (noisy with live data that changes daily); a separate CI
+browser matrix (Chromium alone catches these).
