@@ -684,6 +684,11 @@ html { background: radial-gradient(1200px 420px at 50% -120px, var(--dr-glow), t
 .dr-qindex-seasons { font-size: 12px; padding-left: 2px; }
 .dr-qnav-all { font-size: 13px; }
 
+/* queens with a record like hers */
+.dr-similar { list-style: none; padding: 0; margin: 4px 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 12px 20px; }
+.dr-similar-item { display: grid; gap: 2px; }
+.dr-similar-line { font-size: 13px; }
+.dr-similar-why { font-size: 12px; font-style: italic; }
 /* settings: seasons you haven't seen */
 .dr-settings .dr-set-sub { margin-top: 16px; font-size: 15px; }
 .dr-set-behind { display: flex; gap: 8px; margin: 8px 0 4px; }

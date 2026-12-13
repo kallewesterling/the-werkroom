@@ -1370,6 +1370,19 @@ chosen region). The region buttons animate the same zoom.
 complaint about embedded maps; Ctrl + scroll and two-finger pinch are the conventions people know
 from other maps.
 
+## 2026-12-13: Queens with a record like hers
+
+**Decision:** each queen page lists the six queens whose runs look most like hers. A run is six
+rates from `season_records`, summed over her seasons: wins, highs, lows and bottoms per episode,
+how far she got for her cast's size (1 for a winner, 0 for first out, averaged over seasons), and
+her share of lip syncs won (with one win and one loss added, so 1–0 isn't 100%). Each rate is
+divided by its spread across queens, and the nearest are by plain distance. Queens with fewer than
+three episodes are left out (too little to compare). Computed in the page, so spoiler-filtered.
+Each match says the measure they're closest on and the one they differ most on.
+
+**Why this and not more:** it's transparent (six numbers anyone can check), and it says "records
+only, nothing about the drag" on the page: two queens with the same track record can be nothing
+alike, and the page shouldn't pretend otherwise.
 ## 2026-12-13: A what's-new feed that never spoils
 
 **Decision:** an Atom feed (`web/feed.xml`) with one entry per refresh that added something: new
