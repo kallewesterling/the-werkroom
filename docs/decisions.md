@@ -1369,3 +1369,15 @@ chosen region). The region buttons animate the same zoom.
 **Why:** a map that takes every scroll or swipe traps readers scrolling past it, the commonest
 complaint about embedded maps; Ctrl + scroll and two-finger pinch are the conventions people know
 from other maps.
+
+## 2026-12-13: A what's-new feed that never spoils
+
+**Decision:** an Atom feed (`web/feed.xml`) with one entry per refresh that added something: new
+seasons, episodes (with their titles), lip syncs (counted), a season's finale being in, and new
+videos (counted by season). It never names a queen, a winner or an elimination: a feed reader
+can't apply a reader's spoiler settings, so the entries only point to the site, which can.
+`tests/test_feed.py` fails if an entry names any queen.
+
+**Options:** a full changelog with results (rejected: spoils airing seasons for every subscriber);
+results only for seasons outside the spoiler window (rejected: readers behind on a season are the
+ones a feed reaches, and the "haven't seen" list lives in their browser).
