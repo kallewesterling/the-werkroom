@@ -157,7 +157,7 @@ def wrap(d: ImageDraw.ImageDraw, text: str, font, max_w: int, max_lines: int = 2
     return lines
 
 
-def card(title: str, line: str, stats: list[tuple[str, str]], kicker: str, gold: bool = False) -> bytes:
+def card(title: str, line: str | list[str], stats: list[tuple[str, str]], kicker: str, gold: bool = False) -> bytes:
     img = Image.new("RGB", (W, H), BG)
     d = ImageDraw.Draw(img)
     # a soft glow in the corners, in flat bands (flat colours keep the file small)
@@ -174,7 +174,10 @@ def card(title: str, line: str, stats: list[tuple[str, str]], kicker: str, gold:
     below = draw_fit(d, (x, 160), title, 104, W - 2 * x, one_min=56, two_min=44, what="the name", two_start=58)
     f = sans(32)
     ly = max(300, below + 14)
-    for i, l in enumerate(wrap(d, line, f, W - 2 * x, max_lines=2 if ly + 84 <= 408 else 1)):
+    n_lines = 2 if ly + 84 <= 408 else 1
+    if isinstance(line, list):   # the first that fits without being cut short
+        line = next((l for l in line if len(wrap(d, l, f, W - 2 * x, max_lines=99)) <= n_lines), line[-1])
+    for i, l in enumerate(wrap(d, line, f, W - 2 * x, max_lines=n_lines)):
         d.text((x, ly + i * 44), l, font=f, fill=MUTED)
     # the numbers, in a row of boxes
     if stats:
@@ -207,6 +210,12 @@ def franchise_short(n: str) -> str:
                  (r"^Drag Race (Philippines|México): ", ""), (r"^Drag Race ", ""), (r"(?i) vs\. the World$", " vs the World"), (r"^Drag Race$", "US")):
         n = re.sub(a, b, n)
     return n
+
+
+def long(s: dict) -> str:
+    """A season in full: "RuPaul's Drag Race US, season 1", "Drag Race España, season 2"."""
+    f = s["franchise"] + (" US" if s["franchise"] == "RuPaul's Drag Race" else "")
+    return f"{f}, season {s['number']}" if s.get("number") is not None else f
 
 
 def short(s: dict) -> str:
@@ -275,7 +284,8 @@ def main() -> None:
         titles = sum(1 for r in shown if r.get("is_winner"))
         wins = sum(int(r.get("wins") or 0) for r in shown)
         parts = [f"{short(S[r['season_id']])}: {rank_text(r['final_rank']) if r['season_id'] not in off else 'results hidden'}" for r in rs]
-        line = " · ".join(parts)
+        line = [" · ".join(f"{long(S[r['season_id']])}: {rank_text(r['final_rank']) if r['season_id'] not in off else 'results hidden'}" for r in rs),
+                " · ".join(parts)]
         w_, l_ = ls[qid]
         stats = [("Seasons", str(len(rs))), ("Best placement", rank_text(min(ranks)) if ranks else "–"),
                  ("Challenge wins", str(wins)), ("Lip syncs won–lost", f"{w_}–{l_}")]
