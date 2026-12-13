@@ -308,7 +308,7 @@
   // tools/share-card/pages.py), which previews with her or its card and sends readers on.
   window.drShareUrl = (kind, id) => {
     const base = location.origin + location.pathname.replace(/[^/]*$/, '');
-    return kind && id ? `${base}share/${kind === 'queen' ? 'q' : 's'}/${encodeURIComponent(id)}.html` : location.href;
+    return kind && id ? `${base}share/${({ queen: 'q', season: 's', pair: 'c' })[kind]}/${encodeURIComponent(id)}.html` : location.href;
   };
   window.drShareButton = (url, title, label = 'Share') => {
     const b = document.createElement('button'); b.type = 'button'; b.className = 'dr-btn dr-share';

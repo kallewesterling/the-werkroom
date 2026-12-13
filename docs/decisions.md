@@ -1369,3 +1369,17 @@ chosen region). The region buttons animate the same zoom.
 **Why:** a map that takes every scroll or swipe traps readers scrolling past it, the commonest
 complaint about embedded maps; Ctrl + scroll and two-finger pinch are the conventions people know
 from other maps.
+
+## 2026-12-13: Share cards for comparisons, for pairs who lip synced
+
+**Decision:** a card and share page for each pair of queens who lip synced against each other
+(1,086 pairs outside the spoiler window), at `share/c/<a>--<b>.html`, ids in alphabetical
+order: both names, their seasons, seasons/titles/challenge wins/lip syncs won side by side, and
+their head-to-head ("Head to head in lip syncs: 2–1", or "neither beating the other" for ties).
+On a comparison, the Share button asks (one HEAD request) whether the pair has a card and shares
+it if so, otherwise the plain link, so a shared link never 404s.
+
+**Options:** every pair (impossible on a static site: millions); pairs who shared a season (about
+13,000 cards, ~300 MB); a card drawn in the browser (link previews are fetched by servers that
+don't run JavaScript). Lip sync pairs are the natural "vs", they are where the "Or try" pairs on
+the Queens index come from, and they cost 29 MB.

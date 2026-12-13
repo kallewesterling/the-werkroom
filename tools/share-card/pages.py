@@ -20,6 +20,7 @@ import io
 import json
 import re
 from collections import defaultdict
+from itertools import combinations
 from datetime import date
 from pathlib import Path
 from urllib.parse import urlencode
@@ -323,6 +324,52 @@ def main() -> None:
         target = "?" + urlencode({"tab": "seasons", "season": sid})
         for path, data in ((OUT / "s" / f"{sid}.png", png),
                            (OUT / "s" / f"{sid}.html", page(label, desc, f"share/s/{sid}.png", target, desc))):
+            wanted.add(path)
+            changed += write(path, data)
+
+    # pairs who lip synced against each other: a card for "A vs B" (the comparison on the Queens tab).
+    # Only lip syncs and records outside the spoiler window count; ids in alphabetical order.
+    stat = {}
+    for qid, rs in by_queen.items():
+        shown = [r for r in rs if r["season_id"] not in off]
+        ranks = [float(r["final_rank"]) for r in shown if r.get("final_rank") is not None]
+        stat[qid] = {"name": sorted(rs, key=lambda r: order[r["season_id"]])[-1]["name"],
+                     "titles": sum(1 for r in shown if r.get("is_winner")), "wins": sum(int(r.get("wins") or 0) for r in shown),
+                     "best": min(ranks) if ranks else None,
+                     "seasons": [short(S[r["season_id"]]) for r in sorted(shown, key=lambda r: order[r["season_id"]])]}
+    h2h = defaultdict(lambda: [0, 0, 0])   # (a, b) -> [a won, b won, times met]
+    for l in rows("lipsyncs"):
+        if l["season_id"] in off:
+            continue
+        qs = [q for q in l.get("queens") or [] if q["queen_id"] in stat]
+        for x, y in combinations(sorted(qs, key=lambda q: q["queen_id"]), 2):
+            k = h2h[(x["queen_id"], y["queen_id"])]
+            k[2] += 1
+            wx, wy = x.get("result") in ("won", "tie_won"), y.get("result") in ("won", "tie_won")
+            if wx and not wy:
+                k[0] += 1
+            elif wy and not wx:
+                k[1] += 1
+    for (a, b), (wa, wb, met) in h2h.items():
+        A, B = stat[a], stat[b]
+        title = f"{A['name']} vs {B['name']}"
+        times = "once" if met == 1 else "twice" if met == 2 else f"{met} times"
+        line = [f"{A['name']}: {', '.join(A['seasons'])} · {B['name']}: {', '.join(B['seasons'])}",
+                f"They lip synced against each other {times}."]
+        vs = lambda x, y: f"{x} – {y}"
+        stats = [("Seasons", vs(len(A["seasons"]), len(B["seasons"]))), ("Titles", vs(A["titles"], B["titles"])),
+                 ("Challenge wins", vs(A["wins"], B["wins"])), ("Lip syncs won", vs(ls[a][0], ls[b][0]))]
+        kicker = (f"Head to head in lip syncs: {wa}–{wb}" if wa + wb
+                  else f"Lip synced against each other {times}, neither beating the other")
+        ISSUES.clear()
+        png = card(title, line, stats, kicker)
+        if ISSUES:
+            flags.append({"kind": "c", "id": f"{a}--{b}", "title": title, "issues": list(dict.fromkeys(ISSUES))})
+        desc = (f"{A['name']} and {B['name']} side by side: titles {A['titles']}–{B['titles']}, challenge wins {A['wins']}–{B['wins']}, "
+                f"lip syncs won {ls[a][0]}–{ls[b][0]}. They lip synced against each other {times} ({wa}–{wb}).")
+        target = "?" + urlencode({"tab": "queens", "find": f"{A['name']} vs {B['name']}"})
+        for path, data in ((OUT / "c" / f"{a}--{b}.png", png),
+                           (OUT / "c" / f"{a}--{b}.html", page(title, desc, f"share/c/{a}--{b}.png", target, desc))):
             wanted.add(path)
             changed += write(path, data)
 
