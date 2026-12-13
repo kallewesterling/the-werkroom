@@ -1358,3 +1358,14 @@ has its own "Compare with another queen".
 **Replaces:** the random queen on arrival (2026-12-12, above); kept as the button. Kalle's
 reasoning: the table belonged to no particular queen, and the tab should follow the structure of
 the others.
+
+## 2026-12-13: Zoomable maps, without trapping the page's scroll
+
+**Decision:** the hometown maps zoom and pan (d3.zoom, 1× to 24×; dots keep their size on screen).
+Mouse: drag, double-click, and Ctrl/⌘ + scroll; a plain scroll scrolls the page and shows a hint.
+Touch: two fingers pinch; one finger pans only once zoomed in. Buttons +, − and Reset (back to the
+chosen region). The region buttons animate the same zoom.
+
+**Why:** a map that takes every scroll or swipe traps readers scrolling past it, the commonest
+complaint about embedded maps; Ctrl + scroll and two-finger pinch are the conventions people know
+from other maps.

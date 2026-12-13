@@ -546,6 +546,28 @@
     return form;
   };
 
+  // three pairs to try: queens who lip synced against each other, picked at random once per visit
+  // ("Show others" picks again); preferring queens with a photo, no queen twice
+  let pairs = null;
+  const tryPairs = () => {
+    if (pairs) return pairs;
+    const ls = dash.data('lipsyncs'), f = dash.data('queen_images');
+    if (ls.status !== 'ok' || f.status === 'loading') return [];
+    const known = new Set(dash.data('careers').data.map((r) => r.queen_id));
+    const faces = f.status === 'ok' ? new Set(f.data.map((r) => r.queen_id)) : null;
+    const two = ls.data.filter((r) => r.queens.length === 2 && r.queens.every((q) => known.has(q.queen_id)));
+    const withFaces = faces ? two.filter((r) => r.queens.every((q) => faces.has(q.queen_id))) : two;
+    const pool = d3.shuffle((withFaces.length >= 6 ? withFaces : two).slice());
+    const used = new Set(), out = [];
+    for (const r of pool) {
+      if (out.length === 3) break;
+      if (r.queens.some((q) => used.has(q.queen_id))) continue;
+      r.queens.forEach((q) => used.add(q.queen_id));
+      out.push(r.queens.map((q) => q.name));
+    }
+    return (pairs = out);
+  };
+
   const LETTERS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ#'.split('');
   const letterOf = (name) => { const c = String(name).normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/^the /i, '').charAt(0).toUpperCase(); return /[A-Z]/.test(c) ? c : '#'; };
   dash.draw('queen-index', (el) => {
@@ -570,11 +592,13 @@
     // compare two queens
     const cmp = make('section', 'dr-qindex-sec');
     cmp.append(make('h2', null, 'Compare two queens'), make('p', 'dr-muted', 'Their seasons side by side, whether they met, and their lip syncs against each other.'), compareForm(null));
-    const tries = [['Jinkx Monsoon', 'Alaska'], ['Bianca Del Rio', 'Adore Delano'], ['Trixie Mattel', 'Katya Zamolodchikova'], ['The Vivienne', 'Lawrence Chaney']]
-      .filter(([a, b]) => byName(a) && byName(b));
+    const tries = tryPairs();
     if (tries.length) {
       const t = make('p', 'dr-qcompare-try'); t.append('Or try: ');
       tries.forEach(([a, b], i) => { if (i) t.append(' · '); t.append(drLink(`${a} vs ${b}`, { tab: 'queens', find: `${a} vs ${b}` })); });
+      const again = make('button', 'dr-linkbtn dr-qcompare-again', 'Show others'); again.type = 'button';
+      again.addEventListener('click', () => { pairs = null; dash.setParams({}); });
+      t.append(' ', again);
       cmp.append(t);
     }
     out.push(cmp);
