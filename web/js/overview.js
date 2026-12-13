@@ -616,6 +616,7 @@
     { key: 'older', label: 'Older', long: 'older (11–25 years old)', test: (a) => a > 10 && a <= 25 },
     { key: 'classic', label: 'Classic', long: 'classic (over 25 years old)', test: (a) => a > 25 },
   ];
+  window.drSongAgeBands = AGES;   // the stories use the same bands
   const MIN_AGES = 8;   // a franchise or season with fewer dated lip syncs is left out: too few to say
   // a sequential ramp in one hue, light (new) to dark (classic)
   const ageFill = (i) => `color-mix(in srgb, ${dash.colors[0]} ${[28, 52, 76, 100][i]}%, var(--color-bg))`;
