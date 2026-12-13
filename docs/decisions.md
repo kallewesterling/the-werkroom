@@ -1535,3 +1535,32 @@ with Wikidata `sameAs`: they are plain HTML, so crawlers read them without runni
 they are: the Turtle is simple to write, and the test parses it with rdflib instead); new
 `/id/...` URIs (rejected: a static site can't do content negotiation, and the CSVW already
 published the page URIs); a SPARQL endpoint (needs a server; the Turtle loads into any store).
+
+## 2026-12-13: Song years from three sources: Wikidata, MusicBrainz, then a hand check
+
+**Decision:** a lip sync's `song_year` comes from the first of these that has one:
+1. **Wikidata**, through the song's item. Songs Wikipedia doesn't link are now also looked up on
+   Wikidata by title and performer (items whose performer, P175, is the lip sync's artist). A
+   match counts only when exactly one such item has the title and it is a musical work, not an album.
+   The review's "none" answer for a song is respected.
+2. **MusicBrainz**: a recording search by title and lead credited artist, keeping the earliest
+   first-release date among recordings whose folded title and artist match. Bracketed versions and
+   language tags are ignored, so "Cheguei [pt]" matches "Cheguei". Requests go at one a second
+   with the same user agent (app name and contact) as the Wikipedia fetches, as MusicBrainz asks.
+   Each song is asked once and cached. The recording id is kept (`song_musicbrainz_recording`).
+3. **The review app** (kind `song_year`): the song, MusicBrainz's near misses as options, a field
+   for a typed year, and "Can't tell".
+
+`song_year_source` records which one, and `song_qid_source` records how a song got its Wikidata item.
+
+**Options:** MusicBrainz alone (rejected: Wikidata's years are curated per work, MusicBrainz's are per
+release, so Wikidata goes first); Discogs or Spotify (need accounts and keys, and their terms are
+stricter about reuse); leaving the gaps (the "When the songs came out" chart then left out the
+less-known songs, many from franchises outside the US).
+
+**Caveat accepted:** MusicBrainz dates the recording. A cover or remix with the same title and artist
+can take the original's year or a later one. The years are for the chart and the song pages, and
+the source column lets anyone filter them.
+
+**Result:** 960 of 1,047 lip syncs now have a song year: 803 from Wikidata and 157 from MusicBrainz.
+The Wikidata performer match linked 23 lip syncs' songs that Wikipedia doesn't link.

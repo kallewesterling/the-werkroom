@@ -472,12 +472,17 @@
   const songFacts = (rows) => {
     const qid = (rows.find((l) => l.song_qid) || {}).song_qid;
     const d = qid && dash.data('songs');
-    if (!d || d.status !== 'ok') return null;
-    const s = d.data.find((x) => x.song_qid === qid); if (!s) return null;
+    if (qid && (!d || d.status !== 'ok')) return null;
+    const s = (qid && d.data.find((x) => x.song_qid === qid)) || {};
+    // the year: Wikidata's, else the lip syncs' (MusicBrainz, or checked by hand)
+    const dated = rows.find((l) => l.song_year != null);
+    const year = s.year || (dated && dated.song_year);
+    const how = !s.year && dated ? ({ musicbrainz: ' (MusicBrainz)', reviewed: ' (checked by hand)' })[dated.song_year_source] || '' : '';
+    if (!year && !qid) return null;
     const p = mk('p', 'dr-muted dr-songpage-facts');
-    const bits = [s.year ? `Released ${s.year}` : null, (s.genres || []).length ? s.genres.join(', ') : null].filter(Boolean);
+    const bits = [year ? `Released ${year}${how}` : null, (s.genres || []).length ? s.genres.join(', ') : null].filter(Boolean);
     if (bits.length) p.append(bits.join(' · '));
-    outLinks(p, [['Wikidata', `https://www.wikidata.org/wiki/${qid}`],
+    outLinks(p, [['Wikidata', qid ? `https://www.wikidata.org/wiki/${qid}` : null],
       ['MusicBrainz', s.musicbrainz_work ? `https://musicbrainz.org/work/${s.musicbrainz_work}` : s.musicbrainz_release_group ? `https://musicbrainz.org/release-group/${s.musicbrainz_release_group}` : null]]);
     return p;
   };
@@ -548,10 +553,10 @@
   const decades = () => {
     const st = drReady('lipsyncs', 'songs', 'seasons');
     if (st !== 'ok') return { st };
-    const year = new Map(dash.data('songs').data.filter((s) => s.year != null).map((s) => [s.song_qid, +s.year]));
     const sBy = drBy('seasons', 'season_id');
     const ls = dash.data('lipsyncs').data.filter((l) => l.song);
-    const dated = ls.filter((l) => year.has(l.song_qid)).map((l) => ({ ...l, year: year.get(l.song_qid), aired: +(sBy.get(l.season_id) || {}).year || null }));
+    // each lip sync's song year: Wikidata's, else MusicBrainz's, else one given in review (song_year_source)
+    const dated = ls.filter((l) => l.song_year != null).map((l) => ({ ...l, year: +l.song_year, aired: +(sBy.get(l.season_id) || {}).year || null }));
     return { st, ls, dated };
   };
   dash.draw('song-decades', (el) => {
@@ -595,7 +600,9 @@
     const oldest = d3.least(dated, (d) => d.year);
     const tunes = new Map(dash.data('songs').data.map((s) => [s.song_qid, s]));
     const genres = d3.rollups(ls.flatMap((l) => (tunes.get(l.song_qid) || {}).genres || []), (v) => v.length, (g) => g).sort((a, b) => b[1] - a[1]).slice(0, 5);
-    el.textContent = `${drFmt(dated.length)} of ${drFmt(ls.length)} lip syncs have a song with a release year. Half the songs were at least ${d3.median(ages)} years old when the queens lip synced to them; the oldest by Wikidata's date is “${oldest.song.trim()}” (${oldest.year}).`
+    const from = d3.rollup(dated, (v) => v.length, (d) => d.song_year_source);
+    el.textContent = `${drFmt(dated.length)} of ${drFmt(ls.length)} lip syncs have a song with a release year (${[['wikidata', 'Wikidata'], ['musicbrainz', 'MusicBrainz'], ['reviewed', 'checked by hand']].filter(([k]) => from.get(k)).map(([k, n]) => `${drFmt(from.get(k))} from ${n}`).join(', ')}).`
+      + ` Half the songs were at least ${d3.median(ages)} years old when the queens lip synced to them; the oldest is “${oldest.song.trim()}” (${oldest.year}${oldest.song_year_source === 'wikidata' ? ', as Wikidata dates it' : ''}).`
       + (genres.length ? ` The genres Wikidata gives most often: ${genres.map(([g, n]) => `${g} (${n})`).join(', ')}.` : '');
   });
 

@@ -40,6 +40,7 @@ FILES_CACHE = Path("cache/commons_files.json")
 PLACES_CACHE = Path("cache/wikidata_places.json")
 EPISODES_CACHE = Path("cache/wikidata_episodes.json")
 MUSIC_CACHE = Path("cache/wikidata_music.json")
+WORKS_CACHE = Path("cache/wikidata_works.json")
 COMMONS_API = "https://commons.wikimedia.org/w/api.php"
 THUMB_WIDTH = 240   # px; shown at up to 96 px, so sharp on 2x screens
 MAX_AGE = timedelta(days=7)
@@ -58,6 +59,8 @@ KINDS = {
     "performer": ["Q5", "Q2088357", "Q215380", "Q15649510"],  # human, musical ensemble, band, group of humans
     "musical_work": ["Q2188189", "Q105543609", "Q134556", "Q7366"],  # musical work, composition, single, song
     # who a queen can play: fictional characters, and figures of myth and religion (Zeus, Eve)
+    # a song's title can also be its album's: an item of this kind is never taken for a song
+    "album": ["Q482994", "Q169930"],                          # album, EP
     "character": ["Q95074", "Q4271324", "Q24334685", "Q178885"],  # fictional character, mythical character/entity, deity
     "place": ["Q2221906", "Q27096213", "Q486972", "Q56061"],  # geographic location/entity, settlement, admin. territory
     # broadcaster, TV station, TV channel, TV network, (video) streaming service, SVOD,
@@ -237,6 +240,32 @@ def music(qids: set[str], offline: bool = False, cache_file: Path = MUSIC_CACHE)
         cache_file.parent.mkdir(parents=True, exist_ok=True)
         cache_file.write_text(json.dumps(cache, indent=1, ensure_ascii=False, sort_keys=True))
     return {q: cache[q] for q in qids if q in cache}
+
+
+def works_by(artist_qids: set[str], offline: bool = False, cache_file: Path = WORKS_CACHE) -> dict[str, list[dict]]:
+    """artist qid -> [{qid, labels}] for every item whose performer (P175) is the artist, with
+    its English (and multilingual) labels, for matching lip sync songs that Wikipedia doesn't
+    link. Re-asked when older than a week, or when an artist is new to the cache."""
+    cache = _load(cache_file)
+    stale = not _fresh(cache_file) or set(artist_qids) - set(cache)
+    if stale and not offline and artist_qids:
+        s = _session()
+        todo = sorted(artist_qids)
+        cache = {a: [] for a in todo}
+        for i in range(0, len(todo), 100):
+            vals = " ".join(f"wd:{a}" for a in todo[i:i + 100])
+            rows = _sparql(s, f"""SELECT ?a ?item ?label WHERE {{ VALUES ?a {{ {vals} }} ?item wdt:P175 ?a ; rdfs:label ?label .
+                FILTER(LANG(?label) = "en" || LANG(?label) = "mul") }}""")
+            found: dict[tuple, set] = {}
+            for r in rows:
+                k = (r["a"]["value"].rsplit("/", 1)[1], r["item"]["value"].rsplit("/", 1)[1])
+                found.setdefault(k, set()).add(r["label"]["value"])
+            for (a, q), labels in sorted(found.items()):
+                cache[a].append({"qid": q, "labels": sorted(labels)})
+            time.sleep(1)
+        cache_file.parent.mkdir(parents=True, exist_ok=True)
+        cache_file.write_text(json.dumps(cache, indent=1, ensure_ascii=False, sort_keys=True))
+    return cache
 
 
 def episodes(season_qids: dict[str, str], offline: bool = False,

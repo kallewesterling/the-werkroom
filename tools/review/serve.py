@@ -103,7 +103,8 @@ class Handler(BaseHTTPRequestHandler):
             items = {i["id"]: i for i in json.loads(QUEUE.read_text(encoding="utf-8"))["items"]}
             item = items[a["id"]]
             allowed = {o["value"] for o in item["options"]} | {"skip"} | ({"none"} if item.get("none") else set())
-            if a["value"] not in allowed:
+            typed = item.get("input") and re.fullmatch(item["input"]["pattern"], str(a["value"]))
+            if a["value"] not in allowed and not typed:
                 raise ValueError(f"not an option: {a['value']}")
         except (ValueError, KeyError, json.JSONDecodeError) as e:
             return self.json({"error": str(e)}, 400)

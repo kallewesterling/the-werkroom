@@ -115,3 +115,6 @@ Plain, dated notes: what was done, found, and left. Newest last.
 - 2026-12-13: Wikidata ids for episodes (204 of 981) and roles (597 of 768); report.json wikidata_links; episodes get their own URI in the CSVW; kinds cache re-asks when KINDS changes.
 - 2026-12-13: songs and artists tables (Wikidata: years, genres, MusicBrainz ids); Overview chart "When the songs came out"; song/artist pages show year, genres, links.
 - 2026-12-13: RDF download (dashboard/rdf.py → downloads/rdf/the-werkroom.ttl, web/vocab.ttl), LCSH and Homosaurus subjects on the dataset, JSON-LD on every share page; tests/test_rdf.py (rdflib, dev group).
+- 2026-12-13: Release v2026.12.13 published (Zenodo archives it): Wikidata episodes and roles, songs and artists tables, RDF.
+- 2026-12-13: Song years: Wikidata performer match for unlinked songs, MusicBrainz recording search (dragrace/musicbrainz.py, cache/musicbrainz.json), review kind song_year (typed or picked year). 960 of 1,047 lip syncs have a song year (803 Wikidata, 157 MusicBrainz). Spot-checked MusicBrainz years; none later than the episode's air date.
+- 2026-12-13: Mockup of a megamenu and a narrative Overview (branch mockup-overview, web/mockup.html; not for merging).

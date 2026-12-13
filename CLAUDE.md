@@ -17,7 +17,8 @@ meant to become blog posts, so **decisions and their reasons matter as much as c
 | `dragrace/views.sql` | DuckDB views over the tables |
 | `analysis/` | completeness audit and statistical models; each writes to `output/analysis/` |
 | `dashboard/export.py` | exports the dashboard's datasets from `output/` into `web/data/`, and the full tables and model outputs into `web/downloads/` (the Data tab) |
-| `dragrace/wikidata.py`, `wikidata.yml` | Wikidata links beyond Wikipedia's: kind checks, queens via season participants, episode items, songs' and artists' years, genres and MusicBrainz ids (all cached, weekly), countries; hand-checked queen links |
+| `dragrace/wikidata.py`, `wikidata.yml` | Wikidata links beyond Wikipedia's: kind checks, queens via season participants, episode items, songs' and artists' years, genres and MusicBrainz ids (all cached, weekly), songs by performer (title matching), countries; hand-checked queen links |
+| `dragrace/musicbrainz.py` | song years Wikidata lacks: MusicBrainz recording search by title and lead artist, earliest release year (cached once per song in `cache/musicbrainz.json`; 1 request a second; user agent from `settings.yml`) |
 | `dashboard/linked.py` | linked-data descriptions: CSVW `csv-metadata.json` (types, keys, URIs, Wikidata links) and the schema.org Dataset JSON-LD put into `web/index.html` |
 | `tools/share-card/pages.py` | share pages and cards (`web/share/{q,s}/<id>.{html,png}`, and `web/share/c/<a>--<b>` for each pair of queens who lip synced against each other, shared from a comparison when it exists): a small page per queen, season and pair with its own link preview, sending readers on to the site; run after the export (the refresh does) |
 | `tools/youtube/videos.py` | official YouTube videos: every upload of the show's channels (YouTube Data API, key in `~/.config/werkroom/youtube.key`, fetched weekly into `cache/youtube/`), matched to queens, seasons, episodes and lip syncs → `web/data/videos/<season_id>.json` and `videos/index.json` (the seasons naming each queen), so a page loads only the seasons it shows; linked on queen, season, episode and song pages and as ▶ Watch beside lip syncs, never embedded; run after the export (the refresh does) |
@@ -111,7 +112,7 @@ uv run --with playwright python tests/smoke/smoke.py [--quick]  # browser smoke 
 `tools/review/` (service `werkroom-review`, http://herdr:8795/): `make_queue.py` writes
 `review/queue.json` (git-ignored; re-run after a build in this checkout, ~10 s with the
 search cache) and `serve.py` appends answers to `review/answers.jsonl` (commit it). The
-build reads answers for kinds judge, song, artist, queen_link, duplicate and queen_photo
+build reads answers for kinds judge, song, artist, queen_link, duplicate, queen_photo and song_year (a year typed or picked from MusicBrainz's near misses)
 (`load_review_answers` in `dragrace/build.py`). Kinds conflict, mc_code,
 miss_congeniality and share_card (a card that reads badly: fix `tools/share-card/pages.py`) are for you to apply (errata, a code mapping, an award) at the start of a
 session: read the new answers, apply them, log what you did. Anything needing Kalle's

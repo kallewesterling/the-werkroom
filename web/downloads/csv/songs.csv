@@ -6,6 +6,7 @@ Q102180867,Body,2020,"[""dirty rap"", ""hip-hop""]","[""Q3709211"", ""Q11401""]"
 Q1028150,Quédate conmigo,2012,"[""pop music""]","[""Q37073""]",,c2427a9f-1d74-46bc-b021-84ecf75fbbf4
 Q10314443,Kiss Me Deadly,1988,"[""glam metal""]","[""Q188539""]",42b33747-8f59-35dd-9237-41d881cb50df,c9555d4c-7162-4919-b3a9-35c199492b62
 Q104175596,Relax,1983,"[""dance-pop"", ""dance-rock"", ""Hi-NRG"", ""new wave"", ""synth-pop""]","[""Q211756"", ""Q2281409"", ""Q606393"", ""Q187760"", ""Q1298934""]",,cc8e8460-b5f8-3fb1-a8a3-6b79d3490c27
+Q104387536,Bandida [pt],2020,,,,
 Q1044354,So What,2008,"[""pop rock""]","[""Q484641""]",8c640f4f-d189-3255-b6da-83f5ce90883d,9a18ded5-130d-3f07-8768-4efd5767c7f6
 Q1049431,When I Think of You,1986,"[""dance-pop""]","[""Q211756""]",7428f6eb-b945-42c8-98b1-15c54421cd1f,
 Q1050413,See You Again,2007,"[""pop rock""]","[""Q484641""]",0b538415-f589-320e-8387-932f0dd7999f,caf81903-c2e3-3ef8-84b4-b9757bad783f
@@ -15,7 +16,7 @@ Q1055921,Hot,2007,"[""pop rock""]","[""Q484641""]",9be7a246-0ac7-4b7d-98ae-98d8e
 Q1061192,Cover Girl (Put the Bass in Your Walk),2009,"[""contemporary R&B"", ""dance music"", ""house music""]","[""Q850412"", ""Q316930"", ""Q20502""]",,3a3edb60-c01f-4993-b909-5e57581277b3
 Q106616758,Starstruck,2021,"[""dance-pop"", ""electronic music"", ""pop music""]","[""Q211756"", ""Q9778"", ""Q37073""]",852a6eab-8aab-4175-86a7-9efbd72b5481,7f7c9c9a-e1de-4acc-907b-a242812c0dab
 Q1067670,I Will Survive,1978,"[""disco""]","[""Q58339""]",e4d2a903-6d6a-3c79-93e4-e9a4534ddc36,
-Q1067880, Waiting for Tonight (Hex Hector Mix),1999,"[""dance-pop""]","[""Q211756""]",f33882ca-7754-4291-974b-c80441acf75c,7fa92c4f-d1ba-3dc5-b560-3ab9bcbfa28e
+Q1067880,Waiting for Tonight (Hex Hector Mix),1999,"[""dance-pop""]","[""Q211756""]",f33882ca-7754-4291-974b-c80441acf75c,7fa92c4f-d1ba-3dc5-b560-3ab9bcbfa28e
 Q106830344,Good 4 U,2021,"[""emo"", ""grunge"", ""pop rock"", ""pop-punk"", ""teen pop""]","[""Q10926"", ""Q11365"", ""Q484641"", ""Q487914"", ""Q739138""]",18e82e0e-5542-49bf-bb40-741a55046379,32b48679-cf56-4ad9-9405-bcdb00bd878b
 Q107285035,Let Them Know,2021,"[""dance-pop"", ""disco"", ""synth-pop""]","[""Q211756"", ""Q58339"", ""Q1298934""]",,5966b280-6c2f-4678-80ed-1649e25b31f2
 Q107615153,Don't Go Yet,2021,"[""Latin pop"", ""tropical music""]","[""Q547137"", ""Q3328778""]",21056483-11f4-44f6-ac9f-861d74ec78ad,38a2747e-3ec8-4b21-900c-58cbc4234d2b
@@ -71,14 +72,17 @@ Q113876065,Unholy,2022,"[""dance-pop"", ""electropop"", ""synth-pop""]","[""Q211
 Q1138861,The Reflex,1983,"[""dance-pop""]","[""Q211756""]",50ec521b-3ca4-3bee-9459-028b837b56f6,
 Q113997862,Automático,2022,"[""reggaeton""]","[""Q202930""]",,
 Q1145539,Living in America,1985,"[""funk""]","[""Q164444""]",f5ff0e89-7977-3071-895a-a716c911e4b2,
+Q114713517,XT4S1S [es],2022,"[""Latin pop""]","[""Q547137""]",,
 Q1150469,I Think We're Alone Now,1967,"[""power pop""]","[""Q837837""]",4284b906-eeff-3556-8c64-5503a39e9e32,4df80b1a-1080-3ee2-aed6-5f69533c1fc0
 Q115111032,Made You Look,2022,"[""doo-wop""]","[""Q546359""]",0050cdc4-4433-4d9e-82e6-ec23c57dfb89,
+Q115170077,Warrior,,,,,
 Q115866951,Your Daddy Don't Know,1982,,,,c16d6438-eb49-4eaa-9811-fbf65a92fd88
 Q115945493,Flowers,2023,"[""pop music""]","[""Q37073""]",5ce43a90-760d-4737-9d7e-800434879dab,95ff5306-2b74-46c4-9f7a-a9d5c439efa6
 Q116176478,"Bzrp Music Sessions, Vol. 53",2023,"[""electronic dance music"", ""electropop""]","[""Q851213"", ""Q188450""]",,e9810d3a-6af3-4818-98c2-cd2cb72d8fa0
 Q1162962,Touch Me (I Want Your Body),1986,"[""dance-pop""]","[""Q211756""]",e537c883-0c22-3793-9523-a6585de7634b,
 Q1163910,A Little Respect,1988,"[""synth-pop""]","[""Q1298934""]",c5ab1aa1-2649-3bd7-815e-b404cc77b095,3bc60edb-4bd4-3ff6-863b-09bd79c3dad3
 Q116457686,Trustfall,2023,"[""pop music""]","[""Q37073""]",0e498ab1-e529-4e71-95f4-01e2d5decb04,cfe9815f-8c04-48fa-a448-64da5a4a41a1
+Q116695057,Furore [it],2023,,,,
 Q116741118,Pearls,2023,"[""contemporary R&B"", ""disco"", ""funk"", ""Italo disco"", ""post-disco""]","[""Q850412"", ""Q58339"", ""Q164444"", ""Q744417"", ""Q1190485""]",,cebbae42-8612-4c33-9d1c-ac1319794ec4
 Q116761093,I'm Not Here to Make Friends,2023,,,,
 Q116908303,Tattoo,2023,"[""dance-pop""]","[""Q211756""]",0482c4fc-07cd-4769-a156-04f415115504,44746de7-e921-47ef-9d17-08ebe3baeecc
@@ -86,9 +90,11 @@ Q117349398,Mon amour,2023,"[""dance-pop""]","[""Q211756""]",0e20abf5-a814-4be0-9
 Q1174391,Hit 'Em Up Style (Oops!),2001,"[""contemporary R&B""]","[""Q850412""]",e21c8b89-8f6b-3199-92c0-ad79dec0d0ec,
 Q117818254,Alone 2.0,2023,,,f6aba2fd-e6a2-4615-a2b1-441abd3cafb4,41896d9a-0504-41c1-8a0e-e32fde9489b9
 Q11798409,Ooh La La,2005,"[""synth-pop""]","[""Q1298934""]",4cbbda19-f3a8-4016-8ed1-b22fd9fcf58e,f73882ce-6570-3c5d-a165-3c7f80487c8d
+Q118153792,Mare caos [it],2023,,,,
 Q118534203,Padam Padam,2023,"[""dance-pop"", ""electro"", ""synth-pop""]","[""Q211756"", ""Q217597"", ""Q1298934""]",ee9c1262-c759-4de4-b233-003255bdfdc7,702eb87e-4ebd-407b-964f-ecd69c01b659
 Q118931045,Las Babys,2023,"[""electronic music"", ""pop music""]","[""Q9778"", ""Q37073""]",,
 Q1194567,You Spin Me Round (Like a Record),1984,"[""popular music""]","[""Q373342""]",6b2fc651-80eb-399c-84f4-19c801d835cd,
+Q119583212,Le dernier jour du disco [fr],2021,"[""disco"", ""funk"", ""variety""]","[""Q58339"", ""Q164444"", ""Q7915876""]",,
 Q11988,"Non, je ne regrette rien",1960,"[""popular music""]","[""Q373342""]",89c041ef-1543-3b28-8b53-a565acc6193f,
 Q119901462,Funk Rave,2023,,,,c3d6f806-f36b-4289-99cc-32089d52848d
 Q120639015,Rush,2023,"[""house music"", ""pop music""]","[""Q20502"", ""Q37073""]",,
@@ -132,6 +138,7 @@ Q130375985,Lights Camera Action,2024,"[""techno""]","[""Q170611""]",,96ae41a4-40
 Q130517690,Ya Ya,2024,"[""funk"", ""psychedelic soul"", ""rock and roll"", ""roots rock""]","[""Q164444"", ""Q2743435"", ""Q7749"", ""Q1929352""]",,
 Q130554183,APT.,2024,"[""electropop"", ""indie rock"", ""pop rock"", ""pop-punk""]","[""Q188450"", ""Q183504"", ""Q484641"", ""Q487914""]",e4e13c63-c690-45aa-b1a3-6db99ba91e87,95dc0226-b92f-444e-a503-5ef844f3cff1
 Q130601340,Disease,2024,"[""dance-pop"", ""electronic dance music"", ""electropop"", ""pop music"", ""synth-pop""]","[""Q211756"", ""Q851213"", ""Q188450"", ""Q37073"", ""Q1298934""]",8278c35e-f2d1-4138-8fc4-7eaee000eaf0,
+Q131468648,De Maravisha [es],2024,"[""Latin hip-hop"", ""Latin trap"", ""reggaeton""]","[""Q3827483"", ""Q54329757"", ""Q202930""]",,
 Q131577583,Super Graphic Ultra Modern Girl,,,,17215309-af76-4aa7-974e-c2e39cb7df8b,fca4f30a-4645-4a71-8ddd-d56dc959659f
 Q1316064,Take Me to Your Heart,1988,"[""dance-pop""]","[""Q211756""]",0a90e12e-7678-4489-a0e9-295f4382babf,edc4e69a-ef76-405a-8347-2032b21d4c3b
 Q131721228,It Girl,,,,,
@@ -165,7 +172,7 @@ Q139854152,Jerkin',,,,,
 Q140026487,Whatta Man,,,,,
 Q1406589,Crying at the Discoteque,2001,"[""nu-disco""]","[""Q4045538""]",cc3fb02d-52e4-3d3c-a207-e369e1bbf28b,e223687d-045a-367d-9a7c-6dc597b1c02c
 Q1407276,Hung Up,2005,"[""dance-pop"", ""disco"", ""nu-disco""]","[""Q211756"", ""Q58339"", ""Q4045538""]",6fcc319a-4618-3c8f-88f6-d6e6bb32d5ba,38042a55-a2db-3bbe-8d69-5e46f8d79dd7
-Q1407646, I Learned from the Best (HQ2 Radio Mix),1999,"[""contemporary R&B""]","[""Q850412""]",,
+Q1407646,I Learned from the Best (HQ2 Radio Mix),1999,"[""contemporary R&B""]","[""Q850412""]",,
 Q141284542,CTRL + ALT + DEL,2021,,,,
 Q14140665,Really Don't Care,2014,"[""dance-pop""]","[""Q211756""]",e9055bfb-c123-4bb1-8f1f-2df5bd50bf06,d4649e88-cde5-4c7a-8e85-39f29785a499
 Q1418324,Pump Up the Jam,1989,"[""hip house""]","[""Q601235""]",46675c2c-7b64-3929-adc1-c7ce72615882,8d7c9f67-63e3-4a1f-beeb-25dec30bce29
@@ -196,7 +203,7 @@ Q153064,Bad Romance,2009,"[""dance-pop"", ""electropop""]","[""Q211756"", ""Q188
 Q1535296,These Boots Are Made for Walkin',1969,"[""pop music""]","[""Q37073""]",bded71fd-7405-370f-ad11-933e8f4f2e4f,
 Q155512,I Kissed a Girl,2008,"[""electropop""]","[""Q188450""]",f1c76af5-1e73-3110-9c70-ef3fa2f33f83,e31bf349-d257-31e6-852a-401c0c221cbe
 Q15713273,Kisses of Fire,,"[""pop music""]","[""Q37073""]",27277eba-fd3d-4cee-a0b8-c0c0deafe6ed,
-Q1571912, Love Will Save the Day (Jellybean/David Morales Remix),1988,"[""dance-pop""]","[""Q211756""]",,98e0d722-e72d-4bce-9c7a-a15cf8065366
+Q1571912,Love Will Save the Day (Jellybean/David Morales Remix),1988,"[""dance-pop""]","[""Q211756""]",,98e0d722-e72d-4bce-9c7a-a15cf8065366
 Q1573122,Buttons,2006,"[""contemporary R&B"", ""pop music""]","[""Q850412"", ""Q37073""]",79a7a1b8-44c8-412f-a5a7-75f09e83e509,
 Q1576265,Straight Up,1988,"[""contemporary R&B""]","[""Q850412""]",acc3f5ba-6de7-3752-b586-8763682fff4f,9da24b6d-b6d7-3ea9-9d4d-0765134eca64
 Q1576988,Raise Your Glass,2010,"[""dance-rock"", ""pop music""]","[""Q2281409"", ""Q37073""]",494d2045-ee42-3bb3-bb90-f71dbd161edf,6a061db0-1673-4f23-bdd4-3d97a538e06c
@@ -207,7 +214,7 @@ Q1583139,I'm Coming Out,1980,"[""disco"", ""funk"", ""soul""]","[""Q58339"", ""Q
 Q1586664,Tell It to My Heart,1987,"[""synth-pop""]","[""Q1298934""]",7cf5da2a-ec61-359b-9205-c4691181e50b,ec9a235a-8a30-3023-87c7-c10613ef4c35
 Q15891138,Fancy,2014,"[""electro hop""]","[""Q784310""]",738b85e5-ca6b-40f0-99d3-10b71d699cb7,9dc5c79c-b644-4993-bd17-eb6bbbad05f6
 Q1589449,I'm Every Woman,1978,"[""disco""]","[""Q58339""]",27c14c92-43f0-43a6-87d5-6a4ca3f94499,dcdce7b7-9a2c-4b89-9315-ec8e99452f04
-Q1592454, Heartbreak Hotel (Hex Hector Remix),1999,"[""contemporary R&B""]","[""Q850412""]",,2fd33e92-6b89-357a-a0c0-5507306f673c
+Q1592454,Heartbreak Hotel (Hex Hector Remix),1999,"[""contemporary R&B""]","[""Q850412""]",,2fd33e92-6b89-357a-a0c0-5507306f673c
 Q15958943,Rise Like a Phoenix,2014,"[""ballad""]","[""Q182659""]",d21b4588-f92a-4800-b99f-10f0ffaee1fc,
 Q16028874,Chandelier,2014,"[""electropop""]","[""Q188450""]",9ad070d4-83e9-4404-9444-64ad5de092fa,4a2d4a5c-f5c1-41c4-b55c-7ac64ae7f1e3
 Q16244646,Born Naked,2014,"[""electronic dance music"", ""house music""]","[""Q851213"", ""Q20502""]",,b15fe02c-0af2-4da4-b349-5b6c3d397b81
@@ -217,10 +224,10 @@ Q1671090,Le Freak,1978,"[""popular music""]","[""Q373342""]",b8e8c07f-1ff1-3f25-
 Q16736785,Problem,2014,"[""contemporary R&B"", ""dance-pop""]","[""Q850412"", ""Q211756""]",2078d63c-69ad-4696-8e04-82ef6735a669,72ed70a6-2883-4345-8372-f6f68e18eaf3
 Q1676080,You Keep Me Hangin' On,1966,,,7127fbe7-d18f-3e10-a901-15b9b8ab47b9,873507db-440b-3f89-8a43-e5d7609a0c17
 Q1676209,I'm So Excited,1982,"[""popular music""]","[""Q373342""]",e4c73a19-03bc-32b1-9631-f73a989c779f,
-Q16851177, Jealous of My Boogie (Gomi and RasJek Edit),2009,"[""dance music""]","[""Q316930""]",,f9ca3f9b-2bb3-4acd-891f-5056f3b62f58
+Q16851177,Jealous of My Boogie (Gomi and RasJek Edit),2009,"[""dance music""]","[""Q316930""]",,f9ca3f9b-2bb3-4acd-891f-5056f3b62f58
 Q16897727,I Was Gonna Cancel,2014,"[""synth-pop""]","[""Q1298934""]",,1550a551-cbd5-46ae-95a0-0a61e7ce8aa2
 Q169453,On the Floor,2011,"[""dance music""]","[""Q316930""]",0af83df7-71e6-4865-a44e-a6afd38d0da7,800b61ac-96cb-4973-ab31-3b08b30d6251
-Q16951640, Mesmerized (Freemasons Radio Edit),2005,"[""funk""]","[""Q164444""]",50baa8dd-65bc-4e60-8339-2c2a062a9f8c,
+Q16951640,Mesmerized (Freemasons Radio Edit),2005,"[""funk""]","[""Q164444""]",50baa8dd-65bc-4e60-8339-2c2a062a9f8c,
 Q16961858,Seven Day Fool,1961,"[""rhythm and blues""]","[""Q45981""]",,
 Q16989295,Pride (A Deeper Love),1994,"[""dance music""]","[""Q316930""]",d9463bfa-8159-46ec-af34-69ab1fae13d6,
 Q16993802,Head Over Heels,,"[""pop rock""]","[""Q484641""]",2f7b4448-2d3f-4c74-82ce-a327e3f730a4,32903259-f9ee-4ca0-8877-662e7c219976
@@ -271,6 +278,7 @@ Q1996003,I'm Like a Bird,2000,"[""folk-pop"", ""pop music""]","[""Q11700058"", "
 Q19961280,Ex's & Oh's,2014,"[""alternative rock"", ""blues rock"", ""Southern rock""]","[""Q11366"", ""Q193355"", ""Q852767""]",2e46d133-3f34-40fc-b858-01323e8f8003,67f902a5-9f40-449d-8eb4-83476cafff18
 Q2002804,Do You Wanna Touch Me (Oh Yeah),1973,"[""glam rock""]","[""Q76092""]",63b286a2-1f19-333f-b228-23f0a1b69bf3,
 Q2003125,Stronger (What Doesn't Kill You),2012,"[""dance-pop"", ""electropop"", ""pop rock"", ""power pop""]","[""Q211756"", ""Q188450"", ""Q484641"", ""Q837837""]",442c9ca8-ea7a-4769-b349-2c11cb078c61,643f00d3-7fbe-4986-95aa-5a4a0123a6c4
+Q20050459,Shine It On [pt],2013,,,,
 Q202567,The Look of Love,1982,"[""new wave""]","[""Q187760""]",e333871e-3e89-3166-84fe-287106bea648,98a2de43-9352-41da-9e80-94ef26050e6c
 Q2030651,Respect,1965,"[""soul""]","[""Q131272""]",62cd9af9-435f-3632-b885-f7d4685211a4,
 Q2031432,Try,2004,"[""pop music"", ""rock music""]","[""Q37073"", ""Q11399""]",,
@@ -285,6 +293,8 @@ Q2085009,Too Hot,1991,"[""dance-pop""]","[""Q211756""]",dca7f17c-2b46-4b05-b0ef-
 Q20856931,I'm in Love with a Monster,2015,"[""funk""]","[""Q164444""]",e7388125-bca0-40c7-83c9-08de6fa51637,21045057-9310-469c-8c94-5774629a1f28
 Q208837,1999,1982,"[""funk""]","[""Q164444""]",15fe7352-dfea-3452-90a4-1412c93386e2,
 Q2094841,Hush Hush; Hush Hush,2009,"[""contemporary R&B""]","[""Q850412""]",4ef8978a-8bdb-474a-ba37-4c9f2b4c92bb,af3a3375-fb89-4868-9c8e-39b8b5945577
+Q21003270,Me gustas mucho [es],1978,,,,
+Q2102016,Girl [nl],2004,,,,
 Q21198197,Focus,2015,"[""funk"", ""pop music""]","[""Q164444"", ""Q37073""]",2a5cc6ba-8bd0-49ca-a2e9-1841422c8481,d494ab4a-924e-401f-adc3-fb0d2e97013c
 Q2158351,Cartoon Heroes,2000,"[""Europop""]","[""Q517415""]",,7987bec0-ee34-3acc-86fa-9798ce35eeba
 Q2162600,Whip My Hair,2010,"[""contemporary R&B"", ""electronic dance music"", ""pop rap""]","[""Q850412"", ""Q851213"", ""Q2572585""]",877cd0d2-3926-4ff3-85fc-60af64b6c514,141a72d7-3329-4fa4-90c0-9975fb1012b8
@@ -293,7 +303,7 @@ Q22043563,Carry On,1992,"[""dance-pop""]","[""Q211756""]",,
 Q2204587,It's Raining Men... The Sequel,1982,"[""Hi-NRG""]","[""Q606393""]",,e348c726-9eec-3db9-ade4-3026af416e7d
 Q2244889,Love Child,1968,"[""pop music""]","[""Q37073""]",69f18d0d-4412-3934-8304-c0b03fecb1f5,daa514f0-223d-39c8-bfe5-d2cf609ab1ca
 Q2248020,"River Deep, Mountain High",1966,"[""pop music""]","[""Q37073""]",87f13b50-8e1e-354f-8716-befd81b4d437,
-Q225871, Un-Break My Heart (Soul-Hex Radio Mix),1996,"[""rhythm and blues""]","[""Q45981""]",0440e708-2d0b-3e6b-b1ab-0bb1749e5b29,18534f91-ba7b-3b08-9c9e-68238d690cb9
+Q225871,Un-Break My Heart (Soul-Hex Radio Mix),1996,"[""rhythm and blues""]","[""Q45981""]",0440e708-2d0b-3e6b-b1ab-0bb1749e5b29,18534f91-ba7b-3b08-9c9e-68238d690cb9
 Q2262475,Release Me,2008,"[""dance-pop"", ""disco"", ""Europop""]","[""Q211756"", ""Q58339"", ""Q517415""]",7b42008a-b99e-4b69-8974-9eef08f38a5d,623fcf16-8535-42f6-ad67-3a8af7bffe89
 Q2280180,Show Me How You Burlesque,2011,"[""pop music""]","[""Q37073""]",,
 Q2288916,Causing a Commotion,1987,"[""dance-pop""]","[""Q211756""]",36571348-da21-4fed-8517-123ee9b8d304,720a4c56-ce3e-3ffd-908e-7065d711b148
@@ -304,7 +314,7 @@ Q2294483,When I Grow Up,2008,"[""synth-pop""]","[""Q1298934""]",43cb2308-2e18-43
 Q2300072,Turn the Beat Around,1976,"[""disco""]","[""Q58339""]",6255305a-c9b6-454a-8f2c-19f0873fffea,bb5883f8-05df-391a-b917-c7eac60114d1
 Q23013557,Cha Cha Bitch,2016,"[""dance music""]","[""Q316930""]",,0d1ce86d-1690-4bbb-94fb-07e17464d36a
 Q2302046,I'm Your Baby Tonight,1990,"[""contemporary R&B"", ""new jack swing""]","[""Q850412"", ""Q840065""]",49768107-e361-3aa7-ad17-bd6536a2eb09,
-Q2302299, Work (Freemasons Radio Edit),2008,"[""electronic music""]","[""Q9778""]",331eeab7-e726-3a6a-9983-a42c98f0aa47,a6b729fa-b82a-3f41-926f-9b4d3aaa7617
+Q2302299,Work (Freemasons Radio Edit),2008,"[""electronic music""]","[""Q9778""]",331eeab7-e726-3a6a-9983-a42c98f0aa47,a6b729fa-b82a-3f41-926f-9b4d3aaa7617
 Q2304745,No Scrubs,1999,"[""contemporary R&B""]","[""Q850412""]",6170f68f-f992-3d53-8732-f00a3e0ae3d6,
 Q2317968,No More Tears (Enough Is Enough),1979,"[""disco""]","[""Q58339""]",46d59a83-68c2-3993-97f4-6e85f4a540af,6d5604c2-ede3-470a-8081-0a2e86dabee3
 Q2323852,Tragedy,1979,"[""disco""]","[""Q58339""]",ce3237cc-b471-3c2d-854c-49ce4597b62d,
@@ -314,7 +324,7 @@ Q2349439,Say You'll Be There,1996,"[""dance-pop""]","[""Q211756""]",e4a938bd-09b
 Q2354146,I'm Still Standing,1983,"[""rock music""]","[""Q11399""]",4ae45d33-66c8-4f93-90d8-e73b84678532,
 Q2377269,This Time I Know It's for Real,1989,"[""dance-pop""]","[""Q211756""]",2d15dd70-806c-4553-b6ac-3153856ceb8b,5199bc02-c29f-4a35-894b-5fde8afc63cb
 Q238622,Control,1986,"[""dance-pop""]","[""Q211756""]",8f905748-0414-4ba6-bed1-2200cddb9a6d,
-Q2393502, Million Dollar Bill (Freemasons Radio Mix),2009,"[""contemporary R&B""]","[""Q850412""]",76f5e782-6ea9-3812-b0e1-35f7f23331a5,0c37e66f-c340-4688-bc7d-458a42b86d2f
+Q2393502,Million Dollar Bill (Freemasons Radio Mix),2009,"[""contemporary R&B""]","[""Q850412""]",76f5e782-6ea9-3812-b0e1-35f7f23331a5,0c37e66f-c340-4688-bc7d-458a42b86d2f
 Q24026109,Into You,2016,"[""dance-pop""]","[""Q211756""]",d176eb30-6412-4612-b3c7-e0012393ab65,fee379f1-8c46-48bf-a510-fa309531b515
 Q24078120,This Is My Night,1984,"[""popular music""]","[""Q373342""]",44bf54cf-470b-4e25-b84a-ce4ad128825c,
 Q2418918,Ooh Aah... Just a Little Bit,1996,"[""Eurodance""]","[""Q216961""]",a00b744e-eb24-4cbc-8521-c0cfac045099,0cfd14ae-5e50-43f5-87ce-fad419dd6083
@@ -342,7 +352,7 @@ Q2544894,Something Kinda Ooooh,2006,"[""alternative dance""]","[""Q2187392""]",8
 Q2548119,Uninvited,2007,"[""electronic dance music""]","[""Q851213""]",3ad39cf5-a8b0-3234-ac3e-2b2dfc679c76,5ba8be1a-ed5a-36a1-b0e8-6afeba5b84a0
 Q2558349,Libertine,1986,"[""dance-pop""]","[""Q211756""]",,0e47d9f0-f798-3423-91dc-9bf1b9a38ae9
 Q2560535,It's All Coming Back to Me Now,1989,"[""soft rock""]","[""Q217191""]",ee3bbce3-8750-325e-b532-1b020ff38ff7,7077f9c2-1aaf-4a72-a1a6-6f03d9c71096
-Q257424, Mickey (Spanish version),1982,"[""glam rock""]","[""Q76092""]",607176ad-b075-35ab-bd40-43253d15dd24,93c585e3-bcd0-400b-9da2-6a46ab6a55b4
+Q257424,Mickey (Spanish version),1982,"[""glam rock""]","[""Q76092""]",607176ad-b075-35ab-bd40-43253d15dd24,93c585e3-bcd0-400b-9da2-6a46ab6a55b4
 Q2577736,Modern Love,1983,,,508a3dac-06c1-39ab-9e1b-28ae96f845cc,
 Q2604345,Livin' la Vida Loca,1999,"[""dance-pop"", ""Latin pop"", ""pop rock""]","[""Q211756"", ""Q547137"", ""Q484641""]",3ead352c-bf97-3864-8482-758168333aef,f5bff9ae-e0a8-3372-b7b0-2c9cb5528722
 Q262417,Don't Stop Me Now,1978,"[""popular music""]","[""Q373342""]",8f217f03-fd55-366c-b80e-66424027dc29,
@@ -355,23 +365,23 @@ Q2701639,Spectrum (Say My Name),2012,"[""art pop"", ""baroque pop"", ""dance-pop
 Q2705776,From This Moment On,1997,"[""country pop""]","[""Q2280497""]",0324acc2-6324-3c3d-881c-de6990b874c0,
 Q2708219,Pour que tu m'aimes encore,1995,"[""middle of the road""]","[""Q3328660""]",c536b057-ec90-449a-ac30-182dcff74b17,
 Q2716338,Hazy Shade of Winter,1966,"[""folk rock""]","[""Q186472""]",8da0ab41-ad3f-4a75-878d-16e8c0bb3a24,
-Q2722400, That Don't Impress Me Much (Dance Mix),1997,"[""country music""]","[""Q83440""]",,
+Q2722400,That Don't Impress Me Much (Dance Mix),1997,"[""country music""]","[""Q83440""]",,
 Q2723417,Take Me Home,1979,"[""disco""]","[""Q58339""]",76f47f44-7409-48c8-b558-6f83b0b00c0d,
 Q2723602,Man! I Feel Like a Woman!,1997,"[""country pop""]","[""Q2280497""]",5cff2707-acb5-3aaa-9b03-5cb3503306d9,
 Q2723808,Get Up,2006,"[""contemporary R&B"", ""crunk"", ""crunk&B""]","[""Q850412"", ""Q936573"", ""Q835919""]",c2717443-c26f-490c-8e75-b4028f01f1c8,
 Q2725451,La noche es para mí,2009,"[""Europop""]","[""Q517415""]",,
 Q2732232,I Drove All Night,1989,"[""pop rock""]","[""Q484641""]",de66bf6a-56ed-4983-ad78-44d2acc5062f,
-Q2732244, A New Day Has Come (Radio Remix),2002,"[""pop music""]","[""Q37073""]",ddb504fd-fa94-45d7-813a-674c6399bc66,ec19c9e4-d218-42ce-8793-26e52e423056
-Q2732252, I'm Alive (Live at The Colosseum),2002,"[""pop music""]","[""Q37073""]",8ce457bc-d691-4123-84c0-7ac189893031,27bd2b77-14e8-339c-9d56-a854cf9bdb55
+Q2732244,A New Day Has Come (Radio Remix),2002,"[""pop music""]","[""Q37073""]",ddb504fd-fa94-45d7-813a-674c6399bc66,ec19c9e4-d218-42ce-8793-26e52e423056
+Q2732252,I'm Alive (Live at The Colosseum),2002,"[""pop music""]","[""Q37073""]",8ce457bc-d691-4123-84c0-7ac189893031,27bd2b77-14e8-339c-9d56-a854cf9bdb55
 Q2733033,The Shoop Shoop Song,1963,"[""rhythm and blues""]","[""Q45981""]",a9233401-47f5-3d0c-a22b-d7b76062157a,
 Q2734685,Taking Chances,2007,"[""pop music""]","[""Q37073""]",,fc04f229-51bb-487d-8c6b-f9a566c004fe
 Q27367,How to Be a Heartbreaker,2013,"[""dance-pop""]","[""Q211756""]",,cbd18853-9bba-414c-941b-c35daf20d13c
 Q275611,Ni una Sola Palabra,2006,,,,
-Q2759309, Call My Name (Wideboys Remix),2012,"[""dance-pop""]","[""Q211756""]",d905d5b4-0c48-4441-80fe-e138efc60a9b,f47c7358-6d7d-425c-b692-5148dfad696b
+Q2759309,Call My Name (Wideboys Remix),2012,"[""dance-pop""]","[""Q211756""]",d905d5b4-0c48-4441-80fe-e138efc60a9b,f47c7358-6d7d-425c-b692-5148dfad696b
 Q27921612,Million Eyes,2016,"[""pop music""]","[""Q37073""]",,
 Q2806340,(It's Just) The Way That You Love Me,1989,"[""pop music""]","[""Q37073""]",,0e33497e-6639-48b1-be17-5f1632aff3d8
 Q2813523,1 Thing,2005,"[""contemporary R&B"", ""funk"", ""go-go""]","[""Q850412"", ""Q164444"", ""Q2697917""]",752fd4d9-4401-4173-8c35-32e64e0f13cc,3209360a-c45c-4394-831e-9e492d666730
-Q2828126, Ain't No Mountain High Enough (Eric Kupper Remix),1967,"[""pop music""]","[""Q37073""]",a2f088de-18ff-3303-bc73-994b74952b02,
+Q2828126,Ain't No Mountain High Enough (Eric Kupper Remix),1967,"[""pop music""]","[""Q37073""]",a2f088de-18ff-3303-bc73-994b74952b02,
 Q28312308,"“ How Far I'll Go "" (Alessia Cara)",2016,"[""show tune"", ""soul""]","[""Q661651"", ""Q131272""]",2f662270-c8ec-43d5-816a-2852ce2644db,088a205d-caf2-430c-bd86-d091656e7f2d
 Q28452281,Phone,2016,,,,6aeeaa43-f8e7-41ff-b922-df66f63c32dd
 Q2857841,Stop,1998,"[""dance-pop""]","[""Q211756""]",,
@@ -380,7 +390,7 @@ Q2878546,Bad Reputation,1981,"[""punk rock""]","[""Q3071""]",,
 Q2881868,Le Banana Split,1979,"[""bubblegum music""]","[""Q997481""]",c9b82dd3-1586-3230-b8b0-b2671a2d74a9,
 Q2885690,We Got the Beat,1982,"[""pop rock""]","[""Q484641""]",7697bf37-6ae9-3b1c-9063-c8dadbc9167a,f6cd4475-82a2-36c7-917f-e5b05aaad45e
 Q28865065,Green Light,2017,"[""synth-pop""]","[""Q1298934""]",697a24c8-23bd-4693-b38c-35e25a704b08,003d9855-6f1a-4b41-aa8c-dcc8a0ebece0
-Q2910425, Boogie 2nite (Seamus Haji Big Love Edit),2002,"[""contemporary R&B""]","[""Q850412""]",7fbf1637-ee4e-4edd-a4ba-0e2cad02cc57,da148340-d9d8-34a8-8e12-050d610ece76
+Q2910425,Boogie 2nite (Seamus Haji Big Love Edit),2002,"[""contemporary R&B""]","[""Q850412""]",7fbf1637-ee4e-4edd-a4ba-0e2cad02cc57,da148340-d9d8-34a8-8e12-050d610ece76
 Q2910441,Boogie Wonderland,1979,"[""funk""]","[""Q164444""]",,32985b9f-6e29-4180-8416-af34c66c3bc5
 Q29982196,Swish Swish,2017,"[""electronic dance music"", ""hip-hop""]","[""Q851213"", ""Q11401""]",15516f39-62f1-492b-9ecd-4b69b0d289e7,f4d235ad-78d6-43c5-ae7f-9810b5a19a35
 Q30058159,Power,2016,"[""industrial music""]","[""Q487965""]",57615871-ec0b-4198-8a36-8fb39aa423cd,
@@ -396,7 +406,7 @@ Q30642048,Cut to the Feeling,2017,"[""power pop""]","[""Q837837""]",,28c68b07-19
 Q30644267,Came Here for Love,2017,"[""tropical house""]","[""Q18342587""]",5b9b744a-ed9b-492a-a7a9-7617bacaa7d7,d33308e2-afb2-423a-a189-56254d2e2a49
 Q3090514,Fuck the Pain Away,2000,"[""electroclash""]","[""Q861823""]",,
 Q31000,Lady Marmalade,1974,"[""pop music""]","[""Q37073""]",2e75b064-57b4-30e6-b482-79191d3c3b35,
-Q3115869, Heads Will Roll (A-Trak Remix),2009,"[""indie pop""]","[""Q842324""]",4c386885-ad94-3fe8-bfda-e377508aad51,4d072457-34b9-4150-8a29-9f76b6e84326
+Q3115869,Heads Will Roll (A-Trak Remix),2009,"[""indie pop""]","[""Q842324""]",4c386885-ad94-3fe8-bfda-e377508aad51,4d072457-34b9-4150-8a29-9f76b6e84326
 Q3147053,I Begin to Wonder,2003,"[""nu-disco""]","[""Q4045538""]",,d35ae964-d8cd-4954-9917-b250bd313883
 Q3147103,I Hear You Knocking,1955,"[""New Orleans rhythm and blues""]","[""Q3658336""]",5a93791a-fc12-4bc2-9206-0b8983a7d338,
 Q3163596,Je vais vite,2007,"[""dance-pop""]","[""Q211756""]",,47156744-fab6-4639-aadb-9bf04b11f7f4
@@ -417,7 +427,7 @@ Q3289984,Marcia Baïla,1984,"[""pop music""]","[""Q37073""]",f66e428b-5520-3f69-
 Q32912,Domino,2011,"[""dance-pop"", ""electropop""]","[""Q211756"", ""Q188450""]",6ccbeccd-9627-4e1c-91a7-7f4e9c67c5bd,c0f5bb93-3675-4121-bcbf-62f295fba42b
 Q3294673,And I Am Telling You I'm Not Going,1982,"[""show tune""]","[""Q661651""]",1882f828-ebed-3e19-ac3e-948447beaf51,
 Q32979759,Gigi l'amoroso,1974,"[""chanson""]","[""Q1062400""]",dee7fd93-e182-45a7-923e-951c4e142dec,
-Q3302991, It's Not Right But It's Okay (Thunderpuss Remix),1998,"[""popular music""]","[""Q373342""]",1d29e178-f4a6-4744-ac4b-aef0f7b6d371,
+Q3302991,It's Not Right But It's Okay (Thunderpuss Remix),1998,"[""popular music""]","[""Q373342""]",1d29e178-f4a6-4744-ac4b-aef0f7b6d371,
 Q33084333,New Rules,2017,"[""electropop""]","[""Q188450""]",ebb511e1-4e67-4145-aaa1-c36904518981,91f56e75-a867-4e85-acbe-1120e3ccbb3f
 Q3325193,Celebrity Skin,1998,"[""rock music""]","[""Q11399""]",243b3373-14b8-3c0a-8055-4052deee1abd,
 Q3326140,Mourir sur scène,1983,"[""disco""]","[""Q58339""]",54c8fa14-2d83-4ac0-a2bb-83e180077e22,
@@ -427,6 +437,7 @@ Q3435271,You Don't Have to Say You Love Me,1966,"[""pop music""]","[""Q37073""]"
 Q3488185,Dancing on My Own,2010,"[""dance-pop""]","[""Q211756""]",e0c1619d-8465-44fb-a140-7d15c7a1777d,ef150d75-7d49-4c20-8bf3-33f827f6be15
 Q3489781,Some Kinda Rush,2007,"[""electronic dance music""]","[""Q851213""]",50705e3d-4ad8-41f4-be49-247304510dd1,c0062085-07f4-34fb-96d7-0c5f3ac6a21a
 Q3503685,Rasputin,1978,"[""disco"", ""pop music""]","[""Q58339"", ""Q37073""]",826dcd07-fc1d-34d9-9ef3-12749c7325de,
+Q3505047,Sur le fil [fr],2012,"[""electro""]","[""Q217597""]",,ba7ed950-642b-4db8-b39e-f589347ce2a2
 Q3520065,The Boss,1979,"[""disco""]","[""Q58339""]",26a9d685-bb08-35ca-98fc-5db7017f658b,2b7d0146-9e31-43d9-af95-0755fd536980
 Q3535863,Toutes les femmes de ta vie,2001,"[""Europop""]","[""Q517415""]",,483432cc-9993-414e-98cd-e53b6911ab4c
 Q3541720,Tu m'oublieras,1998,"[""pop music""]","[""Q37073""]",7198c7f6-4710-41ef-984f-5fda3c4d84a0,
@@ -438,6 +449,7 @@ Q368996,I'm Your Man,1985,"[""dance-pop""]","[""Q211756""]",d22e4c29-53c2-38b1-a
 Q3713449,Don't Leave Me This Way,1975,"[""popular music""]","[""Q373342""]",1162a0b4-6c43-3902-b713-5f898de93637,
 Q3714761,Down Down Down,2001,"[""teen pop""]","[""Q739138""]",,d440b013-792b-46e3-84ef-94b3ed5b5efc
 Q3739481,Far l'amore,2010,"[""house music""]","[""Q20502""]",,b861680e-56c8-4819-987b-e76e4f6aee12
+Q3744002,Festival [it],2002,,,,cd044ba2-6a4e-4fd2-9f92-7bdc2f120247
 Q379751,Toxic,2004,"[""dance-pop"", ""techno-pop""]","[""Q211756"", ""Q11319210""]",97d8e491-c9fa-3b67-8b08-f534ef36081c,881c6548-d694-3f54-a01e-c74d1f837af7
 Q380181,Gimme More,2007,"[""pop music""]","[""Q37073""]",a7576a67-ecae-3a32-89cb-ff183c927653,
 Q3813710,Macho Man,1978,"[""disco""]","[""Q58339""]",8f3df6f8-d3f6-335a-9d42-ee6a936430a4,
@@ -452,14 +464,15 @@ Q3958929,Shackles (Praise You),1999,"[""urban contemporary gospel""]","[""Q59676
 Q3959743,Shout,1959,"[""gospel music"", ""rhythm and blues"", ""rock and roll""]","[""Q180268"", ""Q45981"", ""Q7749""]",269038cb-2cde-382a-8491-988fab28cf5e,
 Q3959967,Siamo donne,1991,,,,
 Q3964572,Something He Can Feel,1976,"[""soul""]","[""Q131272""]",5258a952-937f-48a5-9199-0297104fc5b7,
-Q3975825, Stranger in My House (Thunderpuss Radio Mix),2000,"[""contemporary R&B""]","[""Q850412""]",6ee489cc-afd6-4897-85e3-7faaa0d2f9a0,3c452012-2feb-315b-a9ae-fa7a49a7508e
+Q3975825,Stranger in My House (Thunderpuss Radio Mix),2000,"[""contemporary R&B""]","[""Q850412""]",6ee489cc-afd6-4897-85e3-7faaa0d2f9a0,3c452012-2feb-315b-a9ae-fa7a49a7508e
 Q3977987,Supermodel (You Better Work),1992,,,786e5aff-d97a-4ed0-be3c-ced2b672d45d,cf5c9ac0-0645-3f20-8531-071cf53e9d7f
 Q3990547,This Will Be (An Everlasting Love),1975,"[""soul""]","[""Q131272""]",55165574-e3fd-46dc-8e60-3da6b3708975,
+Q4006214,Up & Down (Don't Fall in Love with Me) [it],2000,,,,
 Q4008439,Vamos a bailar,2000,"[""electronic dance music"", ""Latin pop"", ""pop music""]","[""Q851213"", ""Q547137"", ""Q37073""]",,90eceea1-ab42-3230-8aad-3f3c0eb2a25a
 Q4017815,Walking on Broken Glass,1992,"[""pop music""]","[""Q37073""]",,02f2e8b1-5d03-3e2c-98ac-80fe4f497275
 Q4019593,Who's Zoomin' Who,1985,"[""contemporary R&B""]","[""Q850412""]",78bdbfe3-3d26-4785-a42e-a9a80ef40260,
 Q4022998,You Make Me Feel (Mighty Real),1979,"[""disco""]","[""Q58339""]",5d261cdf-2962-385a-8ee0-ea5355cb6717,
-Q4035220, Bloody Mary (Wednesday Dance TikTok Version),2011,"[""electropop""]","[""Q188450""]",6d4551dd-6d6c-4d74-876b-e675bfcea439,62e86ea6-3ac1-483d-bfc9-1f84c2451c48
+Q4035220,Bloody Mary (Wednesday Dance TikTok Version),2011,"[""electropop""]","[""Q188450""]",6d4551dd-6d6c-4d74-876b-e675bfcea439,62e86ea6-3ac1-483d-bfc9-1f84c2451c48
 Q4053471,You Don't Own Me,1963,"[""pop music""]","[""Q37073""]",296474ba-ba4b-3879-bdff-1636752d37e2,dc1eb7e5-b7e2-4770-a687-57f092fe8934
 Q428229,No More Drama,2001,"[""contemporary R&B""]","[""Q850412""]",,
 Q428824,Maneater,2006,"[""dance-rock"", ""electropop""]","[""Q2281409"", ""Q188450""]",7d152723-df7f-3195-b70a-200b150a0227,7a15a88e-faab-3159-8253-7ad5c1b05589
@@ -470,7 +483,7 @@ Q4646459,9 to 5,1980,"[""country music""]","[""Q83440""]",0a60c381-5eb0-3c0e-a36
 Q46532809,Je t'aime,1996,,,,
 Q4657793,A Little Bit of Love,1997,"[""dance""]","[""Q11639""]",f4186a28-2c84-45d9-8dd8-beda66d0774f,
 Q4669859,Absolutely Everybody,1999,,,bfd37e87-50eb-333d-991d-d891370e29a7,3f940206-052c-3c37-898e-38291da22532
-Q4669867, Absolutely Not (Chanel Club Mix),2001,"[""dance music""]","[""Q316930""]",,c1387870-c820-446e-a209-3c62b4c8a724
+Q4669867,Absolutely Not (Chanel Club Mix),2001,"[""dance music""]","[""Q316930""]",,c1387870-c820-446e-a209-3c62b4c8a724
 Q4697282,Ain't Nothin' Goin' On but the Rent,1986,"[""post-disco""]","[""Q1190485""]",c858cbaa-30dd-4082-8e1c-4b13facef232,fc62f4c9-beb4-475f-8736-d539214dd13f
 Q47166818,This Is Me,2017,"[""pop music""]","[""Q37073""]",,
 Q47498866,Fuego,2018,"[""pop music""]","[""Q37073""]",d8ecc77f-1c3c-4a1c-8b1b-9e84a905a463,
@@ -486,7 +499,7 @@ Q4973322,Broken Bones,1998,"[""Eurodance""]","[""Q216961""]",,0d479675-9a9c-3a29
 Q50134759,Toy,2018,"[""pop music""]","[""Q37073""]",2dcacf31-7624-40bd-aa7a-0def5531d685,
 Q5021602,Call Your Girlfriend,2011,"[""electropop"", ""synth-pop""]","[""Q188450"", ""Q1298934""]",82033d51-05fa-420b-8a2e-af02338a5d6b,146f285a-c980-4a8b-b0b3-a93eb2ae22cb
 Q50426236,Make Me Feel,2018,"[""funk""]","[""Q164444""]",b457b543-aacd-40c2-a69e-f845931e4bb0,
-Q5068005, Chains (S&M Remix),1994,"[""pop rock""]","[""Q484641""]",0dee66cc-90fa-3c31-907a-71bc44849224,
+Q5068005,Chains (S&M Remix),1994,"[""pop rock""]","[""Q484641""]",0dee66cc-90fa-3c31-907a-71bc44849224,
 Q508237,If,1993,"[""contemporary R&B"", ""hip-hop""]","[""Q850412"", ""Q11401""]",91145770-c512-4b58-b955-6758e3b6ff44,72d0f197-8199-3727-a89f-d0059a9cae75
 Q5092300,Cherry Bomb,1976,"[""popular music""]","[""Q373342""]",7cb1464a-3124-49d5-86f5-3322147e0d76,
 Q50937014,Pem Pem,2018,"[""reggaeton""]","[""Q202930""]",,cab8afaf-f177-456c-b32a-99a71c50d2cf
@@ -520,6 +533,7 @@ Q5441414,Feels Like Another One,1991,"[""contemporary R&B"", ""new jack swing""]
 Q5449492,Finally,1991,,,0c26ff60-8f58-4741-9cc0-6926a089f174,
 Q547537,Party in the U.S.A.,2009,"[""dance-pop"", ""electronic dance music"", ""pop music""]","[""Q211756"", ""Q851213"", ""Q37073""]",1ef0a1ce-4670-3411-8b2c-1202807d6ca8,
 Q5500872,Freefallin,2010,"[""dance-pop""]","[""Q211756""]",,
+Q55259391,DJ [fr],2003,"[""French hip-hop""]","[""Q138020""]",0d95082b-0e05-3bea-bd8d-808b8bcf4b5d,
 Q55516947,The Main Event/Fight,1979,"[""disco""]","[""Q58339""]",f29a6257-7f0a-3345-a29d-3b0837500f64,
 Q5553860,Get Down,2000,"[""pop music""]","[""Q37073""]",,
 Q5557022,Ghost,2010,"[""synth-pop""]","[""Q1298934""]",,
@@ -534,6 +548,8 @@ Q5689480,Head to Toe,1987,"[""freestyle music""]","[""Q655514""]",56c60fee-97fd-
 Q5692723,Heartbreaker,1979,"[""hard rock""]","[""Q83270""]",046f4da0-0aea-4dfa-bfd2-8c991759a19a,
 Q57,Never Gonna Give You Up,1987,"[""blue-eyed soul"", ""dance-pop""]","[""Q885561"", ""Q211756""]",69755ab1-409e-3ad7-902f-3a839042799c,
 Q5756482,High School Confidential,1980,,,,3160709b-3198-44a3-b4d6-edb40c2fb45d
+Q5793118,Cuando tú vas [es],2002,,,,c04c27e4-362a-4236-a9d5-a6fe9056e256
+Q5804582,Desátame [es],1997,"[""electronic dance music""]","[""Q851213""]",,
 Q582091,Express Yourself,1989,"[""pop music""]","[""Q37073""]",80c720bb-9170-3181-8c53-9f9e40804f63,3edd9444-9bad-4aa6-b8e8-bbeba4b35b61
 Q587272,Dark Lady,1974,"[""pop rock""]","[""Q484641""]",e7b157ae-88b4-4b72-a6ac-de9d22d0d557,
 Q5897432,Hood Boy,2006,"[""contemporary R&B""]","[""Q850412""]",,
@@ -541,6 +557,7 @@ Q595370,Open Your Heart,1986,"[""dance-pop""]","[""Q211756""]",704a6c7b-993a-334
 Q5966285,I'm Goin' Down,1976,"[""rhythm and blues""]","[""Q45981""]",a1f22f62-53a1-44b6-a5f8-595d4783d6a5,
 Q5966596,I'm Not Perfect (But I'm Perfect for You),1986,"[""pop music""]","[""Q37073""]",521eca75-8560-49df-ae65-6ede6d957514,
 Q5967319,I've Got the Music in Me,1974,"[""disco""]","[""Q58339""]",b2d73529-3bf9-4fc3-bd9f-78ade4af79c5,4ae971e0-031a-4c1b-8f46-6d219e513ddd
+Q5970949,Las campanas del amor [es],,,,,
 Q5977607,I Heard a Rumour,1987,"[""dance-pop""]","[""Q211756""]",fd79e0e2-a2d3-4706-b758-b3f32f3107d4,b0158184-d955-3cce-8023-8bdd4551c6c3
 Q5979245,I Touch Myself,1990,"[""pop rock""]","[""Q484641""]",45192ae8-2ef9-33f7-957e-d28b2be81ab9,
 Q5979516,I Want You Back,1998,"[""dance-pop""]","[""Q211756""]",,95128a3f-6e3d-3714-af81-8bd287d5eb0f
@@ -548,6 +565,7 @@ Q5979804,I Will Love Again,2000,"[""Eurodance""]","[""Q216961""]",6edcc9c4-2c61-
 Q5990870,If You Could Read My Mind,1970,"[""popular music""]","[""Q373342""]",72de7dfc-11e2-3751-adaf-1362e000f6ab,
 Q60048179,Miss Me More,2018,"[""country pop""]","[""Q2280497""]",,3ad233c5-c6d3-4d3d-b79f-23caa1a0daf9
 Q600718,Rock Me Amadeus,1985,"[""popular music""]","[""Q373342""]",aac565c7-1b94-3460-8ddd-577aec608ae4,
+Q6008106,Me río de ti [es],2011,,,,
 Q60200417,7 Rings,2019,"[""contemporary R&B"", ""pop music"", ""pop rap"", ""trap music""]","[""Q850412"", ""Q37073"", ""Q2572585"", ""Q2913982""]",c5627afa-416f-4854-8db3-a29a5ece4654,
 Q602745,Sound of the Underground,2002,"[""pop music""]","[""Q37073""]",4c3103a4-2c5b-4488-9b5d-a2981120e049,86d6bf4b-e74b-3f5e-be66-487dcc9da851
 Q604059,Are You Gonna Be My Girl,2003,"[""rock music""]","[""Q11399""]",05493954-d9cc-36ce-b256-4c4b2f45eaf0,423f1881-ce8f-4a48-88fd-55c1d4111f31
@@ -555,6 +573,7 @@ Q6050882,"One, Two, Three, Go!",2008,,,,
 Q60740568,Whole Lotta Woman,2017,"[""soul"", ""trap music""]","[""Q131272"", ""Q2913982""]",,
 Q60752083,No Way,,,,3153940d-0785-4dcf-8dda-e74b7e31dbff,
 Q60772052,Juice,2019,"[""funk"", ""pop music"", ""rapping""]","[""Q164444"", ""Q37073"", ""Q6010""]",8bc36c01-d79d-45c7-8b77-a0100f127c01,
+Q6082588,Pop [es],2000,,,,
 Q6130689,Sobreviviré,,,,92187605-1773-4d6e-b51d-c3c4b5260932,
 Q61701670,Dumb Blonde,2019,,,,23b82912-5378-4fba-8a0c-eb545fed21b2
 Q61754477,Lekker met de meiden,2018,,,,
@@ -563,6 +582,8 @@ Q61829861,La grenade,2018,"[""chanson""]","[""Q1062400""]",fbfc000f-0239-4b99-ad
 Q6311211,Jump to It,1982,"[""soul""]","[""Q131272""]",e99c576a-5c80-42c1-8a3e-d3f63e0761e2,
 Q631207,The Best of Both Worlds,2006,"[""pop rock""]","[""Q484641""]",50b2cebd-aeb0-35dc-aa79-7a7bc035461d,6ca7f3d8-52eb-49a1-aa6f-793e291cf9b4
 Q637919,Your Disco Needs You,2001,"[""dance music""]","[""Q316930""]",96e2f3a7-1a61-45ed-9202-91bcd7587157,c3046701-4c63-3286-8230-0dcc14290ee7
+Q63974996,La zarzamora [es],1946,"[""copla""]","[""Q15042720""]",,
+Q64210932,Se nos rompió el amor [es],1986,,,438e06fd-0375-4595-9639-1ceb041f2bd3,
 Q64212442,Pookie,2019,"[""French hip-hop""]","[""Q138020""]",,
 Q642723,Pound the Alarm,2012,"[""Eurodance""]","[""Q216961""]",28677203-f7f9-4053-98f1-edcb7113fd10,
 Q6494268,Last Dance,1978,"[""disco""]","[""Q58339""]",e2edac86-f357-456c-9021-a89ea3cdc4f1,d530f6b9-6ab7-4e67-833a-5bd029af478a
@@ -574,6 +595,7 @@ Q656014,How Will I Know,1985,"[""popular music""]","[""Q373342""]",81852e6b-27cd
 Q66126425,Good as Hell,2016,"[""soul""]","[""Q131272""]",b1ecebed-5239-4cee-800b-e78a871566da,cc7be5d9-411e-4acc-9026-e93974808edc
 Q6675409,Looking for a New Love,1987,"[""pop music""]","[""Q37073""]",,
 Q6692370,Lovergirl,1984,,,,373305d5-bf3e-4e89-bb99-eb48389f475f
+Q67036483,Pazzeska [it],2019,,,,
 Q6745729,Mamma Knows Best,,,,d5be1ffb-6e8d-4099-9600-7bc8fbc64472,
 Q6802969,Me Hipnotizas,2010,"[""dance-pop""]","[""Q211756""]",,
 Q6807909,Meeting in the Ladies Room,1985,"[""synth-pop""]","[""Q1298934""]",,
@@ -588,7 +610,7 @@ Q7004309,Never Too Much,1981,"[""popular music""]","[""Q373342""]",b78de883-4f01
 Q701752,Hello,2010,"[""dance music""]","[""Q316930""]",d4cf70ec-3f2a-3112-a8a7-6a52ace9e1b1,04cfeef9-691c-40c6-9d32-0c8559a46c9f
 Q7044683,No One Else on Earth,1992,"[""country music""]","[""Q83440""]",,
 Q7044753,Freak-A-Zoid,1983,"[""contemporary R&B"", ""electro"", ""funk"", ""pop music"", ""soul""]","[""Q850412"", ""Q217597"", ""Q164444"", ""Q37073"", ""Q131272""]",,18726df0-c7dd-3d26-babb-012bafd4252e
-Q7045925, Nobody's Supposed to Be Here (Hex Hector Dance Mix),1998,"[""contemporary R&B""]","[""Q850412""]",535da048-d496-45d7-a79e-112aa17e0cc9,dce2ac0a-db67-3b75-8ce8-107b71944d01
+Q7045925,Nobody's Supposed to Be Here (Hex Hector Dance Mix),1998,"[""contemporary R&B""]","[""Q850412""]",535da048-d496-45d7-a79e-112aa17e0cc9,dce2ac0a-db67-3b75-8ce8-107b71944d01
 Q708273,Tainted Love,1965,"[""Northern soul""]","[""Q1928583""]",75ce5160-c7b5-373f-8400-12f03acb408f,
 Q719712,Super Bass,2011,"[""hip-hop"", ""pop music"", ""pop rap""]","[""Q11401"", ""Q37073"", ""Q2572585""]",7656ce78-f79b-4c10-9b59-823f0cadbaa2,
 Q72008699,Don't Start Now,2019,"[""disco""]","[""Q58339""]",803d5f1d-8305-4f4d-9d08-2cd773e3f97b,5ba758cb-345a-4335-bba5-71adc18e14d9
@@ -627,7 +649,7 @@ Q7755155,The Only Way Is Up,1980,"[""funk""]","[""Q164444""]",a088aa6e-096d-4ad2
 Q7760764,The Right Stuff,1988,,,,
 Q77701457,"So Many Men, So Little Time",1983,"[""Hi-NRG""]","[""Q606393""]",31564897-57ba-4e79-9ddb-f5443bdc31cb,
 Q777308,What About,1997,"[""trip hop""]","[""Q205560""]",,5bb501c6-2e78-393d-bcac-27d7d1b44a27
-Q7781231, San Francisco (Live at Carnegie Hall),1936,,,e23978a5-423a-4286-9d43-0c4a4c327ee9,
+Q7781231,San Francisco (Live at Carnegie Hall),1936,,,e23978a5-423a-4286-9d43-0c4a4c327ee9,
 Q783230,Step By Step (Junior Vasquez Tribal X Beats),1992,"[""pop music""]","[""Q37073""]",a8861680-6a48-4266-ae9f-3e841693c769,
 Q785013,Opposites Attract,1989,"[""dance-pop""]","[""Q211756""]",894b4a8b-614b-3d11-820e-22615a43297a,a31844f9-1f06-3e51-a1b3-37e3c223ae08
 Q7858480,Twist of Fate,1983,"[""pop rock""]","[""Q484641""]",20ad0a61-bf19-4e81-94c3-ac4374be9ee1,
@@ -669,6 +691,7 @@ Q88098498,Break My Heart,2020,"[""dance-pop""]","[""Q211756""]",ad9a8395-c1a4-49
 Q893931,Born to Be Alive,1978,"[""disco""]","[""Q58339""]",a51c585d-799d-38fd-ae12-72a5dd209f7f,d7899f8e-3e86-4f5c-86bb-29ce2999b157
 Q903409,Starships,2012,"[""dance-pop"", ""Europop"", ""techno-pop""]","[""Q211756"", ""Q517415"", ""Q11319210""]",5cce8873-d539-4405-9c6f-31a8e66f2b58,
 Q903910,Breakin' Dishes,2007,"[""electro""]","[""Q217597""]",6d8f0373-11bb-3906-833f-de485d1b3d5e,
+Q90691614,Veneno pa tu piel [es],1996,,,,
 Q90735184,Hallucinate,2020,"[""dance-pop"", ""house music"", ""psychedelic music"", ""synth-pop""]","[""Q211756"", ""Q20502"", ""Q846119"", ""Q1298934""]",,f3b921d8-25ff-4a08-bec1-9fc358c0e620
 Q909121,Physical,1981,"[""new wave""]","[""Q187760""]",ea42ca0f-3be8-3c86-91d7-062dbd69d4f1,
 Q917976,Groove Is in the Heart,1990,,,f1efedf5-abba-3829-ac4d-566a1cde2ce8,bcbb7be1-0bd8-3b9a-9d40-eeab95d6e29d

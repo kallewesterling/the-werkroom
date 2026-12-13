@@ -225,7 +225,21 @@ a few Snatch Games (newer non-US seasons and some All Stars) are not covered.
 ### `lipsyncs`
 `lipsync_id`, `season_id`, `episode`, `seq`, `song`, `artist`, `song_wiki`,
 `artist_wikis`, `participant_header`, `winner_text`, `eliminated_text`, `other` (JSON),
-`song_qid`, `artist_qids` (list, parallel to `artist_wikis`)
+`song_qid`, `artist_qids` (list, parallel to `artist_wikis`), `song_qid_source`, `song_year`,
+`song_year_source`, `song_musicbrainz_recording`
+
+`song_qid_source` says where the song's item came from: `wikipedia` (the page links the song,
+or links it for the same title and artist elsewhere), `reviewed` (chosen in the review app), or
+`wikidata_performer` (no link: the one Wikidata item with the song's title whose performer, P175,
+is the lip sync's artist, if it is a musical work and not an album).
+
+`song_year` is the year the song came out, and `song_year_source` where it came from:
+`wikidata` (the item's earliest publication date, as in `songs.year`); `musicbrainz` (the
+earliest first release of a MusicBrainz recording with the same title credited to the same
+artist: the song as that artist released it, so a cover takes the cover's year; its recording
+is `song_musicbrainz_recording`); or `reviewed` (a year given in the review app, kind
+`song_year`). Titles are compared without case, accents, punctuation, a language tag ("[es]")
+or a bracketed version ("(Radio Edit)").
 
 `participant_header` is the column heading of the lip sync: "Bottom contestants", "Top
 All Stars", "Eliminated contestants" and so on. It is the most reliable signal of what was

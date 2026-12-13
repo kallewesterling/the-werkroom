@@ -224,12 +224,12 @@ def main() -> None:
 
     # -- every lip sync, with its queens and their results
     lipsyncs = rows_of(con, """
-        SELECT l.lipsync_id, l.season_id, l.episode, l.seq, l.song, l.artist, l.song_qid, l.artist_qids,
+        SELECT l.lipsync_id, l.season_id, l.episode, l.seq, l.song, l.artist, l.song_qid, l.artist_qids, l.song_year, l.song_year_source,
                list({'queen_id': p.queen_id, 'name': p.name, 'result': p.result, 'eliminated': p.eliminated}
                     ORDER BY p.result DESC, p.name) AS queens
         FROM lipsyncs l JOIN seasons s USING (season_id)
         LEFT JOIN lipsync_participants p USING (lipsync_id)
-        GROUP BY l.lipsync_id, l.season_id, l.episode, l.seq, l.song, l.artist, l.song_qid, l.artist_qids, s.premiere_date
+        GROUP BY l.lipsync_id, l.season_id, l.episode, l.seq, l.song, l.artist, l.song_qid, l.artist_qids, l.song_year, l.song_year_source, s.premiere_date
         ORDER BY s.premiere_date, l.season_id, l.episode, l.seq""")
     write("lipsyncs", lipsyncs, db, built_at)
 

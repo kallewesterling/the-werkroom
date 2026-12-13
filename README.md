@@ -141,7 +141,11 @@ understand. Placement codes are classified from each season's own legend
   597 of 768 roles (the people and characters played in Snatch Game and acting challenges),
   so the tables join to anything in Wikidata. The `songs` and `artists` tables carry what
   Wikidata says about the lip sync music: release years (663 of 693 songs), genres, and
-  MusicBrainz ids (581 of 693 songs, 568 of 581 artists), all from Wikidata's own statements.
+  MusicBrainz ids (586 of 716 songs, 568 of 581 artists), all from Wikidata's own statements.
+  Songs Wikipedia doesn't link are matched on Wikidata by title and performer. Where Wikidata has
+  no year, a lip sync's `song_year` comes from the earliest release of the recording on
+  MusicBrainz (`dragrace/musicbrainz.py`, cached, 1 request a second, with the same user agent
+  as the Wikipedia fetches) or from the review app; 960 of 1,047 lip syncs have one.
   Counts are in `output/report.json`
   (`wikidata_links`). Each link is checked
   for the right kind of item; queens without a Wikipedia article are matched through
