@@ -139,7 +139,10 @@ understand. Placement codes are classified from each season's own legend
   and season (and its networks), 204 of 981 episodes (those Wikidata has, matched by number
   and title), 644 of 802 queens, guest judges, lip sync songs and artists, hometowns, and
   597 of 768 roles (the people and characters played in Snatch Game and acting challenges),
-  so the tables join to anything in Wikidata. Counts are in `output/report.json`
+  so the tables join to anything in Wikidata. The `songs` and `artists` tables carry what
+  Wikidata says about the lip sync music: release years (663 of 693 songs), genres, and
+  MusicBrainz ids (581 of 693 songs, 568 of 581 artists), all from Wikidata's own statements.
+  Counts are in `output/report.json`
   (`wikidata_links`). Each link is checked
   for the right kind of item; queens without a Wikipedia article are matched through
   Wikidata's own list of each season's participants (`dragrace/wikidata.py`), and a few

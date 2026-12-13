@@ -638,6 +638,13 @@
        "resource": "seasons.csv",
        "columnReference": "season_id"
       }
+     },
+     {
+      "columnReference": "song_qid",
+      "reference": {
+       "resource": "songs.csv",
+       "columnReference": "song_qid"
+      }
      }
     ]
    }
@@ -1049,6 +1056,109 @@
      }
     ],
     "primaryKey": "place_qid"
+   }
+  },
+  {
+   "url": "songs.csv",
+   "dc:title": "songs",
+   "dc:description": "One row per one lip sync song with a Wikidata item: release year, genres and MusicBrainz ids, from Wikidata.",
+   "tableSchema": {
+    "columns": [
+     {
+      "name": "song_qid",
+      "titles": "song_qid",
+      "datatype": "string",
+      "valueUrl": "http://www.wikidata.org/entity/{song_qid}"
+     },
+     {
+      "name": "title",
+      "titles": "title",
+      "datatype": "string"
+     },
+     {
+      "name": "year",
+      "titles": "year",
+      "datatype": "integer"
+     },
+     {
+      "name": "genres",
+      "titles": "genres",
+      "datatype": {
+       "base": "string",
+       "dc:description": "a list, written as a JSON array"
+      }
+     },
+     {
+      "name": "genre_qids",
+      "titles": "genre_qids",
+      "datatype": {
+       "base": "string",
+       "dc:description": "a list, written as a JSON array"
+      },
+      "dc:description": "Wikidata items (http://www.wikidata.org/entity/<id>), a JSON array; null where an item was not found or not of the right kind"
+     },
+     {
+      "name": "musicbrainz_work",
+      "titles": "musicbrainz_work",
+      "datatype": "string",
+      "valueUrl": "https://musicbrainz.org/work/{musicbrainz_work}",
+      "propertyUrl": "http://www.w3.org/2002/07/owl#sameAs"
+     },
+     {
+      "name": "musicbrainz_release_group",
+      "titles": "musicbrainz_release_group",
+      "datatype": "string",
+      "valueUrl": "https://musicbrainz.org/release-group/{musicbrainz_release_group}"
+     }
+    ],
+    "aboutUrl": "http://www.wikidata.org/entity/{song_qid}",
+    "primaryKey": "song_qid"
+   }
+  },
+  {
+   "url": "artists.csv",
+   "dc:title": "artists",
+   "dc:description": "One row per one lip sync artist with a Wikidata item: genres and MusicBrainz id, from Wikidata.",
+   "tableSchema": {
+    "columns": [
+     {
+      "name": "artist_qid",
+      "titles": "artist_qid",
+      "datatype": "string",
+      "valueUrl": "http://www.wikidata.org/entity/{artist_qid}"
+     },
+     {
+      "name": "name",
+      "titles": "name",
+      "datatype": "string"
+     },
+     {
+      "name": "genres",
+      "titles": "genres",
+      "datatype": {
+       "base": "string",
+       "dc:description": "a list, written as a JSON array"
+      }
+     },
+     {
+      "name": "genre_qids",
+      "titles": "genre_qids",
+      "datatype": {
+       "base": "string",
+       "dc:description": "a list, written as a JSON array"
+      },
+      "dc:description": "Wikidata items (http://www.wikidata.org/entity/<id>), a JSON array; null where an item was not found or not of the right kind"
+     },
+     {
+      "name": "musicbrainz_artist",
+      "titles": "musicbrainz_artist",
+      "datatype": "string",
+      "valueUrl": "https://musicbrainz.org/artist/{musicbrainz_artist}",
+      "propertyUrl": "http://www.w3.org/2002/07/owl#sameAs"
+     }
+    ],
+    "aboutUrl": "http://www.wikidata.org/entity/{artist_qid}",
+    "primaryKey": "artist_qid"
    }
   }
  ]

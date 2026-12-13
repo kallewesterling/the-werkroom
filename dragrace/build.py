@@ -22,7 +22,7 @@ from . import wikidata
 OUTPUT = Path("output")
 TABLES = [
     "franchises", "seasons", "queens", "queen_images", "appearances", "episodes", "results", "placement_codes",
-    "lipsyncs", "lipsync_participants", "judges", "episode_facts", "roles", "places",
+    "lipsyncs", "lipsync_participants", "judges", "episode_facts", "roles", "places", "songs", "artists",
 ]
 
 
@@ -467,6 +467,24 @@ def build(registry: dict, out_dir: Path = OUTPUT, only: set[str] | None = None, 
     for a in appearances:
         if a.get("hometown_qid"):
             names.setdefault(a["hometown_qid"], Counter())[a["hometown"]] += 1
+    # songs and artists: what Wikidata says about each item a lip sync links to (dragrace/wikidata.py)
+    song_qids = {l["song_qid"] for l in lipsyncs if l.get("song_qid")}
+    artist_qids = {a for l in lipsyncs for a in (l.get("artist_qids") or []) if a}
+    tunes = wikidata.music(song_qids | artist_qids, offline=offline)
+    def credited(q, field):   # the name the lip syncs use most for the item, then Wikidata's label
+        c = Counter(l[field] for l in lipsyncs if l.get(field) and (l.get("song_qid") == q if field == "song"
+                                                                     else (l.get("artist_qids") or []) == [q]))
+        return c.most_common(1)[0][0].strip() if c else (tunes.get(q) or {}).get("label")
+    song_rows = [{"song_qid": q, "title": credited(q, "song"), "year": (tunes.get(q) or {}).get("year"),
+                  "genres": [g[1] for g in (tunes.get(q) or {}).get("genres", [])] or None,
+                  "genre_qids": [g[0] for g in (tunes.get(q) or {}).get("genres", [])] or None,
+                  "musicbrainz_work": (tunes.get(q) or {}).get("mb_work"),
+                  "musicbrainz_release_group": (tunes.get(q) or {}).get("mb_release_group")} for q in sorted(song_qids)]
+    artist_rows = [{"artist_qid": q, "name": credited(q, "artist"),
+                    "genres": [g[1] for g in (tunes.get(q) or {}).get("genres", [])] or None,
+                    "genre_qids": [g[0] for g in (tunes.get(q) or {}).get("genres", [])] or None,
+                    "musicbrainz_artist": (tunes.get(q) or {}).get("mb_artist")} for q in sorted(artist_qids)]
+
     place_rows = [{"place_qid": q, "name": names[q].most_common(1)[0][0], **(where.get(q) or {"lat": None, "lon": None, "country_qid": None, "country": None})}
                   for q in sorted(home_qids)]
 
@@ -490,6 +508,8 @@ def build(registry: dict, out_dir: Path = OUTPUT, only: set[str] | None = None, 
                    "role_qid": typed(r["role_wiki"], "person") or typed(r["role_wiki"], "character") or typed(r["role_wiki"], "performer")}
                   for d in parsed.values() for r in d.roles if qid(r["season_id"], r["cast_key"])],
         "places": place_rows,
+        "songs": song_rows,
+        "artists": artist_rows,
     }
 
     report = {
@@ -513,6 +533,10 @@ def build(registry: dict, out_dir: Path = OUTPUT, only: set[str] | None = None, 
             "songs": [len({l["song_qid"] for l in lipsyncs if l.get("song_qid")}), None],
             "artists": [len({a for l in lipsyncs for a in (l.get("artist_qids") or []) if a}), None],
             "places": [len(place_rows), None],
+            "songs_with_year": [sum(1 for r in song_rows if r["year"]), len(song_rows)],
+            "songs_with_genre": [sum(1 for r in song_rows if r["genres"]), len(song_rows)],
+            "songs_musicbrainz": [sum(1 for r in song_rows if r["musicbrainz_work"] or r["musicbrainz_release_group"]), len(song_rows)],
+            "artists_musicbrainz": [sum(1 for r in artist_rows if r["musicbrainz_artist"]), len(artist_rows)],
             "roles": [sum(1 for d in parsed.values() for r in d.roles if r.get("role_wiki") and qid(r["season_id"], r["cast_key"])
                           and (typed(r["role_wiki"], "person") or typed(r["role_wiki"], "character") or typed(r["role_wiki"], "performer"))),
                       sum(1 for d in parsed.values() for r in d.roles if qid(r["season_id"], r["cast_key"]))],
@@ -591,8 +615,11 @@ def write(tables: dict[str, list[dict]], report: dict, out_dir: Path) -> None:
     db_path = out_dir / "dragrace.duckdb"
     db_path.unlink(missing_ok=True)
     con = duckdb.connect(str(db_path))
+    whole = {"songs": ["year"]}   # whole numbers with gaps: kept integers, not floats
     for name in TABLES:
         df = pd.DataFrame(tables[name])
+        for c in whole.get(name, []):
+            df[c] = df[c].astype("Int64")
         df.to_parquet(out_dir / "parquet" / f"{name}.parquet", index=False)
         # CSV has no lists: write list cells as JSON arrays (not Python's repr), so any tool can read them
         lists = [c for c in df.columns if df[c].map(lambda v: isinstance(v, list)).any()]
