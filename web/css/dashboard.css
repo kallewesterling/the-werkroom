@@ -790,3 +790,13 @@ html { background: radial-gradient(1200px 420px at 50% -120px, var(--dr-glow), t
 .dr-plain-die.is-won { border-color: transparent; }
 .dr .dr-plain-dice-out { font-size: 15px; margin: 0; min-height: 3em; }
 .dr .dr-plain-pointer { max-width: 62ch; padding: 10px 14px; border-left: 4px solid var(--dr-accent); background: var(--color-panel); border-radius: 0 var(--cds-radius) var(--cds-radius) 0; }
+
+/* Elsewhere: a queen's or season's pages on other sites, one row of small links */
+.dr-elsewhere:empty { display: none; }
+.dr-elsewhere { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px; margin-top: 8px; font-size: 13px; }
+.dr-elsewhere-label { color: var(--color-fg-muted); font-weight: 600; text-transform: uppercase; letter-spacing: .06em; font-size: 11px; }
+.dr-elsewhere ul { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: 0; padding: 0; }
+.dr-elsewhere a { display: inline-block; padding: 3px 10px; border: 1px solid var(--color-border-line); border-radius: 99px; background: var(--color-panel);
+  color: var(--color-fg); text-decoration: none; }
+.dr-elsewhere a:hover { border-color: var(--dr-accent); }
+.dr-elsewhere-handle { color: var(--color-fg-muted); }

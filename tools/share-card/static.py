@@ -80,7 +80,7 @@ def table(headers: list[str], rows: list[list[str]], caption: str, nums: set[int
 
 
 def queen_body(qid: str, name: str, rs: list[dict], S: dict, off: set, lipsyncs: list[dict], img: dict | None,
-               wiki: str | None, wd: str | None, desc: str, rank_text, short, long) -> str:
+               elsewhere: list[dict], desc: str, rank_text, short, long) -> str:
     """rs: her season_records rows, oldest first."""
     out = [f"<h1>{e(name)}</h1>", f'<p class="lede">{e(desc)}</p>',
            f'<p><a class="btn" href="{e(site({"tab": "queens", "queen": qid}))}">Her full page, with charts</a></p>']
@@ -111,16 +111,23 @@ def queen_body(qid: str, name: str, rs: list[dict], S: dict, off: set, lipsyncs:
             items.append(f'<li><a href="../s/{e(l["season_id"])}.html">{e(short(S[l["season_id"]]))}</a>, episode {l["episode"]}: {song}'
                          + (f" against {vs}" if vs else "") + f" — {e(RESULT.get(me.get('result'), me.get('result') or ''))}</li>")
         out.append(f"<h2>Her lip syncs</h2><ul class=ls>{''.join(items)}</ul>")
-    links = [(f"https://en.wikipedia.org/wiki/{wiki.replace(' ', '_')}", "Wikipedia") if wiki else None,
-             (f"https://www.wikidata.org/wiki/{wd}", "Wikidata") if wd else None]
-    links = [x for x in links if x]
-    if links:
-        out.append("<h2>Elsewhere</h2><p>" + " · ".join(f'<a href="{e(u)}">{t}</a>' for u, t in links) + "</p>")
+    out.append(elsewhere_html(elsewhere))
     return "\n".join(out)
 
 
+AT = {"Instagram", "TikTok", "X", "YouTube"}
+
+
+def elsewhere_html(links: list[dict]) -> str:
+    """Her (or the season's) pages on other sites: external_links rows, as one line of links."""
+    if not links:
+        return ""
+    text = lambda x: e(x["site"]) + (f' <span class=small>{"@" if x["site"] in AT else ""}{e(x["handle"])}</span>' if x.get("handle") else "")
+    return "<h2>Elsewhere</h2><p>" + " · ".join(f'<a href="{e(x["url"])}" rel="noopener">{text(x)}</a>' for x in links) + "</p>"
+
+
 def season_body(sid: str, s: dict, cast: list[dict], episodes: list[dict], lipsyncs: list[dict], secret: bool, desc: str,
-                prev_next: tuple, wiki: str | None, rank_text, short) -> str:
+                prev_next: tuple, elsewhere: list[dict], rank_text, short) -> str:
     out = [f"<h1>{e(s['label'])}</h1>", f'<p class="lede">{e(desc)}</p>',
            f'<p><a class="btn" href="{e(site({"tab": "seasons", "season": sid}))}">The full season, with charts</a></p>']
     if secret:
@@ -158,8 +165,7 @@ def season_body(sid: str, s: dict, cast: list[dict], episodes: list[dict], lipsy
         nav.append(f'<a href="{e(prev_next[1][0])}.html">{e(prev_next[1][1])}</a> →')
     if nav:
         out.append('<nav class="pn" aria-label="Other seasons">' + " · ".join(nav) + "</nav>")
-    if wiki:
-        out.append(f'<h2>Elsewhere</h2><p><a href="https://en.wikipedia.org/wiki/{e(wiki.replace(" ", "_"))}">Wikipedia</a></p>')
+    out.append(elsewhere_html(elsewhere))
     return "\n".join(out)
 
 

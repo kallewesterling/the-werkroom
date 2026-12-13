@@ -1678,3 +1678,23 @@ are best explained by no lasting, queen-specific lip sync ability. The widest σ
 **Why:** ranking 179 queens by differences in the third decimal presented noise as a result, and "+0.00" looked like
 a bug. The finding itself (lip syncs turn on the night and the season's record, not on who the queen is) is the
 interesting part, and now the site says it.
+
+## 2026-12-13: Elsewhere: a queen's and a season's pages on other sites
+
+A new table, `external_links`, lists each queen's and season's pages elsewhere:
+- Wikipedia and Wikidata;
+- from Wikidata's identifiers: Fandom (P6262), IMDb (P345), Instagram (P2003), TikTok (P7085), X (P2002), YouTube
+  (P11245 handle, else P2397 channel), Facebook (P2013) and her website (P856).
+
+Queen and season pages show them as an "Elsewhere" row under the share button. The plain share pages list them too,
+and put them in schema.org `sameAs`. The RDF gives queens `schema:sameAs` to the same pages.
+
+- **Fandom: only the English RuPaul's Drag Race wiki, one page each.** Wikidata also lists pages on unrelated wikis
+  (Big Brother, Little Mix, a dubbing wiki), which would only confuse.
+- **No official website for seasons.** Wikidata's are mostly dead network pages (logoonline.com).
+- **Links are as Wikidata has them, unchecked.** An account may have been renamed or closed, and the fix is on
+  Wikidata, where anyone can make it (we don't edit it ourselves).
+
+**Why:** the fan sites and the queens' own accounts are where readers go next, and linking them (with `sameAs`)
+helps search engines tie the pages to the right people. Coverage: 450 of 802 queens have at least one link beyond
+Wikipedia and Wikidata (see `report.json`'s `external_links` for counts by site).

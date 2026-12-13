@@ -280,11 +280,18 @@ def wikidata_ids(table: str, key: str) -> dict[str, str]:
     return csv_map(table, key, "wikidata_qid")
 
 
-def person(qid: str, name: str, wd: dict[str, str]) -> dict:
+def person(qid: str, name: str, wd: dict[str, str], elsewhere: dict | None = None) -> dict:
     d = {"@type": "Person", "@id": SITE + "?" + urlencode({"tab": "queens", "queen": qid}), "name": name}
-    if wd.get(qid):
-        d["sameAs"] = "http://www.wikidata.org/entity/" + wd[qid]
+    same = same_as(wd.get(qid), (elsewhere or {}).get(("queen", qid)))
+    if same:
+        d["sameAs"] = same
     return d
+
+
+def same_as(qid: str | None, links: list[dict] | None) -> str | list[str] | None:
+    """schema.org sameAs: the Wikidata entity, then her (or its) other pages (external_links)."""
+    urls = (["http://www.wikidata.org/entity/" + qid] if qid else []) + [x["url"] for x in links or [] if x["site"] != "Wikidata"]
+    return (urls[0] if len(urls) == 1 else urls) or None
 
 
 def write(path: Path, data: bytes | str) -> bool:
@@ -320,7 +327,9 @@ def main() -> None:
                 ls[q["queen_id"]][1] += 1
     order = {s["season_id"]: s.get("premiere_date") or "" for s in seasons}
     wd_queen, wd_season = wikidata_ids("queens", "queen_id"), wikidata_ids("seasons", "season_id")
-    wiki_queen, wiki_season = csv_map("queens", "queen_id", "wiki_title"), csv_map("seasons", "season_id", "wiki_page")
+    elsewhere = defaultdict(list)   # (subject, id) -> its pages on other sites, in order
+    for r in rows("elsewhere"):
+        elsewhere[(r["s"], r["id"])].append(r)
     all_ls = rows("lipsyncs")
     ls_of_season = defaultdict(list)
     for l in all_ls:
@@ -352,8 +361,8 @@ def main() -> None:
         desc = f"{name}: " + "; ".join(parts) + f". {wins} challenge win{'s' if wins != 1 else ''}, lip syncs {w_}–{l_}."
         target = "?" + urlencode({"tab": "queens", "queen": qid})
         for path, data in ((OUT / "q" / f"{qid}.png", png),
-                           (OUT / "q" / f"{qid}.html", static_page(name, desc, f"share/q/{qid}.png", f"share/q/{qid}.html", person(qid, name, wd_queen),
-                               static.queen_body(qid, name, rs, S, off, all_ls, faces.get(qid), wiki_queen.get(qid), wd_queen.get(qid),
+                           (OUT / "q" / f"{qid}.html", static_page(name, desc, f"share/q/{qid}.png", f"share/q/{qid}.html", person(qid, name, wd_queen, elsewhere),
+                               static.queen_body(qid, name, rs, S, off, all_ls, faces.get(qid), elsewhere.get(("queen", qid), []),
                                                  desc, rank_text, short, long)))):
             wanted.add(path)
             if data is not None:
@@ -392,9 +401,9 @@ def main() -> None:
                            (OUT / "s" / f"{sid}.html", static_page(label, desc, f"share/s/{sid}.png", f"share/s/{sid}.html", {
                                "@type": "TVSeason", "@id": SITE + target, "name": label, "seasonNumber": s.get("number"),
                                "startDate": s.get("premiere_date"), "partOfSeries": {"@type": "TVSeries", "name": s.get("franchise")},
-                               **({"sameAs": "http://www.wikidata.org/entity/" + wd_season[sid]} if wd_season.get(sid) else {})},
+                               **({"sameAs": x} if (x := same_as(wd_season.get(sid), elsewhere.get(("season", sid)))) else {})},
                                static.season_body(sid, s, cast[sid], sorted(eps_of_season[sid], key=lambda x: x["episode"]), ls_of_season[sid],
-                                                  secret, desc, neighbours(sid), wiki_season.get(sid), rank_text, short)))):
+                                                  secret, desc, neighbours(sid), elsewhere.get(("season", sid), []), rank_text, short)))):
             wanted.add(path)
             if data is not None:
                 changed += write(path, data)

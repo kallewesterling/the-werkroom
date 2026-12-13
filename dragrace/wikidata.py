@@ -13,6 +13,8 @@
   ids are Wikidata's own statements, so nothing is asked of MusicBrainz itself.
 - episodes(): the episode items Wikidata has for each season (P4908 "season", or P361 "part
   of", with its P1545 number), matched to our episodes by number and title in build.py.
+- external_ids(): a queen's or season's pages elsewhere (Fandom, IMDb, Instagram, TikTok, X,
+  YouTube, Facebook, her website), from Wikidata's identifiers; links() turns them into URLs.
 - COUNTRIES: franchise country codes -> Wikidata items.
 
 Every query is cached in cache/ (like the pages, re-asked after 7 days); offline builds
@@ -41,6 +43,7 @@ PLACES_CACHE = Path("cache/wikidata_places.json")
 EPISODES_CACHE = Path("cache/wikidata_episodes.json")
 MUSIC_CACHE = Path("cache/wikidata_music.json")
 WORKS_CACHE = Path("cache/wikidata_works.json")
+EXTERNAL_CACHE = Path("cache/wikidata_external.json")
 COMMONS_API = "https://commons.wikimedia.org/w/api.php"
 THUMB_WIDTH = 240   # px; shown at up to 96 px, so sharp on 2x screens
 MAX_AGE = timedelta(days=7)
@@ -295,6 +298,78 @@ def episodes(season_qids: dict[str, str], offline: bool = False,
         cache_file.parent.mkdir(parents=True, exist_ok=True)
         cache_file.write_text(json.dumps(cache, indent=1, ensure_ascii=False, sort_keys=True))
     return cache
+
+
+# Wikidata lists pages on many Fandom wikis (Big Brother, dubbing, LGBT); the site links the Drag Race one
+FANDOM_WIKI = "rupaulsdragrace"
+# Wikidata identifiers -> (site, URL for the value), in the order the site lists them. The URL
+# forms are Wikidata's own formatter URLs (P1630), checked 2026-12-13, except Fandom and IMDb,
+# which link straight to the page instead of through a redirect service.
+EXTERNAL = {
+    "P6262": "Fandom", "P345": "IMDb", "P2003": "Instagram", "P7085": "TikTok", "P2002": "X",
+    "P11245": "YouTube", "P2397": "YouTube", "P2013": "Facebook", "P856": "Website",
+}
+
+
+def _external_url(prop: str, v: str) -> str | None:
+    if prop == "P6262":   # "wiki:Article" (or "lang.wiki:Article"): only the English Drag Race wiki
+        m = re.fullmatch(r"(?:([a-z-]+)\.)?([a-z0-9-]+):(.+)", v)
+        if not m or m.group(2) != FANDOM_WIKI or (m.group(1) or "en") != "en":
+            return None
+        page = requests.utils.quote(m.group(3).replace(" ", "_"), safe="_(),'!:%")
+        return f"https://{FANDOM_WIKI}.fandom.com/wiki/{page}"
+    if prop == "P345":
+        kind = {"nm": "name", "tt": "title"}.get(v[:2])
+        return f"https://www.imdb.com/{kind}/{v}/" if kind else None
+    if prop == "P856":
+        return v if re.match(r"https?://", v) else None
+    forms = {"P2003": "https://www.instagram.com/{}/", "P7085": "https://www.tiktok.com/@{}", "P2002": "https://x.com/{}",
+             "P11245": "https://www.youtube.com/@{}", "P2397": "https://www.youtube.com/channel/{}",
+             "P2013": "https://www.facebook.com/{}"}
+    return forms[prop].format(requests.utils.quote(v, safe="._-")) if prop in forms else None
+
+
+def external_ids(qids: set[str], offline: bool = False, cache_file: Path = EXTERNAL_CACHE) -> dict[str, dict]:
+    """QID -> {property: [values]} for the identifiers in EXTERNAL (sorted values; items with
+    none are cached as {}). Re-asked when older than a week or when an item is new to the cache."""
+    cache = _load(cache_file)
+    qids = {q for q in qids if q and QID.match(q)}
+    stale = not _fresh(cache_file) or qids - set(cache)
+    if stale and not offline and qids:
+        s = _session()
+        got: dict[str, dict[str, set]] = {q: {} for q in qids}
+        items = sorted(qids)
+        for i in range(0, len(items), 300):
+            vals = " ".join(f"wd:{q}" for q in items[i:i + 300])
+            props = " ".join(f"wdt:{p}" for p in EXTERNAL)
+            for r in _sparql(s, f"SELECT ?item ?p ?v WHERE {{ VALUES ?item {{ {vals} }} VALUES ?p {{ {props} }} ?item ?p ?v }}"):
+                q, prop = r["item"]["value"].rsplit("/", 1)[1], r["p"]["value"].rsplit("/", 1)[1]
+                got[q].setdefault(prop, set()).add(r["v"]["value"])
+        cache = {q: {p: sorted(v) for p, v in sorted(d.items())} for q, d in sorted(got.items())}
+        cache_file.parent.mkdir(parents=True, exist_ok=True)
+        cache_file.write_text(json.dumps(cache, indent=1, ensure_ascii=False, sort_keys=True))
+    return {q: cache[q] for q in qids if q in cache}
+
+
+def links(ids: dict) -> list[dict]:
+    """{property: [values]} -> [{site, handle, url}] in EXTERNAL's order, one per URL. A YouTube
+    handle (P11245) stands in for the channel ids (P2397) when the item has one."""
+    out, seen = [], set()
+    for prop, site in EXTERNAL.items():
+        if prop == "P2397" and ids.get("P11245"):
+            continue
+        for v in ids.get(prop) or []:
+            url = _external_url(prop, v)
+            if url and prop == "P6262" and any(x["site"] == site for x in out):
+                continue   # one page on the Drag Race wiki
+            if not url:
+                continue
+            key = url.lower().split("://", 1)[-1].removeprefix("www.").rstrip("/")   # http/https, www or not: one page
+            if key not in seen:
+                seen.add(key)
+                # the account name for social sites; nothing for an article, an id or a website
+                out.append({"site": site, "handle": v if prop in ("P2003", "P7085", "P2002", "P11245", "P2013") else None, "url": url})
+    return out
 
 
 def _plain(html: str | None) -> str | None:
