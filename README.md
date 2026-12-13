@@ -145,7 +145,7 @@ understand. Placement codes are classified from each season's own legend
   Songs Wikipedia doesn't link are matched on Wikidata by title and performer. Where Wikidata has
   no year, a lip sync's `song_year` comes from the earliest release of the recording on
   MusicBrainz (`dragrace/musicbrainz.py`, cached, 1 request a second, with the same user agent
-  as the Wikipedia fetches) or from the review app; 960 of 1,047 lip syncs have one.
+  as the Wikipedia fetches) or from the review app; 1,043 of 1,047 lip syncs have one.
   Counts are in `output/report.json`
   (`wikidata_links`). Each link is checked
   for the right kind of item; queens without a Wikipedia article are matched through
