@@ -41,6 +41,18 @@ def load_aliases(path: Path = Path("aliases.yml")) -> dict[str, str]:
 MISS_C_NAMES = {"MC", "Miss D", "Miss DS", "Miss GP"}
 
 
+def apply_queen_matches(by_id: dict[str, dict], answered: dict[str, dict]) -> None:
+    """A queen with no item gets the one picked in the review app (kind queen_match), unless
+    another queen already has it. "none" and other non-items are ignored."""
+    have = {q.get("wikidata_qid") for q in by_id.values()}
+    for key, a in answered.items():
+        qid_ = key.removeprefix("queen_match:")
+        if (key.startswith("queen_match:") and wikidata.QID.match(str(a.get("value"))) and qid_ in by_id
+                and not by_id[qid_].get("wikidata_qid") and a["value"] not in have):
+            by_id[qid_]["wikidata_qid"], by_id[qid_]["wikidata_source"] = a["value"], "reviewed"
+            have.add(a["value"])
+
+
 def load_review_answers(path: Path = Path("review/answers.jsonl")) -> dict[str, dict]:
     """The latest answer per item from the review app (tools/review/): {id: {"value", ...}}."""
     if not path.exists():
@@ -425,6 +437,7 @@ def build(registry: dict, out_dir: Path = OUTPUT, only: set[str] | None = None, 
             continue   # rejected in the review app
         if qid_ in by_id and not by_id[qid_].get("wikidata_qid"):
             by_id[qid_]["wikidata_qid"], by_id[qid_]["wikidata_source"] = item_, "reviewed"
+    apply_queen_matches(by_id, answered)
     # two items for one queen: the one chosen in the review app
     for key, a in answered.items():
         if key.startswith("duplicate:") and wikidata.QID.match(a["value"]) and key[10:] in by_id:

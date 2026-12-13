@@ -8,6 +8,9 @@ Kinds of item:
                         work). A song candidate whose performer is the lip sync's artist is
                         marked and listed first.
   queen_link            a queen linked by hand in wikidata.yml: confirm or reject
+  queen_match           a queen with no Wikidata item: likely items from a search of her names
+                        (a human with a drag occupation or description, or a Drag Race
+                        participant), never one another queen has: pick one or none
   duplicate             a queen with two Wikidata items (her article's and her season's)
   conflict              a placement code that contradicts the episode summary's critique
   mc_code               an "MC" code with no legend entry: what does it mean?
@@ -403,6 +406,46 @@ def main():
                       "question": "Wikidata has two items for her. Which should we use? (If they're the same person, they can be merged on Wikidata.)",
                       "context": [", ".join(seasons[x] for x in sids)], "links": [],
                       "options": opts, "none": "They're different people"})
+
+    DRAG_OCC = {"Q337084", "Q126912755", "Q1254525"}   # drag queen, drag performer, drag king
+    # ---------- queens with no Wikidata item: likely matches from a search of her names
+    # (a human whose occupation or description says drag, or who is listed as taking part
+    # in something), never an item another queen already has. Never edits Wikidata.
+    taken = {x for (x,) in q("SELECT wikidata_qid FROM queens WHERE wikidata_qid IS NOT NULL")}
+    lone = q("""SELECT q.queen_id, q.name, q.names, list(DISTINCT a.season_id ORDER BY a.season_id)
+                FROM queens q JOIN appearances a USING (queen_id) WHERE q.wikidata_qid IS NULL GROUP BY 1, 2, 3 ORDER BY 2""")
+    terms = {n for _, name, names, _ in lone for n in [name, *(names or [])] if n}
+    qfound = search(s, terms)
+    qfuzzy = fuzzy_search(s, {name for _, name, _, _ in lone})
+    qids = ({c["id"] for t in terms for c in qfound.get(t, [])} | {c for v in qfuzzy.values() for c in v}) - taken
+    qents = entities(s, qids)
+    part = entities(s, {p for e in qents.values() for p in claim_ids(e, "P1344")})
+    for queen_id, name, names, sids in lone:
+        seen, opts = set(), []
+        for cid in [c["id"] for t in [name, *(names or [])] for c in qfound.get(t, [])] + qfuzzy.get(name, []):
+            e = qents.get(cid)
+            if cid in seen or not e or "Q5" not in claim_ids(e, "P31"):
+                continue
+            seen.add(cid)
+            desc_ = (e.get("descriptions", {}).get("en") or {}).get("value", "")
+            occ = set(claim_ids(e, "P106"))
+            took = [label(part.get(p)) or p for p in claim_ids(e, "P1344")]
+            dragrace = [t for t in took if re.search(r"drag race", t, re.I)]
+            if not (DRAG_OCC & occ or re.search(r"\bdrag\b", desc_, re.I) or dragrace):
+                continue
+            why = [x for x in [desc_, "drag occupation" if DRAG_OCC & occ else "",
+                               ("took part in " + ", ".join(dragrace[:2])) if dragrace else "",
+                               "" if norm_name(label(e)) in {norm_name(n) for n in [name, *(names or [])]} else f"named “{label(e)}”"] if x]
+            opts.append((bool(dragrace), {"value": cid, "label": label(e) or cid, "detail": " · ".join(why),
+                                          "url": WD + cid, "wiki": enwiki(e)}))
+        if not opts:
+            continue
+        opts.sort(key=lambda o: not o[0])   # a Drag Race participant first
+        items.append({"id": f"queen_match:{queen_id}", "kind": "queen_match", "title": name,
+                      "question": "Is one of these Wikidata items this queen?",
+                      "context": [", ".join(seasons[x] for x in sids)],
+                      "links": [{"label": f"{seasons[sids[0]]} on Wikipedia", "url": wp(sids[0])}],
+                      "options": [o for _, o in opts], "none": "None of these"})
 
     # ---------- photos for queens without one: the files in her own category on Commons
     # (under "Drag Race contestants", or a category of her name filed under drag queens)

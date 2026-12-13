@@ -1698,3 +1698,17 @@ and put them in schema.org `sameAs`. The RDF gives queens `schema:sameAs` to the
 **Why:** the fan sites and the queens' own accounts are where readers go next, and linking them (with `sameAs`)
 helps search engines tie the pages to the right people. Coverage: 450 of 802 queens have at least one link beyond
 Wikipedia and Wikidata (see `report.json`'s `external_links` for counts by site).
+
+## 2026-12-13: Likely Wikidata items for queens without one, for review
+
+157 queens have no Wikidata item: no article links one, and no season lists her as a participant. The
+review queue now offers likely items for them (kind `queen_match`). It searches her names (and a fuzzy
+search), and keeps only humans whose occupation is drag queen, drag performer or drag king, whose
+description says drag, or who are listed as taking part in a Drag Race season. Those participants come
+first. An item another queen already has is never offered. The build takes the item picked
+(`apply_queen_matches`, tested), as with the other review kinds.
+
+Only 8 queens get candidates. The other 149 have no likely item on Wikidata, and we don't create one:
+we never edit Wikidata. Some candidates are listed under a real name (Harry Mulvany for Scarlett Harlett),
+and some may be someone else of the same name or style (Botota Fox for Stephanie Fox), so each needs a
+person's check.
