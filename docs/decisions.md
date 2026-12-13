@@ -1624,3 +1624,23 @@ to a newcomer); a sidebar (takes width from the charts on a laptop); keeping the
 scrolled sideways on laptops). Tested first as a mockup (branch mockup-overview).
 
 **Consequences:** song links now say `tab=songs`; the old `tab=overview&song=` links still open the song.
+
+## 2026-12-13: The Overview as a story, and songs measured by their age at the lip sync
+
+**Decision:** the Overview becomes a short story in six chapters: the show's growth, who wins, new hits or classics,
+coming back, how the franchises connect, and where the queens come from. Each has a sentence or two worked out
+from the data in the page, one chart (the same one as on its own page), and links deeper. The headline and the
+summary cards stay on top (Kalle liked them), then the chapters, then Keep exploring, the question cards and On this day.
+
+**Song age:** how modern a franchise's lip syncs are is measured by each song's age when it was lip synced to (the
+year the season aired minus the year the song came out), not by its release year. Release years would make every
+older season look old-fashioned: a 1990s hit was new in a 2009 season and is a classic in a 2024 one. Ages fall into
+four bands: new (out within 2 years), recent (3 to 10), older (11 to 25) and classic (over 25). The bands are a
+reading aid; the median age is given beside each bar. Franchises and seasons with fewer than 8 dated lip syncs are
+left out of the comparison.
+
+**Why:** fifteen sections with no order gave a newcomer no way in. Chapters with a claim each give one, and every
+chart is still a click away. The texts are computed so they can't go stale or show a hidden season's results.
+
+**For the write-up:** the franchises differ more than one might guess, and not by format: Slaysian Royale and the
+Canadian and French All Stars pick the newest songs, while the UK, Holland and España All Stars lean on classics.

@@ -606,6 +606,184 @@
       + (genres.length ? ` The genres Wikidata gives most often: ${genres.map(([g, n]) => `${g} (${n})`).join(', ')}.` : '');
   });
 
+  // ---------- how new or old the songs were when the queens lip synced to them, by franchise or season.
+  // Age = the year the season aired minus the year the song came out, so a 1990s song counts as
+  // new in a 1990s season and as a classic in a 2020s one. data-scope: (none) every franchise;
+  // "franchise" the seasons of the franchise shown; "season" this season next to its franchise and the show.
+  const AGES = [
+    { key: 'new', label: 'New', long: 'new (out within 2 years)', test: (a) => a <= 2 },
+    { key: 'recent', label: 'Recent', long: 'recent (3–10 years old)', test: (a) => a > 2 && a <= 10 },
+    { key: 'older', label: 'Older', long: 'older (11–25 years old)', test: (a) => a > 10 && a <= 25 },
+    { key: 'classic', label: 'Classic', long: 'classic (over 25 years old)', test: (a) => a > 25 },
+  ];
+  const MIN_AGES = 8;   // a franchise or season with fewer dated lip syncs is left out: too few to say
+  // a sequential ramp in one hue, light (new) to dark (classic)
+  const ageFill = (i) => `color-mix(in srgb, ${dash.colors[0]} ${[28, 52, 76, 100][i]}%, var(--color-bg))`;
+  const songAges = (scope) => {
+    const { st, dated } = decades();
+    if (st !== 'ok') return { st };
+    const sBy = drBy('seasons', 'season_id');
+    const aged = dated.filter((d) => d.aired).map((d) => ({ ...d, age: Math.max(0, d.aired - d.year), s: sBy.get(d.season_id) }));
+    const row = (id, label, v, opts = {}) => {
+      const n = v.length;
+      return { id, label, n, v, median: n ? d3.median(v, (d) => d.age) : null, parts: AGES.map((b) => v.filter((d) => b.test(d.age))), ...opts };
+    };
+    const whole = row('all', 'The whole show', aged, { whole: true });
+    let rows;
+    if (scope === 'season') {
+      const sid = drSeason(); const s = sBy.get(sid); if (!s) return { st: 'ok', rows: [] };
+      const fr = aged.filter((d) => d.s && d.s.franchise_id === s.franchise_id);
+      rows = [row(sid, 'This season', aged.filter((d) => d.season_id === sid), { here: true }),
+        row(s.franchise_id, `All of ${drFranchiseShort(s.franchise)}`, fr), whole];
+    } else if (scope === 'franchise') {
+      const fid = drFranchise();
+      const g = d3.groups(aged.filter((d) => d.s && d.s.franchise_id === fid), (d) => d.season_id)
+        .sort((a, b) => (sBy.get(a[0]).premiere_date || '').localeCompare(sBy.get(b[0]).premiere_date || ''));
+      const fr = g.flatMap(([, v]) => v);
+      rows = [whole, row(fid, `All of ${fr.length ? drFranchiseShort(fr[0].s.franchise) : ''}`, fr), ...g.map(([sid, v]) => row(sid, drSeasonShort(sid), v, { season: sid }))];
+    } else {
+      const g = d3.groups(aged.filter((d) => d.s), (d) => d.s.franchise_id).map(([fid, v]) => row(fid, drFranchiseShort(v[0].s.franchise), v, { franchise: fid }));
+      rows = [whole, ...g.sort((a, b) => a.median - b.median || b.n - a.n || a.label.localeCompare(b.label))];
+    }
+    const kept = rows.filter((r) => r.whole || r.n >= MIN_AGES);
+    return { st: 'ok', rows: kept, dropped: rows.length - kept.length, whole };
+  };
+  dash.draw('song-ages-legend', (el) => {
+    el.replaceChildren(...AGES.map((b, i) => { const s = document.createElement('span'); const k = document.createElement('i');
+      k.className = 'dr-swatch'; k.style.background = ageFill(i); s.append(k, b.long); return s; }));
+  });
+  dash.draw('song-ages', (el) => {
+    el.querySelectorAll('svg').forEach((n) => n.remove());
+    const scope = el.dataset.scope || 'all';
+    const { st, rows, dropped } = songAges(scope);
+    drMessage(el, st, 'The songs');
+    if (st !== 'ok') return;
+    const note = el.parentElement.querySelector('[data-role="song-ages-note"]');
+    const lim = +el.dataset.limit;
+    if (lim && scope === 'all' && rows.length > 2 * lim + 1) rows.splice(lim + 1, rows.length - 2 * lim - 1);
+    if (!rows || rows.length < 2 || (scope === 'season' && !rows[0].n)) { if (note) note.textContent = 'Too few of this season’s songs have a release year to say.'; return; }
+    const narrow = el.clientWidth < 560;
+    rows.forEach((r) => { if (r.median != null) r.median = Math.round(r.median); if (narrow && r.whole) r.label = 'Whole show'; });
+    const W = el.clientWidth, rowH = 26, gap = 8, valW = narrow ? 42 : 104;
+    const top = 4, H = top + rows.length * (rowH + gap) + (rows.length > 2 ? 6 : 0);
+    // a group, not an image: its labels link to the franchises and seasons
+    const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'group');
+    // the label column fits the longest label, as drawn (bold for the whole show and this season)
+    const probe = svg.append('text').attr('class', 'dr-axis-label');
+    const fits = d3.max(rows, (r) => { probe.style('font-weight', r.whole || r.here ? 700 : null).text(narrow && r.label.length > 15 ? r.label.slice(0, 14) + '…' : r.label); return probe.node().getComputedTextLength(); });
+    probe.remove();
+    const labW = Math.min(W * 0.45, Math.ceil(fits) + 14);
+    const x = d3.scaleLinear().domain([0, 1]).range([labW, W - valW]);
+    svg
+      .attr('aria-label', `Bars: how old the lip sync songs were when lip synced, as shares new, recent, older and classic. ${rows.map((r) => `${r.label}: ${r.parts.map((p, i) => `${AGES[i].label.toLowerCase()} ${drPct(r.n ? p.length / r.n : 0)}`).join(', ')}; median ${r.median} years`).join('. ')}.`);
+    const tip = drTip(el);
+    rows.forEach((r, ri) => {
+      const y = top + ri * (rowH + gap) + (ri > 0 && rows[0].whole ? 6 : 0);
+      const g = svg.append('g');
+      const lab = g.append('text').attr('class', 'dr-axis-label').style('font-weight', r.whole || r.here ? 700 : null).attr('x', labW - 8).attr('y', y + rowH / 2).attr('dy', '0.35em').attr('text-anchor', 'end');
+      const name = narrow && r.label.length > 15 ? r.label.slice(0, 14) + '…' : r.label;
+      if (r.franchise || r.season) {
+        const a = lab.append('a').attr('href', drLink('', r.season ? { tab: 'seasons', season: r.season } : { tab: 'franchises', franchise: r.franchise }).getAttribute('href')).attr('data-nav', '');
+        a.append('tspan').text(name);
+      } else lab.text(name);
+      let acc = 0;
+      r.parts.forEach((p, i) => {
+        const w = r.n ? p.length / r.n : 0; if (!w) return;
+        const x0 = x(acc), x1 = x(acc + w); acc += w;
+        const rect = g.append('rect').attr('x', x0 + (i ? 1 : 0)).attr('width', Math.max(0, x1 - x0 - (i ? 1 : 0) - 1)).attr('y', y).attr('height', rowH)
+          .attr('rx', 3).style('fill', ageFill(i));
+        rect.on('pointermove', (event) => {
+          const songs = d3.rollups(p, (v) => v.length, (d) => `${d.song.trim()} (${d.artist || '?'}, ${d.year})`).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, 4);
+          tip.show(event, [`${r.label}: ${AGES[i].long}`, `${p.length} of ${r.n} lip syncs (${drPct(w)})`, ...songs.map(([s, n]) => `${s}${n > 1 ? ` ×${n}` : ''}`)]);
+        }).on('pointerleave', () => tip.hide());
+      });
+      g.append('text').attr('class', 'dr-axis-label').attr('x', W - valW + 8).attr('y', y + rowH / 2).attr('dy', '0.35em')
+        .text(narrow ? `${r.median} y` : `median ${r.median} yrs`);
+    });
+    if (note) {
+      const [w, ...rest] = rows.filter((r) => !r.whole);
+      const whole = rows.find((r) => r.whole);
+      const pc = (r, k) => drPct(r.parts[k].length / r.n);
+      if (scope === 'all') {
+        const old = rest.length ? rows.filter((r) => !r.whole).reduce((a, b) => (b.median > a.median ? b : a)) : null;
+        note.textContent = `Across the show, half the songs were at least ${whole.median} years old when lip synced to; ${pc(whole, 3)} were classics and ${pc(whole, 0)} brand new. `
+          + `${w.label} picks the newest songs (median ${w.median} years)${old && old !== w ? `, ${old.label} the oldest (median ${old.median})` : ''}.`
+          + (dropped ? ` ${dropped} franchise${dropped > 1 ? 's' : ''} with fewer than ${MIN_AGES} dated lip syncs left out.` : '');
+      } else if (scope === 'franchise') {
+        note.textContent = `Seasons in airing order. Half of ${w.label.replace(/^All of /, '')}'s songs were at least ${w.median} years old when lip synced to, against ${whole.median} for the whole show.`
+          + (dropped ? ` ${dropped} season${dropped > 1 ? 's' : ''} with fewer than ${MIN_AGES} dated lip syncs left out.` : '');
+      } else {
+        const here = rows[0];
+        note.textContent = `Half of this season's songs were at least ${here.median} years old when lip synced to: ${here.median < whole.median ? 'newer' : here.median > whole.median ? 'older' : 'the same'} than the whole show (${whole.median}).`;
+      }
+    }
+  });
+
+  // ---------- the Overview's chapters: a sentence or two for each, worked out from the data in the
+  // page (so current, and spoiler-safe: hidden seasons are already filtered out of every dataset)
+  const words = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'];
+  const say = (n) => (n < words.length ? words[n] : drFmt(n));
+  const list = (xs) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`);
+  const SAYS = {
+    'ch-growth': () => {
+      if (drReady('seasons') !== 'ok') return null;
+      const ss = dash.data('seasons').data.filter((r) => r.premiere_date);
+      const firsts = d3.rollups(ss.filter((r) => r.format === 'main'), (v) => d3.min(v, (r) => r.premiere_date), (r) => r.franchise_id)
+        .map(([fid, d]) => ({ fid, d, name: drFranchiseShort(ss.find((r) => r.franchise_id === fid).franchise) })).sort((a, b) => a.d.localeCompare(b.d));
+      if (firsts.length < 2) return null;
+      const y0 = +firsts[0].d.slice(0, 4), next = firsts.slice(1, 4);
+      const per = [...d3.rollup(ss, (v) => v.length, (r) => r.premiere_date.slice(0, 4))].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))[0];
+      return `For ${say(+next[0].d.slice(0, 4) - y0)} years, Drag Race was one American show. Then came ${list(next.map((f) => `${f.name} (${f.d.slice(0, 4)})`))}; now there are ${say(firsts.length)} national versions, and in ${per[0]} alone ${say(per[1])} seasons premiered.`;
+    },
+    'ch-winners': () => {
+      if (drReady('season_records', 'careers') !== 'ok') return null;
+      const bySeason = d3.groups(dash.data('season_records').data, (r) => r.season_id).filter(([, v]) => v.some((r) => r.is_winner));
+      const most = bySeason.filter(([, v]) => { const w = v.find((r) => r.is_winner); return +w.wins >= d3.max(v, (r) => +r.wins || 0); }).length;
+      const twice = dash.data('careers').data.filter((q) => q.n_titles > 1).length;
+      return `${drFmt(bySeason.length)} seasons have crowned a winner${twice ? `, and ${say(twice)} queen${twice > 1 ? 's have' : ' has'} won twice` : ''}. In ${drFmt(most)} of them the winner had won the most challenges, or tied for it, so a strong record helps, but it isn't everything. The models measure how much it tells you.`;
+    },
+    'ch-songs': () => {
+      const { st, rows } = songAges('all');
+      if (st !== 'ok' || !rows || rows.length < 3) return null;
+      const whole = rows[0], fs = rows.slice(1);
+      const newest = fs[0], oldest = fs.reduce((a, b) => (b.median > a.median ? b : a));
+      return `When two queens lip sync for their lives, the song is usually older than the season: half were at least ${Math.round(whole.median)} years old, and ${drPct(whole.parts[3].length / whole.n)} were over 25. But it depends where you watch: ${newest.label} picks the newest songs, ${oldest.label} the oldest.`;
+    },
+    'ch-returns': () => {
+      if (drReady('careers') !== 'ok') return null;
+      const c = dash.data('careers').data, back = c.filter((q) => q.n_seasons > 1).length, multi = c.filter((q) => q.n_franchises > 1).length;
+      return `${drFmt(back)} of ${drFmt(c.length)} queens (${drPct(back / c.length)}) came back for another season, most of them on All Stars; ${drFmt(multi)} competed in more than one franchise. Where a queen started makes a big difference to her chances of a second go.`;
+    },
+    'ch-connect': () => {
+      const d = dash.data('franchise_links');
+      if (d.status !== 'ok' || !d.data.length || drReady('careers') !== 'ok') return null;
+      const { nodes, links } = d.data[0];
+      const fmt = new Map(nodes.map((n) => [n.id, n.format]));
+      // the versus seasons bring queens from several franchises together: which one joined the most?
+      const reach = nodes.filter((n) => n.format === 'versus').map((n) => ({ n, k: new Set(links.filter((l) => l.source === n.id || l.target === n.id)
+        .map((l) => (l.source === n.id ? l.target : l.source)).filter((f) => fmt.get(f) === 'main')).size })).sort((a, b) => b.k - a.k);
+      const multi = dash.data('careers').data.filter((q) => q.n_franchises > 1).length;
+      return `${drFmt(multi)} queens have competed in more than one franchise.${reach.length ? ` The versus seasons are the bridges: ${drFranchiseShort(reach[0].n.name)} alone brought together queens from ${say(reach[0].k)} national franchises.` : ''} So any two queens are usually only a few shared seasons apart.`;
+    },
+    'ch-places': () => {
+      if (drReady('hometowns') !== 'ok') return null;
+      const h = dash.data('hometowns').data.filter((r) => r.place);
+      const places = d3.rollups(h, (v) => [v[0].place, new Set(v.map((r) => r.queen_id)).size], (r) => r.place_qid || r.place).map(([, x]) => x).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+      const countries = new Set(h.map((r) => r.country).filter(Boolean)).size;
+      return `The queens come from ${drFmt(places.length)} places in ${say(countries)} countries, as billed on their seasons. ${places[0][0].split(',')[0]} has sent the most, ${say(places[0][1])}. Press Play to watch the map fill in, season by season.`;
+    },
+  };
+  dash.draw('ch-says', (el) => {
+    const f = SAYS[el.dataset.chapter];
+    const t = f && f();
+    el.textContent = t || '';
+    el.classList.toggle('dash-skeleton', !t);
+  });
+  dash.draw('random-queen', (a) => {
+    if (a._wired) return; a._wired = true;
+    a.addEventListener('click', (e) => { const id = drRandomQueen(); if (!id) return; e.preventDefault(); e.stopPropagation(); dash.go({ tab: 'queens', queen: id }); });
+  });
+
   // ---------- on this day: the episodes that aired on today's date in earlier years (or, if
   // none did, within three days of it), newest first; ?day=MM-DD shows another day
   const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
