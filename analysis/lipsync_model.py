@@ -44,7 +44,8 @@ OUT = ROOT / "output" / "analysis" / "lipsync.json"
 
 SPLIT_DATE = "2023-01-01"          # validation: train on seasons premiering before this
 MIN_RANKED = 4                     # decided lip syncs needed to be ranked
-PRIOR_GRID = [0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.4, 0.5, 0.6, 0.8, 1.0, 1.5]
+# from 0.001 (as good as no differences between queens) up; the evidence picks one
+PRIOR_GRID = [0.001, 0.01, 0.02, 0.03, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.4, 0.5, 0.6, 0.8, 1.0, 1.5]
 BETA_SD = 2.0                      # weak prior on the covariates
 COVARIATES = ["assassin", "prev_lipsyncs_elimination", "prev_lipsyncs_other"]
 STAKES = ["elimination", "win", "final", "return", "other"]
@@ -146,6 +147,20 @@ def choose_prior_sd(a, b, y, w, n, X, grid=PRIOR_GRID):
         if best is None or f.log_evidence > best.log_evidence:
             best = f
     return best, table
+
+
+EVIDENCE_DROP = 2.0   # log units: spreads whose evidence is within this of the best are still plausible
+
+
+def plausible_max_sd(a, b, y, w, n, X, best_logev, table):
+    """The widest prior_sd whose Laplace evidence is within EVIDENCE_DROP of the best: the most
+    spread between queens that the data still allow (found between grid points by bisection)."""
+    ok = [sd for sd, ev in table if ev >= best_logev - EVIDENCE_DROP]
+    above = [sd for sd, ev in table if sd > max(ok)]
+    if not above:
+        return max(ok)
+    g = lambda sd: fit_bt(a, b, y, w, n, sd, X).log_evidence - (best_logev - EVIDENCE_DROP)
+    return float(optimize.brentq(g, max(ok), min(above), xtol=1e-3))
 
 
 # ---------------------------------------------------------------------------
@@ -374,6 +389,7 @@ def main():
 
     a, b, y, w, X = design(pairs, idx)
     fit, evidence = choose_prior_sd(a, b, y, w, n, X)
+    max_sd = plausible_max_sd(a, b, y, w, n, X, fit.log_evidence, evidence)
     rating, se = centred(fit, n)
     beta_se = np.sqrt(np.diag(fit.cov)[n:])
 
@@ -408,13 +424,15 @@ def main():
         i = idx[q]
         r = rec.loc[q]
         lo, hi = _ci(rating[i], se[i])
+        lo_w, hi_w = _ci(r_wide[i], se_wide[i])
         qrows.append(dict(queen_id=q, name=names.get(q, q), rating=round(float(rating[i]), 3),
                           se=round(float(se[i]), 3), lo=lo, hi=hi,
                           n_lipsyncs=int(r.n_lipsyncs), wins=int(r.wins), losses=int(r.losses),
                           ties=int(r.ties), seasons=r.seasons,
                           ranked=bool(r.n_lipsyncs >= MIN_RANKED),
-                          rating_prior_sd_0_5=round(float(r_wide[i]), 3)))
-    qdf = pd.DataFrame(qrows).sort_values(["rating", "queen_id"], ascending=[False, True])
+                          rating_prior_sd_0_5=round(float(r_wide[i]), 3),
+                          lo_prior_sd_0_5=lo_w, hi_prior_sd_0_5=hi_w))
+    qdf = pd.DataFrame(qrows).sort_values(["rating", "rating_prior_sd_0_5", "queen_id"], ascending=[False, False, True])
     ranked = qdf[qdf.ranked]
     wide_rank = qdf[qdf.ranked].sort_values("rating_prior_sd_0_5", ascending=False)
 
@@ -436,6 +454,10 @@ def main():
                         meaning="Spread (sd) of lip sync strength between queens, chosen by marginal "
                                 "likelihood (empirical Bayes). A queen 2 sd above average beats an "
                                 f"average queen {_sigmoid(2 * fit.prior_sd):.1%} of the time."))
+    effects.append(dict(name="queen_strength_sd_max", estimate=round(max_sd, 3), lo=None, hi=None, scale="log-odds",
+                        meaning=f"The widest spread the data still allow (evidence within {EVIDENCE_DROP:g} log units "
+                                f"of the best). Even then, a queen 2 sd above average beats an average queen "
+                                f"{_sigmoid(2 * max_sd):.0%} of the time."))
 
     # Q2: assassins
     ass = used[used.role == "assassin"]
@@ -468,7 +490,8 @@ def main():
         SELECT a.season_id, a.queen_id, a.final_rank, a.is_winner, s.n_queens, r.*
         FROM appearances a JOIN seasons s USING (season_id) JOIN r USING (season_id, queen_id)
         WHERE s.format = 'main' AND a.final_rank IS NOT NULL""").df()
-    app["rating"] = app.queen_id.map(dict(zip(qdf.queen_id, qdf.rating)))
+    # the wider-prior rating: this needs an order of queens, and the fitted rating can be flat (prior sd ~ 0)
+    app["rating"] = app.queen_id.map(dict(zip(qdf.queen_id, qdf.rating_prior_sd_0_5)))
     insea = set(zip(pairs.season_id, pairs.a)) | set(zip(pairs.season_id, pairs.b))
     app = app[np.array([(s, q) in insea for s, q in zip(app.season_id, app.queen_id)]) & (app.n_ep > 0)].copy()
     app["placement_score"] = (1 - (app.final_rank - 1) / (app.n_queens.clip(lower=2) - 1)).clip(0, 1)
@@ -505,6 +528,7 @@ def main():
     vl, va = validation["log_loss"], validation["accuracy"]
 
     n_excl0 = int(((ranked.lo > 0) | (ranked.hi < 0)).sum())
+    n_excl0_wide = int(((ranked.lo_prior_sd_0_5 > 0) | (ranked.hi_prior_sd_0_5 < 0)).sum())
     top = ranked.head(10)
     notes = [
         f"Lip syncs used: {pairs.lipsync_id.nunique()} of {len(lipsyncs)} rows in `lipsyncs` "
@@ -518,12 +542,17 @@ def main():
         "observation, not three.",
         f"rating is on the log-odds scale, centred on the average of all {n} queens who lip synced; "
         "two queens 0.1 apart: the stronger wins about 52.5% when nothing else differs.",
-        f"prior_sd is the empirical-Bayes choice over the grid {PRIOR_GRID}. It is small: lip sync "
-        "outcomes carry little evidence of a lasting, queen-specific strength.",
+        f"prior_sd is the empirical-Bayes choice over the grid {PRIOR_GRID}. " + ("It is the smallest on the grid, as good as no differences between queens: "
+        if fit.prior_sd == PRIOR_GRID[0] else "It is small: ") + "lip sync "
+        "outcomes carry little evidence of a lasting, queen-specific strength. "
+        f"The widest spread the data still allow (evidence within {EVIDENCE_DROP:g} log units of the best) "
+        f"is about {max_sd:.2f}: a queen 2 sd above average would beat an average queen {_sigmoid(2 * max_sd):.0%} of the time.",
         f"Ranked queens have at least {MIN_RANKED} decided lip syncs ({int(qdf.ranked.sum())} queens); "
         f"{n_excl0} of them have a 95% interval that excludes 0.",
-        "rating_prior_sd_0_5 is the same model with a fixed, wider prior (sd 0.5): it ranks almost "
-        "the same way but spreads ratings more. Use rating for claims; the wider version only for display.",
+        "rating_prior_sd_0_5 (with lo_prior_sd_0_5, hi_prior_sd_0_5) is the same model with a fixed, wider "
+        "prior (sd 0.5, more spread than the data support): it orders queens by whom they beat when the "
+        "fitted rating is flat. Use rating for claims; the wider version only for display and ordering. "
+        f"With it, {n_excl0_wide} of the ranked queens have a 95% interval that excludes 0.",
         "seasons lists the seasons in which the queen lip synced (assassins: the season they appeared "
         "in as assassin).",
         "Sensitivity (prior sd re-chosen each time): " + "; ".join(
@@ -563,7 +592,7 @@ def main():
                           effect=round(float(fit.beta[j_ass]), 3),
                           effect_ci=list(_ci(fit.beta[j_ass], beta_se[j_ass])))),
         dict(title="Lip sync strength and placement",
-             text=f"Among {len(app)} main-season queens who lip synced, rating and placement go together "
+             text=f"Among {len(app)} main-season queens who lip synced, rating (with the wider prior) and placement go together "
                   f"(Spearman {rho:.2f}). With challenge wins, highs and bottoms per episode held fixed, "
                   f"one sd of rating is worth {ols.params['rating_z']:+.3f} on a 0-1 placement scale "
                   f"(95% {ols.conf_int().loc['rating_z', 0]:+.3f} to {ols.conf_int().loc['rating_z', 1]:+.3f}); "
@@ -621,6 +650,7 @@ def main():
                   n_lipsyncs=int(pairs.lipsync_id.nunique()), n_pairs=int(len(pairs)), n_queens=n,
                   prior_sd=fit.prior_sd, min_lipsyncs_ranked=MIN_RANKED, notes=notes,
                   n_ranked=int(qdf.ranked.sum()), n_ranked_interval_excludes_0=n_excl0,
+                  n_ranked_interval_excludes_0_prior_sd_0_5=n_excl0_wide, prior_sd_max_plausible=round(max_sd, 3),
                   prior_sd_evidence=[dict(prior_sd=s, log_evidence=round(e, 3)) for s, e in evidence],
                   converged=fit.converged, sensitivity=sens,
                   stake_counts={k: int(v) for k, v in pairs.drop_duplicates("lipsync_id").stake.value_counts().items()},

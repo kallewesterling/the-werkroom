@@ -31,7 +31,7 @@ Hessian at the mode is the posterior covariance. No sampling, no random numbers,
 the output is identical on every run.
 
 **How wide is the prior?** σ is not set by hand. It is chosen by empirical Bayes: for a
-grid of σ from 0.05 to 1.5 the script computes the Laplace approximation to the marginal
+grid of σ from 0.001 (as good as no differences between queens) to 1.5 the script computes the Laplace approximation to the marginal
 likelihood (how probable the observed results are under that σ, averaged over all
 strengths) and keeps the best. This turns out to be the most important result of the
 model (see below).
@@ -63,7 +63,7 @@ nothing about which winner was better).
 1-vs-3 smackdown gives three pairs of weight 1/3. One performance judged once is one
 observation; counting it three times would let smackdown winners run away with the
 rankings. 61 lip syncs yield more than one pair. Sensitivity: with every pair weighted 1,
-empirical Bayes picks σ = 0.15 instead of 0.05 and ratings correlate 0.97 with the main fit.
+empirical Bayes picks σ = 0.15 instead of 0.001 and ratings correlate 0.97 with the main fit.
 
 **Ties.** A double shantay or double sashay (78 lip syncs) is a pair with outcome ½: the
 likelihood term is ½ log p + ½ log(1−p), which is largest when the two queens are equal.
@@ -95,37 +95,47 @@ the contrast with that average.
 
 ## Results
 
-### 1. Lip sync strength is barely a lasting trait
+### 1. Lip sync strength is not a lasting trait we can detect
 
-Empirical Bayes picks the smallest σ on the grid, **0.05**. The marginal likelihood falls
-slowly up to σ ≈ 0.3 (−700.9 at 0.05, −702.5 at 0.3) and quickly after (−707.5 at 0.5,
-−732.9 at 1.0). In words: the results are best explained if queens differ very little
-in a persistent lip sync ability. A queen two prior sds above average would beat an
-average queen 52.5% of the time.
+Empirical Bayes picks the smallest σ on the grid, **0.001**: the results are best
+explained if queens do not differ at all in a persistent lip sync ability. The marginal
+likelihood is almost flat up to σ ≈ 0.15 (−700.754 at 0.001, −700.779 at 0.05, −701.032 at
+0.15), falls slowly to σ ≈ 0.3 (−702.423) and quickly after (−707.329 at 0.5, −732.649 at
+1.0). So the data cannot tell "no differences" from "small differences", but they rule out
+large ones. The widest σ whose evidence is within 2 log units of the best
+(`meta.prior_sd_max_plausible`) is **0.32**: even then, a queen two sds above average would
+beat an average queen 66% of the time.
 
-So the ratings are tiny and the intervals overlap: **none of the 179 ranked queens has a
-95% interval that excludes 0.** The ranking still orders queens by how much better their
-results were than expected, so it is worth showing, with that caveat.
+(Until 2026-12-13 the grid started at 0.05, and the model picked that edge value. The
+fitted ratings were tiny but not zero, and the site ranked queens by differences in the
+third decimal. Extending the grid showed the edge was hiding "no differences at all".)
 
-| # | queen | rating | 95% interval | lip syncs | W–L–T | seasons |
+So `rating` is 0 for every queen (to three decimals), and **none of the 179 ranked
+queens has a 95% interval that excludes 0.** The order the site shows comes from
+`rating_prior_sd_0_5`: the same model with σ fixed at 0.5, more spread than the data
+support, which orders queens by how much better their results were than expected, given
+whom they met. It is the most generous reading, and still **none of its intervals
+excludes 0 either** (`meta.n_ranked_interval_excludes_0_prior_sd_0_5`). The site's search
+and queen pages rank queens by their lip sync record instead (share won, ties as halves),
+and say it is a record, not a talent score.
+
+The top ten with σ = 0.5:
+
+| # | queen | rating (σ = 0.5) | 95% interval | lip syncs | W–L–T | seasons |
 |---|---|---|---|---|---|---|
-| 1 | Ginger Minj | +0.010 | −0.088 to +0.107 | 12 | 10–2–0 | US 7, AS 6, AS 10 |
-| 2 | Nearah Nuff | +0.008 | −0.090 to +0.106 | 9 | 7–1–1 | Canada 4, Canada AS 1 |
-| 3 | Roxxxy Andrews | +0.008 | −0.090 to +0.106 | 11 | 7–1–3 | US 5, AS 2, AS 5, AS 9 |
-| 4 | Soa de Muse | +0.007 | −0.091 to +0.105 | 9 | 7–2–0 | France 1, Global AS 1 |
-| 5 | Vanity Vain | +0.007 | −0.091 to +0.104 | 8 | 6–2–0 | Sverige 1, Global AS 1 |
-| 6 | Icesis Couture | +0.006 | −0.091 to +0.104 | 5 | 5–0–0 | Canada 2, Canada vs. the World 1 |
-| 7 | Juicy Love Dion | +0.006 | −0.092 to +0.103 | 7 | 5–1–1 | US 18 |
-| 8 | Mami Watta | +0.006 | −0.092 to +0.104 | 5 | 5–0–0 | France AS 1 |
-| 9 | Morphine Love Dion | +0.006 | −0.092 to +0.104 | 8 | 6–2–0 | US 16 |
-| 10 | Symone | +0.006 | −0.092 to +0.104 | 7 | 5–0–2 | US 13 |
+| 1 | Ginger Minj | +0.585 | −0.201 to +1.371 | 12 | 10–2–0 | US 7, AS 6, AS 10 |
+| 2 | Nearah Nuff | +0.546 | −0.255 to +1.347 | 9 | 7–1–1 | Canada 4, Canada AS 1 |
+| 3 | Roxxxy Andrews | +0.497 | −0.289 to +1.283 | 11 | 7–1–3 | US 5, AS 2, AS 5, AS 9 |
+| 4 | Soa de Muse | +0.490 | −0.317 to +1.297 | 9 | 7–2–0 | France 1, Global AS 1 |
+| 5 | Icesis Couture | +0.479 | −0.388 to +1.347 | 5 | 5–0–0 | Canada 2, Canada vs. the World 1 |
+| 6 | The Virgo Queen | +0.478 | −0.396 to +1.352 | 5 | 5–0–0 | Canada 5 |
+| 7 | Symone | +0.469 | −0.370 to +1.308 | 7 | 5–0–2 | US 13 |
+| 8 | Mami Watta | +0.459 | −0.413 to +1.330 | 5 | 5–0–0 | France AS 1 |
+| 9 | Vanity Vain | +0.459 | −0.364 to +1.282 | 8 | 6–2–0 | Sverige 1, Global AS 1 |
+| 10 | Morphine Love Dion | +0.445 | −0.374 to +1.263 | 8 | 6–2–0 | US 16 |
 
-At the bottom of the ranked list: Plastique Tiara (1–6), Pythia (1–6), Yara Sofia
-(0–4–1), Nina West (0–4) and Jimbo (2–6).
-
-For display, the JSON also has `rating_prior_sd_0_5`: the same model with σ fixed at 0.5.
-It spreads the ratings (Ginger Minj +0.586, Plastique Tiara −0.451) and keeps the same top
-three. Use `rating` for any claim; the wider version only makes the order easier to see.
+At the bottom of the ranked list: Plastique Tiara (1–6), Pythia (1–6), Nina West (0–4),
+Dawn (1–5) and Yara Sofia (0–4–1).
 
 ### 2. Repeat lip syncers go home
 
@@ -149,18 +159,19 @@ bottom eventually runs out of goodwill.
 
 Lip sync assassins (US All Stars 5, 6 and 8) won 13, lost 11 and tied 3 of 27 decided lip
 syncs: 54%, counting ties as halves. Ratings fitted without those lip syncs predicted 50%.
-The assassin effect is +0.14 log-odds with a 95% interval of −0.61 to +0.89: 27 lip syncs
+The assassin effect is +0.15 log-odds with a 95% interval of −0.60 to +0.89: 27 lip syncs
 cannot tell an assassin bonus from none.
 
 ### 4. Strength and placement
 
-Among 754 main-season queens who lip synced, rating and final placement go together
-(Spearman 0.46). In a regression of placement (0 = first out, 1 = winner) on challenge wins,
-highs and bottoms per episode, adding the rating raises R² from 0.64 to 0.74, and one sd of
-rating is worth +0.108 on the placement scale (95% +0.091 to +0.124, standard errors
-clustered by season). Season winners average +1.00 sd of rating. In a logistic regression
-for winning the season, one sd of rating multiplies the odds by e^1.33 ≈ 3.8 (95% for the
-coefficient 0.91 to 1.75).
+This section needs an order of queens, and the fitted rating is flat, so it uses
+`rating_prior_sd_0_5` (σ = 0.5). Among 754 main-season queens who lip synced, that rating
+and final placement go together (Spearman 0.51). In a regression of placement (0 = first
+out, 1 = winner) on challenge wins, highs and bottoms per episode, adding the rating raises
+R² from 0.64 to 0.77, and one sd of rating is worth +0.120 on the placement scale (95%
++0.106 to +0.135, standard errors clustered by season). Season winners average +1.14 sd of
+rating. In a logistic regression for winning the season, one sd of rating multiplies the
+odds by e^1.61 ≈ 5.0 (95% for the coefficient 1.15 to 2.08).
 
 This is partly mechanical: a queen who loses a lip sync is usually out, so winning lip
 syncs is how she reaches a high placement, and the rating is built from the same lip
@@ -170,7 +181,7 @@ not as "lip sync skill causes wins". The placement model handles track records p
 ### 5. Validation: time split
 
 Train on the 454 lip syncs from seasons that premiered before 2023 (σ chosen again on those
-only: 0.05), test on the 570 lip syncs from seasons that premiered from 2023 on. Log-loss
+only: 0.001), test on the 570 lip syncs from seasons that premiered from 2023 on. Log-loss
 is weighted so each lip sync counts once; ties count in log-loss as y = ½ but not in accuracy.
 
 | predictor | log-loss | accuracy |
@@ -178,9 +189,9 @@ is weighted so each lip sync counts once; ties count in log-loss as y = ½ but n
 | coin flip | 0.6931 | 50.0% |
 | better win record before 2023 | 0.6880 | 53.6% |
 | better win record so far (updated each air date) | 0.7111 | 47.7% |
-| model fitted before 2023 | 0.6922 | 55.8% |
+| model fitted before 2023 | 0.6916 | 54.4% |
 | model fitted before 2023, strengths only | 0.6931 | 52.3% |
-| model refitted each air date | 0.6906 | 54.0% |
+| model refitted each air date | 0.6902 | 53.7% |
 
 Everything is within a few points of a coin flip. Most test lip syncs involve a queen in
 her first season, about whom nothing is known before she starts. The useful part of the
@@ -248,7 +259,7 @@ judges' assessment: the queen they have rated higher usually stays.
   every return. A time-varying model would need far more lip syncs per queen.
 - **Pseudo-likelihood.** Fractional weights and half-wins make the likelihood a
   pseudo-likelihood, so the marginal likelihood used to pick σ is approximate. The
-  unweighted sensitivity fit picks σ = 0.15; the conclusion (small σ) holds.
+  unweighted sensitivity fit picks σ = 0.15, and dropping ties 0.2; the conclusion (small σ) holds.
 - **Stake classes are heuristic**, built from column headings and the episode's results.
   "other" (25 lip syncs) is a mixed bag.
 - **Data.** Solo performances (`be-02-e04-04`, `es-01-e03-03`, `es-04-e11-10` to `-13`,

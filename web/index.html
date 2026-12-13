@@ -881,13 +881,13 @@
 
   <section class="dr-section" id="lipsync">
     <h2>Is anyone a better lip syncer?</h2>
-    <p class="dr-muted">A Bradley–Terry model of every head-to-head lip sync across the franchises gives each queen a strength, with its uncertainty, so that a win over a strong queen counts for more. How far apart queens are allowed to be is estimated from the data, not assumed. <a href="?tab=plain#pm-strength" data-nav>In plain words.</a></p>
+    <p class="dr-muted">A Bradley–Terry model of every head-to-head lip sync across the franchises gives each queen a strength, with its uncertainty, so that a win over a strong queen counts for more. How far apart queens are allowed to be is estimated from the data, not assumed, and the data's answer is: as good as not at all. The best fit gives every queen the same strength, and the most spread the data still allow is small (<span data-draw="lipsync-sd-max"></span>). <a href="?tab=plain#pm-strength" data-nav>In plain words.</a></p>
     <div class="dr-findings" data-draw="lipsync-findings" data-source="lipsync_findings"></div>
     <h3 class="dr-h3" id="lipsync-record">What decides a lip sync, then?</h3>
     <p class="dr-muted">The same model with one more piece of information: the gap between the two queens' track records before that episode.</p>
     <div class="dr-findings" data-draw="lipsync-extras-findings" data-source="lipsync_extras_findings"></div>
-    <h3 class="dr-h3" id="lipsync-top">The 25 highest estimates, with their uncertainty</h3>
-    <p class="dr-muted">Every interval crosses zero, the average queen: on what Wikipedia records, no queen is a clearly better lip syncer than the rest. Queens with at least four decided lip syncs.</p>
+    <h3 class="dr-h3" id="lipsync-top">The 25 highest estimates, at their most generous</h3>
+    <p class="dr-muted">Since the best fit puts every queen at zero, this chart lets queens differ more than the data support (a prior spread of 0.5) to show who comes out on top when they are allowed to. Even then every interval crosses zero, the average queen: on what Wikipedia records, no queen is a clearly better lip syncer than the rest. Queens with at least four decided lip syncs.</p>
     <div class="dr-chart" data-draw="lipsync-chart" data-source="lipsync_ratings" style="min-height:420px"></div>
     <h3 class="dr-h3" id="lipsync-effects">What else shapes a lip sync</h3>
     <div class="dr-table-wrap">
@@ -987,6 +987,7 @@
     <h2>Strength ratings</h2>
     <p class="dr-plain-short">Like a chess rating, a queen's strength says how likely she is to beat another queen, and beating a strong queen counts for more.</p>
     <p>The lip sync model gives each queen one number for her strength. When two queens meet, the bigger the gap between their numbers, the likelier the stronger one is to win. The numbers are fitted to every lip sync at once, so a win over a queen who beat everyone else counts for more than a win over a first-timer. 0 is an average queen. Statisticians call this a Bradley–Terry model, after two of the people who described it in 1952.</p>
+    <p>For lip syncs, the data's answer is a surprise: as far as anyone can tell from the results, queens don't differ. The best fit gives every queen the same strength, and even the widest spread the data allow is small. A queen's lip sync record is real, but it tells you what happened, not a talent she carries from season to season. What does predict a lip sync is the night itself and her track record that season.</p>
     <p>The challenge model gives a strength for challenges in the same way, across every season and franchise. A strength only compares a queen with the queens she competed against, so it is fairest between queens who met, or who met the same queens.</p>
   </section>
 

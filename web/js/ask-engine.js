@@ -166,9 +166,17 @@
     for (const q of Q.values()) q.eps.sort((a, b) => a.season_id.localeCompare(b.season_id) || a.episode - b.episode);
     // the models (all optional): lip sync strength (Bradley–Terry; ranked queens only), strength
     // in challenges (the 25 strongest), the favourite to win after each episode, the comebacks
-    for (const r of ratings) { const q = Q.get(r.queen_id); if (q && bool(r.ranked)) q.rating = { v: +r.rating, lo: +r.lo, hi: +r.hi, won: +r.wins || 0, lost: +r.losses || 0, ties: +r.ties || 0 }; }
-    const rated = [...Q.values()].filter((q) => q.rating).sort((a, b) => b.rating.v - a.rating.v);
-    rated.forEach((q, i) => { q.rating.rank = i + 1; });
+    // the lip sync model finds no lasting difference between queens (its fitted strengths are all ~0), so
+    // queens are ranked by their record: the share of decided lip syncs won (ties as halves), then the
+    // number, then whom they beat (the model's wider-prior strength)
+    for (const r of ratings) {
+      const q = Q.get(r.queen_id);
+      if (!q || !bool(r.ranked)) continue;
+      const won = +r.wins || 0, lost = +r.losses || 0, ties = +r.ties || 0, n = won + lost + ties;
+      q.rating = { v: n ? (won + ties / 2) / n : 0, n, won, lost, ties, beat: +(r.rating_prior_sd_0_5 ?? r.rating) || 0 };
+    }
+    const rated = [...Q.values()].filter((q) => q.rating).sort((a, b) => b.rating.v - a.rating.v || b.rating.n - a.rating.n || b.rating.beat - a.rating.beat);
+    rated.forEach((q, i) => { q.rating.rank = i + 1; q.rating.v = -q.rating.rank; });   // most() sorts by v: the rank order, ties broken as above
     for (const r of strongest) { const q = Q.get(r.queen_id); if (q) q.strength = +r.general; }
     const lead = new Map();   // season:episode -> the queen with the highest chance to win
     for (const r of fronts) { const k = `${r.season_id}:${r.episode}`; const b = lead.get(k); if (!b || +r.p_win > b.p) lead.set(k, { id: r.queen_id, p: +r.p_win }); }
@@ -297,7 +305,7 @@
     streak_win: ['the longest run of challenge wins', 'the shortest run of challenge wins'],
     streak_bottom: ['the longest run in the bottom', 'the shortest run in the bottom'],
     mc: ['the most Miss Congeniality titles', 'the fewest Miss Congeniality titles'],
-    rating: ['the highest lip sync strength', 'the lowest lip sync strength'],
+    rating: ['the best lip sync record', 'the worst lip sync record'],
     strength: ['the highest strength in challenges', 'the lowest strength in challenges'],
     lead: ['the most episodes as the favourite to win', 'the fewest episodes as the favourite to win'],
     comeback: ['the highest lowest chance of winning', 'the lowest chance of winning, late in her season'],
@@ -995,7 +1003,7 @@
   const pct = (v) => `${(v * 100).toFixed(v < 0.1 ? 1 : 0)}%`;
   // what a model's ranking rests on, said after it
   const NOTE = {
-    rating: '(Ranked by the lip sync model’s strength, which weighs whom she beat; shown with her record.)',
+    rating: '(Ranked by lip sync record: the share won, ties as halves, among queens with at least four. The lip sync model finds no lasting difference in talent between queens, so this is a record, not a talent score.)',
     strength: '(The challenge model’s general strength, for its 25 strongest queens.)',
     comeback: '(Her lowest modelled chance to win in the second half of her season; the Models tab lists the biggest.)',
     lead: '(Episodes after which the placement model gave her the highest chance to win.)',
@@ -1008,7 +1016,7 @@
       const f = p.sort.f; const top = hits.filter((h) => h.value === hits[0].value);
       const shown = (h) => (f === 'date' ? tag(idx, (h.match.find((r) => r.date === h.value) || h.match[0]).season_id)
         : f === 'age' ? `${h.value}, on ${tag(idx, (h.match.find((r) => r.age === h.value) || h.match[0]).season_id)}`
-        : f === 'rating' ? `${h.queen.rating.won} won, ${h.queen.rating.lost} lost`
+        : f === 'rating' ? `${h.queen.rating.won} won, ${h.queen.rating.lost} lost${h.queen.rating.ties ? `, ${h.queen.rating.ties} tied` : ''}`
         : f === 'strength' ? h.value.toFixed(2)
         : f === 'comeback' ? (() => { const r = h.match.find((x) => x.comeback === h.value); return `${pct(h.value)} after episode ${r.comebackEp} of ${tag(idx, r.season_id)}`; })()
         : f === 'lead' ? plural(h.value, 'episode') : `${h.value}`);
@@ -1162,8 +1170,8 @@
     if (ask === 'titles') { const ws = rs.filter((r) => r.rank === 1); return ws.length ? [me, ` has ${plural(ws.length, 'title')}: ${list(ws.map((r) => tag(idx, r.season_id)))}.`] : [me, ` has no title; best placement ${place(rs.reduce((a, r) => ((r.rank ?? 99) < (a.rank ?? 99) ? r : a)))}.`]; }
     if (ask === 'rating') {
       const R = q.rating;
-      if (!R) return [me, ' is not ranked by the lip sync model (too few lip syncs, or none).'];
-      return [me, ` is ${R.rank}${sfx(R.rank)} of the ${idx.rated} queens the lip sync model ranks by strength (which weighs whom she beat), from ${R.won} won, ${R.lost} lost${R.ties ? ` and ${R.ties} tied` : ''}.`];
+      if (!R) return [me, ' has too few decided lip syncs (fewer than four) to compare.'];
+      return [me, ` won ${R.won}, lost ${R.lost}${R.ties ? ` and tied ${R.ties}` : ''} of her lip syncs: by that record, ${R.rank}${sfx(R.rank)} of the ${idx.rated} queens with at least four. The lip sync model finds no lasting difference in talent between queens: a lip sync turns on the night and on the season’s track record, not on who she is.`];
     }
     if (ask === 'fav') {
       const fs = rs.filter((r) => r.lead);
