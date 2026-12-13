@@ -1559,3 +1559,19 @@ would bake one reader's spoiler choice into the HTML); pages per pair of queens 
 redirects and marked `noindex`: about a thousand thin pages would dilute the rest); a `robots.txt`
 (it must sit at the domain's root, which is another site; with none, everything may be crawled, and
 the sitemap can be given to search engines directly or named in that root file).
+
+## 2026-12-13: Visit counts with GoatCounter
+
+**Decision:** count visits with GoatCounter (the-werkroom.goatcounter.com), on the published site and the
+plain queen and season pages. It sets no cookies, keeps nothing that identifies a reader, and needs no consent
+banner. `web/js/visits.js` loads it only on westerling.nu, so local previews and the CI smoke test load
+nothing. The site keeps each view in the query string, so the script counts every new view as a path made of
+its ids only (tab, franchise, season, episode, queen, song, artist, story). Display settings are dropped,
+and a question typed into the search is counted as `find=…`, never by its words.
+
+**Why:** to see which pages and charts people actually use before reshaping the Overview and the menu,
+instead of guessing.
+
+**Options:** Plausible or Fathom (paid; same idea); Google Analytics (cookies, a consent banner, and data
+sent to an ad company: rejected); server logs (GitHub Pages doesn't provide them); nothing (the redesign
+would rest on guesses).

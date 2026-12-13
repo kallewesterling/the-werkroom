@@ -54,7 +54,8 @@ def head(title: str, desc: str, canonical: str, image: str, ld_json: str, depth:
 {f'<meta property="og:image" content="{e(image)}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">' if image else ''}
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="{up}share.css">
-{ld_json}</head>
+{ld_json}<script src="{up}../js/visits.js" defer></script>
+</head>
 <body>
 <header class="top"><a class="brand" href="{up}index.html"><span aria-hidden="true">✦</span> The Werkroom</a>
 <nav aria-label="The site"><a href="{up}../">Charts and models</a> · <a href="{up}index.html">Every queen and season</a></nav></header>
@@ -65,7 +66,8 @@ def head(title: str, desc: str, canonical: str, image: str, ld_json: str, depth:
 FOOT = """</main>
 <footer><p>Data: English Wikipedia's <i>Drag Race</i> season pages, by their contributors, licensed
 <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; these pages are derived from them and shared under the same licence.
-Photos: Wikimedia Commons, credited beside each. Results of seasons still airing (or with a finale in the last two weeks) are left out, so these pages don't spoil them.</p></footer>
+Photos: Wikimedia Commons, credited beside each. Results of seasons still airing (or with a finale in the last two weeks) are left out, so these pages don't spoil them.
+Visits are counted with <a href="https://www.goatcounter.com/">GoatCounter</a>: no cookies, nothing that identifies you.</p></footer>
 </body></html>
 """
 
