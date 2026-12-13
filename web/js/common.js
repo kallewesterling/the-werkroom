@@ -611,10 +611,16 @@
     el.querySelectorAll('svg').forEach((n) => n.remove());
     if (!groups.length) return;
     const eps = [...new Set(groups.flatMap((g) => g.rs.map((r) => +r.episode)))].sort((a, b) => a - b);
+    // label widths from a canvas in the labels' font: getComputedTextLength() gives 0 when the grid
+    // is drawn while hidden (as on the way from the Queens index), and the names then ran under the cells
     const probe = d3.select(el).append('svg').attr('width', 0).attr('height', 0);
-    const nameW = d3.max(groups, (g) => probe.append('text').attr('class', 'dr-axis-label').text(g.label).node().getComputedTextLength()) || 80;
-    const sideW = d3.max(groups, (g) => probe.append('text').attr('class', 'dr-axis-label').text(g.side || '').node().getComputedTextLength()) || 0;
+    const cs = getComputedStyle(probe.append('text').attr('class', 'dr-axis-label').node());
+    const font = `${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;   // read before the probe goes (the style is live)
     probe.remove();
+    const ctx = (drGrid._ctx = drGrid._ctx || document.createElement('canvas').getContext('2d'));
+    ctx.font = font;
+    const nameW = d3.max(groups, (g) => ctx.measureText(g.label || '').width) || 80;
+    const sideW = d3.max(groups, (g) => ctx.measureText(g.side || '').width) || 0;
     const cell = Math.max(el.clientWidth < 560 ? 17 : 20, Math.min(30, (el.clientWidth - nameW - sideW - 24) / Math.max(1, eps.length)));
     const m = { t: 22, l: nameW + sideW + 20 };
     const W = m.l + eps.length * cell + 4, H = m.t + groups.length * cell + 4;

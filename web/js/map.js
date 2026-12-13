@@ -119,13 +119,54 @@
     range.id = `dr-map-when-${el.dataset.scope || 'all'}`; range.setAttribute('aria-label', 'Show the map as of');
     const say = make('p', 'dr-map-when'); say.setAttribute('aria-live', 'polite');
     time.append(play, range);
+    // zoom buttons, and a hint shown when someone scrolls over the map without Ctrl/⌘
+    const zb = make('div', 'dr-map-zoom'); zb.setAttribute('role', 'group'); zb.setAttribute('aria-label', 'Zoom the map');
+    const zbtn = (text, label) => { const b = make('button', 'dr-map-zbtn', text); b.type = 'button'; b.setAttribute('aria-label', label); b.title = label; zb.append(b); return b; };
+    const zin = zbtn('+', 'Zoom in'), zout = zbtn('−', 'Zoom out'), zreset = zbtn('⟲', 'Reset the view');
+    const hint = make('div', 'dr-map-hint', /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent) ? 'Hold ⌘ and scroll to zoom' : 'Hold Ctrl and scroll to zoom');
+    hint.setAttribute('aria-hidden', 'true');
+    box.append(zb, hint);
     el.append(time, say, box);
     if (world.failed) el.append(make('p', 'dr-muted dr-map-msg', 'The world outline could not be loaded; the dots are still in place.'));
 
-    const m = { dataKey, W, H, proj, g, dots, r, k: 1, x: 0, y: 0, region: null, t: t1, pts };
+    const m = { dataKey, W, H, proj, g, dots, r, k: 1, x: 0, y: 0, region: null, t: t1, pts, svg };
+    const count = (p) => p.when.filter((w) => w <= m.t).length;
+    // dots keep their size on screen at any zoom
+    m.sizeDots = () => dots.attr('r', (p) => { const c = count(p); return c ? r(c) / m.k : 0; });
+
+    // zooming and panning: d3.zoom holds the one transform; region buttons animate it too (zoomTo)
+    const KMAX = 24;
+    const zoom = d3.zoom().scaleExtent([1, KMAX]).translateExtent([[0, 0], [W, H]]).extent([[0, 0], [W, H]])
+      // a wheel notch (with Ctrl/⌘) zooms by about 1.3×; a trackpad pinch (small deltas) keeps d3's speed
+      .wheelDelta((e) => -e.deltaY * (e.deltaMode === 1 ? 0.05 : e.deltaMode ? 1 : 0.002) * (Math.abs(e.deltaY) < 40 ? 10 : 2))
+      .filter((e) => {
+        if (e.type === 'wheel') {
+          if (e.ctrlKey || e.metaKey) return true;
+          hint.classList.add('dr-on'); clearTimeout(hint._t); hint._t = setTimeout(() => hint.classList.remove('dr-on'), 1400);
+          return false;   // a plain scroll scrolls the page
+        }
+        // touch: two fingers pinch; one finger pans only once zoomed in, so the page still scrolls past the map
+        if (e.type === 'touchstart') return e.touches.length > 1 || m.k > 1.01;
+        return !e.button;
+      })
+      .on('zoom', (e) => {
+        const t = e.transform; m.k = t.k; m.x = t.x; m.y = t.y;
+        g.attr('transform', t.toString());
+        m.sizeDots();
+        svg.style('touch-action', m.k > 1.01 ? 'none' : 'pan-x pan-y');
+        zout.disabled = m.k <= 1.001; zin.disabled = m.k >= KMAX - 0.01;
+        box.classList.toggle('dr-map-zoomed', m.k > 1.01);
+      });
+    svg.call(zoom).style('touch-action', 'pan-x pan-y');
+    m.zoom = zoom;
+    const step = (f) => svg.transition().duration(reduced() ? 0 : 320).call(zoom.scaleBy, f);
+    zin.addEventListener('click', () => step(2));
+    zout.addEventListener('click', () => step(0.5));
+    zreset.addEventListener('click', () => { const k = m.region; m.region = null; zoomTo(m, k, reduced() ? 0 : 700); });
+
     const setTime = (t, animate) => {
       m.t = t; range.value = t; range.setAttribute('aria-valuetext', mSay(t));
-      const n = (p) => p.when.filter((w) => w <= t).length;
+      const n = count;
       (animate ? dots.transition().duration(180) : dots).attr('r', (p) => (n(p) ? r(n(p)) / m.k : 0));
       dots.classed('dr-map-dot-off', (p) => !n(p));
       const queens = d3.sum(pts, n), placesN = pts.filter((p) => n(p)).length;
@@ -171,17 +212,15 @@
       view = [(x0 + x1) / 2, (y0 + y1) / 2, Math.min(m.W, w)];
     }
     const cur = [(m.W / 2 - m.x) / m.k, (m.H / 2 - m.y) / m.k, m.W / m.k];
-    const apply = (v) => {
-      m.k = m.W / v[2]; m.x = m.W / 2 - v[0] * m.k; m.y = m.H / 2 - v[1] * m.k;
-      m.g.attr('transform', `translate(${m.x},${m.y}) scale(${m.k})`);
-      m.setTime(m.t, false);   // dot sizes for the new scale
-    };
+    // the view [cx, cy, width] as the zoom's transform; d3.zoom moves there (by d3.interpolateZoom,
+    // its default) and keeps it inside the map
+    const k = m.W / view[2];
+    const to = d3.zoomIdentity.translate(m.W / 2 - view[0] * k, m.H / 2 - view[1] * k).scale(k);
     m.region = key;
-    m.g.interrupt();
-    if (!duration) { apply(view); return; }
-    const i = d3.interpolateZoom(cur, view);
-    m.g.transition().duration(Math.min(1400, Math.max(500, i.duration * 0.7))).ease(d3.easeCubicInOut)
-      .tween('zoom', () => (t) => apply(i(t)));
+    m.svg.interrupt();
+    if (!duration) { m.svg.call(m.zoom.transform, to); return; }
+    const ms = Math.min(1400, Math.max(500, d3.interpolateZoom(cur, view).duration * 0.7));
+    m.svg.transition().duration(ms).ease(d3.easeCubicInOut).call(m.zoom.transform, to);
   }
 
   // the same places in words: the commonest hometowns and countries
