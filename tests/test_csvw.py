@@ -63,3 +63,19 @@ def test_values_keys_and_references():
             missing = {r[col] for r in rows if r[col] and r[col] not in have}
             assert not missing, f"{t['url']}.{col}: {sorted(missing)[:3]} not in {ref['resource']}"
     assert not bad, bad
+
+
+@pytest.mark.skipif(not META.exists(), reason="downloads not exported")
+def test_episodes_and_roles_link_to_wikidata():
+    meta = {t["url"]: t for t in json.loads(META.read_text())["tables"]}
+    ep = meta["episodes.csv"]["tableSchema"]
+    assert ep["aboutUrl"].endswith("?tab=seasons&season={season_id}&episode={episode}")
+    col = {c["name"]: c for c in ep["columns"]}["wikidata_qid"]
+    assert col["propertyUrl"].endswith("owl#sameAs")
+    episodes = _read("episodes.csv")
+    linked = [e for e in episodes if e["wikidata_qid"]]
+    assert linked and len({e["wikidata_qid"] for e in linked}) == len(linked), "an item linked to two episodes"
+    roles = _read("roles.csv")
+    assert any(r["role_qid"] for r in roles)
+    assert all(r["role_wiki"] for r in roles if r["role_qid"]), "a role item without a Wikipedia link"
+    assert all(re.fullmatch(r"Q\d+", r["role_qid"]) for r in roles if r["role_qid"])

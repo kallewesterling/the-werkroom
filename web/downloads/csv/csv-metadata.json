@@ -13,7 +13,7 @@
  },
  "dc:source": "English Wikipedia's Drag Race season pages, by their contributors",
  "dc:modified": {
-  "@value": "2026-12-12",
+  "@value": "2026-12-13",
   "@type": "xsd:date"
  },
  "dc:description": "Column meanings and known gaps: https://github.com/kallewesterling/the-werkroom/blob/main/SCHEMA.md",
@@ -458,7 +458,8 @@
      {
       "name": "episode",
       "titles": "episode",
-      "datatype": "integer"
+      "datatype": "integer",
+      "valueUrl": "https://westerling.nu/the-werkroom/?tab=seasons&season={season_id}&episode={episode}"
      },
      {
       "name": "stage",
@@ -562,7 +563,8 @@
      {
       "name": "episode",
       "titles": "episode",
-      "datatype": "integer"
+      "datatype": "integer",
+      "valueUrl": "https://westerling.nu/the-werkroom/?tab=seasons&season={season_id}&episode={episode}"
      },
      {
       "name": "seq",
@@ -775,8 +777,16 @@
       "name": "runway_theme",
       "titles": "runway_theme",
       "datatype": "string"
+     },
+     {
+      "name": "wikidata_qid",
+      "titles": "wikidata_qid",
+      "datatype": "string",
+      "propertyUrl": "http://www.w3.org/2002/07/owl#sameAs",
+      "valueUrl": "http://www.wikidata.org/entity/{wikidata_qid}"
      }
     ],
+    "aboutUrl": "https://westerling.nu/the-werkroom/?tab=seasons&season={season_id}&episode={episode}",
     "primaryKey": [
      "season_id",
      "episode"
@@ -807,7 +817,8 @@
      {
       "name": "episode",
       "titles": "episode",
-      "datatype": "integer"
+      "datatype": "integer",
+      "valueUrl": "https://westerling.nu/the-werkroom/?tab=seasons&season={season_id}&episode={episode}"
      },
      {
       "name": "key",
@@ -859,7 +870,8 @@
      {
       "name": "episode",
       "titles": "episode",
-      "datatype": "integer"
+      "datatype": "integer",
+      "valueUrl": "https://westerling.nu/the-werkroom/?tab=seasons&season={season_id}&episode={episode}"
      },
      {
       "name": "role",
@@ -947,7 +959,8 @@
      {
       "name": "episode",
       "titles": "episode",
-      "datatype": "integer"
+      "datatype": "integer",
+      "valueUrl": "https://westerling.nu/the-werkroom/?tab=seasons&season={season_id}&episode={episode}"
      },
      {
       "name": "queen_id",
@@ -964,6 +977,12 @@
       "name": "role_wiki",
       "titles": "role_wiki",
       "datatype": "string"
+     },
+     {
+      "name": "role_qid",
+      "titles": "role_qid",
+      "datatype": "string",
+      "valueUrl": "http://www.wikidata.org/entity/{role_qid}"
      }
     ],
     "primaryKey": [
@@ -1008,14 +1027,9 @@
       "datatype": "string"
      },
      {
-      "name": "lat",
-      "titles": "lat",
-      "datatype": "double"
-     },
-     {
-      "name": "lon",
-      "titles": "lon",
-      "datatype": "double"
+      "name": "country",
+      "titles": "country",
+      "datatype": "string"
      },
      {
       "name": "country_qid",
@@ -1024,9 +1038,14 @@
       "valueUrl": "http://www.wikidata.org/entity/{country_qid}"
      },
      {
-      "name": "country",
-      "titles": "country",
-      "datatype": "string"
+      "name": "lat",
+      "titles": "lat",
+      "datatype": "double"
+     },
+     {
+      "name": "lon",
+      "titles": "lon",
+      "datatype": "double"
      }
     ],
     "primaryKey": "place_qid"

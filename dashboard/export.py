@@ -174,7 +174,7 @@ def main() -> None:
 
     # -- roles: who each queen played (Snatch Game's celebrities, acting parts), for the search
     roles = rows_of(con, """
-        SELECT season_id, episode, queen_id, role, role_wiki FROM roles
+        SELECT season_id, episode, queen_id, role, role_wiki, role_qid FROM roles
         ORDER BY season_id, episode, queen_id, role""")
     write("roles", roles, db, built_at)
 

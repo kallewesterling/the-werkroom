@@ -164,7 +164,13 @@ default table otherwise. Each season's legend is in `placement_codes`.
 ### `episodes`
 `season_id`, `episode`, `episode_overall`, `title`, `air_date` (ISO), `air_date_text`,
 `viewers`, `viewers_unit` (only where the page has a ratings table), `summary`,
-`main_challenge`, `challenge_type`, `mini_challenge`, `runway_theme`
+`main_challenge`, `challenge_type`, `mini_challenge`, `runway_theme`, `wikidata_qid`
+
+`wikidata_qid` is the episode's Wikidata item, where Wikidata has one (mostly US seasons 4 on):
+an item whose season (P4908, or "part of") is the season's item, matched when both its number
+in the season and its title agree with ours (forgiving "#"/"Number", a leading "The", and one
+title being the start of the other). Items whose number matches but whose title doesn't are
+listed in `report.json` (`wikidata_episodes_mismatched`) and left unlinked.
 
 `challenge_type` is a keyword heuristic (`dragrace/challenges.py`). Values: `snatch_game`,
 `makeover`, `ball`, `rusical`, `roast`, `talent_show`, `music`, `comedy`, `acting`,
@@ -190,7 +196,10 @@ is a place ("Bangkok", "Santiago, Chile"). Coordinates are a point for the whole
 city's centre), good for a map, not for distances.
 
 ### `roles`: who a queen played in an episode
-`season_id`, `episode`, `queen_id`, `role`, `role_wiki` (the role's Wikipedia page, where linked)
+`season_id`, `episode`, `queen_id`, `role`, `role_wiki` (the role's Wikipedia page, where linked),
+`role_qid` (the Wikidata item of the person or character played: only when the link goes to a
+person, a group, a fictional character or a figure of myth or religion, so a link that redirects
+to a TV show or a family gives none)
 
 From the plain lists in the episode summaries ("Alaska as [[Lady Bunny]]"): Snatch Game's
 celebrities (join `episodes` on `challenge_type = 'snatch_game'`, or use the `snatch_game`

@@ -1,769 +1,769 @@
-season_id,episode,queen_id,role,role_wiki
-us-02,4,jessica-wild,RuPaul,RuPaul
-us-02,4,jujubee,Kimora Lee,Kimora Lee
-us-02,4,morgan-mcmichaels,Pink,Pink (singer)
-us-02,4,pandora-boxx,Carol Channing,Carol Channing
-us-02,4,raven,Paris Hilton,Paris Hilton
-us-02,4,sahara-davenport,Whitney Houston,Whitney Houston
-us-02,4,kylie-sonique-love,Lady Gaga,Lady Gaga
-us-02,4,tatianna,Britney Spears,Britney Spears
-us-02,4,tyra-sanchez,Beyoncé,Beyoncé
-us-03,6,alexis-mateo,Alicia Keys,Alicia Keys
-us-03,6,carmen-carrera,Jennifer Lopez,Jennifer Lopez
-us-03,6,delta-work,Cher,Cher
-us-03,6,manila-luzon,Imelda Marcos,Imelda Marcos
-us-03,6,mariah-paris-balenciaga,Joan Crawford,Joan Crawford
-us-03,6,raja-gemini,Tyra Banks,Tyra Banks
-us-03,6,shangela,Tina Turner,Tina Turner
-us-03,6,stacy-layne-matthews,Mo'Nique,Mo'Nique
-us-03,6,yara-sofia,Amy Winehouse,Amy Winehouse
-us-04,5,chad-michaels,Cher,Cher
-us-04,5,dida-ritz,Wendy Williams,Wendy Williams
-us-04,5,jiggly-caliente,Snooki,Snooki
-us-04,5,kenya-michaels,Beyoncé,Beyoncé
-us-04,5,latrice-royale,Aretha Franklin,Aretha Franklin
-us-04,5,dwayne-cooper,Diana Ross,Diana Ross
-us-04,5,jaremi-carey,Lady Gaga,Lady Gaga
-us-04,5,sharon-needles,Michelle Visage,Michelle Visage
-us-04,5,willam-belli,Jessica Simpson,Jessica Simpson
-us-05,5,alaska-thunderfuck,Lady Bunny,Lady Bunny
-us-05,5,alyssa-edwards,Katy Perry,Katy Perry
-us-05,5,coco-montrese,Janet Jackson,Janet Jackson
-us-05,5,detox,Kesha,Kesha
-us-05,5,ivy-winters,Marilyn Monroe,Marilyn Monroe
-us-05,5,jade-jolie,Taylor Swift,Taylor Swift
-us-05,5,jinkx-monsoon,Little Edie,Edith Bouvier Beale
-us-05,5,lineysha-sparx,Celia Cruz,Celia Cruz
-us-05,5,roxxxy-andrews,Tamar Braxton,Tamar Braxton
-us-06,5,adore-delano,Anna Nicole Smith,Anna Nicole Smith
-us-06,5,bendelacreme,Maggie Smith,Maggie Smith
-us-06,5,bianca-del-rio,Judge Judy,Judge Judy
-us-06,5,courtney-act,Fran Drescher,Fran Drescher
-us-06,5,darienne-lake,Paula Deen,Paula Deen
-us-06,5,gia-gunn,Kim Kardashian,Kim Kardashian
-us-06,5,joslyn-fox,Teresa Giudice,Teresa Giudice
-us-06,5,laganja-estranja,Rachel Zoe,Rachel Zoe
-us-06,5,milk,Julia Child,Julia Child
-us-06,5,trinity-k-bonet,Nicki Minaj,Nicki Minaj
-us-07,7,ginger-minj,Adele,Adele
-us-07,7,jaidynn-diore-fierce,Raven-Symoné,Raven-Symoné
-us-07,7,kennedy-davenport,Little Richard,Little Richard
-us-07,7,katya-zamolodchikova,Suze Orman,Suze Orman
-us-07,7,max,Sharon Needles,Sharon Needles
-us-07,7,miss-fame,Donatella Versace,Donatella Versace
-us-07,7,pearl,Big Ang,Angela Raiola
-us-07,7,violet-chachki,Alyssa Edwards,Alyssa Edwards
-us-08,5,acid-betty,Nancy Grace,Nancy Grace
-us-08,5,bob-the-drag-queen,Uzo Aduba,Uzo Aduba
-us-08,5,bob-the-drag-queen,Carol Channing,Carol Channing
-us-08,5,chi-chi-devayne,Eartha Kitt,Eartha Kitt
-us-08,5,derrick-barry,Britney Spears,Britney Spears
-us-08,5,kim-chi,Kimmy Jong-Un,Kim Jong-un
-us-08,5,naomi-smalls,Tiffany Pollard,Tiffany Pollard
-us-08,5,robbie-turner,Diana Vreeland,Diana Vreeland
-us-08,5,thorgy-thor,Michael Jackson,Michael Jackson
-us-09,6,aja,Alyssa Edwards,Alyssa Edwards
-us-09,6,alexis-michelle,Liza Minnelli,Liza Minnelli
-us-09,6,cynthia-lee-fontaine,Sofia Vergara,Sofia Vergara
-us-09,6,farrah-moan,Gigi Gorgeous,Gigi Gorgeous
-us-09,6,nina-bo-nina-brown,Jasmine Masters,Jasmine Masters
-us-09,6,peppermint,NeNe Leakes,NeNe Leakes
-us-09,6,sasha-velour,Marlene Dietrich,Marlene Dietrich
-us-09,6,shea-coulee,Naomi Campbell,Naomi Campbell
-us-09,6,trinity-the-tuck,Amanda Lepore,Amanda Lepore
-us-09,6,valentina,Ariadna Gutiérrez,Ariadna Gutiérrez
-us-10,7,aquaria,Melania Trump,Melania Trump
-us-10,7,asia-o-hara,Beyoncé,Beyoncé
-us-10,7,eureka-o-hara,"Alana ""Honey Boo Boo"" Thompson",Alana Thompson
-us-10,7,kameron-michaels,Chyna,Chyna
-us-10,7,miz-cracker,Dorothy Parker,Dorothy Parker
-us-10,7,monet-x-change,Maya Angelou,Maya Angelou
-us-10,7,mo-heart,Maxine Waters,Maxine Waters
-us-10,7,the-vixen,Blue Ivy Carter,Blue Ivy Carter
-us-11,8,a-keria-c-davenport,Tiffany Haddish,Tiffany Haddish
-us-11,8,brooke-lynn-hytes,Celine Dion,Celine Dion
-us-11,8,nina-west,Harvey Fierstein,Harvey Fierstein
-us-11,8,nina-west,Jo Anne Worley,Jo Anne Worley
-us-11,8,plastique-tiara,Lovely Mimi,
-us-11,8,shuga-cain,Charo,Charo
-us-11,8,silky-nutmeg-ganache,Ts Madison,Ts Madison
-us-11,8,vanessa-vanjie-mateo,Danielle Bregoli,Danielle Bregoli
-us-11,8,yvie-oddly,Whoopi Goldberg,Whoopi Goldberg
-us-12,6,aiden-zhane,Patricia Quinn,Patricia Quinn
-us-12,6,brita-filter,Jennifer Holliday,Jennifer Holliday
-us-12,6,crystal-methyd,Poppy,Poppy (entertainer)
-us-12,6,gigi-goode,Maria the Robot,Sophia (robot)
-us-12,6,heidi-n-closet,Leslie Jones,Leslie Jones (comedian)
-us-12,6,jackie-cox,Lisa Rinna,Lisa Rinna
-us-12,6,jan-sport,Bernadette Peters,Bernadette Peters
-us-12,6,jaida-essence-hall,Cardi B,Cardi B
-us-12,6,sherry-pie,Katharine Hepburn,Katharine Hepburn
-us-12,6,widow-von-du,Tina Turner,Tina Turner
-us-12,6,widow-von-du,Ike Turner,Ike Turner
-us-13,9,denali,Jonathan Van Ness,Jonathan Van Ness
-us-13,9,elliott-with-2-ts,Rue McClanahan,Rue McClanahan
-us-13,9,gottmik,Paris Hilton,Paris Hilton
-us-13,9,kandy-muse,Patrick Starrr,Patrick Starrr
-us-13,9,olivia-lux,Tabitha Brown,Tabitha Brown (actress)
-us-13,9,rose,"Mary, Queen of Scots","Mary, Queen of Scots"
-us-13,9,symone,Harriet Tubman,Harriet Tubman
-us-13,9,tina-burner,Richard Simmons,Richard Simmons
-us-13,9,utica-queen,Bob Ross,Bob Ross
-us-14,10,angeria-paris-vanmicheals,Tammie Brown,Tammie Brown
-us-14,10,bosco,Gwyneth Paltrow,Gwyneth Paltrow
-us-14,10,daya-betty,Ozzy Osbourne,Ozzy Osbourne
-us-14,10,deja-skye,Lil Jon,Lil Jon
-us-14,10,jasmine-kennedie,Betsy DeVos,Betsy DeVos
-us-14,10,jorgeous,Ilana Glazer,Ilana Glazer
-us-14,10,lady-camden,William Shakespeare,William Shakespeare
-us-14,10,willow-pill,Drew Barrymore,Drew Barrymore
-us-15,4,anetra,Gorgena Ramsay,Gordon Ramsay
-us-15,4,luxx-noir-london,Amanda Lepore,Amanda Lepore
-us-15,4,malaysia-babydoll-foxx,Saucy Santana,Saucy Santana
-us-15,4,mistress-isabelle-brooks,Rosie O'Donnell,Rosie O'Donnell
-us-15,4,marcia-marcia-marcia,Tim Gunn,Tim Gunn
-us-15,4,robin-fierce,Karen Huger,Karen Huger
-us-15,4,salina-estitties,the Virgin Mary,Virgin Mary
-us-15,4,amethyst,"Patricia ""Tan Mom"" Krentcil",
-us-15,4,aura-mayari,Bretman Rock,Bretman Rock
-us-15,4,jax,Mona Lisa,Mona Lisa
-us-15,4,loosey-laduca,Joan Rivers,Joan Rivers
-us-15,4,sasha-colby,Jan Crouch,Jan Crouch
-us-15,4,sugar,Trisha Paytas,Trisha Paytas
-us-15,4,spice,Miley Cyrus,Miley Cyrus
-us-15,7,anetra,Cousin Georgie,
-us-15,7,aura-mayari,Widow Davenport,
-us-15,7,jax,Jackson Davenport,
-us-15,7,loosey-laduca,Lizzadene,
-us-15,7,luxx-noir-london,Leo Michaels,
-us-15,7,malaysia-babydoll-foxx,The Reverend,
-us-15,7,marcia-marcia-marcia,Cousin Dodie,
-us-15,7,mistress-isabelle-brooks,Fancy Michaels,
-us-15,7,salina-estitties,"""Aint"" Haddie Ruth",
-us-15,7,sasha-colby,Maxie O'Hara,
-us-15,7,spice,Diandra Davenport,
-us-16,7,dawn,Strudel Von Snapp,
-us-16,7,megami,Schnitzel Von Snapp,
-us-16,7,mhi-ya-iman-le-paige,a Sister Sister,
-us-16,7,morphine-love-dion,a Sister Fister,
-us-16,7,nymphia-wind,Diesel Von Snapp,
-us-16,7,plane-jane,a Baronette Eva,
-us-16,7,plasma,Mariah Grande,
-us-16,7,q,Baroness Braun,
-us-16,7,sapphira-cristal,Mother Superior,
-us-16,7,xunami-muse,a Baronette Magda,
-us-16,8,dawn,Meghan McCain,Meghan McCain
-us-16,8,mhi-ya-iman-le-paige,""" Trina 's cousin, $haquita""",Trina
-us-16,8,morphine-love-dion,Anna Delvey,Anna Delvey
-us-16,8,nymphia-wind,Jane Goodall,Jane Goodall
-us-16,8,plane-jane,Jelena Karleuša,Jelena Karleuša
-us-16,8,plasma,Patti LuPone,Patti LuPone
-us-16,8,q,Amelia Earhart,Amelia Earhart
-us-16,8,sapphira-cristal,James Brown,James Brown
-us-16,8,xunami-muse,"""The Gold Tooth Fairy """,Tooth Fairy
-us-17,7,acacia-forgot,Trisha Paytas,Trisha Paytas
-us-17,7,arrietty,“Baby Cupid ”,Cupid
-us-17,7,crystal-envy,Nicole Richie,Nicole Richie
-us-17,7,jewels-sparkles,“Miss Big Feet ”,Bigfoot
-us-17,7,kori-king,Big Ang,Angela Raiola
-us-17,7,lana-ja-rae,Rosa Parks,Rosa Parks
-us-17,7,lexi-love,Gilbert Gottfried,Gilbert Gottfried
-us-17,7,lydia-b-kollins,David Lynch,David Lynch
-us-17,7,onya-nurve,Eddie Murphy,Eddie Murphy
-us-17,7,sam-star,Kim Gravel,Kim of Queens
-us-17,7,suzie-toot,Ellen Greene,Ellen Greene
-us-17,8,acacia-forgot,Kansas Dorothy,
-us-17,8,arrietty,the Scarecrow,
-us-17,8,jewels-sparkles,the Good Witch,
-us-17,8,kori-king,a Flying Monkey,
-us-17,8,lana-ja-rae,the Tin Woman,
-us-17,8,lexi-love,the Lioness,
-us-17,8,lydia-b-kollins,a Flying Monkey,
-us-17,8,onya-nurve,Harlem Dorothy,
-us-17,8,sam-star,a Cher-inspired Wicked Witch,
-us-17,8,suzie-toot,the Green Witch,
-us-17,11,jewels-sparkles,Chicago,
-us-17,11,lana-ja-rae,Drippy Q,
-us-17,11,lexi-love,Lisa Rimmer,
-us-17,11,lydia-b-kollins,Dr. Sniffy Scattington,
-us-17,11,onya-nurve,Big Fupa,
-us-17,11,sam-star,Shonda Cox,
-us-17,11,suzie-toot,Felicity Slanderpump,
-us-18,8,athena-dion,Greta Feta Onassis,Tina Onassis Niarchos
-us-18,8,darlene-mitchell,Mrs. Claus,Mrs. Claus
-us-18,8,discord-addams,The Pope,The Pope
-us-18,8,jane-don-t,Truman Capote,Truman Capote
-us-18,8,juicy-love-dion,JoJo Siwa,JoJo Siwa
-us-18,8,kenya-pleaser,Lizzo,Lizzo
-us-18,8,mia-starr,Bloody Mary,Bloody Mary (folklore)
-us-18,8,myki-meeks,Drew Barrymore,Drew Barrymore
-us-18,8,nini-coco,Sir David Attenborough,Sir David Attenborough
-us-18,9,athena-dion,Mama Bigbux,
-us-18,9,darlene-mitchell,Brandy,
-us-18,9,discord-addams,Lil' Salty,
-us-18,9,jane-don-t,Miss Shenanigan,
-us-18,9,juicy-love-dion,Cecile Cartier,
-us-18,9,kenya-pleaser,Grace Cartier,
-us-18,9,myki-meeks,Fanny,
-us-18,9,nini-coco,Big Peppa,
-us-18,13,jane-don-t,Late For Her Flight Karen,
-us-18,13,darlene-mitchell,Shoplifting Karen,
-us-18,13,juicy-love-dion,Parking Spot Karen,
-us-18,13,myki-meeks,Traffic Stop Karen,
-us-18,13,nini-coco,HOA Karen,
-us-as-01,2,raven,Bea Arthur,Bea Arthur
-us-as-01,2,jujubee,Fran Drescher,Fran Drescher
-us-as-01,2,nina-flowers,La Lupe,La Lupe
-us-as-01,2,tammie-brown,Tammy Faye,Tammy Faye Messner
-us-as-01,2,manila-luzon,Madonna,Madonna
-us-as-01,2,latrice-royale,Oprah Winfrey,Oprah Winfrey
-us-as-01,2,alexis-mateo,Shakira,Shakira
-us-as-01,2,yara-sofia,Charo,Charo
-us-as-01,2,shannel,Lucille Ball,Lucille Ball
-us-as-01,2,chad-michaels,Bette Davis,Bette Davis
-us-as-02,2,alaska-thunderfuck,Mae West,Mae West
-us-as-02,2,alyssa-edwards,Joan Crawford,Joan Crawford
-us-as-02,2,detox,Nancy Grace,Nancy Grace
-us-as-02,2,ginger-minj,Tammy Faye,Tammy Faye
-us-as-02,2,katya-zamolodchikova,Björk,Björk
-us-as-02,2,jaremi-carey,Theresa Caputo,Theresa Caputo
-us-as-02,2,roxxxy-andrews,Alaska,Alaska Thunderfuck
-us-as-02,2,tatianna,Ariana Grande,Ariana Grande
-us-as-02,3,alaska-thunderfuck,Eve,Eve
-us-as-02,3,alyssa-edwards,Annie Oakley,Annie Oakley
-us-as-02,3,detox,Marie Antoinette,Marie Antoinette
-us-as-02,3,ginger-minj,Catherine the Great,Catherine the Great
-us-as-02,3,katya-zamolodchikova,"Diana, Princess of Wales","Diana, Princess of Wales"
-us-as-02,3,jaremi-carey,Helen of Troy,Helen of Troy
-us-as-02,3,roxxxy-andrews,Eva Perón,Eva Perón
-us-as-03,2,aja,Amy Winehouse,Amy Winehouse
-us-as-03,2,bebe-zahara-benet,Diana Ross,Diana Ross
-us-as-03,2,bendelacreme,Julie Andrews,Julie Andrews
-us-as-03,2,chi-chi-devayne,Patti LaBelle,Patti LaBelle
-us-as-03,2,kennedy-davenport,Janet Jackson,Janet Jackson
-us-as-03,2,milk,Celine Dion,Celine Dion
-us-as-03,2,shangela,Mariah Carey,Mariah Carey
-us-as-03,2,thorgy-thor,Stevie Nicks,Stevie Nicks
-us-as-03,2,trixie-mattel,Dolly Parton,Dolly Parton
-us-as-03,4,aja,Crystal LaBeija,Crystal LaBeija
-us-as-03,4,bebe-zahara-benet,Grace Jones,Grace Jones
-us-as-03,4,bendelacreme,Paul Lynde,Paul Lynde
-us-as-03,4,chi-chi-devayne,Maya Angelou,Maya Angelou
-us-as-03,4,kennedy-davenport,Phaedra Parks,The Real Housewives of Atlanta
-us-as-03,4,shangela,Jenifer Lewis,Jenifer Lewis
-us-as-03,4,trixie-mattel,RuPaul,RuPaul
-us-as-04,3,monet-x-change,Whitney Houston,Whitney Houston
-us-as-04,3,naomi-smalls,Wendy Williams,Wendy Williams
-us-as-04,3,trinity-the-tuck,Caitlyn Jenner,Caitlyn Jenner
-us-as-04,3,valentina,Eartha Kitt,Eartha Kitt
-us-as-04,3,gia-gunn,Jenny Bui,Jenny Bui
-us-as-04,3,latrice-royale,Della Reese,Della Reese
-us-as-04,3,manila-luzon,Barbra Streisand,Barbra Streisand
-us-as-04,3,mo-heart,Tiffany Haddish,Tiffany Haddish
-us-as-05,5,alexis-mateo,Walter Mercado,Walter Mercado
-us-as-05,5,india-ferrah,Jeffree Star,Jeffree Star
-us-as-05,5,miz-cracker,Lady Gaga,Lady Gaga
-us-as-05,5,blair-st-clair,Ellen DeGeneres,Ellen DeGeneres
-us-as-05,5,jujubee,Eartha Kitt,Eartha Kitt
-us-as-05,5,shea-coulee,Flavor Flav,Flavor Flav
-us-as-06,4,a-keria-c-davenport,Prince,Prince (musician)
-us-as-06,4,eureka-o-hara,Madonna,Madonna
-us-as-06,4,ginger-minj,Fergie,Fergie (singer)
-us-as-06,4,kylie-sonique-love,Steven Tyler,Steven Tyler
-us-as-06,4,pandora-boxx,Carol Channing,Carol Channing
-us-as-06,4,ra-jah-o-hara,Diana Ross,Diana Ross
-us-as-06,4,scarlet-envy,Katy Perry,Katy Perry
-us-as-06,4,trinity-k-bonet,Beyoncé,Beyoncé
-us-as-06,4,yara-sofia,Shakira,Shakira
-us-as-06,6,a-keria-c-davenport,Gabby,Gabourey Sidibe
-us-as-06,6,eureka-o-hara,Kathy Bates,Kathy Bates
-us-as-06,6,ginger-minj,Emma,Emma Roberts
-us-as-06,6,jan-sport,Leia,Lea Michele
-us-as-06,6,kylie-sonique-love,Jessica,Jessica Lange
-us-as-06,6,pandora-boxx,Frances,Frances Conroy
-us-as-06,6,pandora-boxx,Joan Crawford,Joan Crawford
-us-as-06,8,ginger-minj,Phyllis Diller,Phyllis Diller
-us-as-06,8,kylie-sonique-love,Dolly Parton,Dolly Parton
-us-as-06,8,trinity-k-bonet,Whitney Houston,Whitney Houston
-us-as-06,8,eureka-o-hara,Divine,Divine (performer)
-us-as-06,8,pandora-boxx,Kim Cattrall,Kim Cattrall
-us-as-06,8,ra-jah-o-hara,La Toya Jackson,La Toya Jackson
-us-as-06,9,eureka-o-hara,Alexandria McQueen,
-us-as-06,9,ginger-minj,Taralynn Dubois Devereaux Belle Jr. III,
-us-as-06,9,kylie-sonique-love,Miss Behave,
-us-as-06,9,ra-jah-o-hara,I'Siya Queen,
-us-as-06,9,trinity-k-bonet,Fierce Furlicia the Feline,
-us-as-07,2,jaida-essence-hall,Prince,Prince (musician)
-us-as-07,2,jaida-essence-hall,The Lady Chablis,The Lady Chablis
-us-as-07,2,jinkx-monsoon,Natasha Lyonne,Natasha Lyonne
-us-as-07,2,jinkx-monsoon,Judy Garland,Judy Garland
-us-as-07,2,monet-x-change,Mike Tyson,Mike Tyson
-us-as-07,2,monet-x-change,Martin Lawrence,Martin Lawrence
-us-as-07,2,raja-gemini,Madame,Wayland Flowers
-us-as-07,2,raja-gemini,Diana Vreeland,Diana Vreeland
-us-as-07,2,shea-coulee,Elsa Majimbo,Elsa Majimbo
-us-as-07,2,shea-coulee,Miss J,J. Alexander (model)
-us-as-07,2,trinity-the-tuck,Satan,Satan
-us-as-07,2,trinity-the-tuck,Leslie Jordan,Leslie Jordan
-us-as-07,2,the-vivienne,Joanna Lumley,Joanna Lumley
-us-as-07,2,the-vivienne,Catherine Tate,Catherine Tate
-us-as-07,2,yvie-oddly,Rico Nasty,Rico Nasty
-us-as-07,2,yvie-oddly,The Boogieman,Bogeyman
-us-as-09,3,angeria-paris-vanmicheals,Marla Gibbs,Marla Gibbs
-us-as-09,3,jorgeous,John Leguizamo,John Leguizamo
-us-as-09,3,roxxxy-andrews,Tasha Salad,RuPaul's Drag Race season 5
-us-as-09,3,shannel,Liberace,Liberace
-us-as-09,3,gottmik,Pal,Pal (dog)
-us-as-09,3,nina-west,Liberace,
-us-as-09,3,plastique-tiara,Ali Wong,Ali Wong
-us-as-09,3,vanessa-vanjie-mateo,Cleopatra,Cleopatra
-uk-01,4,baga-chipz,Margaret Thatcher,Margaret Thatcher
-uk-01,4,blu-hydrangea,Mary Berry,Mary Berry
-uk-01,4,cheryl,Gemma Collins,Gemma Collins
-uk-01,4,crystal,Rue McClanahan,Rue McClanahan
-uk-01,4,divina-de-campo,Julia Child,Julia Child
-uk-01,4,sum-ting-wong,Sir David Attenborough,David Attenborough
-uk-01,4,the-vivienne,Donald Trump,Donald Trump
-uk-02,6,a-whora,Louie Spence,Louie Spence
-uk-02,6,bimini-bon-boulash,Katie Price,Katie Price
-uk-02,6,ellie-diamond,Matt Lucas,Matt Lucas
-uk-02,6,lawrence-chaney,Miriam Margolyes,Miriam Margolyes
-uk-02,6,sister-sister,Sally Morgan,Sally Morgan (psychic)
-uk-02,6,tayce,Jane Turner,Jane Turner
-uk-02,6,tia-kofi,Mel B,Mel B
-uk-03,6,choriza-may,Margarita Pracatan,Margarita Pracatan
-uk-03,6,ella-vaday,Nigella Lawson,Nigella Lawson
-uk-03,6,kitty-scott-claus,Gemma Collins,Gemma Collins
-uk-03,6,krystal-versace,Selina Mosinski,Selina Mosinski
-uk-03,6,river-medway,Amy Childs,Amy Childs
-uk-03,6,scarlett-harlett,Macaulay Culkin,Macaulay Culkin
-uk-03,6,vanity-milan,Jocelyn Jee Esien,Jocelyn Jee Esien
-uk-04,1,baby,Rastamouse,Rastamouse
-uk-04,1,black-peppa,Mr Blobby,Mr Blobby
-uk-04,1,cheddar-gorgeous,BBC Test Card F,Test Card F
-uk-04,1,copper-topp,Julie Walters in the Two Soups sketch,Julie Walters
-uk-04,1,dakota-schiffer,Anne Boleyn in Horrible Histories,Anne Boleyn
-uk-04,1,danny-beard,Mr Blobby,
-uk-04,1,jonbers-blonde,Blue Peter,Blue Peter
-uk-04,1,just-may,The Queen Victoria bust from EastEnders,The Queen Victoria
-uk-04,1,le-fil,Pudsey Bear,Pudsey Bear
-uk-04,1,pixie-polite,Del Boy,Del Boy
-uk-04,1,sminty-drop,Antiques Roadshow,Antiques Roadshow
-uk-04,1,starlet,Patsy Stone,Patsy Stone
-uk-04,6,black-peppa,Lil Nas X,Lil Nas X
-uk-04,6,cheddar-gorgeous,Queen Elizabeth I,Elizabeth I
-uk-04,6,dakota-schiffer,Pete Burns,Pete Burns
-uk-04,6,danny-beard,Cilla Black,Cilla Black
-uk-04,6,jonbers-blonde,Saint Patty,Saint Patrick
-uk-04,6,le-fil,Marie Kondo,Marie Kondo
-uk-04,6,pixie-polite,Dame Shirley Bassey,Shirley Bassey
-uk-05,6,cara-melle,Dionne Warwick,Dionne Warwick
-uk-05,6,dedelicious,Lady Colin Campbell,Lady Colin Campbell
-uk-05,6,ginger-johnson,Dame Barbara Cartland,Barbara Cartland
-uk-05,6,kate-butch,Kate Bush,Kate Bush
-uk-05,6,michael-marouli,Catherine Tate,Catherine Tate
-uk-05,6,tomara-thomas,Robin Williams,Robin Williams
-uk-05,6,vicki-vivacious,Fanny Cradock,Fanny Cradock
-uk-06,6,actavia,the Welsh Dragon,Welsh Dragon
-uk-06,6,chanel-o-conor,Miss Coco Peru,Miss Coco Peru
-uk-06,6,charra-tea,Nadine Coyle,Nadine Coyle
-uk-06,6,kyran-thrax,Elvis Presley,Elvis Presley
-uk-06,6,la-voix,Liza Minnelli,Liza Minnelli
-uk-06,6,lill,Queen Victoria,Queen Victoria
-uk-06,6,marmalade,Marie Antoinette,Marie Antoinette
-uk-06,6,rileasa-slaves,Rihanna,Rihanna
-uk-06,7,charra-tea,Kylie Minogue,Kylie Minogue
-uk-06,7,kyran-thrax,George Michael,George Michael
-uk-06,7,la-voix,Dame Shirley Bassey,Shirley Bassey
-uk-06,7,lill,Cilla Black,Cilla Black
-uk-06,7,marmalade,Sir Elton John,Elton John
-uk-06,7,rileasa-slaves,Adele,Adele
-uk-07,7,bones,Liam Gallagher,Liam Gallagher
-uk-07,7,bonnie-ann-clyde,Cher,Cher
-uk-07,7,catrin-feelings,Bonnie Tyler,Bonnie Tyler
-uk-07,7,elle-vosque,JoJo Siwa,JoJo Siwa
-uk-07,7,paige-three,Amazon Alexa,Amazon Alexa
-uk-07,7,silllexa-diction,Zoë Wanamaker,Zoë Wanamaker
-uk-07,7,tayris-mongardi,Matt Lucas,Matt Lucas
-uk-08,3,alik,Rupert Everett,Rupert Everett
-uk-08,3,flesh,Charlotte Tilbury,Charlotte Tilbury
-uk-08,3,ky-kelly,Jane McDonald,Jane McDonald
-uk-08,3,tequila-thirst,Helena Bonham-Carter,Helena Bonham-Carter
-uk-08,3,the-delta-quadrant,Mary Todd Lincoln,Mary Todd Lincoln
-uk-08,3,anita-piss,Bill Skarsgård,Bill Skarsgård
-uk-08,3,coral-hole-mandi,Jane Turner,Jane Turner
-uk-08,3,coral-hole-mandi,Gina Riley,Gina Riley
-uk-08,3,mocha,Guy Fawkes,Guy Fawkes
-uk-08,3,naya-thorn,Gretel,Hansel and Gretel
-uk-08,3,paris-baby,Eve,Eve
-uk-vtw-01,3,baga-chipz,Tracey Fatberg,Hairspray (musical)
-uk-vtw-01,3,blu-hydrangea,Mariah Gon Trappy,Maria von Trapp
-uk-vtw-01,3,janey-jacke,Meryl Streep,Meryl Streep
-uk-vtw-01,3,jimbo,Dodo the Dog,Toto (Oz)
-uk-vtw-01,3,jujubee,Lally Bowelz,Sally Bowles
-uk-vtw-01,3,mo-heart,Dr. Spank-N-Spurter,The Rocky Horror Picture Show
-uk-vtw-01,3,pangina-heals,Widdle Orphan Fannie,Annie (musical)
-uk-vtw-01,4,baga-chipz,Kathy Bates,Kathy Bates
-uk-vtw-01,4,jujubee,Cher,Cher
-uk-vtw-01,4,pangina-heals,Mariah Carey,Mariah Carey
-uk-vtw-01,4,blu-hydrangea,Mike Myers,Mike Myers
-uk-vtw-01,4,janey-jacke,James Charles,James Charles
-uk-vtw-01,4,mo-heart,Billy Porter,Billy Porter (actor)
-uk-vtw-02,4,gothy-kendoll,Kim Woodburn,Kim Woodburn
-uk-vtw-02,4,keta-minaj,Fran Drescher,Fran Drescher
-uk-vtw-02,4,la-grande-dame,Carla Bruni,Carla Bruni
-uk-vtw-02,4,marina-summers,Manny Pacquiao,Manny Pacquiao
-uk-vtw-02,4,choriza-may,Catherine of Aragon,Catherine of Aragon
-uk-vtw-02,4,hannah-conda,Shirley Temple,Shirley Temple
-uk-vtw-02,4,scarlet-envy,the Statue of Liberty,Statue of Liberty
-uk-vtw-02,4,tia-kofi,Anne Boleyn,Anne Boleyn
-uk-vtw-03,3,fontana,Carmen Miranda,Carmen Miranda
-uk-vtw-03,3,gawdland,Cardi B,Cardi B
-uk-vtw-03,3,kate-butch,Humpty Dumpty,Humpty Dumpty
-uk-vtw-03,3,mariah-paris-balenciaga,Jackée Harry,Jackée Harry
-uk-vtw-03,3,minty-fresh,Unicorn,Unicorn
-uk-vtw-03,3,serena-morena,Charo,Charo
-uk-vtw-03,3,sminty-drop,Big Bad Wolf,Big Bad Wolf
-uk-vtw-03,3,the-only-naomy,Gerrharrt H,Adolf Hitler
-uk-vtw-03,3,zahirah-zapanta,Jessica Alves,Jessica Alves
-ca-01,5,boa,Gypsy Rose Blanchard,Gypsy Rose Blanchard
-ca-01,5,ilona-verley,Rebecca More,Rebecca More
-ca-01,5,jimbo,Joan Rivers,Joan Rivers
-ca-01,5,kiara,Mariah Carey,Mariah Carey
-ca-01,5,lemon,JoJo Siwa,JoJo Siwa
-ca-01,5,priyanka,Miss Cleo,Miss Cleo
-ca-01,5,rita-baga,Édith Piaf,Édith Piaf
-ca-01,5,scarlett-bobo,Liza Minnelli,Liza Minnelli
-ca-02,4,adriana,Sofía Vergara,Sofía Vergara
-ca-02,4,eve-6000,Bernie Sanders,Bernie Sanders
-ca-02,4,gia-metric,Jim Carrey,Jim Carrey
-ca-02,4,icesis-couture,La Veneno,La Veneno
-ca-02,4,kendall-gender,Kris Jenner,Kris Jenner
-ca-02,4,kimora-amour,Leslie Jones,Leslie Jones (comedian)
-ca-02,4,pythia,Grimes,Grimes (musician)
-ca-02,4,suki-doll,Yoko Ono,Yoko Ono
-ca-02,4,synthia-kiss,Rachel Zoe,Rachel Zoe
-ca-03,5,bombae,Aziz Ansari,Aziz Ansari
-ca-03,5,gisele-lullaby,Marie Curie,Marie Curie
-ca-03,5,irma-gerd,Marilyn Monroe,Marilyn Monroe
-ca-03,5,jada-shada-hudson,Saucy Santana,Saucy Santana
-ca-03,5,kimmy-couture,Ariana Grande,Ariana Grande
-ca-03,5,lady-boom-boom,Mado Lamotte,Mado Lamotte
-ca-03,5,miss-fiercalicious,Kourtney Kardashian,Kourtney Kardashian
-ca-03,5,vivian-vanderpuss,Tammy Faye Messner,Tammy Faye Messner
-ca-04,5,aimee-yonce-shennel,Jesus Christ,Jesus Christ
-ca-04,5,aurora-matrix,Zhao Bing,Zhao Bing
-ca-04,5,denim,Julia Fox,Julia Fox
-ca-04,5,kiki-coe,Elizabeth Taylor,Elizabeth Taylor
-ca-04,5,kitten-kaboodle,Jennifer Coolidge,Jennifer Coolidge
-ca-04,5,luna-dubois,Mary Cosby,Mary Cosby
-ca-04,5,melinda-verga,Manny Pacquiao,Manny Pacquiao
-ca-04,5,nearah-nuff,Jennifer Coolidge,Jennifer Coolidge
-ca-04,5,venus,Joe Exotic,Joe Exotic
-ca-05,6,helena-poison,Jennifer Tilly,Jennifer Tilly
-ca-05,6,makayla-couture,Oprah Winfrey,Oprah Winfrey
-ca-05,6,minhi-wang,Chairman Mao,Chairman Mao
-ca-05,6,perla,Mary-Kate Olsen,Mary-Kate Olsen
-ca-05,6,the-virgo-queen,Judge Lynn Toler,Lynn Toler
-ca-05,6,uma-gahd,Dee Gruenig,
-ca-05,6,xana,Bettie Page,Bettie Page
-ca-06,3,eboni-la-belle,Keke Palmer,Keke Palmer
-ca-06,3,karamilk,Flavor Flav,Flavor Flav
-ca-06,3,mya-foxx,Theresa Caputo,Theresa Caputo
-ca-06,3,saltina-shaker,Albert Einstein,Albert Einstein
-ca-06,3,sami-landri,Marjorie Taylor Greene,Marjorie Taylor Greene
-ca-06,3,velma-jones,Justin Trudeau,Justin Trudeau
-ca-vtw-01,2,anita-wigl-it,Adele,Adele
-ca-vtw-01,2,icesis-couture,Donatella Versace,Donatella Versace
-ca-vtw-01,2,ra-jah-o-hara,Big Freedia,Big Freedia
-ca-vtw-01,2,rita-baga,Guilda,Guilda
-ca-vtw-01,2,silky-nutmeg-ganache,Lizzo,Lizzo
-ca-vtw-01,2,stephanie-prince,Cardi B,Cardi B
-ca-vtw-01,2,vanity-milan,Spice,Spice (musician)
-ca-vtw-01,2,victoria-scone,Kim Woodburn,Kim Woodburn
-ca-vtw-02,2,alexis-mateo,The Total Karen,
-ca-vtw-02,2,cheryl,The Super Fan,
-ca-vtw-02,2,eureka-o-hara,The Soap Opera Star,
-ca-vtw-02,2,kennedy-davenport,The Know-It-All,
-ca-vtw-02,2,le-fil,The Girl Looking for Love,
-ca-vtw-02,2,lemon,The Gay Guy,
-ca-vtw-02,2,miss-fiercalicious,The Petty Bitch,
-ca-vtw-02,2,tynomi-banks,The Kooky Clairvoyant,
-ca-vtw-02,5,alexis-mateo,Ron DeSantis,Ron DeSantis
-ca-vtw-02,5,cheryl,Queen Victoria,Queen Victoria
-ca-vtw-02,5,kennedy-davenport,Tabitha Brown,Tabitha Brown (actress)
-ca-vtw-02,5,lemon,Susan Boyle,Susan Boyle
-ca-vtw-02,5,miss-fiercalicious,Mother Teresa,Mother Teresa
-du-01,2,anita-wigl-it,Elizabeth II,Elizabeth II
-du-01,2,art-simone,Bindi Irwin,Bindi Irwin
-du-01,2,coco-jumbo,Lizzo,Lizzo
-du-01,2,elektra-shock,Catherine O'Hara,Catherine O'Hara
-du-01,2,etcetera-etcetera,Lindy Chamberlain-Creighton,Lindy Chamberlain-Creighton
-du-01,2,karen-from-finance,Dolly Parton,Dolly Parton
-du-01,2,kita-mean,Dr. Seuss,Dr. Seuss
-du-01,2,maxi-shield,Magda Szubanski,Magda Szubanski
-du-01,2,scarlet-adams,Jennifer Coolidge,Jennifer Coolidge
-du-02,4,beverly-kills,Val Garland,Val Garland
-du-02,4,hannah-conda,Liza Minnelli,Liza Minnelli
-du-02,4,kween-kong,NeNe Leakes,NeNe Leakes
-du-02,4,minnie-cooper,Ellen DeGeneres,Ellen DeGeneres
-du-02,4,molly-poppinz,Orville Peck,Orville Peck
-du-02,4,spankie-jackzon,Dame Edna Everage,Dame Edna Everage
-du-02,4,yuri-guaii,Courtney Love,Courtney Love
-du-03,4,ashley-madison,Jesus Christ,Jesus
-du-03,4,bumpa-love,Kiri Te Kanawa,Kiri Te Kanawa
-du-03,4,flor,Charo,Charo
-du-03,4,gabriella-labucci,Emma Watkins,Emma Watkins
-du-03,4,hollywould-star,Naomi Campbell,Naomi Campbell
-du-03,4,isis-avis-loren,Donatella Versace,Donatella Versace
-du-03,4,rita-menu,Cardi B,Cardi B
-du-04,3,brenda-bressed,Gina Riley,Gina Riley
-du-04,3,freya-armani,Mrs. Claus,Mrs. Claus
-du-04,3,karna-ford,Eddie Murphy,Eddie Murphy
-du-04,3,lazy-susan,Lindsay Lohan,Lindsay Lohan
-du-04,3,lucina-innocence,Tabatha Coffey,Tabatha Coffey
-du-04,3,mandy-moobs,Jane Turner,Jane Turner
-du-04,3,max-drag-queen,Reese Witherspoon,Reese Witherspoon
-du-04,3,nikita-iman,Mother Nature,Mother Nature
-du-04,3,vybe,Julia Child,Julia Child
-du-vtw-01,3,art-simone,Jane Turner,Jane Turner
-du-vtw-01,3,coco-jumbo,Barry White,Barry White
-du-vtw-01,3,estrella-xtravaganza,Charo,Charo
-du-vtw-01,3,flor,Rowan Atkinson,Rowan Atkinson
-du-vtw-01,3,lala-ri,Rick James,Rick James
-du-vtw-01,3,m1ss-jade-so,the Universe,Universe
-du-vtw-01,3,michael-marouli,Tim Curry,Tim Curry
-du-vtw-01,3,nikita-iman,Mary Jane,Cannabis (drug)
-du-vtw-01,3,vybe,Bette Midler,Bette Midler
-th-01,5,amadiva,Cherprang Areekul,Cherprang Areekul
-th-01,5,annee-maywong,Lukkade Metinee,Lukkade Metinee
-th-01,5,b-ella,Leena Jung,
-th-01,5,jaja,Nicki Minaj,Nicki Minaj
-th-01,5,natalia-pliacam,Sumanee Gunakasem,
-th-01,5,petchra,Amy Winehouse,Amy Winehouse
-th-02,8,angele-anang,Vatanika [th],
-th-02,8,bandit,Ornapha Krisadee,
-th-02,8,srimala,Sophia La,
-th-02,8,tormai,Thapanee Ietsrichai,
-th-02,8,vanda-miss-joaquim,Cardi B,Cardi B
-th-03,5,benze-diva,Marilyn Monroe,Marilyn Monroe
-th-03,5,frankie-wonga,Aang Terdterng,
-th-03,5,gawdland,Bryan Tan,
-th-03,5,gigi-ferocious,Rihanna,Rihanna
-th-03,5,nane-sphera,Chao Korkaew,
-th-03,5,siam-phusri,Pumpuang Duangjan,Pumpuang Duangjan
-th-03,5,spicy-sunshine,Pa Tue,
-th-03,5,zepee,Tik Klinsee,
-nl-01,5,chelseaboy,Joe Exotic,Joe Exotic
-nl-01,5,envy-peru,Patty Brard,Patty Brard
-nl-01,5,janey-jacke,Anny Schilder,Anny Schilder
-nl-01,5,ma-ma-queen,Ryanne van Dorst [nl],
-nl-01,5,miss-abby-omg,Michella Kox [nl],
-nl-01,5,sederginne,Mega Mindy,Mega Mindy
-nl-01,7,envy-peru,The Fiancée,
-nl-01,7,janey-jacke,The Temptress,
-nl-01,7,ma-ma-queen,The Queen,
-nl-01,7,miss-abby-omg,The Party Girl,
-nl-02,3,ivy-elyse,Cardi B,Cardi B
-nl-02,3,keta-minaj,Sophie Anderson,Sophie Anderson (actress)
-nl-02,3,love-masisi,Grace Jones,Grace Jones
-nl-02,3,my-little-puny,Marijke Helwegen [nl],
-nl-02,3,tabitha,Kim Holland,Kim Holland (actress)
-nl-02,3,the-countess,Louis XIV,Louis XIV
-nl-02,3,vanessa-van-cartier,Queen Mathilde,Queen Mathilde of Belgium
-nl-02,3,vivaldi,Nikkie Plessen [nl],Nikkie Plessen
-es-01,4,arantxa-castilla-la-mancha,Belén Esteban,Belén Esteban
-es-01,4,carmen-farala,Dakota Tárraga,
-es-01,4,dovima-nurmi,Cayetana Fitz-James Stuart,"Cayetana Fitz-James Stuart, 18th Duchess of Alba"
-es-01,4,hugaceo-crujiente,Mona Lisa,Mona Lisa
-es-01,4,killer-queen,Isabel Díaz Ayuso,Isabel Díaz Ayuso
-es-01,4,pupi-poisson,Karina,Karina (Spanish singer)
-es-01,4,sagittaria,Encarnita Rojas,
-es-02,5,diamante-merybrown,RuPaul,RuPaul
-es-02,5,drag-sethlas,Carmen Lomana,Carmen Lomana
-es-02,5,estrella-xtravaganza,Paquita Salas,Paquita Salas
-es-02,5,juriji-der-klee,"Isabel, 'vecinas de Valencia'",
-es-02,5,marina,Antonia Dell'Atte [it],
-es-02,5,onyx,Joanna of Castile,Joanna of Castile
-es-02,5,sharonne,Verónica Forqué,Verónica Forqué
-es-02,5,venedita-von-dash,Miguel Bosé,Miguel Bosé
-es-03,5,bestiah,La Hierbas,Aquí no hay quien viva
-es-03,5,clover-bish,Maite Galdeano,Gran Hermano (Spanish season 16)
-es-03,5,hornella-gongora,Juan Carlos I,Juan Carlos I
-es-03,5,pakita,Peppa Pig,Peppa Pig
-es-03,5,pink-chadora,Lola Flores,Lola Flores
-es-03,5,pitita,Sara Montiel,Sara Montiel
-es-03,5,the-macarena,Paca La Piraña [es],Paca La Piraña
-es-03,5,vania-vainilla,Bárbara Rey,Bárbara Rey
-es-03,5,visa,Paulina Rubio,Paulina Rubio
-es-04,5,angelita-la-perversa,Glòria Serra,Glòria Serra
-es-04,5,chloe-vittu,Amaia Romero,Amaia (singer)
-es-04,5,la-nina-delantro,El Neng de Castefa [es],
-es-04,5,le-coco,Ana Locking,Ana Locking
-es-04,5,miss-khristo,Ylenia Padilla,Ylenia Padilla
-es-04,5,mariana-stars,Ana María Polo,Ana María Polo
-es-04,5,megui-yeillow,Yurena,Yurena
-es-04,6,angelita-la-perversa,Carmen Sevilla,Carmen Sevilla
-es-04,6,chloe-vittu,Rosalía,Rosalía
-es-04,6,la-nina-delantro,María del Monte,María del Monte
-es-04,6,le-coco,Rocío Jurado,Rocío Jurado
-es-04,6,mariana-stars,The protagonist,
-es-04,6,megui-yeillow,Lola Flores,Lola Flores
-es-as-01,2,drag-sethlas,Aless Gibaja,
-es-as-01,2,hornella-gongora,José Luis Moreno [es],
-es-as-01,2,juriji-der-klee,Aramis Fuster,
-es-as-01,2,onyx,Lorenzo Caprile [es],
-es-as-01,2,pakita,Carmen de Mairena,Carmen de Mairena
-es-as-01,2,pupi-poisson,Tamara Falcó,Tamara Falcó
-es-as-01,2,sagittaria,Rosario Flores,Rosario Flores
-es-as-01,2,samantha-ballentines,Raphael,Raphael (singer)
-it-01,4,ava-hangar,Alice,
-it-01,4,ava-hangar,Ellen Kessler,
-it-01,4,divinity,Belén Rodríguez,Belén Rodríguez
-it-01,4,elecktra-bionic,Francesca Cipriani,Francesca Cipriani
-it-01,4,enorma-jean,Rita Levi-Montalcini,Rita Levi-Montalcini
-it-01,4,farida-kant,Alessandra Celentano [it],
-it-01,4,le-riche,Valeria Marini,Valeria Marini
-it-01,4,luquisha-lubamba,Elettra Lamborghini,Elettra Lamborghini
-it-02,3,aura-eternal,Pamela Prati,Pamela Prati
-it-02,3,la-diamond,Cristiano Malgioglio,Cristiano Malgioglio
-it-02,3,gioffre,Pingu,Pingu
-it-02,3,nehellenia,Elenoire Ferruzzi,
-it-02,3,obama,Barbara D'Urso,Barbara D'Urso
-it-02,3,panthera-virus,Asia Argento,Asia Argento
-it-02,3,la-petite-noire,Chiara Ferragni,Chiara Ferragni
-it-02,3,skandalove,Jill Cooper [it],
-it-03,6,la-prada,Follettina Creation,
-it-03,6,la-sheeva,Wanna Marchi,Wanna Marchi
-it-03,6,leila-yarn,The Head,The Head (Art Attack)
-it-03,6,lina-galore,Amanda Lear,Amanda Lear
-it-03,6,melissa-bianchini,Giacomo Urtis,
-it-03,6,silvana-della-magliana,Sabrina Ferilli,Sabrina Ferilli
-it-03,6,sissy-lea,Patrizia Reggiani,Patrizia Reggiani
-it-03,6,sypario,Thing,Thing (The Addams Family)
-fr-01,4,elips,Chantal Ladesou,Chantal Ladesou
-fr-01,4,kam-hugh,Mireille Mathieu,Mireille Mathieu
-fr-01,4,la-big-bertha,Jean-Pierre Coffe,Jean-Pierre Coffe
-fr-01,4,la-grande-dame,Alexandra Rosenfeld,Alexandra Rosenfeld
-fr-01,4,lolita-banana,Rossy de Palma,Rossy de Palma
-fr-01,4,paloma,Fanny Ardant,Fanny Ardant
-fr-01,4,soa-de-muse,Félindra,Fort Boyard (game show)
-fr-02,4,cookie-kunty,Johnny Hallyday,Johnny Hallyday
-fr-02,4,ginger-bitch,Victoria Silvstedt,Victoria Silvstedt
-fr-02,4,keiona-revlon,Afida Turner,Afida Turner
-fr-02,4,mami-watta,Shauna Sand,Shauna Sand
-fr-02,4,moon,Brigitte Fontaine,Brigitte Fontaine
-fr-02,4,piche,Geneviève de Fontenay,Geneviève de Fontenay
-fr-02,4,punani,Amanda Lear,Amanda Lear
-fr-02,4,sara-forever,Françoise Sagan,Françoise Sagan
-fr-03,5,le-filip,Dalida,Dalida
-fr-03,5,le-filip,Arielle Dombasle,Arielle Dombasle
-fr-03,5,leona-winter,Ève Angeli,Ève Angeli
-fr-03,5,leona-winter,Armande Altaï [fr],
-fr-03,5,lula-strega,Barbara,Barbara (singer)
-fr-03,5,lula-strega,Chantal Goya,Chantal Goya
-fr-03,5,misty-phoenix,Lolo Ferrari,Lolo Ferrari
-fr-03,5,misty-phoenix,Sylvie Tellier,Sylvie Tellier
-fr-03,5,norma-bell,Cristina Córdula,Cristina Córdula
-fr-03,5,norma-bell,Père Fouras,Fort Boyard (game show)
-fr-03,5,perseo,La Veneno,La Veneno
-fr-03,5,perseo,Katy Perry,Katy Perry
-fr-03,5,ruby-on-the-nail,Jul,Jul (rapper)
-fr-03,5,ruby-on-the-nail,Isabelle Adjani,Isabelle Adjani
-be-01,5,athena-sorgelikis,Serge Gainsbourg,Serge Gainsbourg
-be-01,5,drag-couenne,Michel Daerden,Michel Daerden
-be-01,5,mademoiselle-boop,Amélie Nothomb,Amélie Nothomb
-be-01,5,peach,Dominique Lehmann,
-be-01,5,susan,Sœur Sourire,Sœur Sourire
-be-01,5,valenciaga,Vanessa Paradis,Vanessa Paradis
-be-02,5,alvilda,Anne Dorval,Anne Dorval
-be-02,5,alvilda,a homophobic protester,
-be-02,5,chloe-clarke,Gollum a,Gollum
-be-02,5,gabanna,Frida Kahlo,Frida Kahlo
-be-02,5,la-veuve,Joan of Arc,Joan of Arc
-be-02,5,loulou-velvet,Yolande Moreau,Yolande Moreau
-be-02,5,star,Little Red Riding Hood,Little Red Riding Hood
-be-02,6,alvilda,The Countess,
-be-02,6,chloe-clarke,Henrietta,
-be-02,6,gabanna,The Duchess,
-be-02,6,la-veuve,Herculea Poirot,
-be-02,6,loulou-velvet,The Conductor,
-ph-01,6,brigiding,Elizabeth Ramsey,Elizabeth Ramsey
-ph-01,6,eva-le-queen,Rufa Mae Quinto,Rufa Mae Quinto
-ph-01,6,marina-summers,Gloria Macapagal Arroyo,Gloria Macapagal Arroyo
-ph-01,6,minty-fresh,Maria Sofia Love,
-ph-01,6,precious-paula-nicole,Charo Santos-Concio,Charo Santos-Concio
-ph-01,6,vinas-deluxe,Kris Aquino,Kris Aquino
-ph-01,6,vinas-deluxe,Boy Abunda,Boy Abunda
-ph-01,6,xilhouete,Vicki Belo,Vicki Belo
-ph-02,4,arizona-brandy,Adele,Adele
-ph-02,4,bernie,Madam Inutz,Pinoy Big Brother: Kumunity Season 10
-ph-02,4,captivating-katkat,Joy Belmonte,Joy Belmonte
-ph-02,4,deedee-marie-holliday,Meryl Streep,Meryl Streep
-ph-02,4,deedee-marie-holliday,Jennifer Coolidge,Jennifer Coolidge
-ph-02,4,hana-beshie,Jessica Soho,Jessica Soho
-ph-02,4,m1ss-jade-so,Queen Dura,
-ph-02,4,matilduh,Sassa Gurl,Drag Den
-ph-02,4,ov-cunt,Zenaida Seva,Zenaida Seva
-ph-02,4,veruschka-levels,Dionisia Dapidran-Pacquiao,Manny Pacquiao
-ph-03,5,angel-galang,Maria Clara,Maria Clara
-ph-03,5,j-quinn,Confucius,Confucius
-ph-03,5,john-fedellaga,Angel Locsin,Angel Locsin
-ph-03,5,khianna,Baron Geisler,Baron Geisler
-ph-03,5,maxie,Babae sa Balete Drive,White Lady
-ph-03,5,myx-chanel,Rufa Mae Quinto,Rufa Mae Quinto
-ph-03,5,popstar-bench,Sarah Geronimo,Sarah Geronimo
-ph-03,5,your-tita-baby,Kamatayan,Grim Reaper
-ph-03,5,zymba-ding,Wilma Doesnt,
-mx-01,6,argennis,Gloria Trevi,Gloria Trevi
-mx-01,6,cristian-peralta,Verónica Castro,Verónica Castro
-mx-01,6,gala-varo,La Llorona,La Llorona
-mx-01,6,lady-kero,Luna Gil,
-mx-01,6,margaret-y-ya,Martha Debayle [es],
-mx-01,6,matraka,Adela Micha,Adela Micha
-mx-01,6,regina-voce,Walter Mercado,Walter Mercado
-mx-02,5,ava-pocket,Paulina Rubio,Paulina Rubio
-mx-02,5,elektra-vandergeld,Carmen Campuzano,Carmen Campuzano
-mx-02,5,eva-blunt,Jesus of Iztapalapa,Jesus
-mx-02,5,horacio-potasio,Paco de Miguel,
-mx-02,5,jenary-bloom,Katy Perry,Katy Perry
-mx-02,5,leexa-fox,La Veneno,La Veneno
-mx-02,5,luna-lansman,José José,José José
-mx-02,5,suculenta,Perro Bermúdez [es],
-mx-02,5,unique,Pedro Sola,
-mx-02,7,elektra-vandergeld,Andrógina Sepúlveda,
-mx-02,7,eva-blunt,María Me Enciendes,
-mx-02,7,horacio-potasio,Subraya,
-mx-02,7,jenary-bloom,Maldiva,
-mx-02,7,leexa-fox,Mariconcha,
-mx-02,7,luna-lansman,María la del Bar-Gay,
-mx-02,7,unique,Pulgosa,
-br-01,6,betina-polaroid,Regina Rouca,
-br-01,6,dallas-de-vil,Dilma Rousseff,Dilma Rousseff
-br-01,6,miranda-lebrao,Paola Carosella,Paola Carosella
-br-01,6,naza,Márcia Sensitiva [pt],
-br-01,6,organzza,Maria Bethânia,Maria Bethânia
-br-01,6,rubi-ocean,Marília Gabriela,Marília Gabriela
-br-01,6,shannon-skarllet,Inês Brasil,Inês Brasil
-se-01,4,admira-thunderpussy,Anita Ekberg,Anita Ekberg
-se-01,4,antonina-nutshell,Sandra Dahlberg,Sandra Dahlberg
-se-01,4,elecktra,Anna Anka,Anna Anka
-se-01,4,fontana,Britney Spears,Britney Spears
-se-01,4,imaa-queen,Carola,Carola Häggkvist
-se-01,4,santana-sexmachine,Gunilla Persson,Gunilla Persson
-se-01,4,vanity-vain,Anna Book,Anna Book
-de-01,6,kelly-heelton,Bruce Darnell,Bruce Darnell
-de-01,6,loreley-rivers,Ludwig van Beethoven,Ludwig van Beethoven
-de-01,6,metamorkid,Wolfgang Amadeus Mozart,Wolfgang Amadeus Mozart
-de-01,6,nikita-vegaz,Silvia Wollny [de],
-de-01,6,pandora-nox,Arnold Schwarzenegger,Arnold Schwarzenegger
-de-01,6,victoria-shakespears,Inês Brasil,Inês Brasil
-de-01,6,yvonne-nightstand,Vincent Raven [de],
-global-as-01,7,kween-kong,King Schlong,
-global-as-01,7,gala-varo,Laura León,Laura León
-global-as-01,7,kitty-scott-claus,"Diana, Princess of Wales","Diana, Princess of Wales"
-global-as-01,7,nehellenia,Valentino,Valentino (fashion designer)
-global-as-01,7,vanity-vain,Loreen,Loreen
-global-as-01,7,alyssa-edwards,Annie Oakley,Annie Oakley
-global-as-01,7,tessa-testicle,Susanne Bartsch,Susanne Bartsch
-global-as-01,7,pythia,Zeus,Zeus
+season_id,episode,queen_id,role,role_wiki,role_qid
+us-02,4,jessica-wild,RuPaul,RuPaul,Q705715
+us-02,4,jujubee,Kimora Lee,Kimora Lee,Q1339382
+us-02,4,morgan-mcmichaels,Pink,Pink (singer),Q160009
+us-02,4,pandora-boxx,Carol Channing,Carol Channing,Q237287
+us-02,4,raven,Paris Hilton,Paris Hilton,Q47899
+us-02,4,sahara-davenport,Whitney Houston,Whitney Houston,Q34389
+us-02,4,kylie-sonique-love,Lady Gaga,Lady Gaga,Q19848
+us-02,4,tatianna,Britney Spears,Britney Spears,Q11975
+us-02,4,tyra-sanchez,Beyoncé,Beyoncé,Q36153
+us-03,6,alexis-mateo,Alicia Keys,Alicia Keys,Q121507
+us-03,6,carmen-carrera,Jennifer Lopez,Jennifer Lopez,Q40715
+us-03,6,delta-work,Cher,Cher,Q12003
+us-03,6,manila-luzon,Imelda Marcos,Imelda Marcos,Q285536
+us-03,6,mariah-paris-balenciaga,Joan Crawford,Joan Crawford,Q40475
+us-03,6,raja-gemini,Tyra Banks,Tyra Banks,Q172303
+us-03,6,shangela,Tina Turner,Tina Turner,Q131814
+us-03,6,stacy-layne-matthews,Mo'Nique,Mo'Nique,Q229169
+us-03,6,yara-sofia,Amy Winehouse,Amy Winehouse,Q15897
+us-04,5,chad-michaels,Cher,Cher,Q12003
+us-04,5,dida-ritz,Wendy Williams,Wendy Williams,Q618233
+us-04,5,jiggly-caliente,Snooki,Snooki,Q864408
+us-04,5,kenya-michaels,Beyoncé,Beyoncé,Q36153
+us-04,5,latrice-royale,Aretha Franklin,Aretha Franklin,Q125121
+us-04,5,dwayne-cooper,Diana Ross,Diana Ross,Q36290
+us-04,5,jaremi-carey,Lady Gaga,Lady Gaga,Q19848
+us-04,5,sharon-needles,Michelle Visage,Michelle Visage,Q6837278
+us-04,5,willam-belli,Jessica Simpson,Jessica Simpson,Q168992
+us-05,5,alaska-thunderfuck,Lady Bunny,Lady Bunny,Q6470006
+us-05,5,alyssa-edwards,Katy Perry,Katy Perry,Q42493
+us-05,5,coco-montrese,Janet Jackson,Janet Jackson,Q131324
+us-05,5,detox,Kesha,Kesha,Q33605
+us-05,5,ivy-winters,Marilyn Monroe,Marilyn Monroe,Q4616
+us-05,5,jade-jolie,Taylor Swift,Taylor Swift,Q26876
+us-05,5,jinkx-monsoon,Little Edie,Edith Bouvier Beale,Q535330
+us-05,5,lineysha-sparx,Celia Cruz,Celia Cruz,Q474045
+us-05,5,roxxxy-andrews,Tamar Braxton,Tamar Braxton,Q437375
+us-06,5,adore-delano,Anna Nicole Smith,Anna Nicole Smith,Q180710
+us-06,5,bendelacreme,Maggie Smith,Maggie Smith,Q172653
+us-06,5,bianca-del-rio,Judge Judy,Judge Judy,
+us-06,5,courtney-act,Fran Drescher,Fran Drescher,Q230632
+us-06,5,darienne-lake,Paula Deen,Paula Deen,Q3071037
+us-06,5,gia-gunn,Kim Kardashian,Kim Kardashian,Q186304
+us-06,5,joslyn-fox,Teresa Giudice,Teresa Giudice,Q7702149
+us-06,5,laganja-estranja,Rachel Zoe,Rachel Zoe,Q289089
+us-06,5,milk,Julia Child,Julia Child,Q214477
+us-06,5,trinity-k-bonet,Nicki Minaj,Nicki Minaj,Q162202
+us-07,7,ginger-minj,Adele,Adele,Q23215
+us-07,7,jaidynn-diore-fierce,Raven-Symoné,Raven-Symoné,Q188648
+us-07,7,kennedy-davenport,Little Richard,Little Richard,Q82222
+us-07,7,katya-zamolodchikova,Suze Orman,Suze Orman,Q465633
+us-07,7,max,Sharon Needles,Sharon Needles,Q16068748
+us-07,7,miss-fame,Donatella Versace,Donatella Versace,Q229437
+us-07,7,pearl,Big Ang,Angela Raiola,Q22818963
+us-07,7,violet-chachki,Alyssa Edwards,Alyssa Edwards,Q16201417
+us-08,5,acid-betty,Nancy Grace,Nancy Grace,Q451839
+us-08,5,bob-the-drag-queen,Uzo Aduba,Uzo Aduba,Q14941915
+us-08,5,bob-the-drag-queen,Carol Channing,Carol Channing,Q237287
+us-08,5,chi-chi-devayne,Eartha Kitt,Eartha Kitt,Q222818
+us-08,5,derrick-barry,Britney Spears,Britney Spears,Q11975
+us-08,5,kim-chi,Kimmy Jong-Un,Kim Jong-un,Q56226
+us-08,5,naomi-smalls,Tiffany Pollard,Tiffany Pollard,Q530355
+us-08,5,robbie-turner,Diana Vreeland,Diana Vreeland,Q450619
+us-08,5,thorgy-thor,Michael Jackson,Michael Jackson,Q2831
+us-09,6,aja,Alyssa Edwards,Alyssa Edwards,Q16201417
+us-09,6,alexis-michelle,Liza Minnelli,Liza Minnelli,Q14441
+us-09,6,cynthia-lee-fontaine,Sofia Vergara,Sofia Vergara,Q231911
+us-09,6,farrah-moan,Gigi Gorgeous,Gigi Gorgeous,Q1545337
+us-09,6,nina-bo-nina-brown,Jasmine Masters,Jasmine Masters,Q50874742
+us-09,6,peppermint,NeNe Leakes,NeNe Leakes,Q6983877
+us-09,6,sasha-velour,Marlene Dietrich,Marlene Dietrich,Q4612
+us-09,6,shea-coulee,Naomi Campbell,Naomi Campbell,Q199369
+us-09,6,trinity-the-tuck,Amanda Lepore,Amanda Lepore,Q242443
+us-09,6,valentina,Ariadna Gutiérrez,Ariadna Gutiérrez,Q18558450
+us-10,7,aquaria,Melania Trump,Melania Trump,Q432473
+us-10,7,asia-o-hara,Beyoncé,Beyoncé,Q36153
+us-10,7,eureka-o-hara,"Alana ""Honey Boo Boo"" Thompson",Alana Thompson,
+us-10,7,kameron-michaels,Chyna,Chyna,Q466683
+us-10,7,miz-cracker,Dorothy Parker,Dorothy Parker,Q270707
+us-10,7,monet-x-change,Maya Angelou,Maya Angelou,Q19526
+us-10,7,mo-heart,Maxine Waters,Maxine Waters,Q461727
+us-10,7,the-vixen,Blue Ivy Carter,Blue Ivy Carter,Q18913048
+us-11,8,a-keria-c-davenport,Tiffany Haddish,Tiffany Haddish,Q11835264
+us-11,8,brooke-lynn-hytes,Celine Dion,Celine Dion,Q5105
+us-11,8,nina-west,Harvey Fierstein,Harvey Fierstein,Q446481
+us-11,8,nina-west,Jo Anne Worley,Jo Anne Worley,Q3179371
+us-11,8,plastique-tiara,Lovely Mimi,,
+us-11,8,shuga-cain,Charo,Charo,Q453949
+us-11,8,silky-nutmeg-ganache,Ts Madison,Ts Madison,Q18044716
+us-11,8,vanessa-vanjie-mateo,Danielle Bregoli,Danielle Bregoli,Q28784685
+us-11,8,yvie-oddly,Whoopi Goldberg,Whoopi Goldberg,Q49001
+us-12,6,aiden-zhane,Patricia Quinn,Patricia Quinn,Q462982
+us-12,6,brita-filter,Jennifer Holliday,Jennifer Holliday,Q439626
+us-12,6,crystal-methyd,Poppy,Poppy (entertainer),Q24852571
+us-12,6,gigi-goode,Maria the Robot,Sophia (robot),
+us-12,6,heidi-n-closet,Leslie Jones,Leslie Jones (comedian),Q6530936
+us-12,6,jackie-cox,Lisa Rinna,Lisa Rinna,Q239576
+us-12,6,jan-sport,Bernadette Peters,Bernadette Peters,Q231391
+us-12,6,jaida-essence-hall,Cardi B,Cardi B,Q29033668
+us-12,6,sherry-pie,Katharine Hepburn,Katharine Hepburn,Q56016
+us-12,6,widow-von-du,Tina Turner,Tina Turner,Q131814
+us-12,6,widow-von-du,Ike Turner,Ike Turner,Q208871
+us-13,9,denali,Jonathan Van Ness,Jonathan Van Ness,Q50379405
+us-13,9,elliott-with-2-ts,Rue McClanahan,Rue McClanahan,Q230196
+us-13,9,gottmik,Paris Hilton,Paris Hilton,Q47899
+us-13,9,kandy-muse,Patrick Starrr,Patrick Starrr,Q113565074
+us-13,9,olivia-lux,Tabitha Brown,Tabitha Brown (actress),Q91900727
+us-13,9,rose,"Mary, Queen of Scots","Mary, Queen of Scots",Q131412
+us-13,9,symone,Harriet Tubman,Harriet Tubman,Q102870
+us-13,9,tina-burner,Richard Simmons,Richard Simmons,Q498019
+us-13,9,utica-queen,Bob Ross,Bob Ross,Q455511
+us-14,10,angeria-paris-vanmicheals,Tammie Brown,Tammie Brown,Q7681545
+us-14,10,bosco,Gwyneth Paltrow,Gwyneth Paltrow,Q34460
+us-14,10,daya-betty,Ozzy Osbourne,Ozzy Osbourne,Q133151
+us-14,10,deja-skye,Lil Jon,Lil Jon,Q294449
+us-14,10,jasmine-kennedie,Betsy DeVos,Betsy DeVos,Q4898286
+us-14,10,jorgeous,Ilana Glazer,Ilana Glazer,Q16730037
+us-14,10,lady-camden,William Shakespeare,William Shakespeare,Q692
+us-14,10,willow-pill,Drew Barrymore,Drew Barrymore,Q676094
+us-15,4,anetra,Gorgena Ramsay,Gordon Ramsay,Q15280
+us-15,4,luxx-noir-london,Amanda Lepore,Amanda Lepore,Q242443
+us-15,4,malaysia-babydoll-foxx,Saucy Santana,Saucy Santana,Q107377365
+us-15,4,mistress-isabelle-brooks,Rosie O'Donnell,Rosie O'Donnell,Q272929
+us-15,4,marcia-marcia-marcia,Tim Gunn,Tim Gunn,Q978646
+us-15,4,robin-fierce,Karen Huger,Karen Huger,Q111445959
+us-15,4,salina-estitties,the Virgin Mary,Virgin Mary,Q345
+us-15,4,amethyst,"Patricia ""Tan Mom"" Krentcil",,
+us-15,4,aura-mayari,Bretman Rock,Bretman Rock,Q66360945
+us-15,4,jax,Mona Lisa,Mona Lisa,
+us-15,4,loosey-laduca,Joan Rivers,Joan Rivers,Q240933
+us-15,4,sasha-colby,Jan Crouch,Jan Crouch,Q16104844
+us-15,4,sugar,Trisha Paytas,Trisha Paytas,Q7844022
+us-15,4,spice,Miley Cyrus,Miley Cyrus,Q4235
+us-15,7,anetra,Cousin Georgie,,
+us-15,7,aura-mayari,Widow Davenport,,
+us-15,7,jax,Jackson Davenport,,
+us-15,7,loosey-laduca,Lizzadene,,
+us-15,7,luxx-noir-london,Leo Michaels,,
+us-15,7,malaysia-babydoll-foxx,The Reverend,,
+us-15,7,marcia-marcia-marcia,Cousin Dodie,,
+us-15,7,mistress-isabelle-brooks,Fancy Michaels,,
+us-15,7,salina-estitties,"""Aint"" Haddie Ruth",,
+us-15,7,sasha-colby,Maxie O'Hara,,
+us-15,7,spice,Diandra Davenport,,
+us-16,7,dawn,Strudel Von Snapp,,
+us-16,7,megami,Schnitzel Von Snapp,,
+us-16,7,mhi-ya-iman-le-paige,a Sister Sister,,
+us-16,7,morphine-love-dion,a Sister Fister,,
+us-16,7,nymphia-wind,Diesel Von Snapp,,
+us-16,7,plane-jane,a Baronette Eva,,
+us-16,7,plasma,Mariah Grande,,
+us-16,7,q,Baroness Braun,,
+us-16,7,sapphira-cristal,Mother Superior,,
+us-16,7,xunami-muse,a Baronette Magda,,
+us-16,8,dawn,Meghan McCain,Meghan McCain,Q461063
+us-16,8,mhi-ya-iman-le-paige,""" Trina 's cousin, $haquita""",Trina,Q257150
+us-16,8,morphine-love-dion,Anna Delvey,Anna Delvey,Q55080956
+us-16,8,nymphia-wind,Jane Goodall,Jane Goodall,Q184746
+us-16,8,plane-jane,Jelena Karleuša,Jelena Karleuša,Q79191
+us-16,8,plasma,Patti LuPone,Patti LuPone,Q270324
+us-16,8,q,Amelia Earhart,Amelia Earhart,Q3355
+us-16,8,sapphira-cristal,James Brown,James Brown,Q5950
+us-16,8,xunami-muse,"""The Gold Tooth Fairy """,Tooth Fairy,Q846982
+us-17,7,acacia-forgot,Trisha Paytas,Trisha Paytas,Q7844022
+us-17,7,arrietty,“Baby Cupid ”,Cupid,Q5011
+us-17,7,crystal-envy,Nicole Richie,Nicole Richie,Q232495
+us-17,7,jewels-sparkles,“Miss Big Feet ”,Bigfoot,Q44810
+us-17,7,kori-king,Big Ang,Angela Raiola,Q22818963
+us-17,7,lana-ja-rae,Rosa Parks,Rosa Parks,Q41921
+us-17,7,lexi-love,Gilbert Gottfried,Gilbert Gottfried,Q221464
+us-17,7,lydia-b-kollins,David Lynch,David Lynch,Q2071
+us-17,7,onya-nurve,Eddie Murphy,Eddie Murphy,Q43874
+us-17,7,sam-star,Kim Gravel,Kim of Queens,
+us-17,7,suzie-toot,Ellen Greene,Ellen Greene,Q513009
+us-17,8,acacia-forgot,Kansas Dorothy,,
+us-17,8,arrietty,the Scarecrow,,
+us-17,8,jewels-sparkles,the Good Witch,,
+us-17,8,kori-king,a Flying Monkey,,
+us-17,8,lana-ja-rae,the Tin Woman,,
+us-17,8,lexi-love,the Lioness,,
+us-17,8,lydia-b-kollins,a Flying Monkey,,
+us-17,8,onya-nurve,Harlem Dorothy,,
+us-17,8,sam-star,a Cher-inspired Wicked Witch,,
+us-17,8,suzie-toot,the Green Witch,,
+us-17,11,jewels-sparkles,Chicago,,
+us-17,11,lana-ja-rae,Drippy Q,,
+us-17,11,lexi-love,Lisa Rimmer,,
+us-17,11,lydia-b-kollins,Dr. Sniffy Scattington,,
+us-17,11,onya-nurve,Big Fupa,,
+us-17,11,sam-star,Shonda Cox,,
+us-17,11,suzie-toot,Felicity Slanderpump,,
+us-18,8,athena-dion,Greta Feta Onassis,Tina Onassis Niarchos,Q3564608
+us-18,8,darlene-mitchell,Mrs. Claus,Mrs. Claus,Q2152981
+us-18,8,discord-addams,The Pope,The Pope,
+us-18,8,jane-don-t,Truman Capote,Truman Capote,Q134180
+us-18,8,juicy-love-dion,JoJo Siwa,JoJo Siwa,Q24174947
+us-18,8,kenya-pleaser,Lizzo,Lizzo,Q16232225
+us-18,8,mia-starr,Bloody Mary,Bloody Mary (folklore),Q717100
+us-18,8,myki-meeks,Drew Barrymore,Drew Barrymore,Q676094
+us-18,8,nini-coco,Sir David Attenborough,Sir David Attenborough,Q183337
+us-18,9,athena-dion,Mama Bigbux,,
+us-18,9,darlene-mitchell,Brandy,,
+us-18,9,discord-addams,Lil' Salty,,
+us-18,9,jane-don-t,Miss Shenanigan,,
+us-18,9,juicy-love-dion,Cecile Cartier,,
+us-18,9,kenya-pleaser,Grace Cartier,,
+us-18,9,myki-meeks,Fanny,,
+us-18,9,nini-coco,Big Peppa,,
+us-18,13,jane-don-t,Late For Her Flight Karen,,
+us-18,13,darlene-mitchell,Shoplifting Karen,,
+us-18,13,juicy-love-dion,Parking Spot Karen,,
+us-18,13,myki-meeks,Traffic Stop Karen,,
+us-18,13,nini-coco,HOA Karen,,
+us-as-01,2,raven,Bea Arthur,Bea Arthur,Q138576
+us-as-01,2,jujubee,Fran Drescher,Fran Drescher,Q230632
+us-as-01,2,nina-flowers,La Lupe,La Lupe,Q450849
+us-as-01,2,tammie-brown,Tammy Faye,Tammy Faye Messner,Q454364
+us-as-01,2,manila-luzon,Madonna,Madonna,Q1744
+us-as-01,2,latrice-royale,Oprah Winfrey,Oprah Winfrey,Q55800
+us-as-01,2,alexis-mateo,Shakira,Shakira,Q34424
+us-as-01,2,yara-sofia,Charo,Charo,Q453949
+us-as-01,2,shannel,Lucille Ball,Lucille Ball,Q209662
+us-as-01,2,chad-michaels,Bette Davis,Bette Davis,Q71206
+us-as-02,2,alaska-thunderfuck,Mae West,Mae West,Q202878
+us-as-02,2,alyssa-edwards,Joan Crawford,Joan Crawford,Q40475
+us-as-02,2,detox,Nancy Grace,Nancy Grace,Q451839
+us-as-02,2,ginger-minj,Tammy Faye,Tammy Faye,Q454364
+us-as-02,2,katya-zamolodchikova,Björk,Björk,Q42455
+us-as-02,2,jaremi-carey,Theresa Caputo,Theresa Caputo,Q13563724
+us-as-02,2,roxxxy-andrews,Alaska,Alaska Thunderfuck,Q16029552
+us-as-02,2,tatianna,Ariana Grande,Ariana Grande,Q151892
+us-as-02,3,alaska-thunderfuck,Eve,Eve,Q830183
+us-as-02,3,alyssa-edwards,Annie Oakley,Annie Oakley,Q230935
+us-as-02,3,detox,Marie Antoinette,Marie Antoinette,Q47365
+us-as-02,3,ginger-minj,Catherine the Great,Catherine the Great,Q36450
+us-as-02,3,katya-zamolodchikova,"Diana, Princess of Wales","Diana, Princess of Wales",Q9685
+us-as-02,3,jaremi-carey,Helen of Troy,Helen of Troy,Q164061
+us-as-02,3,roxxxy-andrews,Eva Perón,Eva Perón,Q40933
+us-as-03,2,aja,Amy Winehouse,Amy Winehouse,Q15897
+us-as-03,2,bebe-zahara-benet,Diana Ross,Diana Ross,Q36290
+us-as-03,2,bendelacreme,Julie Andrews,Julie Andrews,Q161819
+us-as-03,2,chi-chi-devayne,Patti LaBelle,Patti LaBelle,Q31013
+us-as-03,2,kennedy-davenport,Janet Jackson,Janet Jackson,Q131324
+us-as-03,2,milk,Celine Dion,Celine Dion,Q5105
+us-as-03,2,shangela,Mariah Carey,Mariah Carey,Q41076
+us-as-03,2,thorgy-thor,Stevie Nicks,Stevie Nicks,Q234691
+us-as-03,2,trixie-mattel,Dolly Parton,Dolly Parton,Q180453
+us-as-03,4,aja,Crystal LaBeija,Crystal LaBeija,Q51852840
+us-as-03,4,bebe-zahara-benet,Grace Jones,Grace Jones,Q450429
+us-as-03,4,bendelacreme,Paul Lynde,Paul Lynde,Q1972958
+us-as-03,4,chi-chi-devayne,Maya Angelou,Maya Angelou,Q19526
+us-as-03,4,kennedy-davenport,Phaedra Parks,The Real Housewives of Atlanta,
+us-as-03,4,shangela,Jenifer Lewis,Jenifer Lewis,Q542262
+us-as-03,4,trixie-mattel,RuPaul,RuPaul,Q705715
+us-as-04,3,monet-x-change,Whitney Houston,Whitney Houston,Q34389
+us-as-04,3,naomi-smalls,Wendy Williams,Wendy Williams,Q618233
+us-as-04,3,trinity-the-tuck,Caitlyn Jenner,Caitlyn Jenner,Q365144
+us-as-04,3,valentina,Eartha Kitt,Eartha Kitt,Q222818
+us-as-04,3,gia-gunn,Jenny Bui,Jenny Bui,Q99389872
+us-as-04,3,latrice-royale,Della Reese,Della Reese,Q238361
+us-as-04,3,manila-luzon,Barbra Streisand,Barbra Streisand,Q4636
+us-as-04,3,mo-heart,Tiffany Haddish,Tiffany Haddish,Q11835264
+us-as-05,5,alexis-mateo,Walter Mercado,Walter Mercado,Q7965627
+us-as-05,5,india-ferrah,Jeffree Star,Jeffree Star,Q370864
+us-as-05,5,miz-cracker,Lady Gaga,Lady Gaga,Q19848
+us-as-05,5,blair-st-clair,Ellen DeGeneres,Ellen DeGeneres,Q483325
+us-as-05,5,jujubee,Eartha Kitt,Eartha Kitt,Q222818
+us-as-05,5,shea-coulee,Flavor Flav,Flavor Flav,Q388785
+us-as-06,4,a-keria-c-davenport,Prince,Prince (musician),Q7542
+us-as-06,4,eureka-o-hara,Madonna,Madonna,Q1744
+us-as-06,4,ginger-minj,Fergie,Fergie (singer),Q180004
+us-as-06,4,kylie-sonique-love,Steven Tyler,Steven Tyler,Q194045
+us-as-06,4,pandora-boxx,Carol Channing,Carol Channing,Q237287
+us-as-06,4,ra-jah-o-hara,Diana Ross,Diana Ross,Q36290
+us-as-06,4,scarlet-envy,Katy Perry,Katy Perry,Q42493
+us-as-06,4,trinity-k-bonet,Beyoncé,Beyoncé,Q36153
+us-as-06,4,yara-sofia,Shakira,Shakira,Q34424
+us-as-06,6,a-keria-c-davenport,Gabby,Gabourey Sidibe,Q230113
+us-as-06,6,eureka-o-hara,Kathy Bates,Kathy Bates,Q544465
+us-as-06,6,ginger-minj,Emma,Emma Roberts,Q228598
+us-as-06,6,jan-sport,Leia,Lea Michele,Q228733
+us-as-06,6,kylie-sonique-love,Jessica,Jessica Lange,Q173585
+us-as-06,6,pandora-boxx,Frances,Frances Conroy,Q233882
+us-as-06,6,pandora-boxx,Joan Crawford,Joan Crawford,Q40475
+us-as-06,8,ginger-minj,Phyllis Diller,Phyllis Diller,Q230512
+us-as-06,8,kylie-sonique-love,Dolly Parton,Dolly Parton,Q180453
+us-as-06,8,trinity-k-bonet,Whitney Houston,Whitney Houston,Q34389
+us-as-06,8,eureka-o-hara,Divine,Divine (performer),Q357786
+us-as-06,8,pandora-boxx,Kim Cattrall,Kim Cattrall,Q209175
+us-as-06,8,ra-jah-o-hara,La Toya Jackson,La Toya Jackson,Q217427
+us-as-06,9,eureka-o-hara,Alexandria McQueen,,
+us-as-06,9,ginger-minj,Taralynn Dubois Devereaux Belle Jr. III,,
+us-as-06,9,kylie-sonique-love,Miss Behave,,
+us-as-06,9,ra-jah-o-hara,I'Siya Queen,,
+us-as-06,9,trinity-k-bonet,Fierce Furlicia the Feline,,
+us-as-07,2,jaida-essence-hall,Prince,Prince (musician),Q7542
+us-as-07,2,jaida-essence-hall,The Lady Chablis,The Lady Chablis,Q2892092
+us-as-07,2,jinkx-monsoon,Natasha Lyonne,Natasha Lyonne,Q234207
+us-as-07,2,jinkx-monsoon,Judy Garland,Judy Garland,Q11637
+us-as-07,2,monet-x-change,Mike Tyson,Mike Tyson,Q79031
+us-as-07,2,monet-x-change,Martin Lawrence,Martin Lawrence,Q183542
+us-as-07,2,raja-gemini,Madame,Wayland Flowers,Q3566802
+us-as-07,2,raja-gemini,Diana Vreeland,Diana Vreeland,Q450619
+us-as-07,2,shea-coulee,Elsa Majimbo,Elsa Majimbo,Q97172446
+us-as-07,2,shea-coulee,Miss J,J. Alexander (model),Q1189789
+us-as-07,2,trinity-the-tuck,Satan,Satan,Q35230
+us-as-07,2,trinity-the-tuck,Leslie Jordan,Leslie Jordan,Q684370
+us-as-07,2,the-vivienne,Joanna Lumley,Joanna Lumley,Q254886
+us-as-07,2,the-vivienne,Catherine Tate,Catherine Tate,Q254766
+us-as-07,2,yvie-oddly,Rico Nasty,Rico Nasty,Q55092461
+us-as-07,2,yvie-oddly,The Boogieman,Bogeyman,Q172451
+us-as-09,3,angeria-paris-vanmicheals,Marla Gibbs,Marla Gibbs,Q133665
+us-as-09,3,jorgeous,John Leguizamo,John Leguizamo,Q295233
+us-as-09,3,roxxxy-andrews,Tasha Salad,RuPaul's Drag Race season 5,
+us-as-09,3,shannel,Liberace,Liberace,Q347528
+us-as-09,3,gottmik,Pal,Pal (dog),
+us-as-09,3,nina-west,Liberace,,
+us-as-09,3,plastique-tiara,Ali Wong,Ali Wong,Q16832136
+us-as-09,3,vanessa-vanjie-mateo,Cleopatra,Cleopatra,Q635
+uk-01,4,baga-chipz,Margaret Thatcher,Margaret Thatcher,Q7416
+uk-01,4,blu-hydrangea,Mary Berry,Mary Berry,Q12035946
+uk-01,4,cheryl,Gemma Collins,Gemma Collins,Q16208544
+uk-01,4,crystal,Rue McClanahan,Rue McClanahan,Q230196
+uk-01,4,divina-de-campo,Julia Child,Julia Child,Q214477
+uk-01,4,sum-ting-wong,Sir David Attenborough,David Attenborough,Q183337
+uk-01,4,the-vivienne,Donald Trump,Donald Trump,Q22686
+uk-02,6,a-whora,Louie Spence,Louie Spence,Q6686329
+uk-02,6,bimini-bon-boulash,Katie Price,Katie Price,Q237602
+uk-02,6,ellie-diamond,Matt Lucas,Matt Lucas,Q317251
+uk-02,6,lawrence-chaney,Miriam Margolyes,Miriam Margolyes,Q234128
+uk-02,6,sister-sister,Sally Morgan,Sally Morgan (psychic),Q7405234
+uk-02,6,tayce,Jane Turner,Jane Turner,Q6152857
+uk-02,6,tia-kofi,Mel B,Mel B,Q236005
+uk-03,6,choriza-may,Margarita Pracatan,Margarita Pracatan,Q6760164
+uk-03,6,ella-vaday,Nigella Lawson,Nigella Lawson,Q264724
+uk-03,6,kitty-scott-claus,Gemma Collins,Gemma Collins,Q16208544
+uk-03,6,krystal-versace,Selina Mosinski,Selina Mosinski,Q97105835
+uk-03,6,river-medway,Amy Childs,Amy Childs,Q2844548
+uk-03,6,scarlett-harlett,Macaulay Culkin,Macaulay Culkin,Q103578
+uk-03,6,vanity-milan,Jocelyn Jee Esien,Jocelyn Jee Esien,Q6207141
+uk-04,1,baby,Rastamouse,Rastamouse,
+uk-04,1,black-peppa,Mr Blobby,Mr Blobby,Q1951402
+uk-04,1,cheddar-gorgeous,BBC Test Card F,Test Card F,
+uk-04,1,copper-topp,Julie Walters in the Two Soups sketch,Julie Walters,Q228747
+uk-04,1,dakota-schiffer,Anne Boleyn in Horrible Histories,Anne Boleyn,Q80823
+uk-04,1,danny-beard,Mr Blobby,,
+uk-04,1,jonbers-blonde,Blue Peter,Blue Peter,
+uk-04,1,just-may,The Queen Victoria bust from EastEnders,The Queen Victoria,
+uk-04,1,le-fil,Pudsey Bear,Pudsey Bear,
+uk-04,1,pixie-polite,Del Boy,Del Boy,Q3504972
+uk-04,1,sminty-drop,Antiques Roadshow,Antiques Roadshow,
+uk-04,1,starlet,Patsy Stone,Patsy Stone,Q7148282
+uk-04,6,black-peppa,Lil Nas X,Lil Nas X,Q62591281
+uk-04,6,cheddar-gorgeous,Queen Elizabeth I,Elizabeth I,Q7207
+uk-04,6,dakota-schiffer,Pete Burns,Pete Burns,Q2082089
+uk-04,6,danny-beard,Cilla Black,Cilla Black,Q286525
+uk-04,6,jonbers-blonde,Saint Patty,Saint Patrick,Q165479
+uk-04,6,le-fil,Marie Kondo,Marie Kondo,Q11638963
+uk-04,6,pixie-polite,Dame Shirley Bassey,Shirley Bassey,Q234754
+uk-05,6,cara-melle,Dionne Warwick,Dionne Warwick,Q234695
+uk-05,6,dedelicious,Lady Colin Campbell,Lady Colin Campbell,Q6470045
+uk-05,6,ginger-johnson,Dame Barbara Cartland,Barbara Cartland,Q235965
+uk-05,6,kate-butch,Kate Bush,Kate Bush,Q636
+uk-05,6,michael-marouli,Catherine Tate,Catherine Tate,Q254766
+uk-05,6,tomara-thomas,Robin Williams,Robin Williams,Q83338
+uk-05,6,vicki-vivacious,Fanny Cradock,Fanny Cradock,Q675662
+uk-06,6,actavia,the Welsh Dragon,Welsh Dragon,Q2745280
+uk-06,6,chanel-o-conor,Miss Coco Peru,Miss Coco Peru,Q456460
+uk-06,6,charra-tea,Nadine Coyle,Nadine Coyle,Q977999
+uk-06,6,kyran-thrax,Elvis Presley,Elvis Presley,Q303
+uk-06,6,la-voix,Liza Minnelli,Liza Minnelli,Q14441
+uk-06,6,lill,Queen Victoria,Queen Victoria,Q9439
+uk-06,6,marmalade,Marie Antoinette,Marie Antoinette,Q47365
+uk-06,6,rileasa-slaves,Rihanna,Rihanna,Q36844
+uk-06,7,charra-tea,Kylie Minogue,Kylie Minogue,Q11998
+uk-06,7,kyran-thrax,George Michael,George Michael,Q130311
+uk-06,7,la-voix,Dame Shirley Bassey,Shirley Bassey,Q234754
+uk-06,7,lill,Cilla Black,Cilla Black,Q286525
+uk-06,7,marmalade,Sir Elton John,Elton John,Q2808
+uk-06,7,rileasa-slaves,Adele,Adele,Q23215
+uk-07,7,bones,Liam Gallagher,Liam Gallagher,Q216708
+uk-07,7,bonnie-ann-clyde,Cher,Cher,Q12003
+uk-07,7,catrin-feelings,Bonnie Tyler,Bonnie Tyler,Q156491
+uk-07,7,elle-vosque,JoJo Siwa,JoJo Siwa,Q24174947
+uk-07,7,paige-three,Amazon Alexa,Amazon Alexa,
+uk-07,7,silllexa-diction,Zoë Wanamaker,Zoë Wanamaker,Q227142
+uk-07,7,tayris-mongardi,Matt Lucas,Matt Lucas,Q317251
+uk-08,3,alik,Rupert Everett,Rupert Everett,Q208685
+uk-08,3,flesh,Charlotte Tilbury,Charlotte Tilbury,Q5086166
+uk-08,3,ky-kelly,Jane McDonald,Jane McDonald,Q6152548
+uk-08,3,tequila-thirst,Helena Bonham-Carter,Helena Bonham-Carter,Q170428
+uk-08,3,the-delta-quadrant,Mary Todd Lincoln,Mary Todd Lincoln,Q215062
+uk-08,3,anita-piss,Bill Skarsgård,Bill Skarsgård,Q862460
+uk-08,3,coral-hole-mandi,Jane Turner,Jane Turner,Q6152857
+uk-08,3,coral-hole-mandi,Gina Riley,Gina Riley,Q5562914
+uk-08,3,mocha,Guy Fawkes,Guy Fawkes,Q13898
+uk-08,3,naya-thorn,Gretel,Hansel and Gretel,
+uk-08,3,paris-baby,Eve,Eve,Q830183
+uk-vtw-01,3,baga-chipz,Tracey Fatberg,Hairspray (musical),
+uk-vtw-01,3,blu-hydrangea,Mariah Gon Trappy,Maria von Trapp,Q93624
+uk-vtw-01,3,janey-jacke,Meryl Streep,Meryl Streep,Q873
+uk-vtw-01,3,jimbo,Dodo the Dog,Toto (Oz),Q2293194
+uk-vtw-01,3,jujubee,Lally Bowelz,Sally Bowles,Q7405081
+uk-vtw-01,3,mo-heart,Dr. Spank-N-Spurter,The Rocky Horror Picture Show,
+uk-vtw-01,3,pangina-heals,Widdle Orphan Fannie,Annie (musical),
+uk-vtw-01,4,baga-chipz,Kathy Bates,Kathy Bates,Q544465
+uk-vtw-01,4,jujubee,Cher,Cher,Q12003
+uk-vtw-01,4,pangina-heals,Mariah Carey,Mariah Carey,Q41076
+uk-vtw-01,4,blu-hydrangea,Mike Myers,Mike Myers,Q185724
+uk-vtw-01,4,janey-jacke,James Charles,James Charles,Q58816418
+uk-vtw-01,4,mo-heart,Billy Porter,Billy Porter (actor),Q4913177
+uk-vtw-02,4,gothy-kendoll,Kim Woodburn,Kim Woodburn,Q2400749
+uk-vtw-02,4,keta-minaj,Fran Drescher,Fran Drescher,Q230632
+uk-vtw-02,4,la-grande-dame,Carla Bruni,Carla Bruni,Q143945
+uk-vtw-02,4,marina-summers,Manny Pacquiao,Manny Pacquiao,Q486359
+uk-vtw-02,4,choriza-may,Catherine of Aragon,Catherine of Aragon,Q162819
+uk-vtw-02,4,hannah-conda,Shirley Temple,Shirley Temple,Q182580
+uk-vtw-02,4,scarlet-envy,the Statue of Liberty,Statue of Liberty,
+uk-vtw-02,4,tia-kofi,Anne Boleyn,Anne Boleyn,Q80823
+uk-vtw-03,3,fontana,Carmen Miranda,Carmen Miranda,Q121655
+uk-vtw-03,3,gawdland,Cardi B,Cardi B,Q29033668
+uk-vtw-03,3,kate-butch,Humpty Dumpty,Humpty Dumpty,Q783947
+uk-vtw-03,3,mariah-paris-balenciaga,Jackée Harry,Jackée Harry,Q423629
+uk-vtw-03,3,minty-fresh,Unicorn,Unicorn,
+uk-vtw-03,3,serena-morena,Charo,Charo,Q453949
+uk-vtw-03,3,sminty-drop,Big Bad Wolf,Big Bad Wolf,Q2367867
+uk-vtw-03,3,the-only-naomy,Gerrharrt H,Adolf Hitler,Q352
+uk-vtw-03,3,zahirah-zapanta,Jessica Alves,Jessica Alves,Q47494207
+ca-01,5,boa,Gypsy Rose Blanchard,Gypsy Rose Blanchard,Q62079208
+ca-01,5,ilona-verley,Rebecca More,Rebecca More,Q63184085
+ca-01,5,jimbo,Joan Rivers,Joan Rivers,Q240933
+ca-01,5,kiara,Mariah Carey,Mariah Carey,Q41076
+ca-01,5,lemon,JoJo Siwa,JoJo Siwa,Q24174947
+ca-01,5,priyanka,Miss Cleo,Miss Cleo,Q6876352
+ca-01,5,rita-baga,Édith Piaf,Édith Piaf,Q1631
+ca-01,5,scarlett-bobo,Liza Minnelli,Liza Minnelli,Q14441
+ca-02,4,adriana,Sofía Vergara,Sofía Vergara,Q231911
+ca-02,4,eve-6000,Bernie Sanders,Bernie Sanders,Q359442
+ca-02,4,gia-metric,Jim Carrey,Jim Carrey,Q40504
+ca-02,4,icesis-couture,La Veneno,La Veneno,Q11687785
+ca-02,4,kendall-gender,Kris Jenner,Kris Jenner,Q1138235
+ca-02,4,kimora-amour,Leslie Jones,Leslie Jones (comedian),Q6530936
+ca-02,4,pythia,Grimes,Grimes (musician),Q117970
+ca-02,4,suki-doll,Yoko Ono,Yoko Ono,Q117012
+ca-02,4,synthia-kiss,Rachel Zoe,Rachel Zoe,Q289089
+ca-03,5,bombae,Aziz Ansari,Aziz Ansari,Q369482
+ca-03,5,gisele-lullaby,Marie Curie,Marie Curie,Q7186
+ca-03,5,irma-gerd,Marilyn Monroe,Marilyn Monroe,Q4616
+ca-03,5,jada-shada-hudson,Saucy Santana,Saucy Santana,Q107377365
+ca-03,5,kimmy-couture,Ariana Grande,Ariana Grande,Q151892
+ca-03,5,lady-boom-boom,Mado Lamotte,Mado Lamotte,Q3276151
+ca-03,5,miss-fiercalicious,Kourtney Kardashian,Kourtney Kardashian,Q575689
+ca-03,5,vivian-vanderpuss,Tammy Faye Messner,Tammy Faye Messner,Q454364
+ca-04,5,aimee-yonce-shennel,Jesus Christ,Jesus Christ,Q302
+ca-04,5,aurora-matrix,Zhao Bing,Zhao Bing,Q7503
+ca-04,5,denim,Julia Fox,Julia Fox,Q79055374
+ca-04,5,kiki-coe,Elizabeth Taylor,Elizabeth Taylor,Q34851
+ca-04,5,kitten-kaboodle,Jennifer Coolidge,Jennifer Coolidge,Q230278
+ca-04,5,luna-dubois,Mary Cosby,Mary Cosby,Q120686688
+ca-04,5,melinda-verga,Manny Pacquiao,Manny Pacquiao,Q486359
+ca-04,5,nearah-nuff,Jennifer Coolidge,Jennifer Coolidge,Q230278
+ca-04,5,venus,Joe Exotic,Joe Exotic,Q83688347
+ca-05,6,helena-poison,Jennifer Tilly,Jennifer Tilly,Q495549
+ca-05,6,makayla-couture,Oprah Winfrey,Oprah Winfrey,Q55800
+ca-05,6,minhi-wang,Chairman Mao,Chairman Mao,Q5816
+ca-05,6,perla,Mary-Kate Olsen,Mary-Kate Olsen,Q1151944
+ca-05,6,the-virgo-queen,Judge Lynn Toler,Lynn Toler,Q6709244
+ca-05,6,uma-gahd,Dee Gruenig,,
+ca-05,6,xana,Bettie Page,Bettie Page,Q61898
+ca-06,3,eboni-la-belle,Keke Palmer,Keke Palmer,Q273044
+ca-06,3,karamilk,Flavor Flav,Flavor Flav,Q388785
+ca-06,3,mya-foxx,Theresa Caputo,Theresa Caputo,Q13563724
+ca-06,3,saltina-shaker,Albert Einstein,Albert Einstein,Q937
+ca-06,3,sami-landri,Marjorie Taylor Greene,Marjorie Taylor Greene,Q98380406
+ca-06,3,velma-jones,Justin Trudeau,Justin Trudeau,Q3099714
+ca-vtw-01,2,anita-wigl-it,Adele,Adele,Q23215
+ca-vtw-01,2,icesis-couture,Donatella Versace,Donatella Versace,Q229437
+ca-vtw-01,2,ra-jah-o-hara,Big Freedia,Big Freedia,Q4905738
+ca-vtw-01,2,rita-baga,Guilda,Guilda,Q3119530
+ca-vtw-01,2,silky-nutmeg-ganache,Lizzo,Lizzo,Q16232225
+ca-vtw-01,2,stephanie-prince,Cardi B,Cardi B,Q29033668
+ca-vtw-01,2,vanity-milan,Spice,Spice (musician),Q23777380
+ca-vtw-01,2,victoria-scone,Kim Woodburn,Kim Woodburn,Q2400749
+ca-vtw-02,2,alexis-mateo,The Total Karen,,
+ca-vtw-02,2,cheryl,The Super Fan,,
+ca-vtw-02,2,eureka-o-hara,The Soap Opera Star,,
+ca-vtw-02,2,kennedy-davenport,The Know-It-All,,
+ca-vtw-02,2,le-fil,The Girl Looking for Love,,
+ca-vtw-02,2,lemon,The Gay Guy,,
+ca-vtw-02,2,miss-fiercalicious,The Petty Bitch,,
+ca-vtw-02,2,tynomi-banks,The Kooky Clairvoyant,,
+ca-vtw-02,5,alexis-mateo,Ron DeSantis,Ron DeSantis,Q3105215
+ca-vtw-02,5,cheryl,Queen Victoria,Queen Victoria,Q9439
+ca-vtw-02,5,kennedy-davenport,Tabitha Brown,Tabitha Brown (actress),Q91900727
+ca-vtw-02,5,lemon,Susan Boyle,Susan Boyle,Q83493
+ca-vtw-02,5,miss-fiercalicious,Mother Teresa,Mother Teresa,Q30547
+du-01,2,anita-wigl-it,Elizabeth II,Elizabeth II,Q9682
+du-01,2,art-simone,Bindi Irwin,Bindi Irwin,Q2423081
+du-01,2,coco-jumbo,Lizzo,Lizzo,Q16232225
+du-01,2,elektra-shock,Catherine O'Hara,Catherine O'Hara,Q233365
+du-01,2,etcetera-etcetera,Lindy Chamberlain-Creighton,Lindy Chamberlain-Creighton,Q6552974
+du-01,2,karen-from-finance,Dolly Parton,Dolly Parton,Q180453
+du-01,2,kita-mean,Dr. Seuss,Dr. Seuss,Q298685
+du-01,2,maxi-shield,Magda Szubanski,Magda Szubanski,Q2482522
+du-01,2,scarlet-adams,Jennifer Coolidge,Jennifer Coolidge,Q230278
+du-02,4,beverly-kills,Val Garland,Val Garland,
+du-02,4,hannah-conda,Liza Minnelli,Liza Minnelli,Q14441
+du-02,4,kween-kong,NeNe Leakes,NeNe Leakes,Q6983877
+du-02,4,minnie-cooper,Ellen DeGeneres,Ellen DeGeneres,Q483325
+du-02,4,molly-poppinz,Orville Peck,Orville Peck,Q64729746
+du-02,4,spankie-jackzon,Dame Edna Everage,Dame Edna Everage,Q1158334
+du-02,4,yuri-guaii,Courtney Love,Courtney Love,Q222071
+du-03,4,ashley-madison,Jesus Christ,Jesus,Q302
+du-03,4,bumpa-love,Kiri Te Kanawa,Kiri Te Kanawa,Q380133
+du-03,4,flor,Charo,Charo,Q453949
+du-03,4,gabriella-labucci,Emma Watkins,Emma Watkins,Q5372988
+du-03,4,hollywould-star,Naomi Campbell,Naomi Campbell,Q199369
+du-03,4,isis-avis-loren,Donatella Versace,Donatella Versace,Q229437
+du-03,4,rita-menu,Cardi B,Cardi B,Q29033668
+du-04,3,brenda-bressed,Gina Riley,Gina Riley,Q5562914
+du-04,3,freya-armani,Mrs. Claus,Mrs. Claus,Q2152981
+du-04,3,karna-ford,Eddie Murphy,Eddie Murphy,Q43874
+du-04,3,lazy-susan,Lindsay Lohan,Lindsay Lohan,Q44903
+du-04,3,lucina-innocence,Tabatha Coffey,Tabatha Coffey,Q3979920
+du-04,3,mandy-moobs,Jane Turner,Jane Turner,Q6152857
+du-04,3,max-drag-queen,Reese Witherspoon,Reese Witherspoon,Q44063
+du-04,3,nikita-iman,Mother Nature,Mother Nature,Q1402540
+du-04,3,vybe,Julia Child,Julia Child,Q214477
+du-vtw-01,3,art-simone,Jane Turner,Jane Turner,Q6152857
+du-vtw-01,3,coco-jumbo,Barry White,Barry White,Q213647
+du-vtw-01,3,estrella-xtravaganza,Charo,Charo,Q453949
+du-vtw-01,3,flor,Rowan Atkinson,Rowan Atkinson,Q23760
+du-vtw-01,3,lala-ri,Rick James,Rick James,Q248207
+du-vtw-01,3,m1ss-jade-so,the Universe,Universe,
+du-vtw-01,3,michael-marouli,Tim Curry,Tim Curry,Q52392
+du-vtw-01,3,nikita-iman,Mary Jane,Cannabis (drug),
+du-vtw-01,3,vybe,Bette Midler,Bette Midler,Q190631
+th-01,5,amadiva,Cherprang Areekul,Cherprang Areekul,Q48484847
+th-01,5,annee-maywong,Lukkade Metinee,Lukkade Metinee,Q16138844
+th-01,5,b-ella,Leena Jung,,
+th-01,5,jaja,Nicki Minaj,Nicki Minaj,Q162202
+th-01,5,natalia-pliacam,Sumanee Gunakasem,,
+th-01,5,petchra,Amy Winehouse,Amy Winehouse,Q15897
+th-02,8,angele-anang,Vatanika [th],,
+th-02,8,bandit,Ornapha Krisadee,,
+th-02,8,srimala,Sophia La,,
+th-02,8,tormai,Thapanee Ietsrichai,,
+th-02,8,vanda-miss-joaquim,Cardi B,Cardi B,Q29033668
+th-03,5,benze-diva,Marilyn Monroe,Marilyn Monroe,Q4616
+th-03,5,frankie-wonga,Aang Terdterng,,
+th-03,5,gawdland,Bryan Tan,,
+th-03,5,gigi-ferocious,Rihanna,Rihanna,Q36844
+th-03,5,nane-sphera,Chao Korkaew,,
+th-03,5,siam-phusri,Pumpuang Duangjan,Pumpuang Duangjan,Q6583188
+th-03,5,spicy-sunshine,Pa Tue,,
+th-03,5,zepee,Tik Klinsee,,
+nl-01,5,chelseaboy,Joe Exotic,Joe Exotic,Q83688347
+nl-01,5,envy-peru,Patty Brard,Patty Brard,Q1135689
+nl-01,5,janey-jacke,Anny Schilder,Anny Schilder,Q2777824
+nl-01,5,ma-ma-queen,Ryanne van Dorst [nl],,
+nl-01,5,miss-abby-omg,Michella Kox [nl],,
+nl-01,5,sederginne,Mega Mindy,Mega Mindy,
+nl-01,7,envy-peru,The Fiancée,,
+nl-01,7,janey-jacke,The Temptress,,
+nl-01,7,ma-ma-queen,The Queen,,
+nl-01,7,miss-abby-omg,The Party Girl,,
+nl-02,3,ivy-elyse,Cardi B,Cardi B,Q29033668
+nl-02,3,keta-minaj,Sophie Anderson,Sophie Anderson (actress),Q64755700
+nl-02,3,love-masisi,Grace Jones,Grace Jones,Q450429
+nl-02,3,my-little-puny,Marijke Helwegen [nl],,
+nl-02,3,tabitha,Kim Holland,Kim Holland (actress),Q2664550
+nl-02,3,the-countess,Louis XIV,Louis XIV,Q7742
+nl-02,3,vanessa-van-cartier,Queen Mathilde,Queen Mathilde of Belgium,Q94334
+nl-02,3,vivaldi,Nikkie Plessen [nl],Nikkie Plessen,
+es-01,4,arantxa-castilla-la-mancha,Belén Esteban,Belén Esteban,Q2895223
+es-01,4,carmen-farala,Dakota Tárraga,,
+es-01,4,dovima-nurmi,Cayetana Fitz-James Stuart,"Cayetana Fitz-James Stuart, 18th Duchess of Alba",Q287046
+es-01,4,hugaceo-crujiente,Mona Lisa,Mona Lisa,
+es-01,4,killer-queen,Isabel Díaz Ayuso,Isabel Díaz Ayuso,Q50634772
+es-01,4,pupi-poisson,Karina,Karina (Spanish singer),Q453993
+es-01,4,sagittaria,Encarnita Rojas,,
+es-02,5,diamante-merybrown,RuPaul,RuPaul,Q705715
+es-02,5,drag-sethlas,Carmen Lomana,Carmen Lomana,Q442835
+es-02,5,estrella-xtravaganza,Paquita Salas,Paquita Salas,
+es-02,5,juriji-der-klee,"Isabel, 'vecinas de Valencia'",,
+es-02,5,marina,Antonia Dell'Atte [it],,
+es-02,5,onyx,Joanna of Castile,Joanna of Castile,Q171136
+es-02,5,sharonne,Verónica Forqué,Verónica Forqué,Q283436
+es-02,5,venedita-von-dash,Miguel Bosé,Miguel Bosé,Q356762
+es-03,5,bestiah,La Hierbas,Aquí no hay quien viva,
+es-03,5,clover-bish,Maite Galdeano,Gran Hermano (Spanish season 16),
+es-03,5,hornella-gongora,Juan Carlos I,Juan Carlos I,Q19943
+es-03,5,pakita,Peppa Pig,Peppa Pig,
+es-03,5,pink-chadora,Lola Flores,Lola Flores,Q242084
+es-03,5,pitita,Sara Montiel,Sara Montiel,Q268587
+es-03,5,the-macarena,Paca La Piraña [es],Paca La Piraña,Q100573746
+es-03,5,vania-vainilla,Bárbara Rey,Bárbara Rey,Q2929242
+es-03,5,visa,Paulina Rubio,Paulina Rubio,Q202536
+es-04,5,angelita-la-perversa,Glòria Serra,Glòria Serra,Q5881332
+es-04,5,chloe-vittu,Amaia Romero,Amaia (singer),Q45212227
+es-04,5,la-nina-delantro,El Neng de Castefa [es],,
+es-04,5,le-coco,Ana Locking,Ana Locking,Q4750363
+es-04,5,miss-khristo,Ylenia Padilla,Ylenia Padilla,Q21016194
+es-04,5,mariana-stars,Ana María Polo,Ana María Polo,Q3850647
+es-04,5,megui-yeillow,Yurena,Yurena,Q6138420
+es-04,6,angelita-la-perversa,Carmen Sevilla,Carmen Sevilla,Q457322
+es-04,6,chloe-vittu,Rosalía,Rosalía,Q28843759
+es-04,6,la-nina-delantro,María del Monte,María del Monte,Q793723
+es-04,6,le-coco,Rocío Jurado,Rocío Jurado,Q259152
+es-04,6,mariana-stars,The protagonist,,
+es-04,6,megui-yeillow,Lola Flores,Lola Flores,Q242084
+es-as-01,2,drag-sethlas,Aless Gibaja,,
+es-as-01,2,hornella-gongora,José Luis Moreno [es],,
+es-as-01,2,juriji-der-klee,Aramis Fuster,,
+es-as-01,2,onyx,Lorenzo Caprile [es],,
+es-as-01,2,pakita,Carmen de Mairena,Carmen de Mairena,Q3391766
+es-as-01,2,pupi-poisson,Tamara Falcó,Tamara Falcó,Q27665545
+es-as-01,2,sagittaria,Rosario Flores,Rosario Flores,Q251210
+es-as-01,2,samantha-ballentines,Raphael,Raphael (singer),Q561205
+it-01,4,ava-hangar,Alice,,
+it-01,4,ava-hangar,Ellen Kessler,,
+it-01,4,divinity,Belén Rodríguez,Belén Rodríguez,Q465805
+it-01,4,elecktra-bionic,Francesca Cipriani,Francesca Cipriani,Q1245735
+it-01,4,enorma-jean,Rita Levi-Montalcini,Rita Levi-Montalcini,Q185007
+it-01,4,farida-kant,Alessandra Celentano [it],,
+it-01,4,le-riche,Valeria Marini,Valeria Marini,Q1608028
+it-01,4,luquisha-lubamba,Elettra Lamborghini,Elettra Lamborghini,Q23907342
+it-02,3,aura-eternal,Pamela Prati,Pamela Prati,Q3892891
+it-02,3,la-diamond,Cristiano Malgioglio,Cristiano Malgioglio,Q3697462
+it-02,3,gioffre,Pingu,Pingu,
+it-02,3,nehellenia,Elenoire Ferruzzi,,
+it-02,3,obama,Barbara D'Urso,Barbara D'Urso,Q1053837
+it-02,3,panthera-virus,Asia Argento,Asia Argento,Q232052
+it-02,3,la-petite-noire,Chiara Ferragni,Chiara Ferragni,Q8933801
+it-02,3,skandalove,Jill Cooper [it],,
+it-03,6,la-prada,Follettina Creation,,
+it-03,6,la-sheeva,Wanna Marchi,Wanna Marchi,Q4008611
+it-03,6,leila-yarn,The Head,The Head (Art Attack),
+it-03,6,lina-galore,Amanda Lear,Amanda Lear,Q454010
+it-03,6,melissa-bianchini,Giacomo Urtis,,
+it-03,6,silvana-della-magliana,Sabrina Ferilli,Sabrina Ferilli,Q272409
+it-03,6,sissy-lea,Patrizia Reggiani,Patrizia Reggiani,Q7148087
+it-03,6,sypario,Thing,Thing (The Addams Family),Q967494
+fr-01,4,elips,Chantal Ladesou,Chantal Ladesou,Q2956296
+fr-01,4,kam-hugh,Mireille Mathieu,Mireille Mathieu,Q71452
+fr-01,4,la-big-bertha,Jean-Pierre Coffe,Jean-Pierre Coffe,Q3169145
+fr-01,4,la-grande-dame,Alexandra Rosenfeld,Alexandra Rosenfeld,Q260854
+fr-01,4,lolita-banana,Rossy de Palma,Rossy de Palma,Q266626
+fr-01,4,paloma,Fanny Ardant,Fanny Ardant,Q106349
+fr-01,4,soa-de-muse,Félindra,Fort Boyard (game show),
+fr-02,4,cookie-kunty,Johnny Hallyday,Johnny Hallyday,Q212015
+fr-02,4,ginger-bitch,Victoria Silvstedt,Victoria Silvstedt,Q127423
+fr-02,4,keiona-revlon,Afida Turner,Afida Turner,Q26705121
+fr-02,4,mami-watta,Shauna Sand,Shauna Sand,Q2985216
+fr-02,4,moon,Brigitte Fontaine,Brigitte Fontaine,Q563
+fr-02,4,piche,Geneviève de Fontenay,Geneviève de Fontenay,Q2266034
+fr-02,4,punani,Amanda Lear,Amanda Lear,Q454010
+fr-02,4,sara-forever,Françoise Sagan,Françoise Sagan,Q1646
+fr-03,5,le-filip,Dalida,Dalida,Q539171
+fr-03,5,le-filip,Arielle Dombasle,Arielle Dombasle,Q284731
+fr-03,5,leona-winter,Ève Angeli,Ève Angeli,Q273226
+fr-03,5,leona-winter,Armande Altaï [fr],,
+fr-03,5,lula-strega,Barbara,Barbara (singer),Q1804
+fr-03,5,lula-strega,Chantal Goya,Chantal Goya,Q448508
+fr-03,5,misty-phoenix,Lolo Ferrari,Lolo Ferrari,Q302446
+fr-03,5,misty-phoenix,Sylvie Tellier,Sylvie Tellier,Q1986478
+fr-03,5,norma-bell,Cristina Córdula,Cristina Córdula,Q3002878
+fr-03,5,norma-bell,Père Fouras,Fort Boyard (game show),
+fr-03,5,perseo,La Veneno,La Veneno,Q11687785
+fr-03,5,perseo,Katy Perry,Katy Perry,Q42493
+fr-03,5,ruby-on-the-nail,Jul,Jul (rapper),Q16730480
+fr-03,5,ruby-on-the-nail,Isabelle Adjani,Isabelle Adjani,Q106383
+be-01,5,athena-sorgelikis,Serge Gainsbourg,Serge Gainsbourg,Q1698
+be-01,5,drag-couenne,Michel Daerden,Michel Daerden,Q772642
+be-01,5,mademoiselle-boop,Amélie Nothomb,Amélie Nothomb,Q168040
+be-01,5,peach,Dominique Lehmann,,
+be-01,5,susan,Sœur Sourire,Sœur Sourire,Q235449
+be-01,5,valenciaga,Vanessa Paradis,Vanessa Paradis,Q51023
+be-02,5,alvilda,Anne Dorval,Anne Dorval,Q2851072
+be-02,5,alvilda,a homophobic protester,,
+be-02,5,chloe-clarke,Gollum a,Gollum,Q15007
+be-02,5,gabanna,Frida Kahlo,Frida Kahlo,Q5588
+be-02,5,la-veuve,Joan of Arc,Joan of Arc,Q7226
+be-02,5,loulou-velvet,Yolande Moreau,Yolande Moreau,Q241437
+be-02,5,star,Little Red Riding Hood,Little Red Riding Hood,
+be-02,6,alvilda,The Countess,,
+be-02,6,chloe-clarke,Henrietta,,
+be-02,6,gabanna,The Duchess,,
+be-02,6,la-veuve,Herculea Poirot,,
+be-02,6,loulou-velvet,The Conductor,,
+ph-01,6,brigiding,Elizabeth Ramsey,Elizabeth Ramsey,Q12963636
+ph-01,6,eva-le-queen,Rufa Mae Quinto,Rufa Mae Quinto,Q7377873
+ph-01,6,marina-summers,Gloria Macapagal Arroyo,Gloria Macapagal Arroyo,Q123665
+ph-01,6,minty-fresh,Maria Sofia Love,,
+ph-01,6,precious-paula-nicole,Charo Santos-Concio,Charo Santos-Concio,Q5880927
+ph-01,6,vinas-deluxe,Kris Aquino,Kris Aquino,Q466947
+ph-01,6,vinas-deluxe,Boy Abunda,Boy Abunda,Q4952054
+ph-01,6,xilhouete,Vicki Belo,Vicki Belo,Q3556962
+ph-02,4,arizona-brandy,Adele,Adele,Q23215
+ph-02,4,bernie,Madam Inutz,Pinoy Big Brother: Kumunity Season 10,
+ph-02,4,captivating-katkat,Joy Belmonte,Joy Belmonte,Q64748125
+ph-02,4,deedee-marie-holliday,Meryl Streep,Meryl Streep,Q873
+ph-02,4,deedee-marie-holliday,Jennifer Coolidge,Jennifer Coolidge,Q230278
+ph-02,4,hana-beshie,Jessica Soho,Jessica Soho,Q6187499
+ph-02,4,m1ss-jade-so,Queen Dura,,
+ph-02,4,matilduh,Sassa Gurl,Drag Den,
+ph-02,4,ov-cunt,Zenaida Seva,Zenaida Seva,Q125122932
+ph-02,4,veruschka-levels,Dionisia Dapidran-Pacquiao,Manny Pacquiao,Q486359
+ph-03,5,angel-galang,Maria Clara,Maria Clara,Q6781941
+ph-03,5,j-quinn,Confucius,Confucius,Q4604
+ph-03,5,john-fedellaga,Angel Locsin,Angel Locsin,Q195221
+ph-03,5,khianna,Baron Geisler,Baron Geisler,Q4862393
+ph-03,5,maxie,Babae sa Balete Drive,White Lady,Q2166642
+ph-03,5,myx-chanel,Rufa Mae Quinto,Rufa Mae Quinto,Q7377873
+ph-03,5,popstar-bench,Sarah Geronimo,Sarah Geronimo,Q2333745
+ph-03,5,your-tita-baby,Kamatayan,Grim Reaper,Q105071318
+ph-03,5,zymba-ding,Wilma Doesnt,,
+mx-01,6,argennis,Gloria Trevi,Gloria Trevi,Q388035
+mx-01,6,cristian-peralta,Verónica Castro,Verónica Castro,Q1256457
+mx-01,6,gala-varo,La Llorona,La Llorona,Q1866923
+mx-01,6,lady-kero,Luna Gil,,
+mx-01,6,margaret-y-ya,Martha Debayle [es],,
+mx-01,6,matraka,Adela Micha,Adela Micha,Q4681607
+mx-01,6,regina-voce,Walter Mercado,Walter Mercado,Q7965627
+mx-02,5,ava-pocket,Paulina Rubio,Paulina Rubio,Q202536
+mx-02,5,elektra-vandergeld,Carmen Campuzano,Carmen Campuzano,Q5043438
+mx-02,5,eva-blunt,Jesus of Iztapalapa,Jesus,Q302
+mx-02,5,horacio-potasio,Paco de Miguel,,
+mx-02,5,jenary-bloom,Katy Perry,Katy Perry,Q42493
+mx-02,5,leexa-fox,La Veneno,La Veneno,Q11687785
+mx-02,5,luna-lansman,José José,José José,Q2608238
+mx-02,5,suculenta,Perro Bermúdez [es],,
+mx-02,5,unique,Pedro Sola,,
+mx-02,7,elektra-vandergeld,Andrógina Sepúlveda,,
+mx-02,7,eva-blunt,María Me Enciendes,,
+mx-02,7,horacio-potasio,Subraya,,
+mx-02,7,jenary-bloom,Maldiva,,
+mx-02,7,leexa-fox,Mariconcha,,
+mx-02,7,luna-lansman,María la del Bar-Gay,,
+mx-02,7,unique,Pulgosa,,
+br-01,6,betina-polaroid,Regina Rouca,,
+br-01,6,dallas-de-vil,Dilma Rousseff,Dilma Rousseff,Q40722
+br-01,6,miranda-lebrao,Paola Carosella,Paola Carosella,Q20048292
+br-01,6,naza,Márcia Sensitiva [pt],,
+br-01,6,organzza,Maria Bethânia,Maria Bethânia,Q235980
+br-01,6,rubi-ocean,Marília Gabriela,Marília Gabriela,Q10327090
+br-01,6,shannon-skarllet,Inês Brasil,Inês Brasil,Q21290306
+se-01,4,admira-thunderpussy,Anita Ekberg,Anita Ekberg,Q230662
+se-01,4,antonina-nutshell,Sandra Dahlberg,Sandra Dahlberg,Q4943951
+se-01,4,elecktra,Anna Anka,Anna Anka,Q2915141
+se-01,4,fontana,Britney Spears,Britney Spears,Q11975
+se-01,4,imaa-queen,Carola,Carola Häggkvist,Q212524
+se-01,4,santana-sexmachine,Gunilla Persson,Gunilla Persson,Q21229578
+se-01,4,vanity-vain,Anna Book,Anna Book,Q4766870
+de-01,6,kelly-heelton,Bruce Darnell,Bruce Darnell,Q991584
+de-01,6,loreley-rivers,Ludwig van Beethoven,Ludwig van Beethoven,Q255
+de-01,6,metamorkid,Wolfgang Amadeus Mozart,Wolfgang Amadeus Mozart,Q254
+de-01,6,nikita-vegaz,Silvia Wollny [de],,
+de-01,6,pandora-nox,Arnold Schwarzenegger,Arnold Schwarzenegger,Q2685
+de-01,6,victoria-shakespears,Inês Brasil,Inês Brasil,Q21290306
+de-01,6,yvonne-nightstand,Vincent Raven [de],,
+global-as-01,7,kween-kong,King Schlong,,
+global-as-01,7,gala-varo,Laura León,Laura León,Q856762
+global-as-01,7,kitty-scott-claus,"Diana, Princess of Wales","Diana, Princess of Wales",Q9685
+global-as-01,7,nehellenia,Valentino,Valentino (fashion designer),Q379664
+global-as-01,7,vanity-vain,Loreen,Loreen,Q483376
+global-as-01,7,alyssa-edwards,Annie Oakley,Annie Oakley,Q230935
+global-as-01,7,tessa-testicle,Susanne Bartsch,Susanne Bartsch,Q7648747
+global-as-01,7,pythia,Zeus,Zeus,Q34201

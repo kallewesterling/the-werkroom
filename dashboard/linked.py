@@ -29,9 +29,10 @@ ENTITY = {
     "queen_id": SITE + "?tab=queens&queen={queen_id}",
     "season_id": SITE + "?tab=seasons&season={season_id}",
     "franchise_id": SITE + "?tab=franchises&franchise={franchise_id}",
+    "episode": SITE + "?tab=seasons&season={season_id}&episode={episode}",
 }
 # what one row is about, if it is one of those things
-ABOUT = {"queens": "queen_id", "seasons": "season_id", "franchises": "franchise_id"}
+ABOUT = {"queens": "queen_id", "seasons": "season_id", "franchises": "franchise_id", "episodes": "episode"}
 
 PRIMARY_KEYS = {
     "franchises": ["franchise_id"],
