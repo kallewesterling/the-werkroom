@@ -22,6 +22,7 @@ from __future__ import annotations
 
 import difflib
 import json
+from urllib.parse import quote
 import re
 import sys
 import time
@@ -448,6 +449,30 @@ def main():
                       "context": [], "links": [{"label": f"{seasons[sid]} on Wikipedia", "url": wp(sid)}],
                       "options": [{"value": qid_, "label": name} for qid_, name in cast],
                       "none": "No Miss Congeniality that season"})
+
+    # ---------- songs with no release year from Wikidata or MusicBrainz: the near misses
+    # MusicBrainz returned (cache/musicbrainz.json, from the build), or a year typed in
+    mbc = json.loads((ROOT / "cache" / "musicbrainz.json").read_text()) if (ROOT / "cache" / "musicbrainz.json").exists() else {}
+    for title, artist, ids in q("""SELECT song, artist, list(DISTINCT lipsync_id ORDER BY lipsync_id) FROM lipsyncs
+                                  WHERE song IS NOT NULL AND song_year IS NULL GROUP BY 1, 2 ORDER BY count(*) DESC, 1"""):
+        near = (mbc.get(f"{title.strip()}|{(artist or '').strip()}") or {}).get("near", [])
+        opts, seen = [], set()
+        for n in near:
+            if str(n["year"]) in seen:
+                continue
+            seen.add(str(n["year"]))
+            opts.append({"value": str(n["year"]), "label": str(n["year"]), "detail": f"“{n['title']}” by {n['artist']}, on MusicBrainz",
+                         "mb": f"https://musicbrainz.org/recording/{n['recording']}"})
+        sids = sorted({i.rsplit("-e", 1)[0] for i in ids})
+        mb_search = "https://musicbrainz.org/search?type=recording&method=indexed&query=" + quote(f'recording:"{re.sub(r"\s*\[[a-z]{2,3}\]", "", title).strip()}"' + (f' AND artist:"{artist}"' if artist else ""))
+        items.append({"id": f"song_year:{norm_name(title)}|{norm_name(artist or '')}", "kind": "song_year",
+                      "title": f"“{title.strip()}”" + (f" by {artist}" if artist else ""),
+                      "question": "When was this song first released (by this artist)? Pick a close match from MusicBrainz, or type the year.",
+                      "context": [f"Lip synced {len(ids)} time{'s' if len(ids) > 1 else ''}: " + ", ".join(seasons[x] for x in sids),
+                                  "Neither Wikidata nor MusicBrainz has an exact match for the title and artist."],
+                      "links": [{"label": "Search MusicBrainz", "url": mb_search}, {"label": f"{seasons[sids[0]]} on Wikipedia", "url": wp(sids[0])}],
+                      "options": opts, "input": {"label": "Year", "pattern": "^(1[0-9]|20)[0-9]{2}$", "placeholder": "e.g. 1984"},
+                      "none": "Can't tell"})
 
     items += share_cards()
     if ruled_out:

@@ -60,6 +60,8 @@
   .row .none { border-style: dashed; }
   .notebox { margin-top: 12px; }
   .notebox label { color: var(--muted); font-size: 14px; }
+  .typed { display: flex; gap: 8px; align-items: center; margin: 10px 0; flex-wrap: wrap; }
+  .typed input { font: inherit; font-size: 16px; padding: 8px 10px; border-radius: 8px; border: 1px solid #ccc; width: 8em; }
   textarea { width: 100%; min-height: 70px; margin-top: 6px; font: inherit; font-size: 16px; padding: 8px; border-radius: 8px;
              border: 1px solid var(--line); background: var(--panel); color: var(--fg); }
   .toast { position: fixed; left: 50%; bottom: calc(18px + env(safe-area-inset-bottom)); transform: translateX(-50%); background: var(--fg); color: var(--bg);
@@ -84,7 +86,7 @@
 <div class="toast" id="toast" role="status"></div>
 <script>
 const KINDS = {
-  judge: 'Guest judges', song: 'Songs', artist: 'Artists', queen_link: 'Queens linked by hand', queen_photo: 'Photos', share_card: 'Share cards', duplicate: 'Duplicates on Wikidata',
+  judge: 'Guest judges', song: 'Songs', song_year: 'Song years', artist: 'Artists', queen_link: 'Queens linked by hand', queen_photo: 'Photos', share_card: 'Share cards', duplicate: 'Duplicates on Wikidata',
   conflict: 'Code vs. critique', mc_code: '“MC” codes', miss_congeniality: 'Miss Congeniality',
 };
 let data = null, filter = localStorage.getItem('wr-filter') || 'all', history = [], showing = null;
@@ -136,6 +138,7 @@ function render(item) {
     const links = [];
     if (o.url) links.push(el('a', { href: o.url, target: '_blank', rel: 'noopener', textContent: 'Wikidata ↗' }));
     if (o.wiki) links.push(el('a', { href: o.wiki, target: '_blank', rel: 'noopener', textContent: 'Wikipedia ↗' }));
+    if (o.mb) links.push(el('a', { href: o.mb, target: '_blank', rel: 'noopener', textContent: 'MusicBrainz ↗' }));
     if (o.commons) links.push(el('a', { href: o.commons, target: '_blank', rel: 'noopener', textContent: 'Commons ↗' }));
     if (links.length) { const l = el('span', { className: 'l' }, ...links); l.addEventListener('click', (e) => e.stopPropagation()); b.append(l); }
     b.onclick = () => answer(it, o.value);
@@ -147,6 +150,19 @@ function render(item) {
   const skip = el('button', { type: 'button', onclick: () => answer(it, 'skip') });
   const skipLabel = () => { skip.textContent = note.value.trim() ? 'Skip, save note' : 'Skip'; };
   note.addEventListener('input', skipLabel); skipLabel();
+  // a typed answer (a year), where the item asks for one
+  let typed = null;
+  if (it.input) {
+    const inp = el('input', { id: 'typed', type: 'text', inputMode: 'numeric', placeholder: it.input.placeholder || '', autocomplete: 'off' });
+    const save = el('button', { type: 'submit', className: 'opt', textContent: 'Save' });
+    typed = el('form', { className: 'typed' }, el('label', { htmlFor: 'typed', textContent: it.input.label }), inp, save);
+    typed.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const v = inp.value.trim();
+      if (!new RegExp(it.input.pattern).test(v)) { toast(`That doesn't look like a ${it.input.label.toLowerCase()}`); return; }
+      answer(it, v);
+    });
+  }
   const row = el('div', { className: 'row' },
     it.none ? el('button', { type: 'button', className: 'none' + (was === 'none' ? ' was' : ''), textContent: it.none, onclick: () => answer(it, 'none') }) : null,
     skip);
@@ -158,7 +174,7 @@ function render(item) {
     it.context.length ? el('ul', { className: 'ctx' }, ...it.context.map((c) => el('li', { textContent: c }))) : null,
     it.summary ? summaryBox(it) : null,
     it.links.length ? el('p', { className: 'links' }, ...it.links.map((l) => el('a', { href: l.url, target: '_blank', rel: 'noopener', textContent: `${l.label} ↗` }))) : null,
-    el('div', { className: 'opts' + (it.options.some((o) => o.thumb) ? ' photos' : '') }, ...opts), row, notebox, navRow());
+    el('div', { className: 'opts' + (it.options.some((o) => o.thumb) ? ' photos' : '') }, ...opts), typed, row, notebox, navRow());
 }
 
 // the episode's summary from Wikipedia, with the queen's name marked

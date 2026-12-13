@@ -64493,6 +64493,7 @@
     wr:loser <https://westerling.nu/the-werkroom/?tab=queens&queen=gabanna> .
 <https://westerling.nu/the-werkroom/?tab=seasons&season=be-02&episode=8#be-02-e08-09> a wr:LipSync ;
     wr:episode <https://westerling.nu/the-werkroom/?tab=seasons&season=be-02&episode=8> ;
+    wr:song wd:Q115170077 ;
     wr:songTitle "Warrior" ;
     wr:artist wd:Q15880363 ;
     wr:artistCredit "Oscar and the Wolf" ;
@@ -64509,6 +64510,7 @@
     wr:loser <https://westerling.nu/the-werkroom/?tab=queens&queen=la-veuve> .
 <https://westerling.nu/the-werkroom/?tab=seasons&season=br-01&episode=2#br-01-e02-01> a wr:LipSync ;
     wr:episode <https://westerling.nu/the-werkroom/?tab=seasons&season=br-01&episode=2> ;
+    wr:song wd:Q104387536 ;
     wr:songTitle "Bandida [pt]" ;
     wr:artist wd:Q23893181, wd:Q16337939 ;
     wr:artistCredit "Pabllo Vittar ft. Pocah" ;
@@ -64543,6 +64545,7 @@
     wr:loser <https://westerling.nu/the-werkroom/?tab=queens&queen=aquarela> .
 <https://westerling.nu/the-werkroom/?tab=seasons&season=br-01&episode=6#br-01-e06-05> a wr:LipSync ;
     wr:episode <https://westerling.nu/the-werkroom/?tab=seasons&season=br-01&episode=6> ;
+    wr:song wd:Q20050459 ;
     wr:songTitle "Shine It On [pt]" ;
     wr:artist wd:Q145514 ;
     wr:artistCredit "Wanessa Camargo" ;
@@ -66082,6 +66085,7 @@
     wr:loser <https://westerling.nu/the-werkroom/?tab=queens&queen=the-macarena> .
 <https://westerling.nu/the-werkroom/?tab=seasons&season=es-01&episode=2#es-01-e02-02> a wr:LipSync ;
     wr:episode <https://westerling.nu/the-werkroom/?tab=seasons&season=es-01&episode=2> ;
+    wr:song wd:Q90691614 ;
     wr:songTitle "Veneno pa tu piel [es]" ;
     wr:artist wd:Q11687785 ;
     wr:artistCredit "La Veneno" ;
@@ -66120,6 +66124,7 @@
     wr:loser <https://westerling.nu/the-werkroom/?tab=queens&queen=dovima-nurmi> .
 <https://westerling.nu/the-werkroom/?tab=seasons&season=es-01&episode=7#es-01-e07-07> a wr:LipSync ;
     wr:episode <https://westerling.nu/the-werkroom/?tab=seasons&season=es-01&episode=7> ;
+    wr:song wd:Q5793118 ;
     wr:songTitle "Cuando tú vas [es]" ;
     wr:artist wd:Q242408 ;
     wr:artistCredit "Chenoa" ;
@@ -66181,6 +66186,7 @@
     wr:loser <https://westerling.nu/the-werkroom/?tab=queens&queen=onyx> .
 <https://westerling.nu/the-werkroom/?tab=seasons&season=es-02&episode=6#es-02-e06-06> a wr:LipSync ;
     wr:episode <https://westerling.nu/the-werkroom/?tab=seasons&season=es-02&episode=6> ;
+    wr:song wd:Q64210932 ;
     wr:songTitle "Se nos rompió el amor [es]" ;
     wr:artist wd:Q259152 ;
     wr:artistCredit "Rocío Jurado" ;
@@ -66258,6 +66264,7 @@
     wr:loser <https://westerling.nu/the-werkroom/?tab=queens&queen=kelly-roller> .
 <https://westerling.nu/the-werkroom/?tab=seasons&season=es-03&episode=5#es-03-e05-05> a wr:LipSync ;
     wr:episode <https://westerling.nu/the-werkroom/?tab=seasons&season=es-03&episode=5> ;
+    wr:song wd:Q5804582 ;
     wr:songTitle "Desátame [es]" ;
     wr:artist wd:Q589248 ;
     wr:artistCredit "Mónica Naranjo" ;
@@ -66566,6 +66573,7 @@
     wr:loser <https://westerling.nu/the-werkroom/?tab=queens&queen=vanessa-artiles> .
 <https://westerling.nu/the-werkroom/?tab=seasons&season=es-06&episode=7#es-06-e07-07> a wr:LipSync ;
     wr:episode <https://westerling.nu/the-werkroom/?tab=seasons&season=es-06&episode=7> ;
+    wr:song wd:Q5970949 ;
     wr:songTitle "Las campanas del amor [es]" ;
     wr:artist wd:Q589248 ;
     wr:artistCredit "Mónica Naranjo" ;
@@ -66591,6 +66599,7 @@
     wr:loser <https://westerling.nu/the-werkroom/?tab=queens&queen=maitetxu-mia> .
 <https://westerling.nu/the-werkroom/?tab=seasons&season=es-as-01&episode=1#es-as-01-e01-01> a wr:LipSync ;
     wr:episode <https://westerling.nu/the-werkroom/?tab=seasons&season=es-as-01&episode=1> ;
+    wr:song wd:Q21003270 ;
     wr:songTitle "Me gustas mucho [es]" ;
     wr:artist wd:Q56074 ;
     wr:artistCredit "Rocío Dúrcal" ;
@@ -66623,6 +66632,7 @@
     wr:loser <https://westerling.nu/the-werkroom/?tab=queens&queen=juriji-der-klee> .
 <https://westerling.nu/the-werkroom/?tab=seasons&season=es-as-01&episode=5#es-as-01-e05-05> a wr:LipSync ;
     wr:episode <https://westerling.nu/the-werkroom/?tab=seasons&season=es-as-01&episode=5> ;
+    wr:song wd:Q63974996 ;
     wr:songTitle "La zarzamora [es]" ;
     wr:artist wd:Q242084 ;
     wr:artistCredit "Lola Flores" ;
@@ -66631,6 +66641,7 @@
     wr:loser <https://westerling.nu/the-werkroom/?tab=queens&queen=drag-sethlas> .
 <https://westerling.nu/the-werkroom/?tab=seasons&season=es-as-01&episode=7#es-as-01-e07-06> a wr:LipSync ;
     wr:episode <https://westerling.nu/the-werkroom/?tab=seasons&season=es-as-01&episode=7> ;
+    wr:song wd:Q6082588 ;
     wr:songTitle "Pop [es]" ;
     wr:artist wd:Q499971 ;
     wr:artistCredit "La Oreja de Van Gogh" ;
@@ -66682,6 +66693,7 @@
     wr:loser <https://westerling.nu/the-werkroom/?tab=queens&queen=la-briochee> .
 <https://westerling.nu/the-werkroom/?tab=seasons&season=fr-01&episode=4#fr-01-e04-04> a wr:LipSync ;
     wr:episode <https://westerling.nu/the-werkroom/?tab=seasons&season=fr-01&episode=4> ;
+    wr:song wd:Q55259391 ;
     wr:songTitle "DJ [fr]" ;
     wr:artist wd:Q242005 ;
     wr:artistCredit "Diam's" ;
@@ -66777,6 +66789,7 @@
     wr:loser <https://westerling.nu/the-werkroom/?tab=queens&queen=piche> .
 <https://westerling.nu/the-werkroom/?tab=seasons&season=fr-02&episode=5#fr-02-e05-05> a wr:LipSync ;
     wr:episode <https://westerling.nu/the-werkroom/?tab=seasons&season=fr-02&episode=5> ;
+    wr:song wd:Q119583212 ;
     wr:songTitle "Le dernier jour du disco [fr]" ;
     wr:artist wd:Q29591607 ;
     wr:artistCredit "Juliette Armanet" ;
@@ -66819,6 +66832,7 @@
     wr:loser <https://westerling.nu/the-werkroom/?tab=queens&queen=sara-forever> .
 <https://westerling.nu/the-werkroom/?tab=seasons&season=fr-03&episode=1#fr-03-e01-01> a wr:LipSync ;
     wr:episode <https://westerling.nu/the-werkroom/?tab=seasons&season=fr-03&episode=1> ;
+    wr:song wd:Q3505047 ;
     wr:songTitle "Sur le fil [fr]" ;
     wr:artist wd:Q270335 ;
     wr:artistCredit "Jenifer" ;
@@ -67315,6 +67329,7 @@
     wr:loser <https://westerling.nu/the-werkroom/?tab=queens&queen=skandalove> .
 <https://westerling.nu/the-werkroom/?tab=seasons&season=it-02&episode=8#it-02-e08-08> a wr:LipSync ;
     wr:episode <https://westerling.nu/the-werkroom/?tab=seasons&season=it-02&episode=8> ;
+    wr:song wd:Q3744002 ;
     wr:songTitle "Festival [it]" ;
     wr:artist wd:Q1247752 ;
     wr:artistCredit "Paola & Chiara" ;
@@ -67323,6 +67338,7 @@
     wr:loser <https://westerling.nu/the-werkroom/?tab=queens&queen=aura-eternal>, <https://westerling.nu/the-werkroom/?tab=queens&queen=nehellenia> .
 <https://westerling.nu/the-werkroom/?tab=seasons&season=it-03&episode=1#it-03-e01-01> a wr:LipSync ;
     wr:episode <https://westerling.nu/the-werkroom/?tab=seasons&season=it-03&episode=1> ;
+    wr:song wd:Q67036483 ;
     wr:songTitle "Pazzeska [it]" ;
     wr:artist wd:Q56260243, wd:Q3778496 ;
     wr:artistCredit "Myss Keta ft. Gué" ;
@@ -67340,6 +67356,7 @@
     wr:loser <https://westerling.nu/the-werkroom/?tab=queens&queen=amy-krania> .
 <https://westerling.nu/the-werkroom/?tab=seasons&season=it-03&episode=3#it-03-e03-03> a wr:LipSync ;
     wr:episode <https://westerling.nu/the-werkroom/?tab=seasons&season=it-03&episode=3> ;
+    wr:song wd:Q118153792 ;
     wr:songTitle "Mare caos [it]" ;
     wr:artist wd:Q1247752 ;
     wr:artistCredit "Paola & Chiara" ;
@@ -67375,6 +67392,7 @@
     wr:loser <https://westerling.nu/the-werkroom/?tab=queens&queen=sissy-lea> .
 <https://westerling.nu/the-werkroom/?tab=seasons&season=it-03&episode=7#it-03-e07-07> a wr:LipSync ;
     wr:episode <https://westerling.nu/the-werkroom/?tab=seasons&season=it-03&episode=7> ;
+    wr:song wd:Q4006214 ;
     wr:songTitle "Up & Down (Don't Fall in Love with Me) [it]" ;
     wr:artist wd:Q863197 ;
     wr:artistCredit "Billy More" ;
@@ -67409,6 +67427,7 @@
     wr:winner <https://westerling.nu/the-werkroom/?tab=queens&queen=la-sheeva>, <https://westerling.nu/the-werkroom/?tab=queens&queen=silvana-della-magliana> .
 <https://westerling.nu/the-werkroom/?tab=seasons&season=it-03&episode=12#it-03-e12-11> a wr:LipSync ;
     wr:episode <https://westerling.nu/the-werkroom/?tab=seasons&season=it-03&episode=12> ;
+    wr:song wd:Q116695057 ;
     wr:songTitle "Furore [it]" ;
     wr:artist wd:Q1247752 ;
     wr:artistCredit "Paola & Chiara" ;
@@ -67433,6 +67452,7 @@
     wr:loser <https://westerling.nu/the-werkroom/?tab=queens&queen=miss-vallarta> .
 <https://westerling.nu/the-werkroom/?tab=seasons&season=mx-01&episode=3#mx-01-e03-03> a wr:LipSync ;
     wr:episode <https://westerling.nu/the-werkroom/?tab=seasons&season=mx-01&episode=3> ;
+    wr:song wd:Q114713517 ;
     wr:songTitle "XT4S1S [es]" ;
     wr:artist wd:Q138824 ;
     wr:artistCredit "Danna Paola" ;
@@ -67509,6 +67529,7 @@
     wr:loser <https://westerling.nu/the-werkroom/?tab=queens&queen=gala-varo>, <https://westerling.nu/the-werkroom/?tab=queens&queen=matraka>, <https://westerling.nu/the-werkroom/?tab=queens&queen=regina-voce> .
 <https://westerling.nu/the-werkroom/?tab=seasons&season=mx-02&episode=1#mx-02-e01-01> a wr:LipSync ;
     wr:episode <https://westerling.nu/the-werkroom/?tab=seasons&season=mx-02&episode=1> ;
+    wr:song wd:Q6008106 ;
     wr:songTitle "Me río de ti [es]" ;
     wr:artist wd:Q388035 ;
     wr:artistCredit "Gloria Trevi" ;
@@ -67653,6 +67674,7 @@
     wr:loser <https://westerling.nu/the-werkroom/?tab=queens&queen=mariana-stars> .
 <https://westerling.nu/the-werkroom/?tab=seasons&season=mx-lr-01&episode=7#mx-lr-01-e07-07> a wr:LipSync ;
     wr:episode <https://westerling.nu/the-werkroom/?tab=seasons&season=mx-lr-01&episode=7> ;
+    wr:song wd:Q131468648 ;
     wr:songTitle "De Maravisha [es]" ;
     wr:artist wd:Q108291862, wd:Q57208379 ;
     wr:artistCredit "Tokischa, Nathy Peluso" ;
@@ -67724,6 +67746,7 @@
     wr:loser <https://westerling.nu/the-werkroom/?tab=queens&queen=madame-madness> .
 <https://westerling.nu/the-werkroom/?tab=seasons&season=nl-01&episode=5#nl-01-e05-05> a wr:LipSync ;
     wr:episode <https://westerling.nu/the-werkroom/?tab=seasons&season=nl-01&episode=5> ;
+    wr:song wd:Q2102016 ;
     wr:songTitle "Girl [nl]" ;
     wr:artist wd:Q46087 ;
     wr:artistCredit "Anouk" ;
@@ -77086,6 +77109,9 @@ wd:Q104175596 a schema:MusicComposition ;
     schema:datePublished "1983"^^xsd:gYear ;
     schema:genre wd:Q211756, wd:Q2281409, wd:Q606393, wd:Q187760, wd:Q1298934 ;
     wr:releaseGroup <https://musicbrainz.org/release-group/cc8e8460-b5f8-3fb1-a8a3-6b79d3490c27> .
+wd:Q104387536 a schema:MusicComposition ;
+    schema:name "Bandida [pt]" ;
+    schema:datePublished "2020"^^xsd:gYear .
 wd:Q1044354 a schema:MusicComposition ;
     schema:name "So What" ;
     schema:datePublished "2008"^^xsd:gYear ;
@@ -77136,7 +77162,7 @@ wd:Q1067670 a schema:MusicComposition ;
     schema:genre wd:Q58339 ;
     owl:sameAs <https://musicbrainz.org/work/e4d2a903-6d6a-3c79-93e4-e9a4534ddc36> .
 wd:Q1067880 a schema:MusicComposition ;
-    schema:name " Waiting for Tonight (Hex Hector Mix)" ;
+    schema:name "Waiting for Tonight (Hex Hector Mix)" ;
     schema:datePublished "1999"^^xsd:gYear ;
     schema:genre wd:Q211756 ;
     owl:sameAs <https://musicbrainz.org/work/f33882ca-7754-4291-974b-c80441acf75c> ;
@@ -77401,6 +77427,10 @@ wd:Q1145539 a schema:MusicComposition ;
     schema:datePublished "1985"^^xsd:gYear ;
     schema:genre wd:Q164444 ;
     owl:sameAs <https://musicbrainz.org/work/f5ff0e89-7977-3071-895a-a716c911e4b2> .
+wd:Q114713517 a schema:MusicComposition ;
+    schema:name "XT4S1S [es]" ;
+    schema:datePublished "2022"^^xsd:gYear ;
+    schema:genre wd:Q547137 .
 wd:Q1150469 a schema:MusicComposition ;
     schema:name "I Think We're Alone Now" ;
     schema:datePublished "1967"^^xsd:gYear ;
@@ -77412,6 +77442,8 @@ wd:Q115111032 a schema:MusicComposition ;
     schema:datePublished "2022"^^xsd:gYear ;
     schema:genre wd:Q546359 ;
     owl:sameAs <https://musicbrainz.org/work/0050cdc4-4433-4d9e-82e6-ec23c57dfb89> .
+wd:Q115170077 a schema:MusicComposition ;
+    schema:name "Warrior" .
 wd:Q115866951 a schema:MusicComposition ;
     schema:name "Your Daddy Don't Know" ;
     schema:datePublished "1982"^^xsd:gYear ;
@@ -77444,6 +77476,9 @@ wd:Q116457686 a schema:MusicComposition ;
     schema:genre wd:Q37073 ;
     owl:sameAs <https://musicbrainz.org/work/0e498ab1-e529-4e71-95f4-01e2d5decb04> ;
     wr:releaseGroup <https://musicbrainz.org/release-group/cfe9815f-8c04-48fa-a448-64da5a4a41a1> .
+wd:Q116695057 a schema:MusicComposition ;
+    schema:name "Furore [it]" ;
+    schema:datePublished "2023"^^xsd:gYear .
 wd:Q116741118 a schema:MusicComposition ;
     schema:name "Pearls" ;
     schema:datePublished "2023"^^xsd:gYear ;
@@ -77480,6 +77515,9 @@ wd:Q11798409 a schema:MusicComposition ;
     schema:genre wd:Q1298934 ;
     owl:sameAs <https://musicbrainz.org/work/4cbbda19-f3a8-4016-8ed1-b22fd9fcf58e> ;
     wr:releaseGroup <https://musicbrainz.org/release-group/f73882ce-6570-3c5d-a165-3c7f80487c8d> .
+wd:Q118153792 a schema:MusicComposition ;
+    schema:name "Mare caos [it]" ;
+    schema:datePublished "2023"^^xsd:gYear .
 wd:Q118534203 a schema:MusicComposition ;
     schema:name "Padam Padam" ;
     schema:datePublished "2023"^^xsd:gYear ;
@@ -77495,6 +77533,10 @@ wd:Q1194567 a schema:MusicComposition ;
     schema:datePublished "1984"^^xsd:gYear ;
     schema:genre wd:Q373342 ;
     owl:sameAs <https://musicbrainz.org/work/6b2fc651-80eb-399c-84f4-19c801d835cd> .
+wd:Q119583212 a schema:MusicComposition ;
+    schema:name "Le dernier jour du disco [fr]" ;
+    schema:datePublished "2021"^^xsd:gYear ;
+    schema:genre wd:Q58339, wd:Q164444, wd:Q7915876 .
 wd:Q11988 a schema:MusicComposition ;
     schema:name "Non, je ne regrette rien" ;
     schema:datePublished "1960"^^xsd:gYear ;
@@ -77702,6 +77744,10 @@ wd:Q130601340 a schema:MusicComposition ;
     schema:datePublished "2024"^^xsd:gYear ;
     schema:genre wd:Q211756, wd:Q851213, wd:Q188450, wd:Q37073, wd:Q1298934 ;
     owl:sameAs <https://musicbrainz.org/work/8278c35e-f2d1-4138-8fc4-7eaee000eaf0> .
+wd:Q131468648 a schema:MusicComposition ;
+    schema:name "De Maravisha [es]" ;
+    schema:datePublished "2024"^^xsd:gYear ;
+    schema:genre wd:Q3827483, wd:Q54329757, wd:Q202930 .
 wd:Q131577583 a schema:MusicComposition ;
     schema:name "Super Graphic Ultra Modern Girl" ;
     owl:sameAs <https://musicbrainz.org/work/17215309-af76-4aa7-974e-c2e39cb7df8b> ;
@@ -77839,7 +77885,7 @@ wd:Q1407276 a schema:MusicComposition ;
     owl:sameAs <https://musicbrainz.org/work/6fcc319a-4618-3c8f-88f6-d6e6bb32d5ba> ;
     wr:releaseGroup <https://musicbrainz.org/release-group/38042a55-a2db-3bbe-8d69-5e46f8d79dd7> .
 wd:Q1407646 a schema:MusicComposition ;
-    schema:name " I Learned from the Best (HQ2 Radio Mix)" ;
+    schema:name "I Learned from the Best (HQ2 Radio Mix)" ;
     schema:datePublished "1999"^^xsd:gYear ;
     schema:genre wd:Q850412 .
 wd:Q141284542 a schema:MusicComposition ;
@@ -77997,7 +78043,7 @@ wd:Q15713273 a schema:MusicComposition ;
     schema:genre wd:Q37073 ;
     owl:sameAs <https://musicbrainz.org/work/27277eba-fd3d-4cee-a0b8-c0c0deafe6ed> .
 wd:Q1571912 a schema:MusicComposition ;
-    schema:name " Love Will Save the Day (Jellybean/David Morales Remix)" ;
+    schema:name "Love Will Save the Day (Jellybean/David Morales Remix)" ;
     schema:datePublished "1988"^^xsd:gYear ;
     schema:genre wd:Q211756 ;
     wr:releaseGroup <https://musicbrainz.org/release-group/98e0d722-e72d-4bce-9c7a-a15cf8065366> .
@@ -78058,7 +78104,7 @@ wd:Q1589449 a schema:MusicComposition ;
     owl:sameAs <https://musicbrainz.org/work/27c14c92-43f0-43a6-87d5-6a4ca3f94499> ;
     wr:releaseGroup <https://musicbrainz.org/release-group/dcdce7b7-9a2c-4b89-9315-ec8e99452f04> .
 wd:Q1592454 a schema:MusicComposition ;
-    schema:name " Heartbreak Hotel (Hex Hector Remix)" ;
+    schema:name "Heartbreak Hotel (Hex Hector Remix)" ;
     schema:datePublished "1999"^^xsd:gYear ;
     schema:genre wd:Q850412 ;
     wr:releaseGroup <https://musicbrainz.org/release-group/2fd33e92-6b89-357a-a0c0-5507306f673c> .
@@ -78110,7 +78156,7 @@ wd:Q1676209 a schema:MusicComposition ;
     schema:genre wd:Q373342 ;
     owl:sameAs <https://musicbrainz.org/work/e4c73a19-03bc-32b1-9631-f73a989c779f> .
 wd:Q16851177 a schema:MusicComposition ;
-    schema:name " Jealous of My Boogie (Gomi and RasJek Edit)" ;
+    schema:name "Jealous of My Boogie (Gomi and RasJek Edit)" ;
     schema:datePublished "2009"^^xsd:gYear ;
     schema:genre wd:Q316930 ;
     wr:releaseGroup <https://musicbrainz.org/release-group/f9ca3f9b-2bb3-4acd-891f-5056f3b62f58> .
@@ -78126,7 +78172,7 @@ wd:Q169453 a schema:MusicComposition ;
     owl:sameAs <https://musicbrainz.org/work/0af83df7-71e6-4865-a44e-a6afd38d0da7> ;
     wr:releaseGroup <https://musicbrainz.org/release-group/800b61ac-96cb-4973-ab31-3b08b30d6251> .
 wd:Q16951640 a schema:MusicComposition ;
-    schema:name " Mesmerized (Freemasons Radio Edit)" ;
+    schema:name "Mesmerized (Freemasons Radio Edit)" ;
     schema:datePublished "2005"^^xsd:gYear ;
     schema:genre wd:Q164444 ;
     owl:sameAs <https://musicbrainz.org/work/50baa8dd-65bc-4e60-8339-2c2a062a9f8c> .
@@ -78391,6 +78437,9 @@ wd:Q2003125 a schema:MusicComposition ;
     schema:genre wd:Q211756, wd:Q188450, wd:Q484641, wd:Q837837 ;
     owl:sameAs <https://musicbrainz.org/work/442c9ca8-ea7a-4769-b349-2c11cb078c61> ;
     wr:releaseGroup <https://musicbrainz.org/release-group/643f00d3-7fbe-4986-95aa-5a4a0123a6c4> .
+wd:Q20050459 a schema:MusicComposition ;
+    schema:name "Shine It On [pt]" ;
+    schema:datePublished "2013"^^xsd:gYear .
 wd:Q202567 a schema:MusicComposition ;
     schema:name "The Look of Love" ;
     schema:datePublished "1982"^^xsd:gYear ;
@@ -78464,6 +78513,12 @@ wd:Q2094841 a schema:MusicComposition ;
     schema:genre wd:Q850412 ;
     owl:sameAs <https://musicbrainz.org/work/4ef8978a-8bdb-474a-ba37-4c9f2b4c92bb> ;
     wr:releaseGroup <https://musicbrainz.org/release-group/af3a3375-fb89-4868-9c8e-39b8b5945577> .
+wd:Q21003270 a schema:MusicComposition ;
+    schema:name "Me gustas mucho [es]" ;
+    schema:datePublished "1978"^^xsd:gYear .
+wd:Q2102016 a schema:MusicComposition ;
+    schema:name "Girl [nl]" ;
+    schema:datePublished "2004"^^xsd:gYear .
 wd:Q21198197 a schema:MusicComposition ;
     schema:name "Focus" ;
     schema:datePublished "2015"^^xsd:gYear ;
@@ -78507,7 +78562,7 @@ wd:Q2248020 a schema:MusicComposition ;
     schema:genre wd:Q37073 ;
     owl:sameAs <https://musicbrainz.org/work/87f13b50-8e1e-354f-8716-befd81b4d437> .
 wd:Q225871 a schema:MusicComposition ;
-    schema:name " Un-Break My Heart (Soul-Hex Radio Mix)" ;
+    schema:name "Un-Break My Heart (Soul-Hex Radio Mix)" ;
     schema:datePublished "1996"^^xsd:gYear ;
     schema:genre wd:Q45981 ;
     owl:sameAs <https://musicbrainz.org/work/0440e708-2d0b-3e6b-b1ab-0bb1749e5b29> ;
@@ -78569,7 +78624,7 @@ wd:Q2302046 a schema:MusicComposition ;
     schema:genre wd:Q850412, wd:Q840065 ;
     owl:sameAs <https://musicbrainz.org/work/49768107-e361-3aa7-ad17-bd6536a2eb09> .
 wd:Q2302299 a schema:MusicComposition ;
-    schema:name " Work (Freemasons Radio Edit)" ;
+    schema:name "Work (Freemasons Radio Edit)" ;
     schema:datePublished "2008"^^xsd:gYear ;
     schema:genre wd:Q9778 ;
     owl:sameAs <https://musicbrainz.org/work/331eeab7-e726-3a6a-9983-a42c98f0aa47> ;
@@ -78625,7 +78680,7 @@ wd:Q238622 a schema:MusicComposition ;
     schema:genre wd:Q211756 ;
     owl:sameAs <https://musicbrainz.org/work/8f905748-0414-4ba6-bed1-2200cddb9a6d> .
 wd:Q2393502 a schema:MusicComposition ;
-    schema:name " Million Dollar Bill (Freemasons Radio Mix)" ;
+    schema:name "Million Dollar Bill (Freemasons Radio Mix)" ;
     schema:datePublished "2009"^^xsd:gYear ;
     schema:genre wd:Q850412 ;
     owl:sameAs <https://musicbrainz.org/work/76f5e782-6ea9-3812-b0e1-35f7f23331a5> ;
@@ -78770,7 +78825,7 @@ wd:Q2560535 a schema:MusicComposition ;
     owl:sameAs <https://musicbrainz.org/work/ee3bbce3-8750-325e-b532-1b020ff38ff7> ;
     wr:releaseGroup <https://musicbrainz.org/release-group/7077f9c2-1aaf-4a72-a1a6-6f03d9c71096> .
 wd:Q257424 a schema:MusicComposition ;
-    schema:name " Mickey (Spanish version)" ;
+    schema:name "Mickey (Spanish version)" ;
     schema:datePublished "1982"^^xsd:gYear ;
     schema:genre wd:Q76092 ;
     owl:sameAs <https://musicbrainz.org/work/607176ad-b075-35ab-bd40-43253d15dd24> ;
@@ -78840,7 +78895,7 @@ wd:Q2716338 a schema:MusicComposition ;
     schema:genre wd:Q186472 ;
     owl:sameAs <https://musicbrainz.org/work/8da0ab41-ad3f-4a75-878d-16e8c0bb3a24> .
 wd:Q2722400 a schema:MusicComposition ;
-    schema:name " That Don't Impress Me Much (Dance Mix)" ;
+    schema:name "That Don't Impress Me Much (Dance Mix)" ;
     schema:datePublished "1997"^^xsd:gYear ;
     schema:genre wd:Q83440 .
 wd:Q2723417 a schema:MusicComposition ;
@@ -78868,13 +78923,13 @@ wd:Q2732232 a schema:MusicComposition ;
     schema:genre wd:Q484641 ;
     owl:sameAs <https://musicbrainz.org/work/de66bf6a-56ed-4983-ad78-44d2acc5062f> .
 wd:Q2732244 a schema:MusicComposition ;
-    schema:name " A New Day Has Come (Radio Remix)" ;
+    schema:name "A New Day Has Come (Radio Remix)" ;
     schema:datePublished "2002"^^xsd:gYear ;
     schema:genre wd:Q37073 ;
     owl:sameAs <https://musicbrainz.org/work/ddb504fd-fa94-45d7-813a-674c6399bc66> ;
     wr:releaseGroup <https://musicbrainz.org/release-group/ec19c9e4-d218-42ce-8793-26e52e423056> .
 wd:Q2732252 a schema:MusicComposition ;
-    schema:name " I'm Alive (Live at The Colosseum)" ;
+    schema:name "I'm Alive (Live at The Colosseum)" ;
     schema:datePublished "2002"^^xsd:gYear ;
     schema:genre wd:Q37073 ;
     owl:sameAs <https://musicbrainz.org/work/8ce457bc-d691-4123-84c0-7ac189893031> ;
@@ -78898,7 +78953,7 @@ wd:Q275611 a schema:MusicComposition ;
     schema:name "Ni una Sola Palabra" ;
     schema:datePublished "2006"^^xsd:gYear .
 wd:Q2759309 a schema:MusicComposition ;
-    schema:name " Call My Name (Wideboys Remix)" ;
+    schema:name "Call My Name (Wideboys Remix)" ;
     schema:datePublished "2012"^^xsd:gYear ;
     schema:genre wd:Q211756 ;
     owl:sameAs <https://musicbrainz.org/work/d905d5b4-0c48-4441-80fe-e138efc60a9b> ;
@@ -78919,7 +78974,7 @@ wd:Q2813523 a schema:MusicComposition ;
     owl:sameAs <https://musicbrainz.org/work/752fd4d9-4401-4173-8c35-32e64e0f13cc> ;
     wr:releaseGroup <https://musicbrainz.org/release-group/3209360a-c45c-4394-831e-9e492d666730> .
 wd:Q2828126 a schema:MusicComposition ;
-    schema:name " Ain't No Mountain High Enough (Eric Kupper Remix)" ;
+    schema:name "Ain't No Mountain High Enough (Eric Kupper Remix)" ;
     schema:datePublished "1967"^^xsd:gYear ;
     schema:genre wd:Q37073 ;
     owl:sameAs <https://musicbrainz.org/work/a2f088de-18ff-3303-bc73-994b74952b02> .
@@ -78963,7 +79018,7 @@ wd:Q28865065 a schema:MusicComposition ;
     owl:sameAs <https://musicbrainz.org/work/697a24c8-23bd-4693-b38c-35e25a704b08> ;
     wr:releaseGroup <https://musicbrainz.org/release-group/003d9855-6f1a-4b41-aa8c-dcc8a0ebece0> .
 wd:Q2910425 a schema:MusicComposition ;
-    schema:name " Boogie 2nite (Seamus Haji Big Love Edit)" ;
+    schema:name "Boogie 2nite (Seamus Haji Big Love Edit)" ;
     schema:datePublished "2002"^^xsd:gYear ;
     schema:genre wd:Q850412 ;
     owl:sameAs <https://musicbrainz.org/work/7fbf1637-ee4e-4edd-a4ba-0e2cad02cc57> ;
@@ -79041,7 +79096,7 @@ wd:Q31000 a schema:MusicComposition ;
     schema:genre wd:Q37073 ;
     owl:sameAs <https://musicbrainz.org/work/2e75b064-57b4-30e6-b482-79191d3c3b35> .
 wd:Q3115869 a schema:MusicComposition ;
-    schema:name " Heads Will Roll (A-Trak Remix)" ;
+    schema:name "Heads Will Roll (A-Trak Remix)" ;
     schema:datePublished "2009"^^xsd:gYear ;
     schema:genre wd:Q842324 ;
     owl:sameAs <https://musicbrainz.org/work/4c386885-ad94-3fe8-bfda-e377508aad51> ;
@@ -79154,7 +79209,7 @@ wd:Q32979759 a schema:MusicComposition ;
     schema:genre wd:Q1062400 ;
     owl:sameAs <https://musicbrainz.org/work/dee7fd93-e182-45a7-923e-951c4e142dec> .
 wd:Q3302991 a schema:MusicComposition ;
-    schema:name " It's Not Right But It's Okay (Thunderpuss Remix)" ;
+    schema:name "It's Not Right But It's Okay (Thunderpuss Remix)" ;
     schema:datePublished "1998"^^xsd:gYear ;
     schema:genre wd:Q373342 ;
     owl:sameAs <https://musicbrainz.org/work/1d29e178-f4a6-4744-ac4b-aef0f7b6d371> .
@@ -79206,6 +79261,11 @@ wd:Q3503685 a schema:MusicComposition ;
     schema:datePublished "1978"^^xsd:gYear ;
     schema:genre wd:Q58339, wd:Q37073 ;
     owl:sameAs <https://musicbrainz.org/work/826dcd07-fc1d-34d9-9ef3-12749c7325de> .
+wd:Q3505047 a schema:MusicComposition ;
+    schema:name "Sur le fil [fr]" ;
+    schema:datePublished "2012"^^xsd:gYear ;
+    schema:genre wd:Q217597 ;
+    wr:releaseGroup <https://musicbrainz.org/release-group/ba7ed950-642b-4db8-b39e-f589347ce2a2> .
 wd:Q3520065 a schema:MusicComposition ;
     schema:name "The Boss" ;
     schema:datePublished "1979"^^xsd:gYear ;
@@ -79264,6 +79324,10 @@ wd:Q3739481 a schema:MusicComposition ;
     schema:datePublished "2010"^^xsd:gYear ;
     schema:genre wd:Q20502 ;
     wr:releaseGroup <https://musicbrainz.org/release-group/b861680e-56c8-4819-987b-e76e4f6aee12> .
+wd:Q3744002 a schema:MusicComposition ;
+    schema:name "Festival [it]" ;
+    schema:datePublished "2002"^^xsd:gYear ;
+    wr:releaseGroup <https://musicbrainz.org/release-group/cd044ba2-6a4e-4fd2-9f92-7bdc2f120247> .
 wd:Q379751 a schema:MusicComposition ;
     schema:name "Toxic" ;
     schema:datePublished "2004"^^xsd:gYear ;
@@ -79333,7 +79397,7 @@ wd:Q3964572 a schema:MusicComposition ;
     schema:genre wd:Q131272 ;
     owl:sameAs <https://musicbrainz.org/work/5258a952-937f-48a5-9199-0297104fc5b7> .
 wd:Q3975825 a schema:MusicComposition ;
-    schema:name " Stranger in My House (Thunderpuss Radio Mix)" ;
+    schema:name "Stranger in My House (Thunderpuss Radio Mix)" ;
     schema:datePublished "2000"^^xsd:gYear ;
     schema:genre wd:Q850412 ;
     owl:sameAs <https://musicbrainz.org/work/6ee489cc-afd6-4897-85e3-7faaa0d2f9a0> ;
@@ -79348,6 +79412,9 @@ wd:Q3990547 a schema:MusicComposition ;
     schema:datePublished "1975"^^xsd:gYear ;
     schema:genre wd:Q131272 ;
     owl:sameAs <https://musicbrainz.org/work/55165574-e3fd-46dc-8e60-3da6b3708975> .
+wd:Q4006214 a schema:MusicComposition ;
+    schema:name "Up & Down (Don't Fall in Love with Me) [it]" ;
+    schema:datePublished "2000"^^xsd:gYear .
 wd:Q4008439 a schema:MusicComposition ;
     schema:name "Vamos a bailar" ;
     schema:datePublished "2000"^^xsd:gYear ;
@@ -79369,7 +79436,7 @@ wd:Q4022998 a schema:MusicComposition ;
     schema:genre wd:Q58339 ;
     owl:sameAs <https://musicbrainz.org/work/5d261cdf-2962-385a-8ee0-ea5355cb6717> .
 wd:Q4035220 a schema:MusicComposition ;
-    schema:name " Bloody Mary (Wednesday Dance TikTok Version)" ;
+    schema:name "Bloody Mary (Wednesday Dance TikTok Version)" ;
     schema:datePublished "2011"^^xsd:gYear ;
     schema:genre wd:Q188450 ;
     owl:sameAs <https://musicbrainz.org/work/6d4551dd-6d6c-4d74-876b-e675bfcea439> ;
@@ -79424,7 +79491,7 @@ wd:Q4669859 a schema:MusicComposition ;
     owl:sameAs <https://musicbrainz.org/work/bfd37e87-50eb-333d-991d-d891370e29a7> ;
     wr:releaseGroup <https://musicbrainz.org/release-group/3f940206-052c-3c37-898e-38291da22532> .
 wd:Q4669867 a schema:MusicComposition ;
-    schema:name " Absolutely Not (Chanel Club Mix)" ;
+    schema:name "Absolutely Not (Chanel Club Mix)" ;
     schema:datePublished "2001"^^xsd:gYear ;
     schema:genre wd:Q316930 ;
     wr:releaseGroup <https://musicbrainz.org/release-group/c1387870-c820-446e-a209-3c62b4c8a724> .
@@ -79498,7 +79565,7 @@ wd:Q50426236 a schema:MusicComposition ;
     schema:genre wd:Q164444 ;
     owl:sameAs <https://musicbrainz.org/work/b457b543-aacd-40c2-a69e-f845931e4bb0> .
 wd:Q5068005 a schema:MusicComposition ;
-    schema:name " Chains (S&M Remix)" ;
+    schema:name "Chains (S&M Remix)" ;
     schema:datePublished "1994"^^xsd:gYear ;
     schema:genre wd:Q484641 ;
     owl:sameAs <https://musicbrainz.org/work/0dee66cc-90fa-3c31-907a-71bc44849224> .
@@ -79669,6 +79736,11 @@ wd:Q5500872 a schema:MusicComposition ;
     schema:name "Freefallin" ;
     schema:datePublished "2010"^^xsd:gYear ;
     schema:genre wd:Q211756 .
+wd:Q55259391 a schema:MusicComposition ;
+    schema:name "DJ [fr]" ;
+    schema:datePublished "2003"^^xsd:gYear ;
+    schema:genre wd:Q138020 ;
+    owl:sameAs <https://musicbrainz.org/work/0d95082b-0e05-3bea-bd8d-808b8bcf4b5d> .
 wd:Q55516947 a schema:MusicComposition ;
     schema:name "The Main Event/Fight" ;
     schema:datePublished "1979"^^xsd:gYear ;
@@ -79737,6 +79809,14 @@ wd:Q5756482 a schema:MusicComposition ;
     schema:name "High School Confidential" ;
     schema:datePublished "1980"^^xsd:gYear ;
     wr:releaseGroup <https://musicbrainz.org/release-group/3160709b-3198-44a3-b4d6-edb40c2fb45d> .
+wd:Q5793118 a schema:MusicComposition ;
+    schema:name "Cuando tú vas [es]" ;
+    schema:datePublished "2002"^^xsd:gYear ;
+    wr:releaseGroup <https://musicbrainz.org/release-group/c04c27e4-362a-4236-a9d5-a6fe9056e256> .
+wd:Q5804582 a schema:MusicComposition ;
+    schema:name "Desátame [es]" ;
+    schema:datePublished "1997"^^xsd:gYear ;
+    schema:genre wd:Q851213 .
 wd:Q582091 a schema:MusicComposition ;
     schema:name "Express Yourself" ;
     schema:datePublished "1989"^^xsd:gYear ;
@@ -79774,6 +79854,8 @@ wd:Q5967319 a schema:MusicComposition ;
     schema:genre wd:Q58339 ;
     owl:sameAs <https://musicbrainz.org/work/b2d73529-3bf9-4fc3-bd9f-78ade4af79c5> ;
     wr:releaseGroup <https://musicbrainz.org/release-group/4ae971e0-031a-4c1b-8f46-6d219e513ddd> .
+wd:Q5970949 a schema:MusicComposition ;
+    schema:name "Las campanas del amor [es]" .
 wd:Q5977607 a schema:MusicComposition ;
     schema:name "I Heard a Rumour" ;
     schema:datePublished "1987"^^xsd:gYear ;
@@ -79811,6 +79893,9 @@ wd:Q600718 a schema:MusicComposition ;
     schema:datePublished "1985"^^xsd:gYear ;
     schema:genre wd:Q373342 ;
     owl:sameAs <https://musicbrainz.org/work/aac565c7-1b94-3460-8ddd-577aec608ae4> .
+wd:Q6008106 a schema:MusicComposition ;
+    schema:name "Me río de ti [es]" ;
+    schema:datePublished "2011"^^xsd:gYear .
 wd:Q60200417 a schema:MusicComposition ;
     schema:name "7 Rings" ;
     schema:datePublished "2019"^^xsd:gYear ;
@@ -79843,6 +79928,9 @@ wd:Q60772052 a schema:MusicComposition ;
     schema:datePublished "2019"^^xsd:gYear ;
     schema:genre wd:Q164444, wd:Q37073, wd:Q6010 ;
     owl:sameAs <https://musicbrainz.org/work/8bc36c01-d79d-45c7-8b77-a0100f127c01> .
+wd:Q6082588 a schema:MusicComposition ;
+    schema:name "Pop [es]" ;
+    schema:datePublished "2000"^^xsd:gYear .
 wd:Q6130689 a schema:MusicComposition ;
     schema:name "Sobreviviré" ;
     owl:sameAs <https://musicbrainz.org/work/92187605-1773-4d6e-b51d-c3c4b5260932> .
@@ -79882,6 +79970,14 @@ wd:Q637919 a schema:MusicComposition ;
     schema:genre wd:Q316930 ;
     owl:sameAs <https://musicbrainz.org/work/96e2f3a7-1a61-45ed-9202-91bcd7587157> ;
     wr:releaseGroup <https://musicbrainz.org/release-group/c3046701-4c63-3286-8230-0dcc14290ee7> .
+wd:Q63974996 a schema:MusicComposition ;
+    schema:name "La zarzamora [es]" ;
+    schema:datePublished "1946"^^xsd:gYear ;
+    schema:genre wd:Q15042720 .
+wd:Q64210932 a schema:MusicComposition ;
+    schema:name "Se nos rompió el amor [es]" ;
+    schema:datePublished "1986"^^xsd:gYear ;
+    owl:sameAs <https://musicbrainz.org/work/438e06fd-0375-4595-9639-1ceb041f2bd3> .
 wd:Q64212442 a schema:MusicComposition ;
     schema:name "Pookie" ;
     schema:datePublished "2019"^^xsd:gYear ;
@@ -79935,6 +80031,9 @@ wd:Q6692370 a schema:MusicComposition ;
     schema:name "Lovergirl" ;
     schema:datePublished "1984"^^xsd:gYear ;
     wr:releaseGroup <https://musicbrainz.org/release-group/373305d5-bf3e-4e89-bb99-eb48389f475f> .
+wd:Q67036483 a schema:MusicComposition ;
+    schema:name "Pazzeska [it]" ;
+    schema:datePublished "2019"^^xsd:gYear .
 wd:Q6745729 a schema:MusicComposition ;
     schema:name "Mamma Knows Best" ;
     owl:sameAs <https://musicbrainz.org/work/d5be1ffb-6e8d-4099-9600-7bc8fbc64472> .
@@ -80001,7 +80100,7 @@ wd:Q7044753 a schema:MusicComposition ;
     schema:genre wd:Q850412, wd:Q217597, wd:Q164444, wd:Q37073, wd:Q131272 ;
     wr:releaseGroup <https://musicbrainz.org/release-group/18726df0-c7dd-3d26-babb-012bafd4252e> .
 wd:Q7045925 a schema:MusicComposition ;
-    schema:name " Nobody's Supposed to Be Here (Hex Hector Dance Mix)" ;
+    schema:name "Nobody's Supposed to Be Here (Hex Hector Dance Mix)" ;
     schema:datePublished "1998"^^xsd:gYear ;
     schema:genre wd:Q850412 ;
     owl:sameAs <https://musicbrainz.org/work/535da048-d496-45d7-a79e-112aa17e0cc9> ;
@@ -80196,7 +80295,7 @@ wd:Q777308 a schema:MusicComposition ;
     schema:genre wd:Q205560 ;
     wr:releaseGroup <https://musicbrainz.org/release-group/5bb501c6-2e78-393d-bcac-27d7d1b44a27> .
 wd:Q7781231 a schema:MusicComposition ;
-    schema:name " San Francisco (Live at Carnegie Hall)" ;
+    schema:name "San Francisco (Live at Carnegie Hall)" ;
     schema:datePublished "1936"^^xsd:gYear ;
     owl:sameAs <https://musicbrainz.org/work/e23978a5-423a-4286-9d43-0c4a4c327ee9> .
 wd:Q783230 a schema:MusicComposition ;
@@ -80410,6 +80509,9 @@ wd:Q903910 a schema:MusicComposition ;
     schema:datePublished "2007"^^xsd:gYear ;
     schema:genre wd:Q217597 ;
     owl:sameAs <https://musicbrainz.org/work/6d8f0373-11bb-3906-833f-de485d1b3d5e> .
+wd:Q90691614 a schema:MusicComposition ;
+    schema:name "Veneno pa tu piel [es]" ;
+    schema:datePublished "1996"^^xsd:gYear .
 wd:Q90735184 a schema:MusicComposition ;
     schema:name "Hallucinate" ;
     schema:datePublished "2020"^^xsd:gYear ;

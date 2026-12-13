@@ -12,6 +12,7 @@ import duckdb
 import pandas as pd
 import yaml
 
+from . import musicbrainz
 from .challenges import challenge_type
 from .fetch import cache_path
 from .identity import assign_queen_ids, resolve_titles
@@ -359,6 +360,7 @@ def build(registry: dict, out_dir: Path = OUTPUT, only: set[str] | None = None, 
     for l in lipsyncs:
         if not l["song_qid"] and l.get("song"):
             l["song_qid"] = song_item.get(song_key(l))
+        l["song_qid_source"] = "wikipedia" if l["song_qid"] else None
         if not any(l["artist_qids"] or []) and l.get("artist"):
             hit = artist_item.get(norm_name(l["artist"]))
             l["artist_qids"] = [hit] if hit else l["artist_qids"]
@@ -371,8 +373,24 @@ def build(registry: dict, out_dir: Path = OUTPUT, only: set[str] | None = None, 
     for l in lipsyncs:
         if not l["song_qid"] and l.get("song"):
             l["song_qid"] = picked(f"song:{song_key(l)}")
+            l["song_qid_source"] = "reviewed" if l["song_qid"] else None
         if not any(l["artist_qids"] or []) and l.get("artist") and (hit := picked(f"artist:{norm_name(l['artist'])}")):
             l["artist_qids"] = [hit]
+
+    # a song Wikipedia doesn't link: the one item Wikidata has with its title whose performer
+    # (P175) is the lip sync's artist, if it is a musical work and not an album. Not where the
+    # review said none of the candidates was the song.
+    todo = [l for l in lipsyncs if not l["song_qid"] and l.get("song") and any(l.get("artist_qids") or [])
+            and answered.get(f"song:{song_key(l)}", {}).get("value") != "none"]
+    works = wikidata.works_by({a for l in todo for a in l["artist_qids"] if a}, offline=offline)
+    work_kinds = wikidata.kinds({w["qid"] for ws in works.values() for w in ws}, offline=offline)
+    for l in todo:
+        want = musicbrainz.fold(l["song"])
+        hits = {w["qid"] for a in l["artist_qids"] if a for w in works.get(a, [])
+                if any(musicbrainz.fold(x) == want for x in w["labels"])
+                and "musical_work" in work_kinds.get(w["qid"], []) and "album" not in work_kinds.get(w["qid"], [])}
+        if want and len(hits) == 1:
+            l["song_qid"], l["song_qid_source"] = hits.pop(), "wikidata_performer"
 
     # queens: from her article; else the one participant item of her season with her name
     for q in queens:
@@ -485,6 +503,22 @@ def build(registry: dict, out_dir: Path = OUTPUT, only: set[str] | None = None, 
                     "genre_qids": [g[0] for g in (tunes.get(q) or {}).get("genres", [])] or None,
                     "musicbrainz_artist": (tunes.get(q) or {}).get("mb_artist")} for q in sorted(artist_qids)]
 
+    # each lip sync's song year: Wikidata's for its item; else MusicBrainz's for the title and
+    # artist (dragrace/musicbrainz.py); else a year given in the review app (kind song_year)
+    need = {(l["song"].strip(), (l.get("artist") or "").strip()) for l in lipsyncs if l.get("song")
+            and not (tunes.get(l.get("song_qid")) or {}).get("year")}
+    mb = musicbrainz.years(need, offline=offline)
+    for l in lipsyncs:
+        l["song_year"] = l["song_year_source"] = l["song_musicbrainz_recording"] = None
+        if not l.get("song"):
+            continue
+        if (y := (tunes.get(l.get("song_qid")) or {}).get("year")):
+            l["song_year"], l["song_year_source"] = y, "wikidata"
+        elif (m := mb.get((l["song"].strip(), (l.get("artist") or "").strip()))) and m.get("year"):
+            l["song_year"], l["song_year_source"], l["song_musicbrainz_recording"] = m["year"], "musicbrainz", m["recording"]
+        elif (a := answered.get(f"song_year:{song_key(l)}")) and re.fullmatch(r"\d{4}", str(a.get("value"))):
+            l["song_year"], l["song_year_source"] = int(a["value"]), "reviewed"
+
     place_rows = [{"place_qid": q, "name": names[q].most_common(1)[0][0], **(where.get(q) or {"lat": None, "lon": None, "country_qid": None, "country": None})}
                   for q in sorted(home_qids)]
 
@@ -534,6 +568,9 @@ def build(registry: dict, out_dir: Path = OUTPUT, only: set[str] | None = None, 
             "artists": [len({a for l in lipsyncs for a in (l.get("artist_qids") or []) if a}), None],
             "places": [len(place_rows), None],
             "songs_with_year": [sum(1 for r in song_rows if r["year"]), len(song_rows)],
+            "lipsyncs_with_song_year": [sum(1 for l in lipsyncs if l.get("song_year")), sum(1 for l in lipsyncs if l.get("song"))],
+            "song_year_sources": dict(Counter(l["song_year_source"] for l in lipsyncs if l.get("song_year_source")).most_common()),
+            "song_qid_sources": dict(Counter(l["song_qid_source"] for l in lipsyncs if l.get("song_qid_source")).most_common()),
             "songs_with_genre": [sum(1 for r in song_rows if r["genres"]), len(song_rows)],
             "songs_musicbrainz": [sum(1 for r in song_rows if r["musicbrainz_work"] or r["musicbrainz_release_group"]), len(song_rows)],
             "artists_musicbrainz": [sum(1 for r in artist_rows if r["musicbrainz_artist"]), len(artist_rows)],
@@ -615,7 +652,7 @@ def write(tables: dict[str, list[dict]], report: dict, out_dir: Path) -> None:
     db_path = out_dir / "dragrace.duckdb"
     db_path.unlink(missing_ok=True)
     con = duckdb.connect(str(db_path))
-    whole = {"songs": ["year"]}   # whole numbers with gaps: kept integers, not floats
+    whole = {"songs": ["year"], "lipsyncs": ["song_year"]}   # whole numbers with gaps: kept integers, not floats
     for name in TABLES:
         df = pd.DataFrame(tables[name])
         for c in whole.get(name, []):

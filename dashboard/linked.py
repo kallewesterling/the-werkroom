@@ -47,7 +47,8 @@ ENTITY = {
 # MusicBrainz ids (from Wikidata): column -> (its page, whether it is the same thing as the row's)
 MUSICBRAINZ = {"musicbrainz_work": ("https://musicbrainz.org/work/{musicbrainz_work}", True),
                "musicbrainz_artist": ("https://musicbrainz.org/artist/{musicbrainz_artist}", True),
-               "musicbrainz_release_group": ("https://musicbrainz.org/release-group/{musicbrainz_release_group}", False)}
+               "musicbrainz_release_group": ("https://musicbrainz.org/release-group/{musicbrainz_release_group}", False),
+               "song_musicbrainz_recording": ("https://musicbrainz.org/recording/{song_musicbrainz_recording}", False)}
 # what one row is about, if it is one of those things
 ABOUT = {"queens": "queen_id", "seasons": "season_id", "franchises": "franchise_id", "episodes": "episode",
          "songs": "song_qid", "artists": "artist_qid"}
