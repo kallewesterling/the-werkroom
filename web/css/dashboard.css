@@ -584,3 +584,26 @@ html { background: radial-gradient(1200px 420px at 50% -120px, var(--dr-glow), t
 .dr-video-list { margin: 0 0 10px; padding-left: 1.2em; display: grid; gap: 5px; }
 .dr-video-list .dr-muted { font-size: 13px; }
 .dr-clip { white-space: nowrap; font-size: 13px; font-weight: 600; }
+
+/* the Queens tab's index (no queen chosen): it replaces the queen's page */
+.dr-panel.dr-index > :not(header):not(.dr-index-only), .dr-panel.dr-index > header > :not(.dr-qindex):not(.dr-find) { display: none; }
+.dr-panel:not(.dr-index) .dr-index-only { display: none; }
+.dr-qindex:empty { display: none; }
+.dr-qindex h1 { margin: 0 0 6px; }
+.dr-qindex-sec { margin-top: 28px; }
+.dr-qindex-sec h2 { margin: 0 0 6px; }
+.dr-qcompare { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; margin-top: 8px; }
+.dr-qcompare-field { display: grid; gap: 3px; font-size: 13px; color: var(--color-fg-muted); flex: 1 1 200px; }
+.dr-qcompare-field input { font: inherit; font-size: 15px; padding: 7px 10px; border: 1px solid var(--color-border-line); border-radius: 8px; background: var(--color-panel); color: var(--color-fg); }
+.dr-qcompare-msg { flex-basis: 100%; margin: 0; min-height: 1.2em; }
+.dr-qcompare-try { font-size: 14px; }
+.dr-qcompare-wrap summary { cursor: pointer; color: var(--color-link); font-size: 14px; }
+.dr-qindex-ctl select { font: inherit; margin-left: 4px; }
+.dr-letters { display: flex; flex-wrap: wrap; gap: 4px; margin: 10px 0 6px; }
+.dr-letters button { font: inherit; min-width: 2.1em; padding: 4px 6px; border-radius: 6px; border: 1px solid var(--color-border-line); background: var(--color-panel); color: var(--color-fg); cursor: pointer; }
+.dr-letters button[aria-pressed="true"] { background: var(--dr-accent); border-color: var(--dr-accent); color: #fff; }
+.dr-letters button:disabled { opacity: .35; cursor: default; }
+.dr-qindex-grid { list-style: none; padding: 0; margin: 8px 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px 16px; }
+.dr-qindex-grid li { display: grid; gap: 2px; }
+.dr-qindex-seasons { font-size: 12px; padding-left: 2px; }
+.dr-qnav-all { font-size: 13px; }

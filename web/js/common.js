@@ -179,15 +179,16 @@
     if (c.status !== 'ok') return null;
     const p = dash.params().queen;
     if (p && c.data.some((r) => r.queen_id === p)) return p;
-    // no queen asked for: a random one, picked once per visit, among those with a photo
+    return null;   // no queen asked for: the Queens tab shows its index (queen-index in queen.js)
+  };
+  // a random queen, among those with a photo (the index's "A random queen")
+  window.drRandomQueen = () => {
+    const c = dash.data('careers'); if (c.status !== 'ok' || !c.data.length) return null;
     const f = dash.data('queen_images');
-    if (f.status === 'loading') return null;
-    if (!window._drRandomQueen || !c.data.some((r) => r.queen_id === window._drRandomQueen)) {
-      const faces = f.status === 'ok' ? new Set(f.data.map((r) => r.queen_id)) : null;
-      const pool = c.data.filter((r) => !faces || faces.has(r.queen_id));
-      window._drRandomQueen = (pool.length ? pool : c.data)[Math.floor(Math.random() * (pool.length || c.data.length))].queen_id;
-    }
-    return window._drRandomQueen;
+    const faces = f.status === 'ok' ? new Set(f.data.map((r) => r.queen_id)) : null;
+    const pool = c.data.filter((r) => !faces || faces.has(r.queen_id));
+    const from = pool.length ? pool : c.data;
+    return from[Math.floor(Math.random() * from.length)].queen_id;
   };
 
   // ---------- songs and artists: a page for each on the Overview tab (?song=… or ?artist=…),
