@@ -113,7 +113,7 @@
         return out;
       },
       ask: ['the winner with the most challenge wins', 'never in the bottom and won', 'winners who never won a challenge'],
-      more: { label: 'Every winner', to: { tab: 'overview' }, hash: 'winners' },
+      more: { label: 'Every winner', to: { tab: 'overview' }, hash: 'ch-winners' },
     },
     {
       id: 'lipsyncs', title: 'Lip sync for your life',

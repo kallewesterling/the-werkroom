@@ -86,6 +86,12 @@ uv run --with playwright python tests/smoke/smoke.py [--quick]  # browser smoke 
   (challenge kinds, episode numbers, runs, guest judges; `data/episodes.json`), hometowns,
   roles (who a queen played in Snatch Game and elsewhere; `data/roles.json`), questions about seasons (`seasonQ`, `seasonRows`: "the biggest cast", "seasons with a tie"; a table), two queens or two seasons side by side ("Jinkx vs Alaska", "US 5 vs UK 1"; a "Compare with…" picker on season pages), a Cards/Table switch for lists of queens (`?fview=table`); with no queen chosen the tab is an index (`queen-index`: random queen, compare two queens, A–Z by `letter`/`qf`, the most seasons), name typos, a written answer, suggestions as you type (`suggest`; random starters also on the Overview, "Ask about the queens", which shares the index via `drAskIndex` in `common.js`); fixed rules, no AI; tested by `tests/test_ask_engine.py`), `models.js`, `data.js`, `stories.js` (guided stories: steps worked out from the datasets in the page, so spoiler-safe and current; each copies as Markdown, a blog draft); shared
   helpers (tabs, links, tables, the track-record grid) in `common.js`.
+- The Overview is a story in six chapters (`.dr-ch` in `index.html`): a headline and the summary cards, then each
+  chapter's text (`ch-says` in `overview.js`, `SAYS`: worked out from the datasets in the page, so current and
+  spoiler-safe; never write a number into the HTML) beside one chart reused from its own page, with links deeper.
+- Song age (`song-ages` in `overview.js`): the year the season aired minus the year the song came out, in four bands
+  (new, recent, older, classic); by franchise on Songs & artists (and chapter 3, `data-limit`), by season on a
+  franchise's page (`data-scope="franchise"`), and a season beside its franchise and the show (`data-scope="season"`).
 - Songs and artists have pages on Songs & artists (`?tab=songs&song=<title>--<lead artist>`, `?artist=`; older `tab=overview` links still open them; slugs from `drSlug`/`drSongKey` in `common.js`, the `song-page` draw in `overview.js`); every song and artist on the site links there.
 - `whatif-engine.js` re-implements the placement model's win-probability model (model B:
   `season_records` + the grouped logit, its calibration temperature and its 80% ranges

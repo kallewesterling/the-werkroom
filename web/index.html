@@ -274,9 +274,15 @@
 <div class="dr-spoiler-bar" data-draw="spoiler-bar" role="region" aria-label="Spoilers"></div>
 
 <div data-panel="overview" class="dr-panel">
-  <header>
-    <h1>The Werkroom: Drag Race in Data</h1>
-    <p class="dr-lede"><b data-draw="n-seasons" data-source="summary" data-field="seasons" data-row="0" class="dash-skeleton"></b> seasons in <b data-draw="n-franchises" data-source="summary" data-field="franchises" data-row="0" class="dash-skeleton"></b> franchises from <span data-draw="first-year" data-source="summary" data-field="first_year" data-row="0" class="dash-skeleton"></span> to <span data-draw="last-year" data-source="summary" data-field="last_year" data-row="0" class="dash-skeleton"></span>: <b data-draw="n-queens" data-source="summary" data-field="queens" data-row="0" class="dash-skeleton"></b> queens, <span data-draw="n-lipsyncs2" data-source="summary" data-field="lipsyncs" data-row="0" class="dash-skeleton"></span> lip syncs, and <b data-draw="n-multi" data-source="summary" data-field="multi_franchise_queens" data-row="0" class="dash-skeleton"></b> queens who competed in more than one franchise.</p>
+  <header class="dr-hero">
+    <p class="dr-kicker">Drag Race, in data</p>
+    <h1>From one show in <span data-draw="first-year" data-source="summary" data-field="first_year" data-row="0" class="dash-skeleton"></span> to a worldwide family of <span data-draw="n-franchises" data-source="summary" data-field="franchises" data-row="0" class="dash-skeleton"></span> franchises</h1>
+    <p class="dr-lede"><b data-draw="n-queens" data-source="summary" data-field="queens" data-row="0" class="dash-skeleton"></b> queens, <b data-draw="n-seasons" data-source="summary" data-field="seasons" data-row="0" class="dash-skeleton"></b> seasons and <span data-draw="n-lipsyncs2" data-source="summary" data-field="lipsyncs" data-row="0" class="dash-skeleton"></span> lip syncs, from every season page on Wikipedia, with <b data-draw="n-multi" data-source="summary" data-field="multi_franchise_queens" data-row="0" class="dash-skeleton"></b> queens who competed in more than one franchise. Read the story below, or go straight to a queen.</p>
+    <div class="dr-hero-actions">
+      <button type="button" class="dr-btn dr-btn-primary" data-ask-open>Who was the queen who…</button>
+      <a class="dr-btn" data-draw="random-queen" data-nav href="?tab=queens">A random queen</a>
+      <a class="dr-btn dr-btn-quiet" href="?tab=queens" data-nav>Every queen, A to Z</a>
+    </div>
   </header>
   <div class="dr-tiles" id="headline">
     <div class="dr-card" tabindex="0" data-hint="Every season in the data: main seasons, All Stars, and the versus-the-world and royale seasons, in every franchise. Seasons still airing count; their results are hidden unless you show them."><div class="dr-tile-label">Seasons</div><div class="dr-tile-value dash-skeleton" data-draw="t-seasons" data-source="summary" data-field="seasons" data-row="0"></div><div class="dr-tile-note" data-draw="tn-seasons"></div></div>
@@ -286,10 +292,91 @@
     <div class="dr-card" tabindex="0" data-hint="Every lip sync for your life, including ties and double sashays."><div class="dr-tile-label">Lip syncs</div><div class="dr-tile-value dash-skeleton" data-draw="t-lipsyncs" data-source="summary" data-field="lipsyncs" data-row="0"></div><div class="dr-tile-note" data-draw="tn-lipsyncs"></div></div>
   </div>
 
-  <section class="dr-section" id="on-this-day">
-    <h2 data-draw="otd-title">On this day</h2>
-    <p class="dr-muted" data-draw="otd-note"></p>
-    <div class="dr-episode-list" data-draw="on-this-day"></div>
+  <nav class="dr-ch-toc" aria-label="Chapters">
+    <a href="#ch-growth"><span aria-hidden="true">1</span> A global franchise</a><a href="#ch-winners"><span aria-hidden="true">2</span> Who wins</a><a href="#ch-songs"><span aria-hidden="true">3</span> New hits or classics</a><a href="#ch-returns"><span aria-hidden="true">4</span> Coming back</a><a href="#ch-connect"><span aria-hidden="true">5</span> A small world</a><a href="#ch-places"><span aria-hidden="true">6</span> Where they come from</a>
+  </nav>
+
+  <section class="dr-ch" id="ch-growth" aria-labelledby="ch-growth-h">
+    <div class="dr-ch-text">
+      <p class="dr-ch-num" aria-hidden="true">1</p>
+      <h2 id="ch-growth-h">One show became a global franchise</h2>
+      <p class="dr-ch-says" data-draw="ch-says" data-chapter="ch-growth"></p>
+      <ul class="dr-ch-deeper"><li><a href="?tab=franchises" data-nav>Every franchise, season by season →</a></li><li><a href="?tab=trends" data-nav>How the seasons changed over time →</a></li></ul>
+    </div>
+    <div class="dr-ch-fig">
+      <div class="dr-legend" data-draw="growth-legend"></div>
+      <div class="dr-chart" data-draw="growth" style="min-height:240px"></div>
+    </div>
+  </section>
+  <section class="dr-ch" id="ch-winners" aria-labelledby="ch-winners-h">
+    <div class="dr-ch-text">
+      <p class="dr-ch-num" aria-hidden="true">2</p>
+      <h2 id="ch-winners-h">Who wins?</h2>
+      <p class="dr-ch-says" data-draw="ch-says" data-chapter="ch-winners"></p>
+      <ul class="dr-ch-deeper"><li><a href="?tab=models" data-nav>What predicts a win →</a></li><li><a href="?tab=whatif" data-nav>Replay a season with one result changed →</a></li><li><a href="?tab=stories&story=frontrunners" data-nav>Story: do frontrunners win? →</a></li></ul>
+    </div>
+    <div class="dr-ch-fig">
+      <div class="dr-gallery" data-draw="winners-gallery"></div>
+      <p class="dr-muted dr-footnote" data-draw="winners-gallery-note"></p>
+    </div>
+  </section>
+  <section class="dr-ch" id="ch-songs" data-lazy aria-labelledby="ch-songs-h">
+    <div class="dr-ch-text">
+      <p class="dr-ch-num" aria-hidden="true">3</p>
+      <h2 id="ch-songs-h">Lip sync for your life: new hits or classics?</h2>
+      <p class="dr-ch-says" data-draw="ch-says" data-chapter="ch-songs"></p>
+      <ul class="dr-ch-deeper"><li><a href="?tab=songs" data-nav>Every song and artist, and every franchise →</a></li><li><a href="?tab=stories&story=lipsyncs" data-nav>Story: lip sync for your life →</a></li></ul>
+    </div>
+    <div class="dr-ch-fig">
+      <div class="dr-legend" data-draw="song-ages-legend"></div>
+      <div class="dr-chart" data-draw="song-ages" data-limit="4" style="min-height:200px"></div>
+      <p class="dr-muted dr-footnote">The whole show, and the franchises that pick the newest and the oldest songs. A song's age is the year the season aired minus the year it came out.</p>
+    </div>
+  </section>
+  <section class="dr-ch" id="ch-returns" data-lazy aria-labelledby="ch-returns-h">
+    <div class="dr-ch-text">
+      <p class="dr-ch-num" aria-hidden="true">4</p>
+      <h2 id="ch-returns-h">Coming back</h2>
+      <p class="dr-ch-says" data-draw="ch-says" data-chapter="ch-returns"></p>
+      <ul class="dr-ch-deeper"><li><a href="?tab=queens" data-nav>Queens with the most seasons →</a></li><li><a href="?tab=trends#returns" data-nav>Who gets invited back, in detail →</a></li></ul>
+    </div>
+    <div class="dr-ch-fig">
+      <div class="dr-legend" data-draw="returns-legend"></div>
+      <div class="dr-chart" data-draw="returns" style="min-height:200px"></div>
+    </div>
+  </section>
+  <section class="dr-ch" id="ch-connect" data-lazy aria-labelledby="ch-connect-h">
+    <div class="dr-ch-text">
+      <p class="dr-ch-num" aria-hidden="true">5</p>
+      <h2 id="ch-connect-h">A small world</h2>
+      <p class="dr-ch-says" data-draw="ch-says" data-chapter="ch-connect"></p>
+      <ul class="dr-ch-deeper"><li><a href="?tab=connections" data-nav>The shortest chain between any two queens →</a></li></ul>
+    </div>
+    <div class="dr-ch-fig">
+      <div class="dr-legend" data-draw="growth-legend"></div>
+      <div class="dr-chart" data-draw="franchise-net" style="min-height:380px"></div>
+    </div>
+  </section>
+  <section class="dr-ch" id="ch-places" data-lazy aria-labelledby="ch-places-h">
+    <div class="dr-ch-text">
+      <p class="dr-ch-num" aria-hidden="true">6</p>
+      <h2 id="ch-places-h">Where they come from</h2>
+      <p class="dr-ch-says" data-draw="ch-says" data-chapter="ch-places"></p>
+      <ul class="dr-ch-deeper"><li><a href="?tab=places" data-nav>Every place and its queens →</a></li></ul>
+    </div>
+    <div class="dr-ch-fig">
+      <div class="dr-chart dr-map-wrap" data-draw="hometown-map" data-scope="overview" data-source="hometowns" style="min-height:280px"></div>
+    </div>
+  </section>
+
+  <section class="dr-section dr-more" aria-labelledby="more-h">
+    <h2 id="more-h">Keep exploring</h2>
+    <div class="dr-more-cards">
+      <a href="?tab=seasons" data-nav><b>A season</b><span>Track records, episode by episode</span></a>
+      <a href="?tab=stories" data-nav><b>Stories</b><span>Guided walks through the data, ready to share</span></a>
+      <a href="?tab=records" data-nav><b>Records</b><span>The most wins, lip syncs and seasons</span></a>
+      <a href="?tab=data" data-nav><b>The data</b><span>Download it all, free to reuse</span></a>
+    </div>
   </section>
 
   <section class="dr-section" id="ask">
@@ -302,11 +389,10 @@
     <div class="dr-ask-cards" data-draw="ask-cards" aria-live="polite"></div>
   </section>
 
-  <section class="dr-section" id="winners">
-    <h2>Every winner</h2>
-    <p class="dr-muted">Every queen who won a season, newest first. Tap a queen for her season.</p>
-    <div class="dr-gallery" data-draw="winners-gallery"></div>
-    <p class="dr-muted dr-footnote" data-draw="winners-gallery-note"></p>
+  <section class="dr-section" id="on-this-day">
+    <h2 data-draw="otd-title">On this day</h2>
+    <p class="dr-muted" data-draw="otd-note"></p>
+    <div class="dr-episode-list" data-draw="on-this-day"></div>
   </section>
 </div>
 
@@ -323,6 +409,14 @@
       <div class="dr-table-wrap"><table class="dr-table" data-draw="songs"></table></div>
       <div class="dr-table-wrap"><table class="dr-table" data-draw="artists"></table></div>
     </div>
+  </section>
+
+  <section class="dr-section" id="song-ages" data-lazy>
+    <h2>New hits or classics?</h2>
+    <p class="dr-muted">A song's age is the year the season aired minus the year the song came out, so a 1990s hit counts as new in a 1990s season and as a classic today. Point at (tap) a part of a bar for its songs. Franchises from the newest picks to the oldest.</p>
+    <div class="dr-legend" data-draw="song-ages-legend"></div>
+    <div class="dr-chart" data-draw="song-ages" style="min-height:120px"></div>
+    <p class="dr-muted dr-footnote" data-role="song-ages-note"></p>
   </section>
 
   <section class="dr-section" id="song-decades" data-lazy>
@@ -473,6 +567,14 @@
       <div class="dr-table-wrap"><table class="dr-table" data-draw="artists" data-scope="franchise"></table></div>
     </div>
   </section>
+
+  <section class="dr-section">
+    <h2>New hits or classics?</h2>
+    <p class="dr-muted">A song's age is the year the season aired minus the year the song came out, so a 1990s hit counts as new in a 1990s season and as a classic today. Point at (tap) a part of a bar for its songs.</p>
+    <div class="dr-legend" data-draw="song-ages-legend"></div>
+    <div class="dr-chart" data-draw="song-ages" data-scope="franchise" style="min-height:120px"></div>
+    <p class="dr-muted dr-footnote" data-role="song-ages-note"></p>
+  </section>
 </div>
 
 <div data-panel="seasons" class="dr-panel" hidden>
@@ -533,6 +635,14 @@
     <h2>Every lip sync</h2>
     <p class="dr-muted">Winners in bold.</p>
     <div class="dr-table-wrap"><table class="dr-table dr-table-wrapcells" data-draw="season-lipsyncs"></table></div>
+  </section>
+
+  <section class="dr-section">
+    <h2>New hits or classics?</h2>
+    <p class="dr-muted">A song's age is the year the season aired minus the year the song came out, so a 1990s hit counts as new in a 1990s season and as a classic today. Point at (tap) a part of a bar for its songs. This season next to its franchise and the whole show.</p>
+    <div class="dr-legend" data-draw="song-ages-legend"></div>
+    <div class="dr-chart" data-draw="song-ages" data-scope="season" style="min-height:120px"></div>
+    <p class="dr-muted dr-footnote" data-role="song-ages-note"></p>
   </section>
 </div>
 
