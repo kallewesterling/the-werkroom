@@ -61,6 +61,7 @@ step=models; uv run --group analysis python analysis/placement_model.py >/dev/nu
              uv run --group analysis python analysis/lipsync_model.py >/dev/null
              uv run --group analysis python analysis/lipsync_extras.py >/dev/null   # after lipsync_model
 step=export; uv run python dashboard/export.py >/dev/null
+step=videos; uv run python tools/youtube/videos.py --quiet || uv run python tools/youtube/videos.py --match --quiet   # YouTube (weekly); if the API fails, the cached uploads
 step=share;  uv run --with pillow --with fonttools python tools/share-card/pages.py >/dev/null   # share pages and cards
 step=tests;  uv run pytest -q
 
