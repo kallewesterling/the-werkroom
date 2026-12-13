@@ -63,6 +63,7 @@ step=models; uv run --group analysis python analysis/placement_model.py >/dev/nu
 step=export; uv run python dashboard/export.py >/dev/null
 step=videos; uv run python tools/youtube/videos.py --quiet || uv run python tools/youtube/videos.py --match --quiet   # YouTube (weekly); if the API fails, the cached uploads
 step=share;  uv run --with pillow --with fonttools python tools/share-card/pages.py >/dev/null   # share pages and cards
+step=feed;   uv run python tools/feed/feed.py   # what's new (web/feed.xml): what this refresh added, compared with main
 step=tests;  uv run pytest -q
 
 step=diff
