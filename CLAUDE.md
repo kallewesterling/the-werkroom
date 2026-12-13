@@ -89,6 +89,10 @@ uv run --with playwright python tests/smoke/smoke.py [--quick]  # browser smoke 
 - The Overview is a story in six chapters (`.dr-ch` in `index.html`): a headline and the summary cards, then each
   chapter's text (`ch-says` in `overview.js`, `SAYS`: worked out from the datasets in the page, so current and
   spoiler-safe; never write a number into the HTML) beside one chart reused from its own page, with links deeper.
+- This week (`season-week` in `season.js`, `#this-week` on a season page): for a season still airing, its latest
+  modelled episode (who won, who went home), each queen's chances and the change since the episode before; drawn
+  from the filtered datasets, so a hidden season shows nothing until revealed. The Overview's Airing now strip
+  (`airing-now` in `overview.js`) links there with names and episode counts only, never a result.
 - Song age (`song-ages` in `overview.js`): the year the season aired minus the year the song came out, in four bands
   (new, recent, older, classic); by franchise on Songs & artists (and chapter 3, `data-limit`), by season on a
   franchise's page (`data-scope="franchise"`), and a season beside its franchise and the show (`data-scope="season"`).
