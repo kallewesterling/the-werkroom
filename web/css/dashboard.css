@@ -1,5 +1,5 @@
 /* Dashboard layout and components. Tokens are in tokens.css. */
-.dr { display: grid; gap: var(--cds-gap-xl); font-family: var(--font-sans); color: var(--color-fg); }
+.dr { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--cds-gap-xl); font-family: var(--font-sans); color: var(--color-fg); }
 .dr h1 { font-family: var(--font-display); font-weight: 400; font-size: calc(var(--cds-font-size-title) * 1.25); line-height: 1.1; margin: 0; letter-spacing: 0.01em; }
 .dr h2 { font-family: var(--font-display); font-size: calc(var(--cds-font-size-heading) * 1.15); font-weight: 400; letter-spacing: 0.01em; margin: 0 0 var(--cds-gap-xs); }
 .dr p { margin: 0; max-width: 72ch; }
@@ -9,7 +9,7 @@
 .dr-card { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); }
 .dr-tile-label { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); }
 .dr-tile-value { font-family: var(--font-display); font-weight: 400; font-size: var(--cds-font-size-title); font-variant-numeric: tabular-nums; }
-.dr-section { display: grid; gap: var(--cds-gap-sm); }
+.dr-section { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--cds-gap-sm); }
 .dr-controls { display: flex; flex-wrap: wrap; gap: var(--cds-gap-sm); align-items: center; }
 .dr-chart { position: relative; min-height: 220px; width: 100%; }
 .dr-chart svg { display: block; width: 100%; overflow: visible; }
@@ -83,7 +83,7 @@ a { color: var(--color-link); }
 .dr-tabs a[aria-selected="true"]::after { transform: scaleX(1); opacity: 1; }
 @media (prefers-reduced-motion: reduce) { .dr-tabs a::after { transition: none; } }
 main.dr { padding-top: var(--cds-gap-md); }
-.dr-panel { display: grid; gap: var(--cds-gap-xl); }
+.dr-panel { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--cds-gap-xl); }   /* minmax(0, …): a wide child can't widen the page */
 .dr-panel > header { display: grid; gap: var(--cds-gap-sm); }
 
 /* tiles with text values (names, dates) */
@@ -178,6 +178,8 @@ button.dr-node:focus-visible { outline: 2px solid var(--series-1); outline-offse
 .dr-seg { display: inline-flex; border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); overflow: hidden; }
 .dr-seg button { font: inherit; border: 0; background: var(--color-panel); color: var(--color-fg-muted); padding: 6px 10px; cursor: pointer; white-space: nowrap; }
 .dr-seg button[aria-pressed="true"] { background: linear-gradient(120deg, var(--dr-accent), var(--dr-accent-2)); color: #fff; }
+/* on phones a row of these fits the screen: tighter, and a long label wraps inside its button */
+@media (max-width: 700px) { .dr-seg { max-width: 100%; } .dr-seg button { padding: 6px 8px; min-width: 0; white-space: normal; line-height: 1.2; } }
 .dr-finale { font-weight: var(--cds-font-weight-medium); padding: 8px 0; }
 .dr-picktable { width: auto; }
 .dr-picktable th.dr-epcol { text-align: center; padding: 6px 2px; min-width: 30px; }
