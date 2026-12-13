@@ -1,0 +1,31 @@
+# Browser smoke test (tests/smoke/smoke.py): every tab and the main pages at 390 and 1200 px,
+# light and dark; fails on a console error, a page wider than the screen, or an axe violation.
+name: Smoke test
+
+on:
+  pull_request:
+    paths: ["web/**", "tests/smoke/**", ".github/workflows/smoke.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install Playwright and axe-core
+        run: |
+          pip install playwright==1.49.1
+          python -m playwright install --with-deps chromium
+          npm install --no-save --no-package-lock axe-core@4.14.1
+      - name: Run the smoke test
+        run: python tests/smoke/smoke.py
