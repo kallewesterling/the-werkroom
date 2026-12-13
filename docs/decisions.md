@@ -1642,5 +1642,5 @@ left out of the comparison.
 **Why:** fifteen sections with no order gave a newcomer no way in. Chapters with a claim each give one, and every
 chart is still a click away. The texts are computed so they can't go stale or show a hidden season's results.
 
-**For the write-up:** the franchises differ more than one might guess. The all-stars and royale seasons pick the
-newest songs; the UK, Holland and the US's All Stars lean on classics.
+**For the write-up:** the franchises differ more than one might guess, and not by format: Slaysian Royale and the
+Canadian and French All Stars pick the newest songs, while the UK, Holland and España All Stars lean on classics.
