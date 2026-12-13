@@ -245,7 +245,7 @@
     <button type="button" class="dr-menu-btn" data-draw="menu-toggle" aria-controls="dr-tabs-nav" aria-expanded="false" aria-label="Menu">
       <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5.5h14M3 10h14M3 14.5h14"/></svg>
     </button>
-    <nav class="dr-tabs" id="dr-tabs-nav" role="tablist" aria-label="Sections" data-draw="tabs"></nav>
+    <nav class="dr-mm" id="dr-tabs-nav" aria-label="Sections" data-draw="tabs"></nav>
     <button type="button" class="dr-ask-open" data-draw="ask-open" aria-haspopup="dialog" aria-controls="ask-panel" aria-expanded="false" aria-label="Ask: who was the queen who…" aria-keyshortcuts="/" title="Ask about the queens (press /)">
       <svg class="dr-ask-icon" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 4.5 4.5"/></svg>
       <span class="dr-ask-open-long">Who was the queen who…</span><span class="dr-ask-open-short">Ask</span>
@@ -277,7 +277,6 @@
   <header>
     <h1>The Werkroom: Drag Race in Data</h1>
     <p class="dr-lede"><b data-draw="n-seasons" data-source="summary" data-field="seasons" data-row="0" class="dash-skeleton"></b> seasons in <b data-draw="n-franchises" data-source="summary" data-field="franchises" data-row="0" class="dash-skeleton"></b> franchises from <span data-draw="first-year" data-source="summary" data-field="first_year" data-row="0" class="dash-skeleton"></span> to <span data-draw="last-year" data-source="summary" data-field="last_year" data-row="0" class="dash-skeleton"></span>: <b data-draw="n-queens" data-source="summary" data-field="queens" data-row="0" class="dash-skeleton"></b> queens, <span data-draw="n-lipsyncs2" data-source="summary" data-field="lipsyncs" data-row="0" class="dash-skeleton"></span> lip syncs, and <b data-draw="n-multi" data-source="summary" data-field="multi_franchise_queens" data-row="0" class="dash-skeleton"></b> queens who competed in more than one franchise.</p>
-    <div data-draw="song-page" class="dr-songpage" aria-live="polite"></div>
   </header>
   <div class="dr-tiles" id="headline">
     <div class="dr-card" tabindex="0" data-hint="Every season in the data: main seasons, All Stars, and the versus-the-world and royale seasons, in every franchise. Seasons still airing count; their results are hidden unless you show them."><div class="dr-tile-label">Seasons</div><div class="dr-tile-value dash-skeleton" data-draw="t-seasons" data-source="summary" data-field="seasons" data-row="0"></div><div class="dr-tile-note" data-draw="tn-seasons"></div></div>
@@ -309,6 +308,64 @@
     <div class="dr-gallery" data-draw="winners-gallery"></div>
     <p class="dr-muted dr-footnote" data-draw="winners-gallery-note"></p>
   </section>
+</div>
+
+<div data-panel="songs" class="dr-panel" hidden>
+  <header>
+    <h1>Songs &amp; artists</h1>
+    <p class="dr-lede">Every song the queens lip synced to, who sang it, and when it came out. Tap a song or an artist for its own page: every lip sync to it, who won, and where to listen.</p>
+    <div data-draw="song-page" class="dr-songpage" aria-live="polite"></div>
+  </header>
+
+  <section class="dr-section" id="songs">
+    <h2>The most lip-synced songs and artists</h2>
+    <div class="dr-two">
+      <div class="dr-table-wrap"><table class="dr-table" data-draw="songs"></table></div>
+      <div class="dr-table-wrap"><table class="dr-table" data-draw="artists"></table></div>
+    </div>
+  </section>
+
+  <section class="dr-section" id="song-decades" data-lazy>
+    <h2>When the songs came out</h2>
+    <p class="dr-muted">Every lip sync whose song has a release year, by the decade the song came out. Point at (tap) a bar for its most-used songs. Years come from Wikidata, then from the earliest release on MusicBrainz, then from a hand check; a cover or remix may be dated by its original.</p>
+    <div class="dr-chart" data-draw="song-decades" style="min-height:220px"></div>
+    <p class="dr-muted" data-draw="song-decades-note"></p>
+  </section>
+</div>
+
+<div data-panel="places" class="dr-panel" hidden>
+  <header>
+    <h1>Places</h1>
+    <p class="dr-lede">Where the queens come from: each queen's hometown as billed on her season, on a map.</p>
+  </header>
+
+  <section class="dr-section" id="hometowns">
+    <h2>Hometowns</h2>
+    <p class="dr-muted">Each queen's hometown as billed on her season, placed from Wikidata; a dot per place, bigger for more queens (a queen billed from two places counts at each). Point at (tap) a dot for its queens, or open it to list them. Drag the slider, or press Play, to watch the map fill in as each queen's first season premiered.</p>
+    <div data-draw="hometown-region"></div>
+    <div class="dr-chart dr-map-wrap" data-draw="hometown-map" data-source="hometowns" style="min-height:300px"></div>
+    <div class="dr-map-lists" data-draw="hometown-list"></div>
+  </section>
+</div>
+
+<div data-panel="records" class="dr-panel" hidden>
+  <header>
+    <h1>Records</h1>
+    <p class="dr-lede">The most wins, lip syncs and seasons across the whole show.</p>
+  </header>
+
+  <section class="dr-section" id="records">
+    <h2>Across every franchise</h2>
+    <p class="dr-muted">Excluding <i>The Switch</i> (Chile), whose duel format makes its counts incomparable; its records are on its franchise page.</p>
+    <div class="dr-records" data-draw="records"></div>
+  </section>
+</div>
+
+<div data-panel="trends" class="dr-panel" hidden>
+  <header>
+    <h1>The show over time</h1>
+    <p class="dr-lede">How the show has grown and changed: seasons per year, cast sizes and other measures season by season, the franchises side by side, and who gets invited back.</p>
+  </header>
 
   <section class="dr-section" id="growth">
     <h2>Seasons premiered each year, by format</h2>
@@ -318,7 +375,7 @@
   </section>
 
   <section class="dr-section" id="trend">
-    <h2>The show over time</h2>
+    <h2>Season by season</h2>
     <p class="dr-muted">One dot per season, by premiere date. Trend lines are a straight line fitted to each format's seasons, with the shaded band showing where that line could plausibly run (95%); the grey line is the plain average per year. Tap a format to show or hide it. Point at a dot (on a phone: tap it) to see the season, click (tap again) to open it.</p>
     <div class="dr-controls">
       <label class="dr-muted" for="trend-select">Measure</label>
@@ -343,6 +400,13 @@
     <div class="dr-legend" data-draw="returns-legend"></div>
     <div class="dr-chart" data-draw="returns" style="min-height:200px"></div>
   </section>
+</div>
+
+<div data-panel="connections" class="dr-panel" hidden>
+  <header>
+    <h1>How it all connects</h1>
+    <p class="dr-lede">All Stars and the versus seasons bring queens from different seasons and franchises together. Follow the links between them.</p>
+  </header>
 
   <section class="dr-section" id="separation">
     <h2>Degrees of separation</h2>
@@ -358,35 +422,6 @@
     <div class="dr-legend" data-draw="growth-legend"></div>
     <div class="dr-chart" data-draw="franchise-net" style="min-height:420px"></div>
     <p class="dr-muted dr-footnote" data-draw="franchise-net-list"></p>
-  </section>
-
-  <section class="dr-section" id="hometowns">
-    <h2>Where the queens come from</h2>
-    <p class="dr-muted">Each queen's hometown as billed on her season, placed from Wikidata; a dot per place, bigger for more queens (a queen billed from two places counts at each). Point at (tap) a dot for its queens, or open it to list them. Drag the slider, or press Play, to watch the map fill in as each queen's first season premiered.</p>
-    <div data-draw="hometown-region"></div>
-    <div class="dr-chart dr-map-wrap" data-draw="hometown-map" data-source="hometowns" style="min-height:300px"></div>
-    <div class="dr-map-lists" data-draw="hometown-list"></div>
-  </section>
-
-  <section class="dr-section" id="records">
-    <h2>Records</h2>
-    <p class="dr-muted">Excluding <i>The Switch</i> (Chile), whose duel format makes its counts incomparable; its records are on its franchise page.</p>
-    <div class="dr-records" data-draw="records"></div>
-  </section>
-
-  <section class="dr-section" id="songs">
-    <h2>The most lip-synced songs and artists</h2>
-    <div class="dr-two">
-      <div class="dr-table-wrap"><table class="dr-table" data-draw="songs"></table></div>
-      <div class="dr-table-wrap"><table class="dr-table" data-draw="artists"></table></div>
-    </div>
-  </section>
-
-  <section class="dr-section" id="song-decades" data-lazy>
-    <h2>When the songs came out</h2>
-    <p class="dr-muted">Every lip sync whose song has a release year, by the decade the song came out. Point at (tap) a bar for its most-used songs. Years come from Wikidata, then from the earliest release on MusicBrainz, then from a hand check; a cover or remix may be dated by its original.</p>
-    <div class="dr-chart" data-draw="song-decades" style="min-height:220px"></div>
-    <p class="dr-muted" data-draw="song-decades-note"></p>
   </section>
 </div>
 
@@ -614,7 +649,7 @@
     <p class="dr-muted">Spoiler warning: the downloads hold every season, including those still airing, whatever the spoiler setting on the other tabs.</p>
   </header>
 
-  <section class="dr-section dr-research">
+  <section class="dr-section dr-research" id="research">
     <h2>Use it in your research</h2>
     <p>Researchers, students, journalists and fans are welcome to use these datasets, for papers, theses, teaching, articles or their own projects. No need to ask first. Please cite this project (below) and link back to it, so others can find the data and check how it was made. If you publish something that uses it, I'd love to hear about it: <a href="https://github.com/kallewesterling/the-werkroom/issues">open an issue</a> or a discussion on GitHub. Found an error? Report it there too, or fix it on Wikipedia, where it will be picked up in the next rebuild.</p>
   </section>
@@ -643,7 +678,7 @@
     <div class="dr-table-wrap"><table class="dr-table" data-draw="downloads-dashboard"></table></div>
   </section>
 
-  <section class="dr-section">
+  <section class="dr-section" id="cite">
     <h2>Licence and citation</h2>
     <p>The data are derived from English Wikipedia's <i>Drag Race</i> season pages, by their contributors, and are licensed <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>: you may share and adapt them, including commercially, if you give credit and share what you make under the same licence. Each season's Wikipedia revision is recorded in <code>seasons.wiki_revision</code>.</p>
     <p>Cite as: Westerling, Kalle (<span data-draw="cite-year"></span>). <i>The Werkroom: Drag Race in Data</i>. Dataset, data built <span data-draw="downloads-built"></span>. Derived from English Wikipedia, CC BY-SA 4.0. <a href="https://doi.org/10.5281/zenodo.25055050">doi:10.5281/zenodo.25055050</a></p>

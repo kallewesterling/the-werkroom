@@ -1604,3 +1604,23 @@ instead of guessing.
 **Options:** Plausible or Fathom (paid; same idea); Google Analytics (cookies, a consent banner, and data
 sent to an ad company: rejected); server logs (GitHub Pages doesn't provide them); nothing (the redesign
 would rest on guesses).
+
+## 2026-12-13: A grouped menu, and the Overview's sections moved to pages of their own
+
+**Decision:** the flat row of eight tabs becomes four groups (Explore, Stories, Analysis, Data & about), each
+opening a panel of pages with a line saying what each is. The Overview's sections move to five new pages:
+Songs & artists (the song and artist pages, the most-used songs, when the songs came out), Places (the
+hometown map), Records, The show over time (seasons per year, the season-by-season explorer, franchises
+compared, who gets invited back) and How it all connects (degrees of separation, the franchise network). The
+Overview keeps its headline, On this day, the question cards and the winners, and becomes a narrative page in
+the next change.
+
+**Why:** the Overview had grown to fifteen sections with no order to them, and the menu had no room for more
+pages. Grouping the pages, each with a line of explanation, tells a newcomer what is there without opening every tab.
+Nothing was removed: every chart still exists, on a page named for it.
+
+**Options:** a menu with sub-items but no descriptions (shorter, but names like "What if?" and "Models" say little
+to a newcomer); a sidebar (takes width from the charts on a laptop); keeping the flat row and adding tabs (it already
+scrolled sideways on laptops). Tested first as a mockup (branch mockup-overview).
+
+**Consequences:** song links now say `tab=songs`; the old `tab=overview&song=` links still open the song.

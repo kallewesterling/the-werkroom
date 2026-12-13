@@ -72,8 +72,12 @@ uv run --with playwright python tests/smoke/smoke.py [--quick]  # browser smoke 
   runtime (`dash.draw`, `dash.data`, `dash.calc`, `dash.params`, `dash.go`); each
   `[data-draw]` name has exactly one draw function. Colours and type are tokens in
   `web/css/tokens.css`.
-- The menu: Overview · Franchises · Seasons · Queens · Stories, then Models · What if? · Data (`TABS` in
-  `common.js`), and the search in the bar ("Who was the queen who…", `drAskOpen`, `/` opens it): a
+- The menu (`MENU` in `common.js`; every page and its name in `TABS`): four groups, each opening a panel
+  of pages with a line on each, a list under ☰ on screens up to 860 px. **Explore**: Franchises, Seasons,
+  Queens, Songs & artists (`songs`), Places (`places`), Records (`records`). **Stories**: each story (`window.drStories`).
+  **Analysis**: Models, What if?, The show over time (`trends`), How it all connects (`connections`). **Data & about**:
+  downloads, how to cite (`?tab=data#cite`; in-site links keep their `#section`), the plain pages, the feed. The brand
+  opens the Overview. A new page needs a `data-panel`, a `TABS` entry, a `MENU` item and a smoke-test view. Then the search in the bar ("Who was the queen who…", `drAskOpen`, `/` opens it): a
   panel with suggestions; questions open on the Queens tab (`?find=`).
 - Tabs, one script each: `overview.js` (whole show; its records and songs draws also
   serve the Franchises tab via `data-scope="franchise"`), `franchise.js`, `season.js`,
@@ -82,7 +86,7 @@ uv run --with playwright python tests/smoke/smoke.py [--quick]  # browser smoke 
   (challenge kinds, episode numbers, runs, guest judges; `data/episodes.json`), hometowns,
   roles (who a queen played in Snatch Game and elsewhere; `data/roles.json`), questions about seasons (`seasonQ`, `seasonRows`: "the biggest cast", "seasons with a tie"; a table), two queens or two seasons side by side ("Jinkx vs Alaska", "US 5 vs UK 1"; a "Compare with…" picker on season pages), a Cards/Table switch for lists of queens (`?fview=table`); with no queen chosen the tab is an index (`queen-index`: random queen, compare two queens, A–Z by `letter`/`qf`, the most seasons), name typos, a written answer, suggestions as you type (`suggest`; random starters also on the Overview, "Ask about the queens", which shares the index via `drAskIndex` in `common.js`); fixed rules, no AI; tested by `tests/test_ask_engine.py`), `models.js`, `data.js`, `stories.js` (guided stories: steps worked out from the datasets in the page, so spoiler-safe and current; each copies as Markdown, a blog draft); shared
   helpers (tabs, links, tables, the track-record grid) in `common.js`.
-- Songs and artists have pages on the Overview tab (`?song=<title>--<lead artist>`, `?artist=`; slugs from `drSlug`/`drSongKey` in `common.js`, the `song-page` draw in `overview.js`); every song and artist on the site links there.
+- Songs and artists have pages on Songs & artists (`?tab=songs&song=<title>--<lead artist>`, `?artist=`; older `tab=overview` links still open them; slugs from `drSlug`/`drSongKey` in `common.js`, the `song-page` draw in `overview.js`); every song and artist on the site links there.
 - `whatif-engine.js` re-implements the placement model's win-probability model (model B:
   `season_records` + the grouped logit, its calibration temperature and its 80% ranges
   from seeded coefficient draws) and the season simulation (`analysis/season_sim.py`).

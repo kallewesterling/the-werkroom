@@ -120,3 +120,4 @@ Plain, dated notes: what was done, found, and left. Newest last.
 - 2026-12-13: Mockup of a megamenu and a narrative Overview (branch mockup-overview, web/mockup.html; not for merging).
 - 2026-12-13: Plain queen and season pages (tools/share-card/static.py) in place of the share redirects, share/index.html, sitemap.xml; page titles name the queen, season, episode or song; tests/test_share_pages.py (no spoilers, sitemap complete).
 - 2026-12-13: Visit counts: GoatCounter via web/js/visits.js (only on westerling.nu; ids only, never search text; no cookies); noted in the footers.
+- 2026-12-13: Grouped menu (Explore, Stories, Analysis, Data & about) with descriptions; new pages Songs & artists, Places, Records, The show over time, How it all connects, from the Overview's sections; in-site links keep #sections; smoke test covers the new pages and the open menu.

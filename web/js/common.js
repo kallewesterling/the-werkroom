@@ -6,12 +6,39 @@
   window.drFmt = fmt;
   window.drPct = d3.format('.0%');
 
-  // ---------- tabs
-  // browsing, from the whole show down to one queen; then the models and the data (a gap between)
-  const TABS = [['overview', 'Overview'], ['franchises', 'Franchises'], ['seasons', 'Seasons'], ['queens', 'Queens'], ['stories', 'Stories'], ['models', 'Models'], ['whatif', 'What if?'], ['data', 'Data']];
-  const GROUP2 = 'models';
+  // ---------- pages and the menu
+  // every page (the ?tab= value) and its name; the menu groups them (MENU), the brand opens the Overview
+  const TABS = [['overview', 'Overview'], ['franchises', 'Franchises'], ['seasons', 'Seasons'], ['queens', 'Queens'],
+    ['songs', 'Songs & artists'], ['places', 'Places'], ['records', 'Records'], ['stories', 'Stories'],
+    ['models', 'Models'], ['whatif', 'What if?'], ['trends', 'The show over time'], ['connections', 'How it all connects'], ['data', 'Data']];
+  // [label, [tab or {href}, name, what it is, hash?]...]; Stories lists the stories themselves (window.drStories)
+  const MENU = [
+    ['Explore', [
+      ['franchises', 'Franchises', "Every country's Drag Race, season by season"],
+      ['seasons', 'Seasons', 'Casts, episodes and track records'],
+      ['queens', 'Queens', "Every queen's record, A to Z"],
+      ['songs', 'Songs & artists', 'What they lip synced to, and when it came out'],
+      ['places', 'Places', 'Where the queens come from, on a map'],
+      ['records', 'Records', 'The most wins, lip syncs and seasons'],
+    ]],
+    ['Stories', 'stories'],
+    ['Analysis', [
+      ['models', 'Models', 'What predicts a win, and how sure we can be'],
+      ['whatif', 'What if?', 'Change a result and replay the season'],
+      ['trends', 'The show over time', 'Growth, cast sizes, comebacks, franchise by franchise'],
+      ['connections', 'How it all connects', 'Degrees of separation between any two queens'],
+    ]],
+    ['Data & about', [
+      ['data', 'Downloads', 'Every table as CSV, Parquet, DuckDB and RDF; free to reuse'],
+      ['data', 'How to cite', 'A DOI on Zenodo for every release', 'cite'],
+      [{ href: 'share/index.html' }, 'Every queen and season', 'A plain page for each, quick to load'],
+      [{ href: 'feed.xml' }, "What's new", 'A feed of each refresh, never spoilers'],
+    ]],
+  ];
   window.drTab = () => {
     const p = dash.params();
+    // song and artist pages live on Songs & artists (older links said tab=overview)
+    if ((p.song || p.artist) && (!p.tab || p.tab === 'overview')) return 'songs';
     if (TABS.some(([k]) => k === p.tab)) return p.tab;
     if (p.story) return 'stories';
     if (p.season) return 'seasons';
@@ -19,26 +46,62 @@
     if (p.franchise) return 'franchises';
     return 'overview';
   };
+  const mk = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+  // a link from the menu: within the site (keeps the reader's other choices, like their spoiler settings), or a plain file
+  const menuLink = (to, name, what, hash, tab) => {
+    const a = typeof to === 'string' ? drLink('', { tab: to }) : Object.assign(mk('a'), { href: to.href });
+    if (hash) a.href += `#${hash}`;
+    a.className = 'dr-mm-item';
+    a.append(mk('b', null, name));
+    if (what) a.append(mk('span', null, what));
+    if (typeof to === 'string' && to === tab && !hash) a.setAttribute('aria-current', 'page');
+    return a;
+  };
+  const closeMenus = (nav, except) => nav.querySelectorAll('.dr-mm-top[aria-expanded="true"]').forEach((b) => { if (b !== except) b.setAttribute('aria-expanded', 'false'); });
   dash.draw('tabs', (nav) => {
     const tab = drTab();
     document.querySelectorAll('[data-panel]').forEach((p) => { p.hidden = p.dataset.panel !== tab; });
-    nav.replaceChildren(...TABS.map(([k, label]) => {
-      const a = drLink(label, { ...dash.params(), tab: k });
-      a.setAttribute('role', 'tab');
-      a.setAttribute('aria-selected', String(k === tab));
-      if (k === tab) a.setAttribute('aria-current', 'page');
-      if (k === GROUP2) a.classList.add('dr-tab-group');
-      return a;
+    const stories = window.drStories || [];
+    nav.replaceChildren(...MENU.map(([label, items], gi) => {
+      const g = mk('div', 'dr-mm-group');
+      if (typeof items === 'string') {   // Stories: the stories page, then each story
+        items = [[items, 'All stories', 'Guided walks through the data, step by step'],
+          ...stories.map((st) => [{ story: st.id }, st.title, null])];
+      }
+      const here = items.some(([to]) => to === tab || (to && to.story && tab === 'stories'));
+      const btn = mk('button', 'dr-mm-top', label);
+      btn.type = 'button';
+      btn.id = `dr-mm-b${gi}`;
+      btn.setAttribute('aria-expanded', 'false');
+      btn.setAttribute('aria-controls', `dr-mm-p${gi}`);
+      if (here) btn.classList.add('dr-mm-here');
+      const panel = mk('div', 'dr-mm-panel');
+      panel.id = `dr-mm-p${gi}`;
+      const ul = mk('ul');
+      items.forEach(([to, name, what, hash]) => {
+        const li = mk('li');
+        li.append(to && to.story ? (() => { const a = drLink('', { tab: 'stories', story: to.story }); a.className = 'dr-mm-item'; a.append(mk('b', null, name)); if (dash.params().story === to.story) a.setAttribute('aria-current', 'page'); return a; })()
+          : menuLink(to, name, what, hash, tab));
+        ul.append(li);
+      });
+      panel.append(ul);
+      g.append(btn, panel);
+      return g;
     }));
-    const cur = nav.querySelector('[aria-selected="true"]');
-    if (cur && nav.scrollWidth > nav.clientWidth) nav.scrollLeft = Math.max(0, cur.offsetLeft - nav.offsetLeft - (nav.clientWidth - cur.offsetWidth) / 2);
-    // the row scrolls when it does not fit: fade the side where more tabs are hidden
-    const fades = () => {
-      nav.classList.toggle('dr-more-l', nav.scrollLeft > 2);
-      nav.classList.toggle('dr-more-r', nav.scrollLeft + nav.clientWidth < nav.scrollWidth - 2);
-    };
-    if (!nav._fades) { nav._fades = true; nav.addEventListener('scroll', fades, { passive: true }); window.addEventListener('resize', fades); }
-    requestAnimationFrame(fades);
+    if (!nav._wired) {
+      nav._wired = true;
+      nav.addEventListener('click', (e) => {
+        const b = e.target.closest('.dr-mm-top');
+        if (b) { const open = b.getAttribute('aria-expanded') !== 'true'; closeMenus(nav, b); b.setAttribute('aria-expanded', String(open)); return; }
+        if (e.target.closest('a')) closeMenus(nav);
+      });
+      document.addEventListener('click', (e) => { if (!nav.contains(e.target) && !e.target.closest('.dr-menu-btn')) closeMenus(nav); });
+      document.addEventListener('keydown', (e) => {
+        if (e.key !== 'Escape') return;
+        const open = nav.querySelector('.dr-mm-top[aria-expanded="true"]');
+        if (open) { closeMenus(nav); open.focus(); }
+      });
+    }
     const label = TABS.find(([k]) => k === tab)[1];
     // the page's title names what it shows (a queen, a season, a song), for tabs, bookmarks and search engines
     const p = dash.params();
@@ -46,28 +109,30 @@
       if (tab === 'queens' && p.queen) { const c = dash.peek('careers'); const q = c && c.status === 'ok' && c.data.find((r) => r.queen_id === p.queen); return q ? q.name : null; }
       if (tab === 'seasons' && p.season) { const s = dash.peek('seasons'); const r = s && s.status === 'ok' && s.data.find((x) => x.season_id === p.season); return r ? `${r.label}${p.episode ? `, episode ${p.episode}` : ''}` : null; }
       if (tab === 'queens' && p.find) return `“${p.find}”`;
-      if (tab === 'overview' && (p.song || p.artist)) return (p.song || p.artist).split('--')[0].replace(/-/g, ' ').replace(/^./, (c) => c.toUpperCase());
+      if (tab === 'songs' && (p.song || p.artist)) return (p.song || p.artist).split('--')[0].replace(/-/g, ' ').replace(/^./, (c) => c.toUpperCase());
       return null;
     })();
     document.title = what ? `${what} · The Werkroom` : tab === 'overview' ? 'The Werkroom: Drag Race in Data' : `${label} · The Werkroom`;
   });
 
-  // ---------- the menu button (small screens): the tabs fold into a list under the bar
+  // ---------- the menu button (small screens): the groups fold into a list under the bar
+  const NARROW = '(max-width: 860px)';
   dash.draw('menu-toggle', (btn) => {
     const top = btn.closest('.dr-top'), nav = document.getElementById('dr-tabs-nav');
     const label = TABS.find(([k]) => k === drTab())[1];
     btn.setAttribute('aria-label', `Menu (now: ${label})`);
     if (btn._wired) return;
     btn._wired = true;
-    const set = (open) => { top.classList.toggle('dr-menu-open', open); btn.setAttribute('aria-expanded', String(open)); };
-    btn.addEventListener('click', () => {
-      const open = !top.classList.contains('dr-menu-open'); set(open);
-      if (open) { const cur = nav.querySelector('[aria-selected="true"]') || nav.querySelector('a'); if (cur) cur.focus(); }
-    });
+    const set = (open) => {
+      top.classList.toggle('dr-menu-open', open); btn.setAttribute('aria-expanded', String(open));
+      // on a phone the menu opens with the group of the page you're on unfolded
+      if (open) { const here = nav.querySelector('.dr-mm-here') || nav.querySelector('.dr-mm-top'); closeMenus(nav, here); here.setAttribute('aria-expanded', 'true'); here.focus(); }
+    };
+    btn.addEventListener('click', () => set(!top.classList.contains('dr-menu-open')));
     nav.addEventListener('click', (e) => { if (e.target.closest('a')) set(false); });
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && top.classList.contains('dr-menu-open')) { set(false); btn.focus(); } });
     document.addEventListener('click', (e) => { if (top.classList.contains('dr-menu-open') && !top.contains(e.target)) set(false); });
-    window.matchMedia('(min-width: 701px)').addEventListener('change', (m) => { if (m.matches) set(false); });
+    window.matchMedia(NARROW).addEventListener('change', (m) => { if (!m.matches) set(false); });
   });
 
   // the top bar's height, for things that stick just under it (--dr-top-h)
@@ -238,7 +303,7 @@
     const a = String(artist || '').trim(); if (!a) return [];
     return [...new Set(a.split(/\s*(?:,|&| and | ft\.? | feat\.? | featuring | x | with | vs\.? )\s*/i).map((x) => x.trim()).filter(Boolean))];
   };
-  window.drSongLink = (song, artist) => drLink(String(song).trim(), { tab: 'overview', song: drSongKey(song, artist), artist: null });
+  window.drSongLink = (song, artist) => drLink(String(song).trim(), { tab: 'songs', song: drSongKey(song, artist), artist: null });
   // the song in words, linked: “Toxic” by Britney Spears (each artist linked too)
   window.drSongCredit = (song, artist, quotes = true) => {
     const span = document.createElement('span');
@@ -255,7 +320,7 @@
     for (const n of drArtists(artist)) {
       const i = rest.indexOf(n); if (i < 0) continue;
       if (i) span.append(rest.slice(0, i));
-      span.append(drLink(n, { tab: 'overview', artist: drSlug(n), song: null })); rest = rest.slice(i + n.length);
+      span.append(drLink(n, { tab: 'songs', artist: drSlug(n), song: null })); rest = rest.slice(i + n.length);
     }
     if (rest) span.append(rest);
     return span;

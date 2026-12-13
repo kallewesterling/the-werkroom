@@ -507,7 +507,7 @@
     const sBy = drBy('seasons', 'season_id');
     const all = dash.data('lipsyncs').data.filter((l) => l.song);
     const nav = mk('nav', 'dr-episode-nav'); nav.setAttribute('aria-label', 'Songs');
-    nav.append(drLink('← The whole show', { tab: 'overview', song: null, artist: null }, 'dr-episode-back'));
+    nav.append(drLink('← All songs and artists', { tab: 'songs', song: null, artist: null }, 'dr-episode-back'));
     const out = [nav];
     const when = (l) => (sBy.get(l.season_id) || {}).premiere_date || '';
     const span = (rows) => { const s = rows.slice().sort((a, b) => when(a).localeCompare(when(b))); return [s[0], s[s.length - 1]]; };
@@ -524,7 +524,7 @@
     if (p.song) {
       const rows = all.filter((l) => drSongKey(l.song, l.artist) === p.song);
       if (!rows.length) { out.push(mk('p', 'dr-muted', 'No lip sync to that song in the data shown.')); el.replaceChildren(...out); return; }
-      const h = mk('h2', 'dr-episode-h'); h.append(drSongCredit(rows[0].song, rows[0].artist)); out.push(h);
+      const h = mk('h1', 'dr-episode-h'); h.append(drSongCredit(rows[0].song, rows[0].artist)); out.push(h);
       const [a, b] = span(rows);
       out.push(mk('p', 'dr-muted dr-episode-meta', `Lip synced ${rows.length === 1 ? 'once' : `${rows.length} times`}${franchises(rows) > 1 ? `, in ${franchises(rows)} franchises` : ''}: ${rows.length === 1 ? `on ${drSeasonTag(a.season_id)}` : `first on ${drSeasonTag(a.season_id)}, last on ${drSeasonTag(b.season_id)}`}.`));
       const facts = songFacts(rows); if (facts) out.push(facts);
@@ -534,7 +534,7 @@
       const rows = all.filter((l) => drArtists(l.artist).some((n) => drSlug(n) === p.artist));
       if (!rows.length) { out.push(mk('p', 'dr-muted', 'No lip sync to that artist in the data shown.')); el.replaceChildren(...out); return; }
       const name = drArtists(rows[0].artist).find((n) => drSlug(n) === p.artist);
-      out.push(mk('h2', 'dr-episode-h', name));
+      out.push(mk('h1', 'dr-episode-h', name));
       const afacts = artistFacts(rows, name); if (afacts) out.push(afacts);
       const songs = d3.rollups(rows, (v) => ({ song: v[0].song, artist: v[0].artist, n: v.length }), (l) => drSongKey(l.song, l.artist)).map(([, v]) => v).sort((x, y) => y.n - x.n || x.song.trim().localeCompare(y.song.trim()));
       const [a, b] = span(rows);

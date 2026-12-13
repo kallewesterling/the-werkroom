@@ -34,6 +34,12 @@ VIEWS = [
     "?tab=queens&queen=morphae",
     "?tab=queens&find=" + q("Jinkx Monsoon vs Alaska"),
     "?tab=queens&find=" + q("won Snatch Game and won the season"),
+    "?tab=songs",
+    "?tab=songs&song=" + q("toxic--britney-spears"),
+    "?tab=places",
+    "?tab=records",
+    "?tab=trends",
+    "?tab=connections",
     "?tab=stories",
     "?tab=models",
     "?tab=whatif&season=us-05",
@@ -44,6 +50,7 @@ OVERLAYS = [
     ("settings", "?tab=overview", ["click:[data-draw=settings-open]"]),
     ("search", "?tab=overview", ["click:.dr-ask-open", "type:jinkx"]),
     ("menu (phone)", "?tab=seasons", ["phone-only", "click:.dr-menu-btn"]),
+    ("menu (wide)", "?tab=seasons", ["wide-only", "click:#dr-mm-b0"]),
 ]
 CONFIGS = [(390, "light"), (1200, "light"), (1200, "dark")]
 if "--quick" in sys.argv:   # a fast local look: the phone, the Overview and the Queens index
@@ -128,9 +135,13 @@ async def main():
             jobs = [(v, v, ()) for v in VIEWS] + [(n, v, s) for n, v, s in OVERLAYS]
             for name, view, steps in jobs:
                 if "phone-only" in steps:
-                    if width > 700:
+                    if width > 860:
                         continue
                     steps = [s for s in steps if s != "phone-only"]
+                if "wide-only" in steps:
+                    if width <= 860:
+                        continue
+                    steps = [s for s in steps if s != "wide-only"]
                 problems = await check(pg, base, view, width, steps)
                 label = f"{width}px {scheme} {urllib.parse.unquote(name)}"
                 print(("FAIL " if problems else "ok   ") + label, flush=True)
