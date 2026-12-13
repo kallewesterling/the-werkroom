@@ -35,10 +35,26 @@
   window.drSensitive = () => { const s = dash.raw('seasons'); return s.status === 'ok' ? sensitive(s.data) : []; };
 
   const setChoice = (next) => { choice = next; save(); dash.setFilter(filter); };
+
+  // the banner can be put away ("Got it") for BANNER_DAYS, or until the seasons it is about change
+  // (another season starts airing, or one leaves the two weeks); kept in this browser
+  const BANNER_KEY = 'dr-spoiler-banner', BANNER_DAYS = 30;
+  const loadBanner = () => { try { return JSON.parse(localStorage.getItem(BANNER_KEY)) || null; } catch (e) { return null; } };
+  let banner = loadBanner();
+  const ids = () => drSensitive().map((s) => s.season_id).sort().join(' ');
+  const bannerAway = () => !!(banner && banner.until > Date.now() && banner.seasons === ids());
+  const setBanner = (v) => { banner = v; try { if (v) localStorage.setItem(BANNER_KEY, JSON.stringify(v)); else localStorage.removeItem(BANNER_KEY); } catch (e) { /* private mode */ } dash.setParams({}); };
+
   window.drSpoilers = {
     showAll: () => setChoice({ all: true, seasons: [] }),
     hideAll: () => setChoice({ all: false, seasons: [] }),
     show: (sid) => setChoice({ all: choice.all, seasons: [...new Set([...choice.seasons, sid])] }),
+    hide: (sid) => setChoice({ all: false, seasons: choice.seasons.filter((s) => s !== sid) }),
+    choice: () => ({ all: choice.all, seasons: choice.seasons.slice() }),
+    bannerAway,
+    bannerUntil: () => (bannerAway() ? banner.until : null),
+    dismissBanner: () => setBanner({ until: Date.now() + BANNER_DAYS * DAY, seasons: ids() }),
+    restoreBanner: () => setBanner(null),
   };
 
   // never filtered: no seasons in them, or the full downloads (the Data tab says so)
@@ -65,22 +81,79 @@
   };
   const label = (s) => s.label;
 
-  // ---------- the banner under the tabs
-  dash.draw('spoiler-bar', (el) => {
+  const list = (xs) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`);
+  const why = (ss) => {
+    const a = ss.some((s) => s.airing), e = ss.some((s) => !s.airing);
+    return a && e ? 'still airing or just ended' : a ? 'still airing' : 'just ended';
+  };
+  const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
+  const pill = (label, fn, cls) => { const b = el('button', cls || 'dr-btn', label); b.type = 'button'; b.onclick = fn; return b; };
+
+  // ---------- the banner at the top of every page
+  dash.draw('spoiler-bar', (box) => {
     const all = drSensitive();
     const hidden = drHidden();
-    if (!all.length || hidden == null) { el.replaceChildren(); return; }
+    if (!all.length || hidden == null || bannerAway()) { box.replaceChildren(); box.classList.remove('dr-spoiler-open'); return; }
     const shut = all.filter((s) => hidden.has(s.season_id));
     const open = all.filter((s) => !hidden.has(s.season_id));
-    const p = document.createElement('p');
+    const card = el('div', 'dr-spoiler-card');
+    const text = el('div', 'dr-spoiler-text');
+    const acts = el('div', 'dr-spoiler-acts');
     if (shut.length) {
-      p.append(`Spoiler-free: results of ${shut.map(label).join(', ')} (${shut.some((s) => s.airing) ? 'still airing' : 'just ended'}${shut.length > 1 && shut.some((s) => !s.airing) && shut.some((s) => s.airing) ? ' or just ended' : ''}) are left out of every page. `,
-        button('Show them', drSpoilers.showAll));
+      text.append(el('p', 'dr-spoiler-title', 'Spoiler alert'),
+        el('p', null, `${list(shut.map(label))} ${shut.length > 1 ? 'are' : 'is'} ${why(shut)}, so ${shut.length > 1 ? 'their' : 'its'} results are left out of every page: counts, records, charts and the queens' pages.${open.length ? ` You chose to show ${list(open.map(label))}.` : ''}`));
+      acts.append(pill('Show them', drSpoilers.showAll));
     } else {
-      p.append(`Showing results of ${open.map(label).join(', ')}, which ${open.length > 1 ? 'are' : 'is'} still airing or just ended. `,
-        button('Hide them again', drSpoilers.hideAll));
+      text.append(el('p', 'dr-spoiler-title', 'Spoilers shown'),
+        el('p', null, `You're seeing the results of ${list(open.map(label))}, which ${open.length > 1 ? 'are' : 'is'} ${why(open)}.`));
+      acts.append(pill('Hide them again', drSpoilers.hideAll));
     }
-    el.replaceChildren(p);
+    const ok = pill('Got it', drSpoilers.dismissBanner, 'dr-btn dr-btn-quiet');
+    ok.setAttribute('aria-label', `Got it: hide this banner for ${BANNER_DAYS} days`);
+    acts.append(ok);
+    text.append(el('p', 'dr-spoiler-note', `“Got it” puts this away for ${BANNER_DAYS} days, or until another season starts airing. Spoilers stay ${shut.length ? 'hidden' : 'shown'}; change that any time in ⚙ Settings.`));
+    card.append(text, acts);
+    box.replaceChildren(card);
+    box.classList.add('dr-spoiler-open');
+  });
+
+  // ---------- the spoiler part of the settings dialog
+  dash.draw('settings-spoilers', (box) => {
+    const all = drSensitive();
+    const hidden = drHidden();
+    const out = [el('h3', null, 'Spoilers')];
+    if (hidden == null) { out.push(el('p', 'dr-muted', 'Loading the seasons…')); box.replaceChildren(...out); return; }
+    out.push(el('p', 'dr-muted', `Results of seasons still airing, or whose finale was in the last ${RECENT_DAYS} days, are hidden unless you choose to see them. ${all.length ? `Right now that's ${list(all.map(label))}.` : 'Right now no season is airing or just ended, so nothing is hidden.'}`));
+    const fs = el('fieldset', 'dr-set-radios');
+    fs.append(el('legend', 'dr-sr', 'Spoilers'));
+    const some = !choice.all && choice.seasons.length;
+    [['hide', 'Hide them (recommended)', !choice.all], ['show', 'Show everything', choice.all]].forEach(([v, t, on]) => {
+      const l = el('label'); const i = el('input'); i.type = 'radio'; i.name = 'dr-set-spoil'; i.value = v; i.checked = on;
+      i.onchange = () => (v === 'show' ? drSpoilers.showAll() : drSpoilers.hideAll());
+      l.append(i, ` ${t}`); fs.append(l);
+    });
+    out.push(fs);
+    if (some) {
+      const bySid = new Map(all.map((s) => [s.season_id, s]));
+      const shown = choice.seasons.filter((sid) => bySid.has(sid));
+      if (shown.length) {
+        const p = el('p', 'dr-set-note'); p.append(`Shown one at a time: `);
+        shown.forEach((sid, i) => { if (i) p.append(', '); p.append(`${label(bySid.get(sid))} (`, button('hide again', () => drSpoilers.hide(sid)), ')'); });
+        out.push(p);
+      }
+    }
+    // the banner
+    const bl = el('label', 'dr-set-check');
+    const cb = el('input'); cb.type = 'checkbox'; cb.checked = !bannerAway();
+    cb.onchange = () => (cb.checked ? drSpoilers.restoreBanner() : drSpoilers.dismissBanner());
+    bl.append(cb, ' Show the spoiler banner at the top of the page');
+    out.push(bl);
+    const until = drSpoilers.bannerUntil();
+    out.push(el('p', 'dr-muted dr-set-note', until
+      ? `Put away until ${new Date(until).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}; it comes back sooner if another season starts airing.`
+      : all.length ? 'Shown while any season is hidden or just shown.' : 'It appears when a season is airing or has just ended.'));
+    out.push(el('p', 'dr-muted dr-set-note', 'These choices are kept in this browser only. A link you share never spoils anyone: they get their own settings.'));
+    box.replaceChildren(...out);
   });
 
   // ---------- a gate over a page about a hidden season or a queen known only from one

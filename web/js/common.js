@@ -43,6 +43,24 @@
     document.title = tab === 'overview' ? 'The Werkroom: Drag Race in Data' : `${label} · The Werkroom`;
   });
 
+  // ---------- the menu button (small screens): the tabs fold into a list under the bar
+  dash.draw('menu-toggle', (btn) => {
+    const top = btn.closest('.dr-top'), nav = document.getElementById('dr-tabs-nav');
+    const label = TABS.find(([k]) => k === drTab())[1];
+    btn.setAttribute('aria-label', `Menu (now: ${label})`);
+    if (btn._wired) return;
+    btn._wired = true;
+    const set = (open) => { top.classList.toggle('dr-menu-open', open); btn.setAttribute('aria-expanded', String(open)); };
+    btn.addEventListener('click', () => {
+      const open = !top.classList.contains('dr-menu-open'); set(open);
+      if (open) { const cur = nav.querySelector('[aria-selected="true"]') || nav.querySelector('a'); if (cur) cur.focus(); }
+    });
+    nav.addEventListener('click', (e) => { if (e.target.closest('a')) set(false); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && top.classList.contains('dr-menu-open')) { set(false); btn.focus(); } });
+    document.addEventListener('click', (e) => { if (top.classList.contains('dr-menu-open') && !top.contains(e.target)) set(false); });
+    window.matchMedia('(min-width: 701px)').addEventListener('change', (m) => { if (m.matches) set(false); });
+  });
+
   // ---------- links between tabs
   window.drLink = (text, params, cls) => {
     const a = document.createElement('a');
@@ -374,19 +392,35 @@
     table.replaceChildren(thead, tb);
   };
 
-  // ---------- the theme button: Auto → Light → Dark (the choice itself lives in index.html's <head>)
-  const THEMES = { auto: ['◐', 'Auto', 'follows your device'], light: ['☀', 'Light', 'light'], dark: ['☾', 'Dark', 'dark'] };
-  dash.draw('theme-toggle', (btn) => {
-    if (!window.drTheme) { btn.hidden = true; return; }
-    const c = drTheme.choice(), next = { auto: 'light', light: 'dark', dark: 'auto' }[c];
-    const [icon, label, says] = THEMES[c];
-    btn.replaceChildren(Object.assign(document.createElement('span'), { className: 'dr-theme-icon', textContent: icon }),
-      Object.assign(document.createElement('span'), { className: 'dr-theme-label', textContent: label }));
-    btn.setAttribute('aria-label', `Colour theme: ${label} (${says}). Switch to ${THEMES[next][1]}.`);
-    btn.title = `Theme: ${label} (${says}) · click for ${THEMES[next][1]}`;
-    btn.onclick = () => drTheme.set(next);
+  // ---------- settings: a dialog from the top bar (theme here; spoilers in spoilers.js).
+  // The theme choice itself lives in index.html's <head>.
+  const THEMES = [['auto', 'Auto', 'follows your device'], ['light', 'Light', ''], ['dark', 'Dark', '']];
+  const settings = () => document.getElementById('dr-settings');
+  dash.draw('settings-open', (btn) => {
+    const d = settings();
+    if (!d || typeof d.showModal !== 'function') { btn.hidden = true; return; }
+    btn.onclick = () => { d.showModal(); btn.setAttribute('aria-expanded', 'true'); };
+    if (!d._wired) {
+      d._wired = true;
+      d.addEventListener('close', () => { btn.setAttribute('aria-expanded', 'false'); btn.focus(); });
+      d.addEventListener('click', (e) => { if (e.target === d) d.close(); });   // a click on the backdrop
+    }
   });
-  document.addEventListener('dr-themechoice', () => dash.setParams({}));   // redraw the button
+  dash.draw('settings-theme', (box) => {
+    if (!window.drTheme) { box.replaceChildren(); return; }
+    const c = drTheme.choice();
+    const h = document.createElement('h3'); h.textContent = 'Colour theme';
+    const fs = document.createElement('fieldset'); fs.className = 'dr-set-radios dr-set-row';
+    const lg = document.createElement('legend'); lg.className = 'dr-sr'; lg.textContent = 'Colour theme'; fs.append(lg);
+    THEMES.forEach(([v, t, says]) => {
+      const l = document.createElement('label'); const i = document.createElement('input');
+      i.type = 'radio'; i.name = 'dr-set-theme'; i.value = v; i.checked = c === v; i.onchange = () => drTheme.set(v);
+      l.append(i, ` ${t}`); if (says) l.append(Object.assign(document.createElement('span'), { className: 'dr-muted', textContent: ` (${says})` }));
+      fs.append(l);
+    });
+    box.replaceChildren(h, fs);
+  });
+  document.addEventListener('dr-themechoice', () => dash.setParams({}));   // redraw the dialog
 
   // ---------- portraits: her picture from Wikimedia Commons (via Wikidata) in a circle, or
   // her initials; a ring of shimmering gold if she has won a season. The credit the
