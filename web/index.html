@@ -190,12 +190,17 @@
 <header class="dr-top">
   <div class="dr-top-inner">
     <a class="dr-brand" href="?" data-nav>The Werkroom</a>
-    <nav class="dr-tabs" role="tablist" aria-label="Sections" data-draw="tabs"></nav>
+    <button type="button" class="dr-menu-btn" data-draw="menu-toggle" aria-controls="dr-tabs-nav" aria-expanded="false" aria-label="Menu">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5.5h14M3 10h14M3 14.5h14"/></svg>
+    </button>
+    <nav class="dr-tabs" id="dr-tabs-nav" role="tablist" aria-label="Sections" data-draw="tabs"></nav>
     <button type="button" class="dr-ask-open" data-draw="ask-open" aria-haspopup="dialog" aria-controls="ask-panel" aria-expanded="false" aria-label="Search: who was the queen who…" aria-keyshortcuts="/" title="Ask about the queens (press /)">
       <svg class="dr-ask-icon" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 4.5 4.5"/></svg>
       <span class="dr-ask-open-long">Who was the queen who…</span><span class="dr-ask-open-short">Ask</span>
     </button>
-    <button type="button" class="dr-theme" data-draw="theme-toggle"></button>
+    <button type="button" class="dr-theme" data-draw="settings-open" aria-haspopup="dialog" aria-controls="dr-settings" aria-expanded="false" aria-label="Settings" title="Settings: theme and spoilers">
+      <span class="dr-theme-icon" aria-hidden="true">⚙</span><span class="dr-theme-label" aria-hidden="true">Settings</span>
+    </button>
   </div>
   <div id="ask-panel" class="dr-ask-panel" role="dialog" aria-label="Ask about the queens" hidden>
     <div class="dr-suggest-wrap">
@@ -205,8 +210,16 @@
     </div>
   </div>
 </header>
+<dialog id="dr-settings" class="dr-settings" aria-labelledby="dr-settings-h">
+  <form method="dialog" class="dr-settings-head">
+    <h2 id="dr-settings-h">Settings</h2>
+    <button class="dr-btn dr-btn-quiet" aria-label="Close settings">Close</button>
+  </form>
+  <section data-draw="settings-theme"></section>
+  <section data-draw="settings-spoilers"></section>
+</dialog>
 <main class="dr" id="content">
-<div class="dr-spoiler-bar" data-draw="spoiler-bar" role="status"></div>
+<div class="dr-spoiler-bar" data-draw="spoiler-bar" role="region" aria-label="Spoilers"></div>
 
 <div data-panel="overview" class="dr-panel">
   <header>

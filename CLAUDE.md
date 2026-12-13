@@ -91,7 +91,7 @@ python3 -m http.server -d web 8000 # preview the dashboard at http://localhost:8
 - `web/data/` is committed: the site is published from the repo, and the scraper's
   `output/` is not. The data are derived from Wikipedia and published under CC BY-SA 4.0
   with attribution (page footer, and `meta.license` in each file); keep both.
-- **Spoilers** (`spoilers.js`, loaded before `common.js`): seasons airing or with a finale
+- **Spoilers** (`spoilers.js`, loaded before `common.js`; the banner, which "Got it" puts away for 30 days, and the spoiler part of the ⚙ Settings dialog, `settings-spoilers`): seasons airing or with a finale
   in the last 14 days are hidden by default through `dash.setFilter`, which filters every
   dataset by `season_id` (or a `seasons` list). So: any new dataset with season rows needs a
   `season_id` column, and anything summed across seasons must be summed in the page from
