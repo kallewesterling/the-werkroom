@@ -8,6 +8,8 @@
   const FORMAT = { main: 'Main seasons', all_stars: 'All Stars', versus: 'Versus seasons' };
   const seasonA = (sid) => drLink(drSeasonTag(sid), { tab: 'seasons', season: sid, story: null });
   const queenA = (id, name) => drLink(name, { tab: 'queens', queen: id, story: null });
+  // a link into Models, in plain words, at one of its parts
+  const plainA = (text, hash) => { const a = drLink(text, { tab: 'plain', story: null }); a.href += `#${hash}`; return a; };
   const plural = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
 
   // a list of bars: [{ label: node or text, value, text }], bars scaled to the largest value
@@ -63,7 +65,7 @@
           out.push({
             h: 'The favourite after the first episode',
             // what picking a queen at random would give: one in the cast, on average over these seasons
-            say: [`After each season’s first episode, the placement model picks a favourite from the track records so far. That queen went on to win ${kf} of ${withFav.length} seasons (${pct(kf, withFav.length)}%). A queen picked at random would win about ${pct(d3.mean(withFav, (x) => 1 / x.rs.length), 1)}% of the time, so one episode says a good deal, but most seasons are still won by someone else.`],
+            say: ['After each season’s first episode, the placement model picks a favourite from the track records so far. (A model is a recipe for an educated guess: this one learned from earlier seasons how much each win, high, low and bottom mattered in the end; ', plainA('how it works', 'pm-model'), '.) ', `That queen went on to win ${kf} of ${withFav.length} seasons (${pct(kf, withFav.length)}%). A queen picked at random would win about ${pct(d3.mean(withFav, (x) => 1 / x.rs.length), 1)}% of the time, so one episode says a good deal, but most seasons are still won by someone else.`],
             viz: bars(byFormat(withFav, favWon), { max: 100 }),
             note: 'The share of seasons in each format won by the model’s favourite after episode 1.',
           });
@@ -73,7 +75,7 @@
           const rows = up.data.slice().sort((a, b) => a.min_p_win - b.min_p_win).slice(0, 6);
           out.push({
             h: 'Against the odds',
-            say: ['The winners the model gave the least chance at their lowest point, from the track record up to that episode:'],
+            say: ['The winners the model gave the least chance at their lowest point, from the track record up to that episode. A small chance is not a verdict: of every hundred queens given 5%, about five should still win (', plainA('a chance is not a promise', 'pm-chance'), '):'],
             viz: bars(rows.map((r) => { const l = mk('span'); l.append(queenA(r.queen_id, r.name), ', ', seasonA(r.season_id)); return { label: l, value: r.min_p_win, text: `${(100 * r.min_p_win).toFixed(1)}% after episode ${r.episode}` }; })),
             note: 'The model’s chance of winning at her lowest point in the season.',
           });
@@ -82,6 +84,7 @@
       },
       ask: ['seasons where the favourite lost', 'Who won the most challenges in a single season?', 'winners who never won a challenge'],
       more: { label: 'The placement model, in full', to: { tab: 'models' } },
+      plain: { label: 'How the models work, in plain words', hash: 'pm-model' },
     },
     {
       id: 'dominant', title: 'The most dominant winners',
@@ -149,7 +152,8 @@
         }];
       },
       ask: ['Who won the most lip syncs?', 'won without lip syncing', 'Who lip synced the most?'],
-      more: { label: 'Is anyone a better lip syncer? (the model)', to: { tab: 'models' } },
+      more: { label: 'Is anyone a better lip syncer? (the model)', to: { tab: 'models' }, hash: 'lipsync' },
+      plain: { label: 'Strength ratings, in plain words', hash: 'pm-strength' },
     },
   ];
   window.drStories = STORIES.map((st) => ({ id: st.id, title: st.title }));   // the menu lists them
@@ -202,6 +206,7 @@
     st.ask.forEach((q) => { const li = mk('li'); li.append(drLink(q, { tab: 'queens', find: q, story: null })); ul.append(li); });
     next.append(ul);
     if (st.more) { const p = mk('p'); const a = drLink(st.more.label, { ...st.more.to, story: null }); if (st.more.hash) a.href += `#${st.more.hash}`; p.append(a); next.append(p); }
+    if (st.plain) next.append(para(plainA(st.plain.label, st.plain.hash)));
     art.append(next);
     // tools: share, copy as Markdown, the next story
     const tools = mk('div', 'dr-story-tools');

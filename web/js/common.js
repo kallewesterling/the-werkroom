@@ -10,7 +10,7 @@
   // every page (the ?tab= value) and its name; the menu groups them (MENU), the brand opens the Overview
   const TABS = [['overview', 'Overview'], ['franchises', 'Franchises'], ['seasons', 'Seasons'], ['queens', 'Queens'],
     ['songs', 'Songs & artists'], ['places', 'Places'], ['records', 'Records'], ['stories', 'Stories'],
-    ['models', 'Models'], ['whatif', 'What if?'], ['trends', 'The show over time'], ['connections', 'How it all connects'], ['data', 'Data']];
+    ['models', 'Models'], ['plain', 'Models, in plain words'], ['whatif', 'What if?'], ['trends', 'The show over time'], ['connections', 'How it all connects'], ['data', 'Data']];
   // [label, [tab or {href}, name, what it is, hash?]...]; Stories lists the stories themselves (window.drStories)
   const MENU = [
     ['Explore', [
@@ -24,6 +24,7 @@
     ['Stories', 'stories'],
     ['Analysis', [
       ['models', 'Models', 'What predicts a win, and how sure we can be'],
+      ['plain', 'Models, in plain words', 'What a chance, an interval and log-odds mean; no statistics needed'],
       ['whatif', 'What if?', 'Change a result and replay the season'],
       ['trends', 'The show over time', 'Growth, cast sizes, comebacks, franchise by franchise'],
       ['connections', 'How it all connects', 'Degrees of separation between any two queens'],

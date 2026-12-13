@@ -42,6 +42,7 @@ VIEWS = [
     "?tab=connections",
     "?tab=stories",
     "?tab=models",
+    "?tab=plain",
     "?tab=whatif&season=us-05",
     "?tab=data",
 ]

@@ -575,8 +575,9 @@
       el.textContent = r ? 'Too few decided lip syncs (fewer than four) for a strength estimate.' : '';
       return;
     }
-    el.textContent = `Estimated lip sync strength ${f2(r.rating)} (95% interval ${f2(r.lo)} to ${f2(r.hi)}), on a scale where 0 is an average queen. `
-      + 'Like every queen’s, the interval includes 0: the model finds no clear lip sync talent (see Models).';
+    const plain = drLink('what that means', { tab: 'plain', queen: null }); plain.href += '#pm-sure';
+    el.replaceChildren(`Estimated lip sync strength ${f2(r.rating)} (95% interval ${f2(r.lo)} to ${f2(r.hi)}), on a scale where 0 is an average queen. `
+      + 'Like every queen’s, the interval includes 0: the model finds no clear lip sync talent (see Models; ', plain, ').');
   }));
 
   // ---------- the index: the Queens tab with no queen chosen (and no question asked)
