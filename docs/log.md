@@ -116,3 +116,4 @@ Plain, dated notes: what was done, found, and left. Newest last.
 - 2026-12-13: songs and artists tables (Wikidata: years, genres, MusicBrainz ids); Overview chart "When the songs came out"; song/artist pages show year, genres, links.
 - 2026-12-13: RDF download (dashboard/rdf.py → downloads/rdf/the-werkroom.ttl, web/vocab.ttl), LCSH and Homosaurus subjects on the dataset, JSON-LD on every share page; tests/test_rdf.py (rdflib, dev group).
 - 2026-12-13: Plain queen and season pages (tools/share-card/static.py) in place of the share redirects, share/index.html, sitemap.xml; page titles name the queen, season, episode or song; tests/test_share_pages.py (no spoilers, sitemap complete).
+- 2026-12-13: Visit counts: GoatCounter via web/js/visits.js (only on westerling.nu; ids only, never search text; no cookies); noted in the footers.

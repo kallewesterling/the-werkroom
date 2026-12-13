@@ -104,6 +104,7 @@ uv run --with playwright python tests/smoke/smoke.py [--quick]  # browser smoke 
   (the season picker, the gates).
 - Exports must be deterministic (tie-breakers in every `ORDER BY`): the scheduled refresh
   opens a PR only when rows change.
+- Visit counts: `web/js/visits.js` (GoatCounter, the-werkroom.goatcounter.com; only on westerling.nu; counts each view by its ids, never search text). A new query parameter that names a page goes in its `KEEP` list.
 - Publishing happens when `web/` changes on `main` (once GitHub Pages is set to "GitHub Actions" in the repo settings).
 
 ## Review app
