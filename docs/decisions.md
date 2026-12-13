@@ -1370,6 +1370,18 @@ chosen region). The region buttons animate the same zoom.
 complaint about embedded maps; Ctrl + scroll and two-finger pinch are the conventions people know
 from other maps.
 
+## 2026-12-13: Guess the queen
+
+**Decision:** a game on the Queens index. A queen is picked at random (from every franchise, or
+one, remembered in the browser) and up to eight clues are shown one at a time, hardest first:
+the year she first competed and how many seasons, her country, her record (wins, bottoms, lip
+syncs), her best finish or crowns, a character she played, her hometown, her seasons, her
+initials. A wrong guess or "Another clue" shows the next; points are the clues left unused plus
+one. Names are compared without case, accents or punctuation; the input suggests every name, not
+just the pool, so suggestions don't give the answer away. A running tally stays in the browser.
+
+**Spoilers:** the clues come from the spoiler-filtered rows, so a queen only on hidden seasons
+is never picked, and a hidden season adds nothing to anyone's clues.
 ## 2026-12-13: Replay the season
 
 **Decision:** a section on each season page with a slider (and Play) over its episodes. Each step
