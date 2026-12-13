@@ -1644,3 +1644,17 @@ chart is still a click away. The texts are computed so they can't go stale or sh
 
 **For the write-up:** the franchises differ more than one might guess, and not by format: Slaysian Royale and the
 Canadian and French All Stars pick the newest songs, while the UK, Holland and España All Stars lean on classics.
+
+## 2026-12-13: Models, in plain words
+
+A page under Analysis (`?tab=plain`) explains the models for readers with no statistics: what a model is, that a
+chance is not a promise (with twenty dice-rolling queens to try), testing on held-back seasons, calibration, the
+4,000 replays, beating a baseline (log loss), intervals and zero, odds and log-odds (a rule-of-thumb table), strength
+ratings, and what the models can't see. Each part opens with a one-line short version, then a live example worked out
+from the same dataset the Models page shows. The Models page, the stories, season pages, What if? and queen pages link
+to the part that explains a term where the term appears, and the stories now say what "the placement model" is the
+first time they name it.
+
+**Why:** the site showed chances, log-odds and 95% intervals to everyone and explained them only in statistical
+terms. A reader who doesn't know what a model is should still be able to read a season's chances correctly: above
+all, that an outsider winning is not the model failing.

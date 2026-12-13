@@ -92,6 +92,11 @@ uv run --with playwright python tests/smoke/smoke.py [--quick]  # browser smoke 
 - Song age (`song-ages` in `overview.js`): the year the season aired minus the year the song came out, in four bands
   (new, recent, older, classic); by franchise on Songs & artists (and chapter 3, `data-limit`), by season on a
   franchise's page (`data-scope="franchise"`), and a season beside its franchise and the show (`data-scope="season"`).
+- Models, in plain words (`?tab=plain`, `plain.js`): what a model, a chance, testing on unseen seasons, calibration,
+  replays, a baseline, intervals, log-odds and strength ratings mean, for readers with no statistics. Its parts have
+  ids (`#pm-model` … `#pm-limits`); the Models page, the stories (`plainA`), season pages, What if? and queen pages
+  link to them where a term first appears. A new model term on the site gets a part there, or a link to one.
+  The live examples ("On this site:") are computed from the same datasets the Models page uses.
 - Songs and artists have pages on Songs & artists (`?tab=songs&song=<title>--<lead artist>`, `?artist=`; older `tab=overview` links still open them; slugs from `drSlug`/`drSongKey` in `common.js`, the `song-page` draw in `overview.js`); every song and artist on the site links there.
 - `whatif-engine.js` re-implements the placement model's win-probability model (model B:
   `season_records` + the grouped logit, its calibration temperature and its 80% ranges

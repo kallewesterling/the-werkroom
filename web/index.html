@@ -313,7 +313,7 @@
       <p class="dr-ch-num" aria-hidden="true">2</p>
       <h2 id="ch-winners-h">Who wins?</h2>
       <p class="dr-ch-says" data-draw="ch-says" data-chapter="ch-winners"></p>
-      <ul class="dr-ch-deeper"><li><a href="?tab=models" data-nav>What predicts a win →</a></li><li><a href="?tab=whatif" data-nav>Replay a season with one result changed →</a></li><li><a href="?tab=stories&story=frontrunners" data-nav>Story: do frontrunners win? →</a></li></ul>
+      <ul class="dr-ch-deeper"><li><a href="?tab=models" data-nav>What predicts a win →</a></li><li><a href="?tab=whatif" data-nav>Replay a season with one result changed →</a></li><li><a href="?tab=stories&story=frontrunners" data-nav>Story: do frontrunners win? →</a></li><li><a href="?tab=plain" data-nav>How the models work, in plain words →</a></li></ul>
     </div>
     <div class="dr-ch-fig">
       <div class="dr-gallery" data-draw="winners-gallery"></div>
@@ -619,7 +619,7 @@
 
   <section class="dr-section" data-lazy>
     <h2>Who was the favourite, episode by episode</h2>
-    <p class="dr-muted">Each line is a queen's modelled chance after each episode, given her track record so far, from models fitted on all the other seasons: of winning the season, of reaching the finale, or of going home in the next episode (the last two from playing the rest of the season out 4,000 times, with as many going home each episode as really did: zero for everyone before an episode with no elimination). Shaded: the likely range (80%) of the chance of winning for the top three, from the model's own uncertainty.</p>
+    <p class="dr-muted">Each line is a queen's modelled chance after each episode, given her track record so far, from models fitted on all the other seasons: of winning the season, of reaching the finale, or of going home in the next episode (the last two from playing the rest of the season out 4,000 times, with as many going home each episode as really did: zero for everyone before an episode with no elimination). Shaded: the likely range (80%) of the chance of winning for the top three, from the model's own uncertainty. <a href="?tab=plain#pm-chance" data-nav>What these chances mean, in plain words.</a></p>
     <p data-draw="favourite-from" data-source="winner_favourite_from"></p>
     <div data-draw="frontrunners-measure"></div>
     <div class="dr-legend" data-draw="frontrunners-legend" data-source="frontrunners"></div>
@@ -688,6 +688,7 @@
 
   <details class="dr-section">
     <summary>How the chances are worked out</summary>
+    <p class="dr-muted">The short version, with no statistics needed: <a href="?tab=plain#pm-replay" data-nav>Models, in plain words</a>.</p>
     <p class="dr-muted">After each episode, every queen still in gets a score from her record so far: +1.1 for each challenge win, +0.2 for each high, −0.9 for each low and −0.8 for each time in the bottom (weights for main seasons; All Stars and versus seasons have their own). Her chance is her share of e<sup>score</sup> among the queens still in. The weights were fitted on the other seasons only, never the one being played. The model knows nothing but these four counts: not the edit, the fan votes or the runways. In a branch, everyone but the chosen queen counts as safe. Tested on unseen seasons, its favourite going into the finale won about half the time. Method and limits: <a href="https://github.com/kallewesterling/the-werkroom/blob/main/docs/models/placement.md">docs/models/placement.md</a>.</p>
   </details>
 </div>
@@ -807,13 +808,14 @@
 <div data-panel="models" class="dr-panel" hidden>
   <header><h1>Models</h1>
     <p class="dr-lede">What a track record predicts, who gets cast again, and whether anyone is a better lip syncer. Each model is tested on seasons it did not see; methods and limits are in the repository's <a href="https://github.com/kallewesterling/the-werkroom/blob/main/docs/models.md">docs/models.md</a>.</p>
+    <p class="dr-plain-pointer">New to models, odds or intervals? <a href="?tab=plain" data-nav>Models, in plain words</a> explains every term on this page, with no statistics needed.</p>
   </header>
   <section class="dr-section" id="placement">
     <h2>What a track record says about the final placement</h2>
-    <p class="dr-muted">Models fitted on 65 main seasons and 23 All Stars and versus seasons, each tested on seasons it did not see. Chile is left out (its duel format is not comparable).</p>
+    <p class="dr-muted">Models fitted on 65 main seasons and 23 All Stars and versus seasons, each tested on seasons it did not see (<a href="?tab=plain#pm-tested" data-nav>what that means</a>). Chile is left out (its duel format is not comparable).</p>
     <div class="dr-findings" data-draw="placement-findings" data-source="placement_findings"></div>
     <h3 class="dr-h3" id="placement-effects">How each part of a record moves the final order</h3>
-    <p class="dr-muted">Change in the log-odds of finishing above a rival, per extra tenth of her episodes spent in each placement (SAFE is the baseline), with 95% intervals. Main seasons.</p>
+    <p class="dr-muted">Change in the log-odds of finishing above a rival, per extra tenth of her episodes spent in each placement (SAFE is the baseline), with 95% intervals. Main seasons. In plain words: <a href="?tab=plain#pm-odds" data-nav>log-odds</a>, <a href="?tab=plain#pm-sure" data-nav>intervals</a>.</p>
     <div class="dr-chart" data-draw="placement-coefs" data-source="placement_coefficients" style="min-height:160px"></div>
     <h3 class="dr-h3" id="high-low">Recovering HIGH and LOW makes the predictions better</h3>
     <p class="dr-muted">The same model, tested on unseen seasons, using only the progress-table codes or the codes refined with critiques from the episode summaries.</p>
@@ -824,11 +826,11 @@
       </table>
     </div>
     <h3 class="dr-h3" id="calibration">How far to trust the chances</h3>
-    <p class="dr-muted">Every chance of winning the model gave, in seasons it did not see, grouped by size: when it said 80%, how often did that queen win? On the diagonal, the chances mean what they say. The model alone was too sure of itself late in a season; the published chances shrink its scores by an amount fitted on the other seasons. Main seasons; All Stars and versus seasons, where no correction helped, are left as they were.</p>
+    <p class="dr-muted">Every chance of winning the model gave, in seasons it did not see, grouped by size: when it said 80%, how often did that queen win? On the diagonal, the chances mean what they say. The model alone was too sure of itself late in a season; the published chances shrink its scores by an amount fitted on the other seasons. Main seasons; All Stars and versus seasons, where no correction helped, are left as they were. <a href="?tab=plain#pm-trust" data-nav>In plain words.</a></p>
     <div class="dr-legend" data-draw="calibration-legend" data-source="calibration"></div>
     <div class="dr-chart" data-draw="calibration" data-source="calibration" style="min-height:280px"></div>
     <h3 class="dr-h3" id="simulation">Playing the rest of the season out</h3>
-    <p class="dr-muted">A second model scores each episode (who wins, who lands in the bottom, who goes home from it), and the rest of the season is played out 4,000 times from any point. That gives each queen a chance of reaching the finale and of going home next, shown on each season's page and in What if?. Tested on seasons it did not see, against giving every queen the same chance (log loss: lower is better).</p>
+    <p class="dr-muted">A second model scores each episode (who wins, who lands in the bottom, who goes home from it), and the rest of the season is played out 4,000 times from any point. That gives each queen a chance of reaching the finale and of going home next, shown on each season's page and in What if?. Tested on seasons it did not see, against giving every queen the same chance (log loss: lower is better; <a href="?tab=plain#pm-better" data-nav>in plain words</a>).</p>
     <div class="dr-findings" data-draw="sim-findings" data-source="season_sim_findings"></div>
     <div class="dr-table-wrap">
       <table class="dr-table" data-source="season_sim_cv" data-row-key="measure">
@@ -879,7 +881,7 @@
 
   <section class="dr-section" id="lipsync">
     <h2>Is anyone a better lip syncer?</h2>
-    <p class="dr-muted">A Bradley–Terry model of every head-to-head lip sync across the franchises gives each queen a strength, with its uncertainty, so that a win over a strong queen counts for more. How far apart queens are allowed to be is estimated from the data, not assumed.</p>
+    <p class="dr-muted">A Bradley–Terry model of every head-to-head lip sync across the franchises gives each queen a strength, with its uncertainty, so that a win over a strong queen counts for more. How far apart queens are allowed to be is estimated from the data, not assumed. <a href="?tab=plain#pm-strength" data-nav>In plain words.</a></p>
     <div class="dr-findings" data-draw="lipsync-findings" data-source="lipsync_findings"></div>
     <h3 class="dr-h3" id="lipsync-record">What decides a lip sync, then?</h3>
     <p class="dr-muted">The same model with one more piece of information: the gap between the two queens' track records before that episode.</p>
@@ -895,6 +897,111 @@
       </table>
     </div>
   </section>
+</div>
+
+<div data-panel="plain" class="dr-panel" hidden>
+  <header class="dr-plain-head"><h1>Models, in plain words</h1>
+    <p class="dr-lede">Season pages show each queen's chance of winning, and the Models page asks what predicts a win. Here is what that means and how it is worked out, with no statistics needed. Each part starts with the short version.</p>
+  </header>
+  <nav class="dr-ch-toc dr-plain-toc" aria-label="On this page">
+    <a href="#pm-model"><span aria-hidden="true">1</span> What a model is</a><a href="#pm-chance"><span aria-hidden="true">2</span> A chance is not a promise</a><a href="#pm-tested"><span aria-hidden="true">3</span> Tested on unseen seasons</a><a href="#pm-trust"><span aria-hidden="true">4</span> Can you trust the chances?</a><a href="#pm-replay"><span aria-hidden="true">5</span> Playing a season out</a><a href="#pm-better"><span aria-hidden="true">6</span> Better than guessing?</a><a href="#pm-sure"><span aria-hidden="true">7</span> How sure: intervals</a><a href="#pm-odds"><span aria-hidden="true">8</span> Odds and log-odds</a><a href="#pm-strength"><span aria-hidden="true">9</span> Strength ratings</a><a href="#pm-limits"><span aria-hidden="true">10</span> What the models can't see</a>
+  </nav>
+
+  <div class="dr-plain">
+  <section class="dr-plain-part" id="pm-model">
+    <h2>What is a model?</h2>
+    <p class="dr-plain-short">A model is a recipe for an educated guess, learned from the seasons that came before.</p>
+    <p>You give it what is known so far, such as a queen's track record after five episodes, and it gives back a guess, such as her chance of winning the season. Nobody writes the recipe by hand. The model looks at every earlier season, sees which records ended in a crown and which in an early exit, and gives each part of a record the weight it had back then: a challenge win counts for a lot, being safe for little.</p>
+    <p>A weather forecast works the same way. It doesn't know what tomorrow brings, but it knows what usually followed days like today.</p>
+  </section>
+
+  <section class="dr-plain-part" id="pm-chance">
+    <h2>A chance is not a promise</h2>
+    <p class="dr-plain-short">A 25% chance means that about one in four queens in her position went on to win. The other three didn't.</p>
+    <p>When a season page gives a queen a 25% chance of winning, it isn't saying she will lose. Of queens with records like hers at that point, about one in four won. Only one queen can take the crown, so favourites lose and outsiders win all the time. That is the show being unpredictable, not the model being wrong.</p>
+    <p>Try it: give twenty queens the same chance, and play their twenty seasons.</p>
+    <div class="dr-plain-try" data-draw="plain-dice"></div>
+    <p class="dr-plain-eg" data-draw="plain-upset" data-source="upsets"></p>
+  </section>
+
+  <section class="dr-plain-part" id="pm-tested">
+    <h2>Tested on seasons it did not see</h2>
+    <p class="dr-plain-short">To check a model, hide a season from it, let it guess, then compare its guesses with what really happened.</p>
+    <p>A model that has already seen a season's results can “predict” them perfectly, and that proves nothing. So each model here takes a test with new questions. One season is held back, the model learns from all the others, and then it guesses the held-back season, episode by episode. This is repeated for every season, and the results are added up.</p>
+    <p>Every score on the Models page comes from these held-back guesses. The chances on a season's page do too: they come from a model that never saw that season's results.</p>
+  </section>
+
+  <section class="dr-plain-part" id="pm-trust">
+    <h2>Can you trust the chances?</h2>
+    <p class="dr-plain-short">If the model says 25% a hundred times, about 25 of those queens should win.</p>
+    <p>Statisticians call this calibration. To check it, take every chance the model gave in held-back seasons, put the similar ones together, and count how often those queens really won.</p>
+    <p class="dr-plain-eg" data-draw="plain-calibration" data-source="calibration"></p>
+    <p>The chart <a href="?tab=models#calibration" data-nav>How far to trust the chances</a> shows every group: where the dots sit on the diagonal line, the chances mean what they say. In main seasons the model on its own was too sure of itself late in a season, so the chances the site shows there are pulled a little towards the middle.</p>
+  </section>
+
+  <section class="dr-plain-part" id="pm-replay">
+    <h2>Playing the rest of the season out</h2>
+    <p class="dr-plain-short">To find a queen's chance of reaching the finale, the site plays the rest of the season 4,000 times, with a little luck in every episode, and counts.</p>
+    <p>Many episodes are still to come, and each can go several ways. A second model gives every queen, in every episode, a chance of winning it, of landing in the bottom and of going home, based on her record so far. The computer then plays the rest of the season like a board game with dice, 4,000 times over. If a queen reaches the finale in 1,000 of those 4,000 replays, her chance of reaching it is 25%.</p>
+    <p>The lines on each season's page come from these replays. <a href="?tab=whatif" data-nav>What if?</a> does the same with your changes: change a result, and the season is replayed from there.</p>
+  </section>
+
+  <section class="dr-plain-part" id="pm-better">
+    <h2>Better than guessing?</h2>
+    <p class="dr-plain-short">A model is only worth something if it beats a simple guess, such as giving every queen the same chance.</p>
+    <p>That simple guess is called a baseline. On the Models page, model and baseline are scored with log loss, which measures how surprised a guess was by what really happened. Giving the eventual winner a high chance costs little. Giving her a tiny chance costs a lot. Lower is better.</p>
+    <p class="dr-plain-eg" data-draw="plain-baseline" data-source="season_sim_cv"></p>
+  </section>
+
+  <section class="dr-plain-part" id="pm-sure">
+    <h2>How sure? Ranges and intervals</h2>
+    <p class="dr-plain-short">Every estimate comes with a range that the data fits. If that range includes zero, the data can't tell whether there is any effect at all.</p>
+    <p>Results worked out from a limited number of seasons are never exact. So next to each estimate the site shows an interval: the range of values the data is consistent with. A 95% interval is built so that, used again and again, it would catch the true value 95 times in 100. A wide interval means the data says little; a narrow one means it says a lot.</p>
+    <p>The question that matters most is often whether the interval includes zero, which stands for “no difference”. If it does, the data can't rule out that the thing makes no difference at all.</p>
+    <p class="dr-plain-eg" data-draw="plain-intervals" data-source="lipsync_ratings"></p>
+    <p>One more catch: test enough things, and about one in twenty will look like an effect by chance alone. That is why the Models page warns you when it runs ten tests at once.</p>
+  </section>
+
+  <section class="dr-plain-part" id="pm-odds">
+    <h2>Odds and log-odds</h2>
+    <p class="dr-plain-short">Log-odds are a way of writing chances so that effects add up: 0 means no change, more than 0 means likelier, less than 0 means less likely.</p>
+    <p>Odds compare yes with no. A 20% chance is odds of 1 to 4: one yes for every four no's. A 50% chance is 1 to 1. The models here work with the logarithm of the odds, the log-odds, because then each part of a record simply adds its share or takes it away. You don't need the maths, only a rule of thumb:</p>
+    <div class="dr-table-wrap">
+      <table class="dr-table dr-plain-rule">
+        <thead><tr><th scope="col" class="num">Log-odds</th><th scope="col">What happens to the odds</th></tr></thead>
+        <tbody>
+          <tr><td class="num">+2.3</td><td>ten times as high</td></tr>
+          <tr><td class="num">+1.1</td><td>three times as high</td></tr>
+          <tr><td class="num">+0.7</td><td>about twice as high</td></tr>
+          <tr><td class="num">0</td><td>no change</td></tr>
+          <tr><td class="num">−0.7</td><td>about half</td></tr>
+          <tr><td class="num">−2.3</td><td>a tenth</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Doubling the odds is not the same as doubling the chance: odds of 1 to 4 (20%) doubled are 2 to 4, a chance of 33%.</p>
+    <p class="dr-plain-eg" data-draw="plain-odds" data-source="placement_coefficients"></p>
+  </section>
+
+  <section class="dr-plain-part" id="pm-strength">
+    <h2>Strength ratings</h2>
+    <p class="dr-plain-short">Like a chess rating, a queen's strength says how likely she is to beat another queen, and beating a strong queen counts for more.</p>
+    <p>The lip sync model gives each queen one number for her strength. When two queens meet, the bigger the gap between their numbers, the likelier the stronger one is to win. The numbers are fitted to every lip sync at once, so a win over a queen who beat everyone else counts for more than a win over a first-timer. 0 is an average queen. Statisticians call this a Bradley–Terry model, after two of the people who described it in 1952.</p>
+    <p>The challenge model gives a strength for challenges in the same way, across every season and franchise. A strength only compares a queen with the queens she competed against, so it is fairest between queens who met, or who met the same queens.</p>
+  </section>
+
+  <section class="dr-plain-part" id="pm-limits">
+    <h2>What the models can't see</h2>
+    <p class="dr-plain-short">A model only knows what it is given, and here that is the results Wikipedia records.</p>
+    <ul>
+      <li>It sees wins, highs, lows, bottoms, lip syncs and eliminations. It doesn't see the runways, the edit, the fans, or what the judges said in deliberation.</li>
+      <li>Each franchise has only a few seasons, so many of the numbers rest on little data. The intervals show how little.</li>
+      <li>The past is not the future: formats change, and so do the judges.</li>
+      <li>A chance is not a verdict on a queen. A 3% chance after episode 4 says how often records like hers went on to win, not how good she is.</li>
+    </ul>
+    <p>The methods in full, with their limits, are in <a href="https://github.com/kallewesterling/the-werkroom/blob/main/docs/models.md">docs/models.md</a>. The results are on <a href="?tab=models" data-nav>the Models page</a>.</p>
+  </section>
+  </div>
 </div>
 
   <details id="about">
@@ -936,6 +1043,7 @@
 <script src="js/whatif-engine.js"></script>
 <script src="js/whatif.js"></script>
 <script src="js/models.js"></script>
+<script src="js/plain.js"></script>
 <script src="js/stories.js"></script>
 <script src="js/data.js"></script>
 <script src="js/visits.js"></script>
