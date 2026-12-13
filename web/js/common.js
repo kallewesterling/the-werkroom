@@ -61,6 +61,12 @@
     window.matchMedia('(min-width: 701px)').addEventListener('change', (m) => { if (m.matches) set(false); });
   });
 
+  // the top bar's height, for things that stick just under it (--dr-top-h)
+  {
+    const top = document.querySelector('.dr-top');
+    if (top && window.ResizeObserver) new ResizeObserver(() => document.documentElement.style.setProperty('--dr-top-h', `${Math.round(top.getBoundingClientRect().height)}px`)).observe(top);
+  }
+
   // ---------- links between tabs
   window.drLink = (text, params, cls) => {
     const a = document.createElement('a');
@@ -558,7 +564,8 @@
       show(event, lines, opts = {}) {
         const all = lines.filter(Boolean);
         if (st.touch && opts.action) all.push(`Tap again to ${opts.action}`);
-        tip.replaceChildren(...all.map((l, i) => { const e = document.createElement(i ? 'div' : 'b'); e.textContent = l; return e; }));
+        // a line is text, or an element (a row with a swatch)
+        tip.replaceChildren(...all.map((l, i) => { const e = document.createElement(i ? 'div' : 'b'); if (l instanceof Node) e.append(l); else e.textContent = l; return e; }));
         tip.hidden = false;
         if (st.touch) st.target = event.target;
         // beside the pointer, kept inside the window; above it when there's no room below
