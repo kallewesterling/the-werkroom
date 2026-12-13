@@ -1370,6 +1370,29 @@ chosen region). The region buttons animate the same zoom.
 complaint about embedded maps; Ctrl + scroll and two-finger pinch are the conventions people know
 from other maps.
 
+## 2026-12-13: Load only what a page shows
+
+**Measured first** (compressed data on arrival, phone): the Overview 414 KB, a queen 508 KB,
+a season 611 KB, the Queens index 508 KB. The code, CSS and fonts are another ~240 KB, mostly
+d3 (90 KB) and the search engine (31 KB), left as they are.
+
+**Decision:** four changes, each from a measured cause.
+- The videos (255 KB) are one file per season plus an index of the seasons whose videos name each
+  queen (hosts and judges are named outside their own seasons: 1,518 mentions).
+- The search index asks for its five model datasets (250 KB) only when a question is answered or
+  the search is open; the Overview's starters and the season pages' judge links don't need them.
+- The queen page's draws do nothing without a queen, so the Queens index loads only its own data.
+- `<section data-lazy>` draws when it comes within about a screen of view, judged once no dataset
+  is loading (before then the page is short and everything looks near). Used for the season
+  page's favourites chart (121 KB).
+
+**Result:** the Overview 256 KB, a queen 333 KB, a season 244 KB, the Queens index 98 KB.
+
+**Found on the way:** the video matcher was not deterministic (franchise words of equal length
+were tried in set order, which changes per run), so 11 videos flipped between runs. The US show's
+words now come last ("RuPaul's Drag Race" is in nearly every title as branding), which also moved
+83 videos from a US season to the All Stars season their titles name ("All Stars 10 Episode 1" had
+been US 10). One video ("All Stars 5 Queens Pick Their Favorite Season 12 Looks") no longer links.
 ## 2026-12-13: Seasons you haven't seen yet
 
 **Decision:** besides the automatic rule (airing, or finale in the last 14 days), readers can list
