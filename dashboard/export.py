@@ -19,6 +19,7 @@ from pathlib import Path
 import duckdb
 
 from linked import csv_metadata, dataset_jsonld, inject_jsonld
+import rdf
 
 DB = Path("output/dragrace.duckdb")
 ANALYSIS = Path("output/analysis")
@@ -439,6 +440,14 @@ def export_downloads(con, built_at: str) -> None:
     shutil.copy(DB, DOWNLOADS / "drag-race.duckdb")
     rows.append({"kind": "bundle", "name": "drag-race.duckdb", "description": "Every table and view, as one DuckDB database",
                  "file": "downloads/drag-race.duckdb", "bytes": (DOWNLOADS / "drag-race.duckdb").stat().st_size})
+    # linked data: the whole dataset as RDF (Turtle), with a DCAT description of these files
+    media = {"zip": "application/zip", "duckdb": "application/vnd.duckdb", "ttl": "text/turtle", "json": "application/csvm+json"}
+    files = [{"name": r["name"], "file": r["file"], "media": media[r["name"].rsplit(".", 1)[-1]]} for r in rows if r["kind"] == "bundle"]
+    files += [{"name": "csv-metadata.json", "file": "downloads/csv/csv-metadata.json", "media": media["json"]},
+              {"name": "the-werkroom.ttl", "file": "downloads/rdf/the-werkroom.ttl", "media": media["ttl"]}]
+    ttl = rdf.write(con, built_at, files, DOWNLOADS / "rdf")
+    rows.append({"kind": "bundle", "name": ttl.name, "description": "Every table as linked data (RDF, Turtle): schema.org, owl:sameAs Wikidata and MusicBrainz, and our own terms (vocab.ttl)",
+                 "file": "downloads/rdf/the-werkroom.ttl", "bytes": ttl.stat().st_size})
     for name, what in MODELS.items():
         src = ANALYSIS / name
         if src.exists():

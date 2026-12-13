@@ -1510,3 +1510,28 @@ own); Spotify or Discogs ids (closed APIs, or terms that don't suit open data).
 **Caveats to say in a post:** a year is the song's first release as Wikidata dates it, so covers
 take the original's year and a folk song can be centuries old ("Old MacDonald", 1706); genres are
 as fine-grained as Wikidata's ("dance-pop" and "pop music" are both counted).
+
+## 2026-12-13: The dataset as RDF, with subject headings and schema.org on the share pages
+
+**Decision:** the export writes the whole dataset as one Turtle file. It uses schema.org where
+schema.org has a term (series, seasons, episodes, people, performance roles, songs, places),
+a small vocabulary of our own for what it lacks (`web/vocab.ttl`: an appearance in a season, a
+placement in an episode, a lip sync and its winner), `owl:sameAs` to Wikidata and MusicBrainz,
+and DCAT for the downloads. The URIs are the same as the CSVW's: the page on the site that
+shows each thing, so every URI resolves to something a person can read.
+
+**Subject headings:** the dataset description (in the RDF and the page's JSON-LD) carries Library
+of Congress headings ("Drag queens on television", "Drag queens", "Drag shows", "Lipsynching",
+"Reality television programs") and Homosaurus terms ("Drag", "Drag queens"), each looked up and
+checked to resolve. Homosaurus is the LGBTQ+ vocabulary libraries and archives use, so this is
+how the dataset would be found next to their collections. Getty's vocabularies were considered
+and left out: AAT is about art and objects and has little for performance, ULAN covers visual
+artists, and TGN adds nothing for places beyond their Wikidata items.
+
+**Share pages** carry a schema.org description of their queen (Person), season (TVSeason) or pair,
+with Wikidata `sameAs`: they are plain HTML, so crawlers read them without running the site.
+
+**Options:** an RDF library in the build (rdflib; rejected to keep the build's dependencies as
+they are: the Turtle is simple to write, and the test parses it with rdflib instead); new
+`/id/...` URIs (rejected: a static site can't do content negotiation, and the CSVW already
+published the page URIs); a SPARQL endpoint (needs a server; the Turtle loads into any store).

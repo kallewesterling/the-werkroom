@@ -1,0 +1,44 @@
+# The Werkroom's own terms, for what schema.org has no term for.
+# Used by downloads/rdf/the-werkroom.ttl; everything else there is schema.org, DCAT or OWL.
+@prefix wr: <https://westerling.nu/the-werkroom/vocab.ttl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix schema: <https://schema.org/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://westerling.nu/the-werkroom/vocab.ttl> a owl:Ontology ;
+    rdfs:label "The Werkroom vocabulary"@en ;
+    rdfs:comment "Terms for Drag Race competitions that schema.org lacks: a queen's appearance in a season, her placement in an episode, and lip syncs."@en ;
+    rdfs:seeAlso <https://github.com/kallewesterling/the-werkroom/blob/main/SCHEMA.md> .
+
+wr:Appearance a rdfs:Class ; rdfs:label "Appearance"@en ;
+    rdfs:comment "One queen in one season, with how it ended for her."@en .
+wr:Placement a rdfs:Class ; rdfs:label "Placement"@en ;
+    rdfs:comment "One queen's placement in one episode (in one stage of a multi-round finale): the track record."@en .
+wr:LipSync a rdfs:Class ; rdfs:label "Lip sync"@en ;
+    rdfs:comment "A lip sync in an episode: the song, the queens and who won."@en .
+
+wr:queen a rdf:Property ; rdfs:label "queen"@en ; rdfs:range schema:Person .
+wr:season a rdf:Property ; rdfs:label "season"@en ; rdfs:range schema:TVSeason .
+wr:episode a rdf:Property ; rdfs:label "episode"@en ; rdfs:range schema:TVEpisode .
+wr:winner a rdf:Property ; rdfs:label "winner"@en ; rdfs:comment "Of a season: the queen who won it. Of a lip sync: a queen who won it (both, in a tie that kept both)."@en .
+wr:loser a rdf:Property ; rdfs:label "loser"@en ; rdfs:comment "A queen who lost a lip sync."@en .
+wr:participant a rdf:Property ; rdfs:label "participant"@en ; rdfs:comment "A queen in a lip sync."@en .
+wr:finalRank a rdf:Property ; rdfs:label "final rank"@en ; rdfs:range xsd:decimal ; rdfs:comment "Her place in the season (1 = winner; a tie shares a rank)."@en .
+wr:isWinner a rdf:Property ; rdfs:label "is winner"@en ; rdfs:range xsd:boolean .
+wr:outcome a rdf:Property ; rdfs:label "outcome"@en ; rdfs:comment "How her season ended: winner, runner_up, eliminated, quit, withdrew, disqualified... (SCHEMA.md, appearances)."@en .
+wr:ageAtSeason a rdf:Property ; rdfs:label "age at season"@en ; rdfs:comment "Her age as billed on the season."@en .
+wr:hometown a rdf:Property ; rdfs:label "hometown"@en ; rdfs:range schema:Place ; rdfs:comment "Her hometown as billed on the season."@en .
+wr:placement a rdf:Property ; rdfs:label "placement"@en ; rdfs:comment "win, high, safe, low, bottom, eliminated... (SCHEMA.md, results)."@en .
+wr:code a rdf:Property ; rdfs:label "code"@en ; rdfs:comment "The code in the season's progress table on Wikipedia."@en .
+wr:challengeType a rdf:Property ; rdfs:label "challenge type"@en ; rdfs:comment "A keyword heuristic: snatch_game, makeover, ball, rusical, ... (SCHEMA.md, episodes)."@en .
+wr:mainChallenge a rdf:Property ; rdfs:label "main challenge"@en .
+wr:judge a rdf:Property ; rdfs:label "judge"@en ; rdfs:comment "A judge on the episode (guest or regular), as a Wikidata item."@en .
+wr:network a rdf:Property ; rdfs:label "network"@en ; rdfs:comment "Where the season was first broadcast or streamed."@en .
+wr:song a rdf:Property ; rdfs:label "song"@en ; rdfs:range schema:MusicComposition .
+wr:songTitle a rdf:Property ; rdfs:label "song title"@en ; rdfs:comment "As Wikipedia names it."@en .
+wr:artist a rdf:Property ; rdfs:label "artist"@en .
+wr:artistCredit a rdf:Property ; rdfs:label "artist credit"@en ; rdfs:comment "As Wikipedia credits it."@en .
+wr:character a rdf:Property ; rdfs:label "character"@en ; rdfs:comment "Of a schema:PerformanceRole: the person or character played, as a Wikidata item."@en .
+wr:releaseGroup a rdf:Property ; rdfs:label "release group"@en ; rdfs:comment "The song's release group on MusicBrainz."@en .

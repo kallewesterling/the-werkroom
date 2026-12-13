@@ -22,6 +22,7 @@ analysis = [
 ]
 dev = [
     "pytest>=9.2.0",
+    "rdflib>=7.6.0",
 ]
 
 [project.scripts]
