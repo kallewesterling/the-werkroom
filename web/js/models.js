@@ -272,20 +272,23 @@
     }));
   });
 
-  // ---------- lip sync ratings: dot + interval for the strongest ranked queens
+  // ---------- lip sync ratings: dot + interval for the strongest ranked queens. The fitted strengths are
+  // all ~0 (the data favour no lasting differences), so this shows the same model with a wider prior
+  // (sd 0.5, more spread than the data allow): the most generous reading, and still no interval clears 0
+  const wide = (r) => ({ ...r, rating: +(r.rating_prior_sd_0_5 ?? r.rating), lo: +(r.lo_prior_sd_0_5 ?? r.lo), hi: +(r.hi_prior_sd_0_5 ?? r.hi) });
   dash.draw('lipsync-chart', (el) => {
     const d = dash.data('lipsync_ratings');
     clear(el);
     if (d.status === 'error') return err(el, 'The lip sync ratings could not be loaded.');
     if (d.status !== 'ok') return;
-    const rows = d.data.filter((r) => r.ranked === true || r.ranked === 'true').sort((a, b) => b.rating - a.rating).slice(0, 25);
+    const rows = d.data.filter((r) => r.ranked === true || r.ranked === 'true').map(wide).sort((a, b) => b.rating - a.rating).slice(0, 25);
     const probe = d3.select(el).append('svg').attr('width', 0).attr('height', 0);
     const lw = d3.max(rows, (r) => probe.append('text').attr('class', 'dr-axis-label').text(r.name).node().getComputedTextLength()) || 80;
     probe.remove();
-    const W = el.clientWidth, row = 22, m = { t: 6, r: 16, b: 30, l: lw + 12 }, H = m.t + rows.length * row + m.b;
+    const W = el.clientWidth, row = 22, m = { t: 6, r: 16, b: 44, l: lw + 12 }, H = m.t + rows.length * row + m.b;
     const x = d3.scaleLinear().domain([Math.min(0, d3.min(rows, (r) => +r.lo)), d3.max(rows, (r) => +r.hi)]).nice().range([m.l, W - m.r]);
     const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img')
-      .attr('aria-label', 'Dots with intervals: the 25 strongest lip syncers by estimated strength, with 95% intervals.');
+      .attr('aria-label', 'Dots with intervals: the 25 highest lip sync strengths when queens are allowed to differ widely, with 95% intervals; every interval includes zero.');
     svg.append('g').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(Math.max(2, Math.floor(W / 90))).tickSizeOuter(0));
     svg.append('text').attr('class', 'dr-axis-label').attr('x', W - m.r).attr('y', H - 2).attr('text-anchor', 'end').text('strength (log-odds vs. an average queen)');
     svg.append('line').attr('x1', x(0)).attr('x2', x(0)).attr('y1', m.t).attr('y2', H - m.b).style('stroke', 'var(--cds-chart-reference)');
@@ -298,6 +301,13 @@
       .on('pointermove', (event, r) => tip.show(event, [r.name, `Strength ${f2(r.rating)} (${f2(r.lo)} to ${f2(r.hi)})`,
         `${r.wins} won, ${r.losses} lost${+r.ties ? `, ${r.ties} tied` : ''} in ${r.n_lipsyncs} lip syncs`]))
       .on('pointerleave', () => tip.hide());
+  });
+
+  // the widest spread of lip sync strength the data allow, said as a chance
+  dash.draw('lipsync-sd-max', (el) => {
+    const d = dash.data('lipsync_effects');
+    const r = d.status === 'ok' && d.data.find((x) => x.name === 'queen_strength_sd_max');
+    el.textContent = r ? `even at the most, a queen two steps above average would beat an average queen ${Math.round(100 / (1 + Math.exp(-2 * r.estimate)))}% of the time` : 'see the table below';
   });
 
   dash.draw('lipsync-effects-body', (tb) => {

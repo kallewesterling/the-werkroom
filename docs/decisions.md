@@ -1658,3 +1658,23 @@ first time they name it.
 **Why:** the site showed chances, log-odds and 95% intervals to everyone and explained them only in statistical
 terms. A reader who doesn't know what a model is should still be able to read a season's chances correctly: above
 all, that an outsider winning is not the model failing.
+
+## 2026-12-13: Lip sync strength: no lasting differences, so the site shows records
+
+Jinkx Monsoon's lip sync strength showed as +0.00. The cause was the model, not her. Empirical Bayes picked σ = 0.05,
+the smallest value on its grid. Extending the grid down to 0.001 shows the evidence is highest as σ → 0: the results
+are best explained by no lasting, queen-specific lip sync ability. The widest σ within 2 log units of the best is
+0.32, so large differences are ruled out. The fitted `rating` is now 0 for every queen.
+
+- **Grid:** the model's grid starts at 0.001, and `meta.prior_sd_max_plausible` reports the widest σ still allowed.
+- **The Models chart** shows the σ = 0.5 fit (`rating_prior_sd_0_5`, with its own interval), labelled as the most
+  generous reading; none of its intervals excludes 0 either.
+- **The strength-and-placement finding** uses the σ = 0.5 rating, because it needs an order and the fitted one is flat.
+- **Search answers ("best lip syncer")** rank queens by lip sync record (share won, ties as halves, then number, then
+  whom they beat), and say it is a record, not a talent score.
+- **The queen comparison** no longer has a "lip sync strength" rank. The queen page leads with her record and says
+  what the model finds.
+
+**Why:** ranking 179 queens by differences in the third decimal presented noise as a result, and "+0.00" looked like
+a bug. The finding itself (lip syncs turn on the night and the season's record, not on who the queen is) is the
+interesting part, and now the site says it.

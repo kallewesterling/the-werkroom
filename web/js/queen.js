@@ -88,7 +88,6 @@
       ['Lows', sum(A, 'lows'), sum(B, 'lows'), -1],
       ['Times in the bottom', sum(A, 'bottoms'), sum(B, 'bottoms'), -1],
       ['Lip syncs won–lost', A.c.lipsync_wins - A.c.lipsync_losses, B.c.lipsync_wins - B.c.lipsync_losses, 1, (x) => `${x.c.lipsync_wins}–${x.c.lipsync_losses}`],
-      ['Lip sync strength', A.q.rating ? -A.q.rating.rank : null, B.q.rating ? -B.q.rating.rank : null, 1, (x) => (x.q.rating ? `#${x.q.rating.rank} of ${idx.rated}` : '–')],
       ['Snatch Game', null, null, 0, (x) => roles(x).join(', ') || '–'],
       ['Age, first season', null, null, 0, (x) => { const r = x.q.recs.slice().sort((a, b) => (a.date || 0) - (b.date || 0))[0]; return r && r.age != null ? String(r.age) : '–'; }],
     ];
@@ -121,7 +120,7 @@
     const cols = [];
     if (q.sort) cols.push({ key: 'n', label: '#', num: true });
     cols.push({ key: 'name', label: 'Queen', cell: (r) => drQueenLink(r.id, r.name) });
-    if (q.sort && q.sort.f !== 'date') cols.push({ key: 'value', label: q.sort.f === 'age' ? 'Age' : unit.replace(/^./, (c) => c.toUpperCase()) || 'Value', num: true });
+    if (q.sort && q.sort.f !== 'date' && q.sort.f !== 'rating') cols.push({ key: 'value', label: q.sort.f === 'age' ? 'Age' : unit.replace(/^./, (c) => c.toUpperCase()) || 'Value', num: true });
     cols.push(
       { key: 'seasons', label: 'Seasons', cell: (r) => r.recs.map((x) => `${drSeasonTag(x.season_id)}: ${drRankText(x.rank)}`).join(' · '), sortValue: (r) => r.n_seasons },
       { key: 'best_rank', label: 'Best', num: true, cell: (r) => drRankText(r.best_rank), sortValue: (r) => -(r.best_rank ?? 99) },
@@ -241,7 +240,9 @@
       const c = card(h.queen.id, h.queen.name);
       const body = c.querySelector('.dr-with-face > span:last-child');
       if (q.sort && q.sort.f !== 'date') {
-        body.append(make('div', 'dr-find-value', q.sort.f === 'age' ? `#${place} · aged ${h.value}` : `#${place} · ${drFmt(h.value)} ${unit}`));
+        body.append(make('div', 'dr-find-value', q.sort.f === 'age' ? `#${place} · aged ${h.value}`
+          : q.sort.f === 'rating' && h.queen.rating ? `#${place} · ${h.queen.rating.won}–${h.queen.rating.lost}${h.queen.rating.ties ? `–${h.queen.rating.ties}` : ''} in lip syncs`   // a record, not the sort key
+          : `#${place} · ${drFmt(h.value)} ${unit}`));
       }
       const why = make('div', 'dr-find-why dr-muted');
       why.textContent = h.recs.map((r) => `${drSeasonTag(r.season_id)}: ${drRankText(r.rank)}`).join(' · ');
@@ -575,9 +576,11 @@
       el.textContent = r ? 'Too few decided lip syncs (fewer than four) for a strength estimate.' : '';
       return;
     }
-    const plain = drLink('what that means', { tab: 'plain', queen: null }); plain.href += '#pm-sure';
-    el.replaceChildren(`Estimated lip sync strength ${f2(r.rating)} (95% interval ${f2(r.lo)} to ${f2(r.hi)}), on a scale where 0 is an average queen. `
-      + 'Like every queen’s, the interval includes 0: the model finds no clear lip sync talent (see Models; ', plain, ').');
+    const plain = drLink('in plain words', { tab: 'plain', queen: null }); plain.href += '#pm-strength';
+    const models = drLink('the lip sync model', { tab: 'models', queen: null }); models.href += '#lipsync';
+    el.replaceChildren(`Lip syncs: ${r.wins} won, ${r.losses} lost${r.ties ? `, ${r.ties} tied` : ''}. `,
+      'Does that make her a better lip syncer? Not on the evidence: ', models, ' (', plain, ') finds no lasting difference in talent between queens: '
+      + 'a lip sync turns on the night, and on her track record that season (the queen with the better record usually survives), not on who she is.');
   }));
 
   // ---------- the index: the Queens tab with no queen chosen (and no question asked)

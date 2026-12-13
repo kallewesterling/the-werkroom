@@ -102,7 +102,10 @@ const supers = {
   most_titles: same(top('Who has the most titles?'), (() => { const c = new Map(); for (const r of recs) if (+r.final_rank === 1) c.set(r.queen_id, (c.get(r.queen_id) || 0) + 1); const m = Math.max(...c.values()); return [...c].filter(([, v]) => v === m).map(([k]) => k).sort(); })()),
   won_most_seasons: same(top('Who won the most seasons?'), top('Who has the most titles?')),
   scoped_most: same(top('Who won the most challenges on UK 2?'), (() => { const r = recs.filter((x) => x.season_id === 'uk-02'); const m = Math.max(...r.map((x) => +x.wins)); return r.filter((x) => +x.wins === m).map((x) => x.queen_id).sort(); })()),
-  best_lipsyncer: same(top('the best lip syncer'), [model('lipsync_ratings').filter((r) => r.ranked === true || r.ranked === 'true').sort((a, b) => b.rating - a.rating)[0].queen_id]),
+  // the best lip sync record: share won (ties as halves), then the number, then whom she beat (the wide-prior rating)
+  best_lipsyncer: same(top('the best lip syncer'), [model('lipsync_ratings').filter((r) => r.ranked === true || r.ranked === 'true')
+    .map((r) => { const n = +r.wins + +r.losses + +r.ties; return { id: r.queen_id, v: (+r.wins + +r.ties / 2) / n, n, beat: +r.rating_prior_sd_0_5 }; })
+    .sort((a, b) => b.v - a.v || b.n - a.n || b.beat - a.beat)[0].id]),
   strongest: same(top('the strongest queen'), [model('strongest_queens').slice().sort((a, b) => b.general - a.general)[0].queen_id]),
   biggest_comeback: same(top('the biggest comeback'), [model('upsets').slice().sort((a, b) => a.min_p_win - b.min_p_win)[0].queen_id]),
   fact_titles: say('How many titles does Jinkx Monsoon have?') === `Jinkx Monsoon has ${by((r) => r.queen_id === 'jinkx-monsoon' && +r.final_rank === 1).length ? recs.filter((r) => r.queen_id === 'jinkx-monsoon' && +r.final_rank === 1).length : 0} titles: US 5 and All Stars 7.`,
