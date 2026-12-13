@@ -665,3 +665,15 @@ html { background: radial-gradient(1200px 420px at 50% -120px, var(--dr-glow), t
 .dr-qindex-grid li { display: grid; gap: 2px; }
 .dr-qindex-seasons { font-size: 12px; padding-left: 2px; }
 .dr-qnav-all { font-size: 13px; }
+
+/* settings: seasons you haven't seen */
+.dr-settings .dr-set-sub { margin-top: 16px; font-size: 15px; }
+.dr-set-behind { display: flex; gap: 8px; margin: 8px 0 4px; }
+.dr-set-behind select { flex: 1; min-width: 0; width: auto; }
+.dr-set-later { margin-top: 2px !important; font-size: 14px !important; }
+.dr-set-chips { list-style: none; padding: 0; margin: 10px 0 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.dr-chip { display: inline-flex; align-items: center; gap: 4px; padding: 3px 4px 3px 10px; border-radius: 999px; font-size: 13px;
+           background: var(--color-panel); border: 1px solid var(--color-border-line); }
+.dr-chip-x { font: inherit; font-size: 15px; line-height: 1; width: 22px; height: 22px; padding: 0; border: 0; border-radius: 50%; cursor: pointer;
+             background: transparent; color: var(--color-fg-muted); }
+.dr-chip-x:hover, .dr-chip-x:focus-visible { background: var(--color-border-line); color: var(--color-fg); }
