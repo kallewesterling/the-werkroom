@@ -25,6 +25,10 @@ from itertools import combinations
 from datetime import date
 from pathlib import Path
 from urllib.parse import urlencode
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import static  # noqa: E402
 
 from fontTools.ttLib import TTFont
 from PIL import Image, ImageDraw, ImageFont
@@ -35,7 +39,7 @@ OUT = ROOT / "web" / "share"
 FONTS = Path(__file__).resolve().parent / "fonts"
 SITE = "https://westerling.nu/the-werkroom/"
 W, H = 1200, 630
-RECENT_DAYS = 14
+RECENT_DAYS = static.RECENT_DAYS
 
 SANS = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
 SANS_BOLD = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
@@ -57,14 +61,7 @@ def rows(name: str) -> list[dict]:
     return json.loads((DATA / f"{name}.json").read_text())["rows"]
 
 
-def hidden(seasons: list[dict], today: date) -> set[str]:
-    out = set()
-    for s in seasons:
-        f = s.get("finale_date")
-        if s.get("airing") or (f and 0 <= (today - date.fromisoformat(f)).days < RECENT_DAYS):
-            out.add(s["season_id"])
-    return out
-
+hidden = static.hidden
 
 # ---------- drawing
 def sans(size: int, bold: bool = False):
@@ -251,19 +248,36 @@ def page(title: str, desc: str, image: str, target: str, alt: str, ld: dict | No
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="{e(alt)}">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="noindex">
 {ld_block}<meta http-equiv="refresh" content="0; url=../../{e(target)}">
 <script>location.replace("../../{target}" + location.hash)</script>
 </head><body><p><a href="../../{e(target)}">{e(title)} on The Werkroom</a></p></body></html>
 """
 
 
-def wikidata_ids(table: str, key: str) -> dict[str, str]:
-    """id -> Wikidata item, from the exported CSV (web/downloads/csv/), if it is there."""
+def static_page(title: str, desc: str, image: str, path: str, ld: dict, body: str) -> str:
+    """A queen's or season's own page (tools/share-card/static.py): text, not a redirect, and its
+    own canonical address."""
+    url = SITE + path
+    doc = {"@context": "https://schema.org/", "@type": "WebPage", "url": url, "name": title, "description": desc,
+           "image": SITE + image, "isPartOf": {"@type": "Dataset", "@id": SITE, "name": "The Werkroom: Drag Race in Data"},
+           "license": "https://creativecommons.org/licenses/by-sa/4.0/", "about": ld}
+    ld_block = '<script type="application/ld+json">' + json.dumps(doc, ensure_ascii=False).replace("</", "<\\/") + "</script>\n"
+    return static.head(title, desc, url, SITE + image, ld_block) + body + static.FOOT
+
+
+def csv_map(table: str, key: str, col: str) -> dict[str, str]:
+    """id -> a column, from the exported CSV (web/downloads/csv/), if it is there."""
     p = ROOT / "web" / "downloads" / "csv" / f"{table}.csv"
     if not p.exists():
         return {}
     with p.open(newline="", encoding="utf-8") as f:
-        return {r[key]: r["wikidata_qid"] for r in csv.DictReader(f) if r.get("wikidata_qid")}
+        return {r[key]: r[col] for r in csv.DictReader(f) if r.get(col)}
+
+
+def wikidata_ids(table: str, key: str) -> dict[str, str]:
+    """id -> Wikidata item, from the exported CSV (web/downloads/csv/), if it is there."""
+    return csv_map(table, key, "wikidata_qid")
 
 
 def person(qid: str, name: str, wd: dict[str, str]) -> dict:
@@ -282,7 +296,12 @@ def write(path: Path, data: bytes | str) -> bool:
     return True
 
 
+PAGES_ONLY = False
+
+
 def main() -> None:
+    global PAGES_ONLY
+    PAGES_ONLY = "--pages-only" in sys.argv[1:]   # rewrite the pages, keep the cards as they are
     seasons = rows("seasons")
     S = {s["season_id"]: s for s in seasons}
     off = hidden(seasons, date.today())
@@ -301,6 +320,15 @@ def main() -> None:
                 ls[q["queen_id"]][1] += 1
     order = {s["season_id"]: s.get("premiere_date") or "" for s in seasons}
     wd_queen, wd_season = wikidata_ids("queens", "queen_id"), wikidata_ids("seasons", "season_id")
+    wiki_queen, wiki_season = csv_map("queens", "queen_id", "wiki_title"), csv_map("seasons", "season_id", "wiki_page")
+    all_ls = rows("lipsyncs")
+    ls_of_season = defaultdict(list)
+    for l in all_ls:
+        ls_of_season[l["season_id"]].append(l)
+    eps_of_season = defaultdict(list)
+    for ep in rows("episodes"):
+        eps_of_season[ep["season_id"]].append(ep)
+    faces = {r["queen_id"]: r for r in rows("queen_images")}
     wanted, changed, flags = set(), 0, []
 
     for qid, rs in by_queen.items():
@@ -318,19 +346,31 @@ def main() -> None:
                  ("Challenge wins", str(wins)), ("Lip syncs won–lost", f"{w_}–{l_}")]
         kicker = f"{titles} title{'s' if titles > 1 else ''}" if titles else "Queen"
         ISSUES.clear()
-        png = card(name, line, stats, kicker, gold=bool(titles))
+        png = None if PAGES_ONLY else card(name, line, stats, kicker, gold=bool(titles))
         if ISSUES:
             flags.append({"kind": "q", "id": qid, "title": name, "issues": list(dict.fromkeys(ISSUES))})
         desc = f"{name}: " + "; ".join(parts) + f". {wins} challenge win{'s' if wins != 1 else ''}, lip syncs {w_}–{l_}."
         target = "?" + urlencode({"tab": "queens", "queen": qid})
         for path, data in ((OUT / "q" / f"{qid}.png", png),
-                           (OUT / "q" / f"{qid}.html", page(name, desc, f"share/q/{qid}.png", target, f"{name}'s Drag Race record: {desc}", ld=person(qid, name, wd_queen)))):
+                           (OUT / "q" / f"{qid}.html", static_page(name, desc, f"share/q/{qid}.png", f"share/q/{qid}.html", person(qid, name, wd_queen),
+                               static.queen_body(qid, name, rs, S, off, all_ls, faces.get(qid), wiki_queen.get(qid), wd_queen.get(qid),
+                                                 desc, rank_text, short, long)))):
             wanted.add(path)
-            changed += write(path, data)
+            if data is not None:
+                changed += write(path, data)
 
     cast = defaultdict(list)
     for r in recs:
         cast[r["season_id"]].append(r)
+    # the season before and after in the same franchise, for the season pages' navigation
+    by_fr = defaultdict(list)
+    for s in sorted(seasons, key=lambda s: (s.get("premiere_date") or "", s["season_id"])):
+        by_fr[s["franchise_id"]].append(s)
+    def neighbours(sid):
+        ss = by_fr[S[sid]["franchise_id"]]
+        i = next(i for i, s in enumerate(ss) if s["season_id"] == sid)
+        at = lambda j: (ss[j]["season_id"], ss[j]["label"]) if 0 <= j < len(ss) else None
+        return (at(i - 1), at(i + 1))
     for sid, s in S.items():
         label = s["label"]
         secret = sid in off
@@ -344,17 +384,20 @@ def main() -> None:
                      ("Lip syncs", str(s.get("n_lipsyncs") or 0))]
             desc = f"{label} ({s.get('year')}): won by {s.get('winner') or 'nobody yet'}" + (f", runner-up {s['runner_up']}" if s.get("runner_up") else "") + f". {s.get('n_queens')} queens, {s.get('n_episodes')} episodes, {s.get('n_lipsyncs')} lip syncs."
         ISSUES.clear()
-        png = card(label, line, stats, f"{short(s)} · {s.get('year')}")
+        png = None if PAGES_ONLY else card(label, line, stats, f"{short(s)} · {s.get('year')}")
         if ISSUES:
             flags.append({"kind": "s", "id": sid, "title": label, "issues": list(dict.fromkeys(ISSUES))})
         target = "?" + urlencode({"tab": "seasons", "season": sid})
         for path, data in ((OUT / "s" / f"{sid}.png", png),
-                           (OUT / "s" / f"{sid}.html", page(label, desc, f"share/s/{sid}.png", target, desc, ld={
+                           (OUT / "s" / f"{sid}.html", static_page(label, desc, f"share/s/{sid}.png", f"share/s/{sid}.html", {
                                "@type": "TVSeason", "@id": SITE + target, "name": label, "seasonNumber": s.get("number"),
                                "startDate": s.get("premiere_date"), "partOfSeries": {"@type": "TVSeries", "name": s.get("franchise")},
-                               **({"sameAs": "http://www.wikidata.org/entity/" + wd_season[sid]} if wd_season.get(sid) else {})}))):
+                               **({"sameAs": "http://www.wikidata.org/entity/" + wd_season[sid]} if wd_season.get(sid) else {})},
+                               static.season_body(sid, s, cast[sid], sorted(eps_of_season[sid], key=lambda x: x["episode"]), ls_of_season[sid],
+                                                  secret, desc, neighbours(sid), wiki_season.get(sid), rank_text, short)))):
             wanted.add(path)
-            changed += write(path, data)
+            if data is not None:
+                changed += write(path, data)
 
     # pairs who lip synced against each other: a card for "A vs B" (the comparison on the Queens tab).
     # Only lip syncs and records outside the spoiler window count; ids in alphabetical order.
@@ -391,7 +434,7 @@ def main() -> None:
         kicker = (f"Head to head in lip syncs: {wa}–{wb}" if wa + wb
                   else f"Lip synced against each other {times}, neither beating the other")
         ISSUES.clear()
-        png = card(title, line, stats, kicker)
+        png = None if PAGES_ONLY else card(title, line, stats, kicker)
         if ISSUES:
             flags.append({"kind": "c", "id": f"{a}--{b}", "title": title, "issues": list(dict.fromkeys(ISSUES))})
         desc = (f"{A['name']} and {B['name']} side by side: titles {A['titles']}–{B['titles']}, challenge wins {A['wins']}–{B['wins']}, "
@@ -401,7 +444,20 @@ def main() -> None:
                            (OUT / "c" / f"{a}--{b}.html", page(title, desc, f"share/c/{a}--{b}.png", target, desc,
                                 ld=[person(a, A["name"], wd_queen), person(b, B["name"], wd_queen)]))):
             wanted.add(path)
-            changed += write(path, data)
+            if data is not None:
+                changed += write(path, data)
+
+    # the index of every queen and season page, its stylesheet, and the sitemap (search engines)
+    fr_seasons = [(by_fr[f][0]["franchise"], [(s["season_id"], s["label"]) for s in by_fr[f]])
+                  for f in sorted(by_fr, key=lambda f: (by_fr[f][0].get("premiere_date") or "", f))]
+    queens_az = sorted(((q, sorted(rs, key=lambda r: order[r["season_id"]])[-1]["name"]) for q, rs in by_queen.items()),
+                       key=lambda x: (x[1].lower(), x[0]))
+    changed += write(OUT / "share.css", static.CSS)
+    changed += write(OUT / "index.html", static.index_page(fr_seasons, queens_az, SITE))
+    built = json.loads((DATA / "summary.json").read_text())["meta"].get("data_built", "")[:10] or str(date.today())
+    urls = [SITE, SITE + "share/index.html"] + [SITE + f"share/s/{sid}.html" for _, ss in fr_seasons for sid, _ in ss] \
+        + [SITE + f"share/q/{q}.html" for q, _ in queens_az]
+    changed += write(ROOT / "web" / "sitemap.xml", static.sitemap(urls, built))
 
     stale = [p for p in OUT.glob("*/*") if p not in wanted]
     for p in stale:

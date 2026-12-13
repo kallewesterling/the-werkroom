@@ -329,6 +329,8 @@
   dash.draw('queen-name', (el) => {
     const q = queen();
     el.textContent = q ? q.name : '';
+    // the page title too (the menu's draw runs before the queens have loaded)
+    if (q && drTab() === 'queens' && !dash.params().find) document.title = `${q.name} · The Werkroom`;
   });
 
   dash.draw('queen-portrait', (el) => {

@@ -1535,3 +1535,27 @@ with Wikidata `sameAs`: they are plain HTML, so crawlers read them without runni
 they are: the Turtle is simple to write, and the test parses it with rdflib instead); new
 `/id/...` URIs (rejected: a static site can't do content negotiation, and the CSVW already
 published the page URIs); a SPARQL endpoint (needs a server; the Turtle loads into any store).
+
+## 2026-12-13: Plain pages for every queen and season, and a sitemap
+
+**Decision:** the share pages for queens and seasons stop redirecting and become pages of their
+own: a queen's seasons, placements and lip syncs (with her opponents linked), a season's cast,
+episodes and lip syncs, as plain HTML with a link into the interactive page. An index
+(`share/index.html`, linked from the site's footer) reaches every one, and `sitemap.xml` lists them.
+The site's page title now names what it shows ("Jinkx Monsoon · The Werkroom", "RuPaul's Drag
+Race season 5, episode 4 · The Werkroom").
+
+**Why:** the site draws everything with JavaScript, at one address with query strings. Search
+engines index that late and partly, so a search for a queen's name rarely finds it. The plain
+pages carry the same facts as text, link to each other, and keep their schema.org descriptions.
+
+**Spoilers:** a static page can't know a reader's settings, so it follows the cards' rule: a season
+airing or with a finale in the last 14 days shows its cast and episodes, never placements or
+lip syncs. The pages are rewritten on each refresh, so a season's results appear once it leaves
+the window. Readers' own "haven't seen yet" lists can't apply here; the pages say so in the footer.
+
+**Options:** pre-rendering the whole site (a headless browser in the refresh; heavy on herdr, and it
+would bake one reader's spoiler choice into the HTML); pages per pair of queens as well (left as
+redirects and marked `noindex`: about a thousand thin pages would dilute the rest); a `robots.txt`
+(it must sit at the domain's root, which is another site; with none, everything may be crawled, and
+the sitemap can be given to search engines directly or named in that root file).
