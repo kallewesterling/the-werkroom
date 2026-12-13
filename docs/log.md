@@ -102,6 +102,7 @@ Plain, dated notes: what was done, found, and left. Newest last.
 - 2026-12-13: Queens tab index (no queen chosen): random queen button, compare two queens (name boxes that complete as you type), A–Z with a franchise filter, "Queens with the most seasons" moved here from every queen's page. Queen pages: "All queens" link, "Compare with another queen".
 - 2026-12-13: Zoomable hometown maps (drag, Ctrl/⌘ + scroll, pinch, +/−/Reset). "Or try" pairs on the Queens index are now three random pairs of queens who lip synced against each other (Show others). Fixed: track record labels running under the cells when the grid was drawn hidden (Morphæ, from the index; measured by canvas now); the queen's portrait moving when the compare form opened.
 - 2026-12-13: Fixed the Overview and Franchises tabs being 4 px wider than a 390 px phone: the page, panel and section grids get minmax(0, 1fr) columns (an auto column grows to its widest child, and the map's svg then kept it wide), and rows of option buttons shrink and wrap on phones.
+- 2026-12-13: Share cards for 1,086 lip sync pairs (web/share/c/); the comparison's Share button uses them when they exist.
 - 2026-12-13: Queens index: "Guess the queen" (eight clues, hard to easy; points; per-franchise; tally in the browser).
 - 2026-12-13: Season pages: "Replay the season" (slider + Play over episodes; cast reordered by record so far, outs below).
 - 2026-12-13: Queen pages: "Queens with a record like hers" (six rates, scaled, nearest six).

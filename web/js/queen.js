@@ -142,7 +142,8 @@
     const clear = drLink('Clear', { tab: 'queens', find: null }, 'dr-find-clear');
     // the page's main heading while the answer replaces her page (her name is hidden then)
     const h1 = make('h1', 'dr-sr', `Answer to: ${f}`);
-    asked.append(h1, make('span', 'dr-find-asked-label', 'You asked'), make('q', 'dr-find-asked-q', f), ed, drShareButton(location.href, `“${f}”`), clear);
+    const share = drShareButton(location.href, `“${f}”`);
+    asked.append(h1, make('span', 'dr-find-asked-label', 'You asked'), make('q', 'dr-find-asked-q', f), ed, share, clear);
     el.append(asked);
     const idx = askIndex();
     if (!idx) { el.append(make('p', 'dr-muted', 'Loading…')); return; }
@@ -164,7 +165,18 @@
     }
     if (q.about && q.about.ask === 'seasons') { say(drAsk.answer(q, [], idx)); seasonTable(el, q.about.spec, idx); note(); return; }
     if (q.about && q.about.ask === 'compareSeasons') { say(drAsk.answer(q, [], idx)); compareSeasons(el, q.about.ids, idx); note(); return; }
-    if (q.about && q.about.ask === 'compare') { say(drAsk.answer(q, [], idx)); compare(el, q.about.ids, idx); note(); return; }
+    if (q.about && q.about.ask === 'compare') {
+      say(drAsk.answer(q, [], idx)); compare(el, q.about.ids, idx); note();
+      // queens who lip synced against each other have a card of their own: share that, if it's there
+      const C = drBy('careers', 'queen_id'), ids = q.about.ids.slice().sort();
+      const url = drShareUrl('pair', ids.join('--'));
+      if (ids.length === 2 && ids.every((id) => C.get(id))) {
+        fetch(url, { method: 'HEAD' }).then((r) => {
+          if (r.ok && share.isConnected) share.replaceWith(drShareButton(url, `${C.get(q.about.ids[0]).name} vs ${C.get(q.about.ids[1]).name}`));
+        }).catch(() => {});
+      }
+      return;
+    }
     if (q.about && !q.about.id) { say(drAsk.answer(q, [], idx)); return; }   // about no one queen ("the most played characters")
     if (q.about) {   // a question about one queen: the answer, her card, her page
       say(drAsk.answer(q, [], idx));
