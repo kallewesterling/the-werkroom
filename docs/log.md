@@ -118,3 +118,5 @@ Plain, dated notes: what was done, found, and left. Newest last.
 - 2026-12-13: Release v2026.12.13 published (Zenodo archives it): Wikidata episodes and roles, songs and artists tables, RDF.
 - 2026-12-13: Song years: Wikidata performer match for unlinked songs, MusicBrainz recording search (dragrace/musicbrainz.py, cache/musicbrainz.json), review kind song_year (typed or picked year). 960 of 1,047 lip syncs have a song year (803 Wikidata, 157 MusicBrainz). Spot-checked MusicBrainz years; none later than the episode's air date.
 - 2026-12-13: Mockup of a megamenu and a narrative Overview (branch mockup-overview, web/mockup.html; not for merging).
+- 2026-12-13: Plain queen and season pages (tools/share-card/static.py) in place of the share redirects, share/index.html, sitemap.xml; page titles name the queen, season, episode or song; tests/test_share_pages.py (no spoilers, sitemap complete).
+- 2026-12-13: Visit counts: GoatCounter via web/js/visits.js (only on westerling.nu; ids only, never search text; no cookies); noted in the footers.

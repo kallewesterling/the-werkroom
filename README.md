@@ -165,6 +165,11 @@ understand. Placement codes are classified from each season's own legend
   Google Dataset Search and other catalogues, with subject headings from the Library of
   Congress and [Homosaurus](https://homosaurus.org/). Each share page (`web/share/`) carries a
   schema.org description of its queen, season or pair, with their Wikidata items.
+- **Plain pages and the sitemap.** Every queen and season has a plain HTML page
+  (`web/share/q/`, `web/share/s/`, indexed at `web/share/index.html`): her seasons, placements
+  and lip syncs as text and tables, linked to each other and to the interactive page. Search
+  engines read these without running JavaScript. `web/sitemap.xml` lists them. The pages for
+  pairs of queens stay redirects, marked `noindex`.
 - **DOI.** Each GitHub release is archived on Zenodo (`.zenodo.json`). [10.5281/zenodo.25055050](https://doi.org/10.5281/zenodo.25055050)
   always resolves to the latest; each release has its own DOI too, for citing an exact
   version. To archive a new build, publish a GitHub release (tag `vYYYY.MM.DD`).

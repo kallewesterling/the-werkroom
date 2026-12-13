@@ -1564,3 +1564,43 @@ the source column lets anyone filter them.
 
 **Result:** 960 of 1,047 lip syncs now have a song year: 803 from Wikidata and 157 from MusicBrainz.
 The Wikidata performer match linked 23 lip syncs' songs that Wikipedia doesn't link.
+
+## 2026-12-13: Plain pages for every queen and season, and a sitemap
+
+**Decision:** the share pages for queens and seasons stop redirecting and become pages of their
+own: a queen's seasons, placements and lip syncs (with her opponents linked), a season's cast,
+episodes and lip syncs, as plain HTML with a link into the interactive page. An index
+(`share/index.html`, linked from the site's footer) reaches every one, and `sitemap.xml` lists them.
+The site's page title now names what it shows ("Jinkx Monsoon · The Werkroom", "RuPaul's Drag
+Race season 5, episode 4 · The Werkroom").
+
+**Why:** the site draws everything with JavaScript, at one address with query strings. Search
+engines index that late and partly, so a search for a queen's name rarely finds it. The plain
+pages carry the same facts as text, link to each other, and keep their schema.org descriptions.
+
+**Spoilers:** a static page can't know a reader's settings, so it follows the cards' rule: a season
+airing or with a finale in the last 14 days shows its cast and episodes, never placements or
+lip syncs. The pages are rewritten on each refresh, so a season's results appear once it leaves
+the window. Readers' own "haven't seen yet" lists can't apply here; the pages say so in the footer.
+
+**Options:** pre-rendering the whole site (a headless browser in the refresh; heavy on herdr, and it
+would bake one reader's spoiler choice into the HTML); pages per pair of queens as well (left as
+redirects and marked `noindex`: about a thousand thin pages would dilute the rest); a `robots.txt`
+(it must sit at the domain's root, which is another site; with none, everything may be crawled, and
+the sitemap can be given to search engines directly or named in that root file).
+
+## 2026-12-13: Visit counts with GoatCounter
+
+**Decision:** count visits with GoatCounter (the-werkroom.goatcounter.com), on the published site and the
+plain queen and season pages. It sets no cookies, keeps nothing that identifies a reader, and needs no consent
+banner. `web/js/visits.js` loads it only on westerling.nu, so local previews and the CI smoke test load
+nothing. The site keeps each view in the query string, so the script counts every new view as a path made of
+its ids only (tab, franchise, season, episode, queen, song, artist, story). Display settings are dropped,
+and a question typed into the search is counted as `find=…`, never by its words.
+
+**Why:** to see which pages and charts people actually use before reshaping the Overview and the menu,
+instead of guessing.
+
+**Options:** Plausible or Fathom (paid; same idea); Google Analytics (cookies, a consent banner, and data
+sent to an ad company: rejected); server logs (GitHub Pages doesn't provide them); nothing (the redesign
+would rest on guesses).
