@@ -1379,3 +1379,16 @@ with it (by premiere date, within the id's series: `uk-`, `us-as-`…), since be
 means the latest seasons. "Show them" on the banner reveals only the airing seasons; "Show every
 season" on a gate clears the list too. Kept in the browser (`behind` in `dr-spoilers`), never in
 the URL. `tests/test_spoilers.py` checks a listed season leaks nowhere.
+## 2026-12-13: A browser smoke test on every pull request
+
+**Decision:** `tests/smoke/smoke.py`, run by `.github/workflows/smoke.yml` on pull requests that
+change `web/`, opens every tab and the main pages (a queen, a season, an episode, a comparison, the
+search, Settings, the phone menu) at 390 px and 1200 px, light and dark, and fails on any console
+error, a page wider than the screen, or an axe-core violation.
+
+**Why:** in one day, four bugs reached Kalle's eyes that this would have caught: labels under the
+track-record cells, a zoom that stopped, a page 4 px too wide, a contrast failure. The pytest suite
+checks the engines and the data, not the page.
+
+**Not chosen:** screenshot diffing (noisy with live data that changes daily); a separate CI
+browser matrix (Chromium alone catches these).

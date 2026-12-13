@@ -61,6 +61,12 @@
     window.matchMedia('(min-width: 701px)').addEventListener('change', (m) => { if (m.matches) set(false); });
   });
 
+  // the top bar's height, for things that stick just under it (--dr-top-h)
+  {
+    const top = document.querySelector('.dr-top');
+    if (top && window.ResizeObserver) new ResizeObserver(() => document.documentElement.style.setProperty('--dr-top-h', `${Math.round(top.getBoundingClientRect().height)}px`)).observe(top);
+  }
+
   // ---------- links between tabs
   window.drLink = (text, params, cls) => {
     const a = document.createElement('a');
@@ -558,7 +564,8 @@
       show(event, lines, opts = {}) {
         const all = lines.filter(Boolean);
         if (st.touch && opts.action) all.push(`Tap again to ${opts.action}`);
-        tip.replaceChildren(...all.map((l, i) => { const e = document.createElement(i ? 'div' : 'b'); e.textContent = l; return e; }));
+        // a line is text, or an element (a row with a swatch)
+        tip.replaceChildren(...all.map((l, i) => { const e = document.createElement(i ? 'div' : 'b'); if (l instanceof Node) e.append(l); else e.textContent = l; return e; }));
         tip.hidden = false;
         if (st.touch) st.target = event.target;
         // beside the pointer, kept inside the window; above it when there's no room below
@@ -630,10 +637,10 @@
       .attr('x', (e, i) => m.l + i * cell + cell / 2).attr('y', 14).attr('text-anchor', 'middle')
       .style('font-size', cell < 20 ? '10px' : null).text((e) => e);
     if (opts.openEp) {
+      // (no <title> hover text: it would join the visible number in the name, "1Open episode 1")
       heads.attr('tabindex', 0).attr('role', 'link').attr('aria-label', (e) => `Episode ${e}`)
         .on('click', (event, e) => opts.openEp(e))
         .on('keydown', (event, e) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); opts.openEp(e); } });
-      heads.append('title').text((e) => `Open episode ${e}`);
     }
     svg.append('g').selectAll('text').data(groups).join('text').attr('class', 'dr-axis-label')
       .attr('x', 0).attr('y', (g, i) => m.t + i * cell + cell / 2 + 4).text((g) => g.label);
