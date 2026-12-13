@@ -468,6 +468,56 @@
     });
   });
 
+  // ---------- queens with a record like hers: each queen's run as rates (per episode: wins, highs,
+  // lows, bottoms; how far she got for her cast's size; share of lip syncs won), each scaled by
+  // its spread across queens; the nearest by plain distance. From the (spoiler-filtered) rows.
+  const profiles = () => {
+    const recs = dash.data('season_records').data, S = drBy('seasons', 'season_id');
+    const key = recs;
+    if (profiles._key === key) return profiles._v;
+    const by = d3.group(recs, (r) => r.queen_id);
+    const ps = [];
+    by.forEach((rs, qid) => {
+      const ep = d3.sum(rs, (r) => +r.episodes || 0);
+      if (ep < 3) return;
+      const sum = (k) => d3.sum(rs, (r) => +r[k] || 0);
+      const finish = d3.mean(rs.filter((r) => r.final_rank != null && S.get(r.season_id)), (r) => {
+        const n = +S.get(r.season_id).n_queens || 0; return n > 1 ? 1 - (r.final_rank - 1) / (n - 1) : 1;
+      });
+      const lsw = sum('ls_won'), lsl = sum('ls_lost');
+      const best = rs.filter((r) => r.final_rank != null).sort((a, b) => a.final_rank - b.final_rank)[0];
+      ps.push({ qid, name: rs[0].name, ep, wins: sum('wins'), bottoms: sum('bottoms'), lsw, lsl, best, titles: rs.filter((r) => r.is_winner === true || r.is_winner === 'true').length,
+        x: [sum('wins') / ep, sum('highs') / ep, sum('lows') / ep, sum('bottoms') / ep, finish ?? 0.5, (lsw + 1) / (lsw + lsl + 2)] });
+    });
+    const sd = ps[0] ? ps[0].x.map((_, i) => d3.deviation(ps, (p) => p.x[i]) || 1) : [];
+    ps.forEach((p) => { p.z = p.x.map((v, i) => v / sd[i]); });
+    profiles._key = key; profiles._v = ps;
+    return ps;
+  };
+  const MEASURES = ['wins', 'highs', 'lows', 'bottoms', 'how far she got', 'lip syncs'];
+  dash.draw('queen-similar', (el) => {
+    if (!drQueen()) { el.replaceChildren(); return; }
+    const st = drReady('season_records', 'seasons');
+    if (st !== 'ok') { drMessage(el, st, 'The records'); return; }
+    const ps = profiles(), me = ps.find((p) => p.qid === drQueen());
+    if (!me) { el.replaceChildren(make('li', 'dr-muted', 'Too few episodes (fewer than three) to compare her record.')); return; }
+    const near = ps.filter((p) => p !== me).map((p) => ({ p, d: Math.hypot(...p.z.map((v, i) => v - me.z[i])) }))
+      .sort((a, b) => a.d - b.d || a.p.name.localeCompare(b.p.name)).slice(0, 6);
+    el.replaceChildren(...near.map(({ p }) => {
+      const li = make('li', 'dr-similar-item');
+      li.append(drQueenFaced(p.qid, p.name, 'sm'));
+      const best = p.titles > 1 ? `${p.titles} titles` : p.best && +p.best.final_rank === 1 ? `won ${drSeasonTag(p.best.season_id)}`
+        : p.best ? `best ${drRankText(p.best.final_rank)} on ${drSeasonTag(p.best.season_id)}` : '';
+      const line = [`${p.wins} win${p.wins === 1 ? '' : 's'}, ${p.bottoms} bottom${p.bottoms === 1 ? '' : 's'} in ${p.ep} episodes`, best,
+        p.lsw + p.lsl ? `lip syncs ${p.lsw}–${p.lsl}` : 'never lip synced'].filter(Boolean).join(' · ');
+      // the measure they are closest on, and the one they differ most on
+      const diffs = p.z.map((v, i) => Math.abs(v - me.z[i]));
+      const close = MEASURES[diffs.indexOf(Math.min(...diffs))], far = MEASURES[diffs.indexOf(Math.max(...diffs))];
+      li.append(make('span', 'dr-muted dr-similar-line', line), make('span', 'dr-muted dr-similar-why', `Closest on ${close}; furthest on ${far}.`));
+      return li;
+    }));
+  });
+
   dash.draw('queen-videos', (el) => {
     const V = drVideos();
     // her lip syncs first, then the rest, newest first

@@ -665,3 +665,9 @@ html { background: radial-gradient(1200px 420px at 50% -120px, var(--dr-glow), t
 .dr-qindex-grid li { display: grid; gap: 2px; }
 .dr-qindex-seasons { font-size: 12px; padding-left: 2px; }
 .dr-qnav-all { font-size: 13px; }
+
+/* queens with a record like hers */
+.dr-similar { list-style: none; padding: 0; margin: 4px 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 12px 20px; }
+.dr-similar-item { display: grid; gap: 2px; }
+.dr-similar-line { font-size: 13px; }
+.dr-similar-why { font-size: 12px; font-style: italic; }
