@@ -340,7 +340,10 @@
     fr.forEach((s, i) => { if (i) el.append(i === fr.length - 1 ? ' and ' : ', '); el.append(drFranchiseLink(s.franchise_id, s.franchise)); });
   });
 
-  dash.draw('queen-tiles', (el) => {
+  // a draw about the chosen queen: nothing (and nothing loaded) without one, as on the index
+  const perQueen = (fn) => (el) => { if (!drQueen()) { el.replaceChildren(); return; } fn(el); };
+
+  dash.draw('queen-tiles', perQueen((el) => {
     const q = queen();
     if (!q) { el.replaceChildren(); return; }
     const rs = records();
@@ -360,9 +363,9 @@
       ['Times in the bottom', bottoms, null, among('bottoms', bottoms)],
       ['Lip syncs won–lost', `${q.lipsync_wins}–${q.lipsync_losses}`, null, lsN ? `won ${drPct(q.lipsync_wins / lsN)} of ${lsN}` : 'never had to lip sync for her life'],
     ]);
-  });
+  }));
 
-  dash.draw('queen-seasons', (table) => {
+  dash.draw('queen-seasons', perQueen((table) => {
     const st = drReady('season_records', 'seasons');
     drMessage(table.parentElement, st, 'Her seasons');
     if (st !== 'ok') { table.replaceChildren(); return; }
@@ -376,9 +379,9 @@
       { key: 'ls_won', label: 'Lip syncs', num: true, cell: (r) => `${r.ls_won}–${r.ls_lost}` },
       { key: 'age', label: 'Age', num: true },
     ], { sort: 'season_id', dir: 1 });
-  });
+  }));
 
-  dash.draw('queen-grid', (el) => {
+  dash.draw('queen-grid', perQueen((el) => {
     const st = drReady('track_records', 'season_records');
     drMessage(el, st, 'Her track records');
     if (st !== 'ok') { el.querySelectorAll('svg').forEach((n) => n.remove()); return; }
@@ -386,7 +389,7 @@
     const groups = records().map((r) => ({ label: drSeasonLabel(r.season_id), side: r.final_rank == null ? '–' : String(Math.round(r.final_rank)),
       rs: mine.filter((t) => t.season_id === r.season_id) })).filter((g) => g.rs.length);
     drGrid(el, groups, `Track records of ${(queen() || {}).name}: one row per season, one column per episode, coloured by placement.`);
-  });
+  }));
 
   // ---------- her story: seasons in airing order, the gaps between them, the moments in each
   const mk = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
@@ -398,7 +401,7 @@
     return `${y} year${y === 1 ? '' : 's'}${r >= 1 && r < 12 ? ` and ${r} month${r === 1 ? '' : 's'}` : ''} later`;
   };
   const OUT = { eliminated: 'Eliminated', quit: 'Quit the competition', withdrew: 'Withdrew', disqualified: 'Disqualified' };
-  dash.draw('queen-story', (el) => {
+  dash.draw('queen-story', perQueen((el) => {
     const st = drReady('season_records', 'track_records', 'lipsyncs', 'episodes', 'seasons');
     drMessage(el, st, 'Her story');
     el.replaceChildren();
@@ -466,17 +469,20 @@
       else li.append(mk('p', 'dr-muted', 'No wins or lip syncs recorded that season.'));
       el.append(li);
     });
-  });
+  }));
 
   dash.draw('queen-videos', (el) => {
-    const V = drVideos();
+    const q = drQueen();
+    if (!q) { el.replaceChildren(); return; }   // (the index: no queen, nothing to load)
+    const sids = drVideoSeasons(q);
+    const V = sids && drVideos(sids);
     // her lip syncs first, then the rest, newest first
-    const vs = V && V.byQueen.get(drQueen());
+    const vs = V && (V.byQueen.get(q) || []);
     const ordered = vs && [...vs.filter((v) => v.lipsync_id), ...vs.filter((v) => !v.lipsync_id)];
     drVideoSection(el, ordered, 'No video from the official channels names her in its title.');
   });
 
-  dash.draw('queen-lipsyncs', (table) => {
+  dash.draw('queen-lipsyncs', perQueen((table) => {
     const st = drReady('lipsyncs');
     drMessage(table.parentElement, st, 'Her lip syncs');
     if (st !== 'ok') { table.replaceChildren(); return; }
@@ -497,9 +503,9 @@
       } },
       { key: 'result', label: 'Result', sortValue: (l) => l.me.result, cell: (l) => drLipsyncResult(l.me) },
     ], { sort: 'date', dir: 1, empty: 'She never lip synced.' });
-  });
+  }));
 
-  dash.draw('queen-strength', (el) => {
+  dash.draw('queen-strength', perQueen((el) => {
     const r = drBy('lipsync_ratings', 'queen_id').get(drQueen());
     if (!r || !(r.ranked === true || r.ranked === 'true')) {
       el.textContent = r ? 'Too few decided lip syncs (fewer than four) for a strength estimate.' : '';
@@ -507,7 +513,7 @@
     }
     el.textContent = `Estimated lip sync strength ${f2(r.rating)} (95% interval ${f2(r.lo)} to ${f2(r.hi)}), on a scale where 0 is an average queen. `
       + 'Like every queen’s, the interval includes 0: the model finds no clear lip sync talent (see Models).';
-  });
+  }));
 
   // ---------- the index: the Queens tab with no queen chosen (and no question asked)
   const queenNames = () => {   // a datalist of every queen's name, for the compare boxes
@@ -575,7 +581,7 @@
     const on = !p.queen && !p.find;
     el.closest('.dr-panel').classList.toggle('dr-index', on);
     if (!on) { el.replaceChildren(); return; }
-    const st = drReady('careers', 'seasons', 'season_records');
+    const st = drReady('careers', 'seasons');
     if (st !== 'ok') { el.replaceChildren(make('p', 'dr-muted', st === 'error' ? 'The queens could not be loaded.' : 'Loading the queens…')); return; }
     const cs = dash.data('careers').data;
     const S = drBy('seasons', 'season_id');

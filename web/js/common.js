@@ -114,10 +114,14 @@
   let askIdx = null, askKey = null;
   window.drAskIndex = () => {
     const ids = ['careers', 'season_records', 'lipsyncs', 'seasons', 'track_records', 'episodes'];
-    // the models' datasets: not waited for; asked for, and the index remade when they come
+    // the models' datasets: not waited for, and only asked for when a question is being answered
+    // or the search is open (the Overview's starters and the judges' links don't need them, and
+    // they are 250 KB); otherwise used if already loaded. The index is remade when they come.
     const extra = ['lipsync_ratings', 'strongest_queens', 'frontrunners', 'upsets', 'roles'];
     if (drReady(...ids) !== 'ok') return null;
-    const opt = extra.map((id) => { const d = dash.data(id); return d.status === 'ok' ? d.data : undefined; });
+    const panel = document.getElementById('ask-panel');
+    const want = !!dash.params().find || (panel && !panel.hidden);
+    const opt = extra.map((id) => { const d = want ? dash.data(id) : dash.peek(id); return d.status === 'ok' ? d.data : undefined; });
     const key = [...ids.map((id) => dash.data(id).data), ...opt];
     if (!askIdx || key.some((d, i) => d !== askKey[i])) {
       askIdx = drAsk.index({ careers: key[0], records: key[1], lipsyncs: key[2], seasons: key[3], track: key[4], episodes: key[5],
@@ -242,32 +246,60 @@
     return span;
   };
 
-  // ---------- official YouTube videos (data/videos.json, tools/youtube/videos.py): linked, never
+  // ---------- official YouTube videos (data/videos/, tools/youtube/videos.py): linked, never
   // embedded, so a page doesn't load YouTube until the reader chooses to watch
-  let vidKey = null, vidIdx = null;
-  window.drVideos = () => {
-    const d = dash.data('videos');
+  // one file per season (data/videos/<season_id>.json), loaded when a page needs it, and an index
+  // of the seasons whose videos name each queen (data/videos/index.json)
+  const vidIdx = new Map();   // season -> {rows, idx}
+  const seasonIdx = (sid) => {
+    const d = dash.data(`videos/${sid}`);
+    if (d.status === 'loading') return undefined;
     if (d.status !== 'ok') return null;
-    if (vidKey !== d.data) {
-      vidKey = d.data;
-      const ch = (d.meta && d.meta.channels) || [];
-      const add = (m, k, v) => { if (k == null) return; const a = m.get(k); if (a) a.push(v); else m.set(k, [v]); };
-      const byQueen = new Map(), bySeason = new Map(), byEp = new Map(), byLs = new Map();
-      d.data.forEach((r) => {
-        const v = { id: r.v, title: r.t, channel: ch[r.c] || '', date: r.d, season_id: r.season_id, episode: r.e ?? null, lipsync_id: r.l || null };
-        (r.q || []).forEach((q) => add(byQueen, q, v));
-        if (r.s) add(bySeason, r.season_id, v);
-        if (r.s && r.e != null) add(byEp, `${r.season_id}:${r.e}`, v);
-        if (r.l) add(byLs, r.l, v);
-      });
-      vidIdx = { byQueen, bySeason, byEp, byLs };
-    }
-    return vidIdx;
+    const c = vidIdx.get(sid);
+    if (c && c.rows === d.data) return c.idx;
+    const ch = (d.meta && d.meta.channels) || [];
+    const add = (m, k, v) => { if (k == null) return; const a = m.get(k); if (a) a.push(v); else m.set(k, [v]); };
+    const byQueen = new Map(), bySeason = new Map(), byEp = new Map(), byLs = new Map();
+    d.data.forEach((r) => {
+      const v = { id: r.v, title: r.t, channel: ch[r.c] || '', date: r.d, season_id: r.season_id, episode: r.e ?? null, lipsync_id: r.l || null };
+      (r.q || []).forEach((q) => add(byQueen, q, v));
+      if (r.s) add(bySeason, r.season_id, v);
+      if (r.s && r.e != null) add(byEp, `${r.season_id}:${r.e}`, v);
+      if (r.l) add(byLs, r.l, v);
+    });
+    const idx = { byQueen, bySeason, byEp, byLs };
+    vidIdx.set(sid, { rows: d.data, idx });
+    return idx;
   };
+  // the videos of some seasons, merged: {byQueen, bySeason, byEp, byLs}; null while any is loading.
+  // A season with no file (no video names it) or a hidden one simply adds nothing.
+  window.drVideos = (sids) => {
+    // only the seasons that have a file (the index lists them), so none is asked for in vain
+    const ix = dash.data('videos/index');
+    if (ix.status === 'loading') return null;
+    const have = new Set((ix.meta && ix.meta.seasons) || []);
+    const parts = [...new Set(sids || [])].filter((s) => have.has(s)).map(seasonIdx);
+    if (parts.some((x) => x === undefined)) return null;
+    const out = { byQueen: new Map(), bySeason: new Map(), byEp: new Map(), byLs: new Map() };
+    parts.filter(Boolean).forEach((p) => Object.keys(out).forEach((k) => p[k].forEach((v, key) => out[k].set(key, [...(out[k].get(key) || []), ...v]))));
+    // newest first, as each file is (merging seasons would otherwise order them by season)
+    Object.values(out).forEach((m) => m.forEach((vs) => vs.sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0))));
+    return out;
+  };
+  // the seasons whose videos name a queen; null while the index loads
+  window.drVideoSeasons = (qid) => {
+    const d = dash.data('videos/index');
+    if (d.status === 'loading') return null;
+    if (d.status !== 'ok') return [];
+    const r = d.data.find((x) => x.queen_id === qid);
+    return r ? r.seasons.split(' ').filter(Boolean) : [];
+  };
+  // a lip sync's season, from its id (us-05-e03-04 → us-05)
+  const lsSeason = (id) => String(id).replace(/-e\d+-\d+$/, '');
   const ytUrl = (id) => `https://www.youtube.com/watch?v=${encodeURIComponent(id)}`;
   // ▶ Watch: the lip sync's clip, if an official channel has one
   window.drClip = (lipsyncId) => {
-    const V = drVideos(); const vs = V && V.byLs.get(lipsyncId);
+    const V = drVideos([lsSeason(lipsyncId)]); const vs = V && V.byLs.get(lipsyncId);
     if (!vs) return null;
     const a = document.createElement('a'); a.className = 'dr-clip'; a.href = ytUrl(vs[vs.length - 1].id); a.target = '_blank'; a.rel = 'noopener';
     a.textContent = '▶ Watch'; a.title = `${vs[vs.length - 1].title} (${vs[vs.length - 1].channel}, on YouTube)`;
@@ -296,8 +328,9 @@
     return wrap;
   };
   // a section's videos: the list, or a line saying there are none
+  // vs: the videos, or null while they load
   window.drVideoSection = (el, vs, none) => {
-    const st = drReady('videos');
+    const st = vs === null ? 'loading' : 'ok';
     if (st !== 'ok') { el.replaceChildren(); const p = document.createElement('p'); p.className = 'dr-muted'; p.textContent = st === 'error' ? 'The videos could not be loaded.' : 'Loading videos…'; el.append(p); return; }
     if (!vs || !vs.length) { const p = document.createElement('p'); p.className = 'dr-muted'; p.textContent = none; el.replaceChildren(p); return; }
     el.replaceChildren(drVideoList(vs));
