@@ -63,13 +63,14 @@ step=models; uv run --group analysis python analysis/placement_model.py >/dev/nu
 step=export; uv run python dashboard/export.py >/dev/null
 step=videos; uv run python tools/youtube/videos.py --quiet || uv run python tools/youtube/videos.py --match --quiet   # YouTube (weekly); if the API fails, the cached uploads
 step=share;  uv run --with pillow --with fonttools python tools/share-card/pages.py >/dev/null   # share pages and cards
+step=feed;   uv run python tools/feed/feed.py   # what's new (web/feed.xml): what this refresh added, compared with main
 step=tests;  uv run pytest -q
 
 step=diff
 changed=$(python3 - <<'PY'
 import json, subprocess, pathlib
 out = []
-for p in sorted(pathlib.Path("web/data").glob("*.json")):
+for p in sorted(pathlib.Path("web/data").rglob("*.json")):   # with subfolders (videos/<season>.json)
     try:
         old = json.loads(subprocess.run(["git", "show", f"HEAD:{p}"], capture_output=True, text=True, check=True).stdout)["rows"]
     except Exception:
@@ -77,7 +78,7 @@ for p in sorted(pathlib.Path("web/data").glob("*.json")):
     new = json.loads(p.read_text())["rows"]
     key = lambda rows: sorted(json.dumps(r, sort_keys=True) for r in rows) if isinstance(rows, list) else rows
     if p.name != "downloads.json" and key(old) != key(new):   # row order alone is not a change
-        out.append(p.stem)
+        out.append(str(p.relative_to("web/data").with_suffix("")))
 print(" ".join(out))
 PY
 )

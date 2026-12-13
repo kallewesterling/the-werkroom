@@ -300,7 +300,7 @@
     const step = (x, dir) => {
       if (!x) { const s = make('span', `dr-qnav-step dr-qnav-${dir} dr-qnav-none`); s.setAttribute('aria-hidden', 'true'); return s; }
       const a = drLink('', { tab: 'queens', queen: x.id, qorder: order() === 'season' ? 'season' : null, qseason: order() === 'season' ? n.season : null }, `dr-qnav-step dr-qnav-${dir}`);
-      a.rel = dir; a.setAttribute('aria-label', `${dir === 'prev' ? 'Previous' : 'Next'} queen: ${x.name}`);
+      a.rel = dir;   // named by its own text ("← Previous Jimbo"), which voice control can match
       const text = make('span', 'dr-qnav-text');
       text.append(make('span', 'dr-qnav-dir', dir === 'prev' ? '← Previous' : 'Next →'), make('span', 'dr-qnav-name', x.name));
       if (x.note) text.append(make('span', 'dr-qnav-note', x.note));
@@ -352,7 +352,10 @@
     fr.forEach((s, i) => { if (i) el.append(i === fr.length - 1 ? ' and ' : ', '); el.append(drFranchiseLink(s.franchise_id, s.franchise)); });
   });
 
-  dash.draw('queen-tiles', (el) => {
+  // a draw about the chosen queen: nothing (and nothing loaded) without one, as on the index
+  const perQueen = (fn) => (el) => { if (!drQueen()) { el.replaceChildren(); return; } fn(el); };
+
+  dash.draw('queen-tiles', perQueen((el) => {
     const q = queen();
     if (!q) { el.replaceChildren(); return; }
     const rs = records();
@@ -372,9 +375,9 @@
       ['Times in the bottom', bottoms, null, among('bottoms', bottoms)],
       ['Lip syncs won–lost', `${q.lipsync_wins}–${q.lipsync_losses}`, null, lsN ? `won ${drPct(q.lipsync_wins / lsN)} of ${lsN}` : 'never had to lip sync for her life'],
     ]);
-  });
+  }));
 
-  dash.draw('queen-seasons', (table) => {
+  dash.draw('queen-seasons', perQueen((table) => {
     const st = drReady('season_records', 'seasons');
     drMessage(table.parentElement, st, 'Her seasons');
     if (st !== 'ok') { table.replaceChildren(); return; }
@@ -388,9 +391,9 @@
       { key: 'ls_won', label: 'Lip syncs', num: true, cell: (r) => `${r.ls_won}–${r.ls_lost}` },
       { key: 'age', label: 'Age', num: true },
     ], { sort: 'season_id', dir: 1 });
-  });
+  }));
 
-  dash.draw('queen-grid', (el) => {
+  dash.draw('queen-grid', perQueen((el) => {
     const st = drReady('track_records', 'season_records');
     drMessage(el, st, 'Her track records');
     if (st !== 'ok') { el.querySelectorAll('svg').forEach((n) => n.remove()); return; }
@@ -398,7 +401,7 @@
     const groups = records().map((r) => ({ label: drSeasonLabel(r.season_id), side: r.final_rank == null ? '–' : String(Math.round(r.final_rank)),
       rs: mine.filter((t) => t.season_id === r.season_id) })).filter((g) => g.rs.length);
     drGrid(el, groups, `Track records of ${(queen() || {}).name}: one row per season, one column per episode, coloured by placement.`);
-  });
+  }));
 
   // ---------- her story: seasons in airing order, the gaps between them, the moments in each
   const mk = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
@@ -410,7 +413,7 @@
     return `${y} year${y === 1 ? '' : 's'}${r >= 1 && r < 12 ? ` and ${r} month${r === 1 ? '' : 's'}` : ''} later`;
   };
   const OUT = { eliminated: 'Eliminated', quit: 'Quit the competition', withdrew: 'Withdrew', disqualified: 'Disqualified' };
-  dash.draw('queen-story', (el) => {
+  dash.draw('queen-story', perQueen((el) => {
     const st = drReady('season_records', 'track_records', 'lipsyncs', 'episodes', 'seasons');
     drMessage(el, st, 'Her story');
     el.replaceChildren();
@@ -478,17 +481,70 @@
       else li.append(mk('p', 'dr-muted', 'No wins or lip syncs recorded that season.'));
       el.append(li);
     });
+  }));
+
+  // ---------- queens with a record like hers: each queen's run as rates (per episode: wins, highs,
+  // lows, bottoms; how far she got for her cast's size; share of lip syncs won), each scaled by
+  // its spread across queens; the nearest by plain distance. From the (spoiler-filtered) rows.
+  const profiles = () => {
+    const recs = dash.data('season_records').data, S = drBy('seasons', 'season_id');
+    const key = recs;
+    if (profiles._key === key) return profiles._v;
+    const by = d3.group(recs, (r) => r.queen_id);
+    const ps = [];
+    by.forEach((rs, qid) => {
+      const ep = d3.sum(rs, (r) => +r.episodes || 0);
+      if (ep < 3) return;
+      const sum = (k) => d3.sum(rs, (r) => +r[k] || 0);
+      const finish = d3.mean(rs.filter((r) => r.final_rank != null && S.get(r.season_id)), (r) => {
+        const n = +S.get(r.season_id).n_queens || 0; return n > 1 ? 1 - (r.final_rank - 1) / (n - 1) : 1;
+      });
+      const lsw = sum('ls_won'), lsl = sum('ls_lost');
+      const best = rs.filter((r) => r.final_rank != null).sort((a, b) => a.final_rank - b.final_rank)[0];
+      ps.push({ qid, name: rs[0].name, ep, wins: sum('wins'), bottoms: sum('bottoms'), lsw, lsl, best, titles: rs.filter((r) => r.is_winner === true || r.is_winner === 'true').length,
+        x: [sum('wins') / ep, sum('highs') / ep, sum('lows') / ep, sum('bottoms') / ep, finish ?? 0.5, (lsw + 1) / (lsw + lsl + 2)] });
+    });
+    const sd = ps[0] ? ps[0].x.map((_, i) => d3.deviation(ps, (p) => p.x[i]) || 1) : [];
+    ps.forEach((p) => { p.z = p.x.map((v, i) => v / sd[i]); });
+    profiles._key = key; profiles._v = ps;
+    return ps;
+  };
+  const MEASURES = ['wins', 'highs', 'lows', 'bottoms', 'how far she got', 'lip syncs'];
+  dash.draw('queen-similar', (el) => {
+    if (!drQueen()) { el.replaceChildren(); return; }
+    const st = drReady('season_records', 'seasons');
+    if (st !== 'ok') { drMessage(el, st, 'The records'); return; }
+    const ps = profiles(), me = ps.find((p) => p.qid === drQueen());
+    if (!me) { el.replaceChildren(make('li', 'dr-muted', 'Too few episodes (fewer than three) to compare her record.')); return; }
+    const near = ps.filter((p) => p !== me).map((p) => ({ p, d: Math.hypot(...p.z.map((v, i) => v - me.z[i])) }))
+      .sort((a, b) => a.d - b.d || a.p.name.localeCompare(b.p.name)).slice(0, 6);
+    el.replaceChildren(...near.map(({ p }) => {
+      const li = make('li', 'dr-similar-item');
+      li.append(drQueenFaced(p.qid, p.name, 'sm'));
+      const best = p.titles > 1 ? `${p.titles} titles` : p.best && +p.best.final_rank === 1 ? `won ${drSeasonTag(p.best.season_id)}`
+        : p.best ? `best ${drRankText(p.best.final_rank)} on ${drSeasonTag(p.best.season_id)}` : '';
+      const line = [`${p.wins} win${p.wins === 1 ? '' : 's'}, ${p.bottoms} bottom${p.bottoms === 1 ? '' : 's'} in ${p.ep} episodes`, best,
+        p.lsw + p.lsl ? `lip syncs ${p.lsw}–${p.lsl}` : 'never lip synced'].filter(Boolean).join(' · ');
+      // the measure they are closest on, and the one they differ most on
+      const diffs = p.z.map((v, i) => Math.abs(v - me.z[i]));
+      const close = MEASURES[diffs.indexOf(Math.min(...diffs))], far = MEASURES[diffs.indexOf(Math.max(...diffs))];
+      li.append(make('span', 'dr-muted dr-similar-line', line), make('span', 'dr-muted dr-similar-why', `Closest on ${close}; furthest on ${far}.`));
+      return li;
+    }));
   });
 
   dash.draw('queen-videos', (el) => {
-    const V = drVideos();
+    const q = drQueen();
+    if (!q) { el.replaceChildren(); return; }   // (the index: no queen, nothing to load)
+    const sids = drVideoSeasons(q);
+    const V = sids && drVideos(sids);
     // her lip syncs first, then the rest, newest first
-    const vs = V && V.byQueen.get(drQueen());
+    const vs = V && (V.byQueen.get(q) || []);
     const ordered = vs && [...vs.filter((v) => v.lipsync_id), ...vs.filter((v) => !v.lipsync_id)];
     drVideoSection(el, ordered, 'No video from the official channels names her in its title.');
   });
 
-  dash.draw('queen-lipsyncs', (table) => {
+  dash.draw('queen-lipsyncs', perQueen((table) => {
     const st = drReady('lipsyncs');
     drMessage(table.parentElement, st, 'Her lip syncs');
     if (st !== 'ok') { table.replaceChildren(); return; }
@@ -509,9 +565,9 @@
       } },
       { key: 'result', label: 'Result', sortValue: (l) => l.me.result, cell: (l) => drLipsyncResult(l.me) },
     ], { sort: 'date', dir: 1, empty: 'She never lip synced.' });
-  });
+  }));
 
-  dash.draw('queen-strength', (el) => {
+  dash.draw('queen-strength', perQueen((el) => {
     const r = drBy('lipsync_ratings', 'queen_id').get(drQueen());
     if (!r || !(r.ranked === true || r.ranked === 'true')) {
       el.textContent = r ? 'Too few decided lip syncs (fewer than four) for a strength estimate.' : '';
@@ -519,7 +575,7 @@
     }
     el.textContent = `Estimated lip sync strength ${f2(r.rating)} (95% interval ${f2(r.lo)} to ${f2(r.hi)}), on a scale where 0 is an average queen. `
       + 'Like every queen’s, the interval includes 0: the model finds no clear lip sync talent (see Models).';
-  });
+  }));
 
   // ---------- the index: the Queens tab with no queen chosen (and no question asked)
   const queenNames = () => {   // a datalist of every queen's name, for the compare boxes
@@ -582,12 +638,118 @@
 
   const LETTERS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ#'.split('');
   const letterOf = (name) => { const c = String(name).normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/^the /i, '').charAt(0).toUpperCase(); return /[A-Z]/.test(c) ? c : '#'; };
+  // ---------- guess the queen: clues from hardest to easiest, a wrong guess shows the next one.
+  // From the spoiler-filtered rows, so a hidden season gives nothing away. One node, kept across
+  // the index's redraws, so a game survives a click on a letter.
+  const G = { started: false, fr: localStorage.getItem('dr-guess-f') || '', q: null };
+  const guessNode = make('section', 'dr-qindex-sec dr-guess');
+  const fold = (x) => String(x).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]/g, '');
+  const tally = () => { try { return JSON.parse(localStorage.getItem('dr-guess')) || { played: 0, won: 0, points: 0 }; } catch { return { played: 0, won: 0, points: 0 }; } };
+  const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+  const newRound = () => {
+    const S = drBy('seasons', 'season_id');
+    const inF = (c) => !G.fr || String(c.seasons || '').split(' ').some((sid) => (S.get(sid) || {}).franchise_id === G.fr);
+    const pool = dash.data('careers').data.filter((c) => inF(c) && c.seasons);
+    if (!pool.length) { G.q = null; return; }
+    const c = pool[Math.floor(Math.random() * pool.length)];
+    const sids = String(c.seasons).split(' ').filter((sid) => S.has(sid))
+      .sort((a, b) => String(S.get(a).premiere_date || '').localeCompare(String(S.get(b).premiere_date || '')));
+    const first = S.get(sids[0]) || {};
+    const home = (dash.data('hometowns').data || []).find((h) => h.queen_id === c.queen_id);
+    const roles = (dash.data('roles').data || []).filter((r) => r.queen_id === c.queen_id);
+    const role = roles.length ? roles[Math.floor(Math.random() * roles.length)].role : null;
+    const initials = c.name.split(/\s+/).filter((w) => /\p{L}/u.test(w)).map((w) => w.match(/\p{L}/u)[0].toUpperCase() + '.').join(' ');
+    const clues = [
+      `She first competed in ${first.year || String(first.premiere_date || '').slice(0, 4) || 'an unknown year'}` + (sids.length > 1 ? `, and has been on ${sids.length} seasons.` : ', on one season only.'),
+      home && home.country ? `She is from ${/^(United|Netherlands|Philippines|Czech Republic|Dominican Republic)/.test(home.country) ? 'the ' : ''}${home.country.replace("People's Republic of China", 'China')}.` : null,
+      `Her record: ${plural(+c.challenge_wins || 0, 'challenge win')} and ${plural(+c.bottoms || 0, 'time')} in the bottom; lip syncs ${+c.lipsync_wins || 0}–${+c.lipsync_losses || 0}.`,
+      +c.n_titles ? `She has won ${+c.n_titles === 1 ? 'a crown' : `${c.n_titles} crowns`}.` : c.best_rank != null ? `Her best finish: ${drRankText(c.best_rank)}.` : null,
+      role ? `In one episode she played ${role}.` : null,
+      home && home.place ? `Her hometown: ${home.place}.` : null,
+      `Her season${sids.length > 1 ? 's' : ''}: ${sids.map((sid) => drSeasonTag(sid)).join(', ')}.`,
+      `Her initials: ${initials}`,
+    ].filter(Boolean);
+    G.q = { id: c.queen_id, name: c.name, clues, shown: 1, wrong: [], done: null };
+  };
+  const finish = (won) => {
+    const t = tally(); t.played += 1;
+    if (won) { t.won += 1; t.points += G.q.clues.length - G.q.shown + 1; }
+    localStorage.setItem('dr-guess', JSON.stringify(t));
+    G.q.done = won ? 'won' : 'lost';
+  };
+  const renderGuess = (focus) => {
+    const head = [make('h2', null, 'Guess the queen'),
+      make('p', 'dr-muted', 'Clues from her record, one at a time, from hard to easy. Each wrong guess (or a click on "Another clue") shows the next. The fewer clues you need, the more points.')];
+    const ctl = make('div', 'dr-controls');
+    const fl = make('label'); fl.htmlFor = 'dr-guess-f'; fl.append('Queens from ');
+    const sel = make('select'); sel.id = 'dr-guess-f'; sel.append(new Option('every franchise', ''));
+    d3.groups(dash.data('seasons').data, (x) => x.franchise_id).forEach(([f, ss]) => sel.append(new Option(drFranchiseShort(ss[0].franchise), f)));
+    sel.value = G.fr;
+    sel.addEventListener('change', () => { G.fr = sel.value; localStorage.setItem('dr-guess-f', G.fr); newRound(); renderGuess(); });
+    fl.append(sel); ctl.append(fl);
+    const q = G.q;
+    if (!q) { guessNode.replaceChildren(...head, ctl, make('p', 'dr-muted', 'No queens to guess from here.')); return; }
+    const ol = make('ol', 'dr-guess-clues');
+    q.clues.slice(0, q.done ? q.clues.length : q.shown).forEach((c, i) => {
+      const li = make('li', i >= q.shown ? 'dr-guess-late' : null, c); ol.append(li);
+    });
+    const body = [ol];
+    if (q.wrong.length) body.push(make('p', 'dr-muted dr-guess-wrong', `Not ${q.wrong.join(', not ')}.`));
+    const t = tally();
+    if (!q.done) {
+      const form = make('form', 'dr-guess-form');
+      const lab = make('label', 'dr-sr', 'Your guess'); lab.htmlFor = 'dr-guess-in';
+      const inp = make('input'); inp.id = 'dr-guess-in'; inp.type = 'text'; inp.autocomplete = 'off'; inp.setAttribute('list', 'dr-guess-names');
+      inp.placeholder = 'Her name…';
+      const dl = make('datalist'); dl.id = 'dr-guess-names';
+      dash.data('careers').data.map((c) => c.name).sort((a, b) => a.localeCompare(b)).forEach((n) => dl.append(new Option(n)));
+      const go = make('button', 'dr-btn', 'Guess'); go.type = 'submit';
+      const more = make('button', 'dr-btn', 'Another clue'); more.type = 'button'; more.disabled = q.shown >= q.clues.length;
+      const quit = make('button', 'dr-linkbtn', 'Give up'); quit.type = 'button';
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const g = inp.value.trim(); if (!g) return;
+        if (fold(g) === fold(q.name)) finish(true);
+        else { q.wrong.push(g); if (q.shown < q.clues.length) q.shown += 1; else finish(false); }
+        renderGuess(true);
+      });
+      more.addEventListener('click', () => { q.shown = Math.min(q.clues.length, q.shown + 1); renderGuess(true); });
+      quit.addEventListener('click', () => { finish(false); renderGuess(); });
+      form.append(lab, inp, dl, go, more, quit);
+      body.push(form, make('p', 'dr-muted dr-guess-count', `Clue ${q.shown} of ${q.clues.length}.`));
+    } else {
+      const res = make('div', 'dr-guess-result'); res.setAttribute('role', 'status');
+      const pts = q.clues.length - q.shown + 1;
+      res.append(make('strong', null, q.done === 'won' ? `Yes! ${plural(pts, 'point')}, after ${plural(q.shown, 'clue')}.` : 'It was:'), ' ', drQueenFaced(q.id, q.name, 'sm'));
+      const next = make('button', 'dr-btn', 'Another queen'); next.type = 'button';
+      next.addEventListener('click', () => { newRound(); renderGuess(true); });
+      body.push(res, next);
+    }
+    body.push(make('p', 'dr-muted dr-guess-tally', t.played ? `You've guessed ${t.won} of ${t.played} (${plural(t.points, 'point')}). Kept in this browser.` : ''));
+    guessNode.replaceChildren(...head, ctl, ...body);
+    if (focus) (guessNode.querySelector('#dr-guess-in') || guessNode.querySelector('.dr-guess-result + .dr-btn'))?.focus();
+  };
+  const guessSection = () => {
+    if (!G.started) {
+      const b = make('button', 'dr-btn', 'Play'); b.type = 'button';
+      b.addEventListener('click', () => { G.started = true; dash.setParams({}); });
+      guessNode.replaceChildren(make('h2', null, 'Guess the queen'),
+        make('p', 'dr-muted', 'A queen picked at random, and clues from her record one at a time. How few do you need?'), b);
+      return guessNode;
+    }
+    const st = drReady('careers', 'seasons', 'roles', 'hometowns');
+    if (st !== 'ok') { guessNode.replaceChildren(make('h2', null, 'Guess the queen'), make('p', 'dr-muted', st === 'error' ? 'The clues could not be loaded.' : 'Picking a queen…')); return guessNode; }
+    if (!G.q) { newRound(); renderGuess(true); }
+    else if (!guessNode.querySelector('.dr-guess-clues')) renderGuess();
+    return guessNode;
+  };
+
   dash.draw('queen-index', (el) => {
     const p = dash.params();
     const on = !p.queen && !p.find;
     el.closest('.dr-panel').classList.toggle('dr-index', on);
     if (!on) { el.replaceChildren(); return; }
-    const st = drReady('careers', 'seasons', 'season_records');
+    const st = drReady('careers', 'seasons');
     if (st !== 'ok') { el.replaceChildren(make('p', 'dr-muted', st === 'error' ? 'The queens could not be loaded.' : 'Loading the queens…')); return; }
     const cs = dash.data('careers').data;
     const S = drBy('seasons', 'season_id');
@@ -614,6 +776,7 @@
       cmp.append(t);
     }
     out.push(cmp);
+    out.push(guessSection());
 
     // every queen, A to Z (one letter at a time), in one franchise or all
     const az = make('section', 'dr-qindex-sec');

@@ -46,7 +46,14 @@ const norm = (rows) => JSON.stringify([...rows].map((r) => ({ ...r, best_rank: r
   out.leaks = ids.flatMap((id) => B.w.dash.data(id).data.filter((r) => hidden.includes(r.season_id) || (typeof r.seasons === 'string' && r.seasons.split(' ').some((s) => hidden.includes(s)))).map(() => id));
   out.leaks = [...new Set(out.leaks)];
   out.fewer_seasons = B.w.dash.data('summary').data[0].seasons === json('summary').rows[0].seasons - hidden.length;
-  out.errors = [...A.errors, ...B.errors].slice(0, 5);
+  // 3. airing seasons shown, but a season on the "haven't seen" list stays hidden everywhere
+  const C = page({ all: true, behind: ['uk-01'] });
+  await settle(C.w, ids);
+  const hidC = [...C.w.drHidden()];
+  out.behind_hidden = hidC.length === 1 && hidC[0] === 'uk-01';
+  out.behind_leaks = [...new Set(ids.flatMap((id) => C.w.dash.data(id).data.filter((r) => r.season_id === 'uk-01' || (typeof r.seasons === 'string' && r.seasons.split(' ').includes('uk-01'))).map(() => id)))];
+  out.behind_fewer = C.w.dash.data('summary').data[0].seasons === json('summary').rows[0].seasons - 1;
+  out.errors = [...A.errors, ...B.errors, ...C.errors].slice(0, 5);
   console.log(JSON.stringify(out));
   process.exit(0);
 })();

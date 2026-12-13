@@ -1383,3 +1383,93 @@ it if so, otherwise the plain link, so a shared link never 404s.
 13,000 cards, ~300 MB); a card drawn in the browser (link previews are fetched by servers that
 don't run JavaScript). Lip sync pairs are the natural "vs", they are where the "Or try" pairs on
 the Queens index come from, and they cost 29 MB.
+## 2026-12-13: Guess the queen
+
+**Decision:** a game on the Queens index. A queen is picked at random (from every franchise, or
+one, remembered in the browser) and up to eight clues are shown one at a time, hardest first:
+the year she first competed and how many seasons, her country, her record (wins, bottoms, lip
+syncs), her best finish or crowns, a character she played, her hometown, her seasons, her
+initials. A wrong guess or "Another clue" shows the next; points are the clues left unused plus
+one. Names are compared without case, accents or punctuation; the input suggests every name, not
+just the pool, so suggestions don't give the answer away. A running tally stays in the browser.
+
+**Spoilers:** the clues come from the spoiler-filtered rows, so a queen only on hidden seasons
+is never picked, and a hidden season adds nothing to anyone's clues.
+## 2026-12-13: Replay the season
+
+**Decision:** a section on each season page with a slider (and Play) over its episodes. Each step
+shows the cast after that episode: the queens still in, ordered by their record so far (wins,
+then highs, then fewest bottoms and lows), and those who went home below, latest first. Rows keep
+their element and slide to their new place (no motion with reduced motion). A line says what the
+episode did ("Alyssa Edwards won the challenge; Honey Mahogany and Vivienne Pinay went home"), read
+out by screen readers. It reads the spoiler-filtered track records, so a hidden season has nothing
+to replay; it starts at the last episode, the same state the track record already shows.
+## 2026-12-13: Queens with a record like hers
+
+**Decision:** each queen page lists the six queens whose runs look most like hers. A run is six
+rates from `season_records`, summed over her seasons: wins, highs, lows and bottoms per episode,
+how far she got for her cast's size (1 for a winner, 0 for first out, averaged over seasons), and
+her share of lip syncs won (with one win and one loss added, so 1–0 isn't 100%). Each rate is
+divided by its spread across queens, and the nearest are by plain distance. Queens with fewer than
+three episodes are left out (too little to compare). Computed in the page, so spoiler-filtered.
+Each match says the measure they're closest on and the one they differ most on.
+
+**Why this and not more:** it's transparent (six numbers anyone can check), and it says "records
+only, nothing about the drag" on the page: two queens with the same track record can be nothing
+alike, and the page shouldn't pretend otherwise.
+## 2026-12-13: A what's-new feed that never spoils
+
+**Decision:** an Atom feed (`web/feed.xml`) with one entry per refresh that added something: new
+seasons, episodes (with their titles), lip syncs (counted), a season's finale being in, and new
+videos (counted by season). It never names a queen, a winner or an elimination: a feed reader
+can't apply a reader's spoiler settings, so the entries only point to the site, which can.
+`tests/test_feed.py` fails if an entry names any queen.
+
+**Options:** a full changelog with results (rejected: spoils airing seasons for every subscriber);
+results only for seasons outside the spoiler window (rejected: readers behind on a season are the
+ones a feed reaches, and the "haven't seen" list lives in their browser).
+## 2026-12-13: Load only what a page shows
+
+**Measured first** (compressed data on arrival, phone): the Overview 414 KB, a queen 508 KB,
+a season 611 KB, the Queens index 508 KB. The code, CSS and fonts are another ~240 KB, mostly
+d3 (90 KB) and the search engine (31 KB), left as they are.
+
+**Decision:** four changes, each from a measured cause.
+- The videos (255 KB) are one file per season plus an index of the seasons whose videos name each
+  queen (hosts and judges are named outside their own seasons: 1,518 mentions).
+- The search index asks for its five model datasets (250 KB) only when a question is answered or
+  the search is open; the Overview's starters and the season pages' judge links don't need them.
+- The queen page's draws do nothing without a queen, so the Queens index loads only its own data.
+- `<section data-lazy>` draws when it comes within about a screen of view, judged once no dataset
+  is loading (before then the page is short and everything looks near). Used for the season
+  page's favourites chart (121 KB).
+
+**Result:** the Overview 256 KB, a queen 333 KB, a season 244 KB, the Queens index 98 KB.
+
+**Found on the way:** the video matcher was not deterministic (franchise words of equal length
+were tried in set order, which changes per run), so 11 videos flipped between runs. The US show's
+words now come last ("RuPaul's Drag Race" is in nearly every title as branding), which also moved
+83 videos from a US season to the All Stars season their titles name ("All Stars 10 Episode 1" had
+been US 10). One video ("All Stars 5 Queens Pick Their Favorite Season 12 Looks") no longer links.
+## 2026-12-13: Seasons you haven't seen yet
+
+**Decision:** besides the automatic rule (airing, or finale in the last 14 days), readers can list
+seasons they haven't seen; those are hidden whatever their dates, by the same filter, so nothing
+from them reaches any count or page. Adding a season can take the later seasons of the same series
+with it (by premiere date, within the id's series: `uk-`, `us-as-`…), since being behind usually
+means the latest seasons. "Show them" on the banner reveals only the airing seasons; "Show every
+season" on a gate clears the list too. Kept in the browser (`behind` in `dr-spoilers`), never in
+the URL. `tests/test_spoilers.py` checks a listed season leaks nowhere.
+## 2026-12-13: A browser smoke test on every pull request
+
+**Decision:** `tests/smoke/smoke.py`, run by `.github/workflows/smoke.yml` on pull requests that
+change `web/`, opens every tab and the main pages (a queen, a season, an episode, a comparison, the
+search, Settings, the phone menu) at 390 px and 1200 px, light and dark, and fails on any console
+error, a page wider than the screen, or an axe-core violation.
+
+**Why:** in one day, four bugs reached Kalle's eyes that this would have caught: labels under the
+track-record cells, a zoom that stopped, a page 4 px too wide, a contrast failure. The pytest suite
+checks the engines and the data, not the page.
+
+**Not chosen:** screenshot diffing (noisy with live data that changes daily); a separate CI
+browser matrix (Chromium alone catches these).
