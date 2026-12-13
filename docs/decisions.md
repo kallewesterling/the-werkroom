@@ -1473,3 +1473,23 @@ checks the engines and the data, not the page.
 
 **Not chosen:** screenshot diffing (noisy with live data that changes daily); a separate CI
 browser matrix (Chromium alone catches these).
+
+## 2026-12-13: Wikidata ids for episodes and for who queens played
+
+**Decision:** two more kinds of link. Episodes take the item Wikidata has for them (204 of 981,
+mostly US seasons 4 on: Wikidata has few episode items for other franchises), matched when both
+the number in the season and the title agree; four titles differed only in form ("Big Opening #1"
+vs "Big Opening Number 1", "Spoof!" vs "Spoof! (There It Is)"), so the comparison forgives "#",
+a leading "The" and one title being the start of the other. Number-only matches are listed in
+the report, not linked. Roles (who a queen played) take the item of their Wikipedia link when it
+is a person, a group, a fictional character, or a figure of myth or religion (597 of 768). Links
+that redirect to something else stay empty: Val Garland's to the show she judges, Alana
+Thompson's to her family, Peppa Pig's to the series.
+
+**Found on the way:** the cache of item kinds never noticed a change to the classes a kind
+allows, so a new class would have applied only to items asked about later. It now records the
+classes it was built with and asks again when they change. The re-ask changed no existing link.
+
+**Why it matters:** the people impersonated in Snatch Game become linked data: with their items,
+the roles join to birthplaces, occupations and dates in Wikidata, which a later post (or the
+site) can ask about.

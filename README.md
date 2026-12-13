@@ -136,15 +136,18 @@ understand. Placement codes are classified from each season's own legend
 ## Linked data
 
 - **Wikidata.** Columns ending `_qid` hold Wikidata IDs: every franchise (and its countries)
-  and season (and its networks), 644 of 802 queens, guest judges, lip sync songs and
-  artists, and hometowns, so the tables join to anything in Wikidata. Each link is checked
+  and season (and its networks), 204 of 981 episodes (those Wikidata has, matched by number
+  and title), 644 of 802 queens, guest judges, lip sync songs and artists, hometowns, and
+  597 of 768 roles (the people and characters played in Snatch Game and acting challenges),
+  so the tables join to anything in Wikidata. Counts are in `output/report.json`
+  (`wikidata_links`). Each link is checked
   for the right kind of item; queens without a Wikipedia article are matched through
   Wikidata's own list of each season's participants (`dragrace/wikidata.py`), and a few
   by hand (`wikidata.yml`).
 - **CSV on the Web.** `web/downloads/csv/csv-metadata.json` (also in the CSV zip) describes
   every table in the W3C [CSVW](https://www.w3.org/TR/tabular-data-primer/) format: column
   types, primary and foreign keys, and URIs. Each queen, season and franchise is identified
-  by her page on the site and declared `owl:sameAs` her Wikidata item, so a CSVW tool
+  by her page on the site (an episode by its own page) and declared `owl:sameAs` her Wikidata item, so a CSVW tool
   (such as `csvw2rdf`) turns the tables into RDF.
 - **Dataset description.** The site's `<head>` carries a schema.org `Dataset` (JSON-LD), for
   Google Dataset Search and other catalogues.

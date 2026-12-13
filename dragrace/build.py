@@ -275,7 +275,8 @@ def build(registry: dict, out_dir: Path = OUTPUT, only: set[str] | None = None, 
               | {a["hometown_wiki"] for a in appearances if a.get("hometown_wiki")}
               # a hometown with no link: its own text, tried as a title ("Bangkok", "Santiago, Chile")
               | {a["hometown"] for a in appearances if a.get("hometown") and not a.get("hometown_wiki")}
-              | {t for v in net_links.values() for t in v})
+              | {t for v in net_links.values() for t in v}
+              | {r["role_wiki"] for d in parsed.values() for r in d.roles if r.get("role_wiki")})
     page_meta = resolve_titles(wanted, offline=offline)
     meta = lambda t: page_meta.get(t) or {}
     item = lambda t: None if not t or meta(t).get("disambiguation") else meta(t).get("qid")
@@ -312,6 +313,26 @@ def build(registry: dict, out_dir: Path = OUTPUT, only: set[str] | None = None, 
         l["artist_qids"] = artists or None
     for a in appearances:
         a["hometown_qid"] = typed(a.get("hometown_wiki"), "place")
+
+    # episodes: Wikidata's episode items for the season, matched by number and title (both must
+    # agree; a title-only match where the item has no number). Disagreements go in the report.
+    fold = lambda t: re.sub(r"^the|[^a-z0-9]", "", (t or "").lower().replace("&", "and").replace("#", "number"))
+    ep_items = wikidata.episodes({sid: r["wikidata_qid"] for sid, r in season_rows.items() if r["wikidata_qid"]}, offline=offline)
+    episode_mismatch = []
+    for e in episodes:
+        e["wikidata_qid"] = None
+        items = ep_items.get(e["season_id"]) or []
+        title = fold(e.get("title"))
+        def same(it):   # equal, or one the start of the other ("Spoof!" for "Spoof! (There It Is)")
+            lab = fold(it["label"].split(", ")[0])
+            return bool(title) and (lab == title or fold(it["label"]) == title
+                                    or min(len(lab), len(title)) >= 5 and (lab.startswith(title) or title.startswith(lab)))
+        by_number = [it for it in items if it["number"] == e["episode"]]
+        hits = [it for it in by_number if same(it)] or [it for it in items if it["number"] is None and same(it)]
+        if len(hits) == 1:
+            e["wikidata_qid"] = hits[0]["qid"]
+        elif by_number:
+            episode_mismatch.append(f"{e['season_id']} e{e['episode']} “{e.get('title')}” vs {[it['label'] for it in by_number]}")
 
     # Wikipedia links a name only at its first mention on a page: reuse a link made for the
     # exact same judge, song (with its artist) or artist elsewhere, if there is just one
@@ -464,7 +485,9 @@ def build(registry: dict, out_dir: Path = OUTPUT, only: set[str] | None = None, 
         "episode_facts": [x for d in parsed.values() for x in d.facts],
         # who each queen played: Snatch Game's celebrities, acting challenges' parts
         "roles": [{"season_id": r["season_id"], "episode": r["episode"], "queen_id": qid(r["season_id"], r["cast_key"]),
-                   "role": r["role"], "role_wiki": r["role_wiki"]}
+                   "role": r["role"], "role_wiki": r["role_wiki"],
+                   # the person or character played, when the link goes to one
+                   "role_qid": typed(r["role_wiki"], "person") or typed(r["role_wiki"], "character") or typed(r["role_wiki"], "performer")}
                   for d in parsed.values() for r in d.roles if qid(r["season_id"], r["cast_key"])],
         "places": place_rows,
     }
@@ -479,6 +502,21 @@ def build(registry: dict, out_dir: Path = OUTPUT, only: set[str] | None = None, 
         "critique_conflicts": conflicts,
         "critique_conflicts_reviewed": conflicts_reviewed,
         "wikidata_queens_unmatched": wikidata_unmatched,
+        "wikidata_episodes_mismatched": episode_mismatch,
+        # how many rows of each kind are linked to a Wikidata item (for the docs and the Data tab)
+        "wikidata_links": {
+            "franchises": [sum(1 for r in franchise_rows if r.get("wikidata_qid")), len(franchise_rows)],
+            "seasons": [sum(1 for r in season_rows.values() if r.get("wikidata_qid")), len(season_rows)],
+            "episodes": [sum(1 for e in episodes if e.get("wikidata_qid")), len(episodes)],
+            "queens": [sum(1 for q in queens if q.get("wikidata_qid")), len(queens)],
+            "judges": [len({j["wikidata_qid"] for j in judges if j.get("wikidata_qid")}), None],
+            "songs": [len({l["song_qid"] for l in lipsyncs if l.get("song_qid")}), None],
+            "artists": [len({a for l in lipsyncs for a in (l.get("artist_qids") or []) if a}), None],
+            "places": [len(place_rows), None],
+            "roles": [sum(1 for d in parsed.values() for r in d.roles if r.get("role_wiki") and qid(r["season_id"], r["cast_key"])
+                          and (typed(r["role_wiki"], "person") or typed(r["role_wiki"], "character") or typed(r["role_wiki"], "performer"))),
+                      sum(1 for d in parsed.values() for r in d.roles if qid(r["season_id"], r["cast_key"]))],
+        },
         "queen_image_licenses": dict(Counter(r["license"] for r in queen_images).most_common()),
         "errata_applied": errata_applied,
         "unresolved_original_seasons": unresolved_originals,

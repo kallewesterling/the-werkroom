@@ -22,7 +22,7 @@ WHERE w.queen_id IS NOT NULL AND o.queen_id IS NOT NULL;
 
 -- Snatch Game: who played whom, with how she placed that episode.
 CREATE VIEW snatch_game AS
-SELECT r.season_id, r.episode, r.queen_id, q.name AS queen_name, r.role, r.role_wiki,
+SELECT r.season_id, r.episode, r.queen_id, q.name AS queen_name, r.role, r.role_wiki, r.role_qid,
        (SELECT min(x.placement) FROM results x WHERE x.season_id = r.season_id AND x.episode = r.episode AND x.queen_id = r.queen_id) AS placement
 FROM roles r
 JOIN episodes e USING (season_id, episode)

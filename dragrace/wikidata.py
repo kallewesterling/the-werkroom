@@ -8,6 +8,8 @@
 - images(): each queen's picture (P18) on Wikimedia Commons, with a thumbnail, its author
   and its licence, so the site can show it with the credit the licence asks for.
 - places(): where each hometown is (P625 coordinates) and its country (P17), for the map.
+- episodes(): the episode items Wikidata has for each season (P4908 "season", or P361 "part
+  of", with its P1545 number), matched to our episodes by number and title in build.py.
 - COUNTRIES: franchise country codes -> Wikidata items.
 
 Every query is cached in cache/ (like the pages, re-asked after 7 days); offline builds
@@ -33,6 +35,7 @@ PARTICIPANTS_CACHE = Path("cache/wikidata_participants.json")
 IMAGES_CACHE = Path("cache/wikidata_images.json")
 FILES_CACHE = Path("cache/commons_files.json")
 PLACES_CACHE = Path("cache/wikidata_places.json")
+EPISODES_CACHE = Path("cache/wikidata_episodes.json")
 COMMONS_API = "https://commons.wikimedia.org/w/api.php"
 THUMB_WIDTH = 240   # px; shown at up to 96 px, so sharp on 2x screens
 MAX_AGE = timedelta(days=7)
@@ -50,6 +53,8 @@ KINDS = {
     "person": ["Q5"],                                        # human
     "performer": ["Q5", "Q2088357", "Q215380", "Q15649510"],  # human, musical ensemble, band, group of humans
     "musical_work": ["Q2188189", "Q105543609", "Q134556", "Q7366"],  # musical work, composition, single, song
+    # who a queen can play: fictional characters, and figures of myth and religion (Zeus, Eve)
+    "character": ["Q95074", "Q4271324", "Q24334685", "Q178885"],  # fictional character, mythical character/entity, deity
     "place": ["Q2221906", "Q27096213", "Q486972", "Q56061"],  # geographic location/entity, settlement, admin. territory
     # broadcaster, TV station, TV channel, TV network, (video) streaming service, SVOD,
     # online video platform, OTT service, business (Kantana Group, a production company)
@@ -90,8 +95,12 @@ def _fresh(path: Path) -> bool:
 def kinds(qids: set[str], offline: bool = False, cache_file: Path = KINDS_CACHE) -> dict[str, list[str]]:
     """qid -> the KINDS it belongs to, or ["unclassified"] for an item with no "instance of"
     at all (build.py accepts those only for links that are not redirects). Asked once per
-    item (kinds don't change often)."""
+    item (kinds don't change often), and again for every item when KINDS changes."""
     cache = _load(cache_file)
+    signature = json.dumps(KINDS, sort_keys=True)
+    if cache.get("_kinds") != signature and not offline:
+        cache = {}
+    cache["_kinds"] = signature
     todo = sorted(q for q in qids if q and q not in cache)
     if todo and not offline:
         s = _session()
@@ -177,6 +186,35 @@ def participants(season_qids: dict[str, str], offline: bool = False,
             cache[sid].append({"qid": r["item"]["value"].rsplit("/", 1)[1], "label": r["itemLabel"]["value"]})
         for v in cache.values():
             v.sort(key=lambda x: (x["label"], x["qid"]))
+        cache_file.parent.mkdir(parents=True, exist_ok=True)
+        cache_file.write_text(json.dumps(cache, indent=1, ensure_ascii=False, sort_keys=True))
+    return cache
+
+
+def episodes(season_qids: dict[str, str], offline: bool = False,
+             cache_file: Path = EPISODES_CACHE) -> dict[str, list[dict]]:
+    """season_id -> [{qid, label, number}] for every TV episode item whose season (P4908, or
+    P361 "part of") is the season's item; number is the statement's P1545 ("series ordinal"),
+    or None. Re-asked when older than a week, or when a season is new to the cache."""
+    cache = _load(cache_file)
+    stale = not _fresh(cache_file) or set(season_qids) - set(cache)
+    if stale and not offline and season_qids:
+        s = _session()
+        by_qid = {q: sid for sid, q in season_qids.items() if q}
+        vals = " ".join(f"wd:{q}" for q in by_qid)
+        rows = _sparql(s, f"""SELECT DISTINCT ?season ?item ?itemLabel ?ord WHERE {{ VALUES ?season {{ {vals} }}
+            {{ ?item p:P4908 ?st . ?st ps:P4908 ?season . }}
+            UNION {{ ?item p:P361 ?st . ?st ps:P361 ?season . ?item wdt:P31/wdt:P279* wd:Q21191270 . }}
+            OPTIONAL {{ ?st pq:P1545 ?ord }}
+            SERVICE wikibase:label {{ bd:serviceParam wikibase:language "en,mul". }} }}""")
+        cache = {sid: [] for sid in season_qids}
+        for r in rows:
+            sid = by_qid[r["season"]["value"].rsplit("/", 1)[1]]
+            o = (r.get("ord") or {}).get("value")
+            cache[sid].append({"qid": r["item"]["value"].rsplit("/", 1)[1], "label": r["itemLabel"]["value"],
+                               "number": int(o) if o and o.isdigit() else None})
+        for v in cache.values():
+            v.sort(key=lambda x: (x["number"] or 0, x["qid"]))
         cache_file.parent.mkdir(parents=True, exist_ok=True)
         cache_file.write_text(json.dumps(cache, indent=1, ensure_ascii=False, sort_keys=True))
     return cache
