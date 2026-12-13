@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>The Werkroom: what's new</title>
+  <subtitle>What each data refresh added: episodes, lip syncs, seasons and videos. Never results, so it is safe while you're catching up.</subtitle>
+  <link href="https://westerling.nu/the-werkroom/"/>
+  <link rel="self" href="https://westerling.nu/the-werkroom/feed.xml"/>
+  <id>https://westerling.nu/the-werkroom/feed.xml</id>
+  <updated>2026-12-13T02:11:14+00:00</updated>
+  <author><name>The Werkroom</name></author>
+  <rights>Data from English Wikipedia, CC BY-SA 4.0</rights>
+  <entry>
+    <title>13 December 2026: the feed starts</title>
+    <id>https://westerling.nu/the-werkroom/feed.xml#20261213T021114Z</id>
+    <updated>2026-12-13T02:11:14+00:00</updated>
+    <link href="https://westerling.nu/the-werkroom/"/>
+    <content type="html">&lt;ul&gt;&lt;li&gt;&lt;a href="https://westerling.nu/the-werkroom/"&gt;The Werkroom now has a feed: each time the data are refreshed, it says what was added (episodes, lip syncs, seasons, videos). Never results, so it's safe while you're catching up.&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</content>
+  </entry>
+</feed>

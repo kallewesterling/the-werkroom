@@ -9,6 +9,7 @@
   <meta property="og:description" content="Track records, frontrunners, placement and casting models, and lip sync strength across every Drag Race franchise.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://westerling.nu/the-werkroom/">
+  <link rel="alternate" type="application/atom+xml" title="The Werkroom: what's new" href="feed.xml">
   <meta property="og:image" content="https://westerling.nu/the-werkroom/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -194,7 +195,7 @@
       <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5.5h14M3 10h14M3 14.5h14"/></svg>
     </button>
     <nav class="dr-tabs" id="dr-tabs-nav" role="tablist" aria-label="Sections" data-draw="tabs"></nav>
-    <button type="button" class="dr-ask-open" data-draw="ask-open" aria-haspopup="dialog" aria-controls="ask-panel" aria-expanded="false" aria-label="Search: who was the queen who…" aria-keyshortcuts="/" title="Ask about the queens (press /)">
+    <button type="button" class="dr-ask-open" data-draw="ask-open" aria-haspopup="dialog" aria-controls="ask-panel" aria-expanded="false" aria-label="Ask: who was the queen who…" aria-keyshortcuts="/" title="Ask about the queens (press /)">
       <svg class="dr-ask-icon" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 4.5 4.5"/></svg>
       <span class="dr-ask-open-long">Who was the queen who…</span><span class="dr-ask-open-short">Ask</span>
     </button>
@@ -415,7 +416,7 @@
     <div data-draw="season-videos"></div>
   </section>
 
-  <section class="dr-section">
+  <section class="dr-section" data-lazy>
     <h2>Who was the favourite, episode by episode</h2>
     <p class="dr-muted">Each line is a queen's modelled chance after each episode, given her track record so far, from models fitted on all the other seasons: of winning the season, of reaching the finale, or of going home in the next episode (the last two from playing the rest of the season out 4,000 times, with as many going home each episode as really did: zero for everyone before an episode with no elimination). Shaded: the likely range (80%) of the chance of winning for the top three, from the model's own uncertainty.</p>
     <p data-draw="favourite-from" data-source="winner_favourite_from"></p>
@@ -448,8 +449,8 @@
     <div data-draw="whatif-intro"></div>
   </header>
 
+  <div class="dr-whatif-bar" data-draw="whatif-controls"></div>
   <section class="dr-section">
-    <div data-draw="whatif-controls"></div>
     <div class="dr-whatif">
       <div class="dr-section">
         <h2>Chances</h2>
@@ -466,6 +467,7 @@
 
   <section class="dr-section">
     <h2>Rise and fall</h2>
+    <p class="dr-muted">Point at (tap) the chart for every queen's chance after that episode.</p>
     <div class="dr-chart" data-draw="whatif-chart" style="min-height:40px"></div>
   </section>
 
@@ -702,7 +704,8 @@
       <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. The tables and model results here
       are derived from them and shared under the same licence; <a href="?tab=data" data-nav>download the data</a> and use it in your research, with a citation.</p>
     <p>Scraper, models and this page: <a href="https://github.com/kallewesterling/the-werkroom">github.com/kallewesterling/the-werkroom</a>.
-      Charts drawn with <a href="https://d3js.org">d3</a> (ISC licence). Data built <span data-draw="built-at"></span>.</p>
+      Charts drawn with <a href="https://d3js.org">d3</a> (ISC licence). Data built <span data-draw="built-at"></span>.
+      Follow what each refresh adds in the <a href="feed.xml">what's new feed</a> (Atom; never results, so spoiler-safe).</p>
     <p>Photos of queens: <a href="https://commons.wikimedia.org/">Wikimedia Commons</a>, linked from Wikidata; each has its own
       licence and author, credited on the queen's page and in each photo's tooltip. Headings set in Abril Fatface (SIL Open Font License).</p>
   </footer>

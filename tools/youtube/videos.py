@@ -10,7 +10,7 @@ from ~/.config/werkroom/youtube.key (or $WERKROOM_YOUTUBE_KEY); without one, onl
 
 Match (from web/data/, so run after dashboard/export.py): each video's title is read for queen
 names, a season ("All Stars 7", "UK Season 2", "#AllStars8"), an episode and a lip sync (its song
-and its queens). Writes web/data/videos.json: one row per video that names at least one queen or
+and its queens). Writes web/data/videos/<season_id>.json (and videos/index.json): one row per video that names at least one queen or
 a season. Videos are linked, never embedded, and only from official channels: fan uploads get
 taken down and are not ours to send readers to.
 
@@ -150,7 +150,7 @@ def main_match() -> None:
         if a:
             win[s["season_id"]] = (a - timedelta(days=31), b + timedelta(days=62))
 
-    # franchises by the words a title uses for them, longest first
+    # franchises by the words a title uses for them
     fr_words: list[tuple[str, str]] = []
     for s in seasons:
         f = s["franchise"]
@@ -160,7 +160,10 @@ def main_match() -> None:
             if w and len(w.strip()) > 3:
                 fr_words.append((w, s["franchise_id"]))
     fr_words += [(" allstars ", "us-as"), (" all stars ", "us-as"), (" as ", "us-as"), (" rpdr ", "us"), (" uk vs the world ", "uk-vtw"), (" canada vs the world ", "ca-vtw")]
-    fr_words = sorted(set(fr_words), key=lambda x: -len(x[0]))
+    # "RuPaul's Drag Race" is in nearly every title (the channel's branding), so the US show's words
+    # come last: any other franchise a title names wins over them. Then longest first, and ties in
+    # a fixed order (set order changes between runs, and the matches with it)
+    fr_words = sorted(set(fr_words), key=lambda x: (x[1] == "us", -len(x[0]), x[0], x[1]))
     by_fn = {(s["franchise_id"], s.get("number")): s["season_id"] for s in seasons}
     fr_seasons = defaultdict(list)
     for s in seasons:
@@ -287,11 +290,32 @@ def main_match() -> None:
             "made_by": "https://github.com/kallewesterling/the-werkroom/blob/main/tools/youtube/videos.py",
             "uploads_fetched": cache.get("fetched"), "channels": [n for _, n, _ in CHANNELS],
             "license": "Titles and links only; the videos are the channels' own, watched on YouTube"}
+    # one file per season (a queen's or season's page loads only the seasons it needs) and an
+    # index: the seasons whose videos name each queen (hosts and judges are named outside their
+    # own seasons). Each file is rewritten only when its rows change.
+    vdir = DATA / "videos"
+    vdir.mkdir(exist_ok=True)
+    def write(path, items, m):
+        old = json.loads(path.read_text()) if path.exists() else None
+        if not old or old.get("rows") != items:
+            path.write_text(json.dumps({"meta": m, "rows": items}, ensure_ascii=False, separators=(",", ":")))
+    by_season = {}
+    for r in out:
+        by_season.setdefault(r["season_id"], []).append(r)
+    for sid, vids in by_season.items():
+        write(vdir / f"{sid}.json", vids, meta)
+    for stale in vdir.glob("*.json"):
+        if stale.stem != "index" and stale.stem not in by_season:
+            stale.unlink()
+    named = {}
+    for r in out:
+        for q in r.get("q", []):
+            named.setdefault(q, set()).add(r["season_id"])
+    index = [{"queen_id": q, "seasons": " ".join(sorted(ss))} for q, ss in sorted(named.items())]
+    write(vdir / "index.json", index, {**meta, "about": "for each queen, the seasons whose videos name her (videos/<season_id>.json)",
+                                       "seasons": sorted(by_season)})
+    (DATA / "videos.json").unlink(missing_ok=True)
     new = json.dumps({"meta": meta, "rows": out}, ensure_ascii=False, separators=(",", ":"))
-    path = DATA / "videos.json"
-    old = json.loads(path.read_text()) if path.exists() else None
-    if not old or old.get("rows") != out:   # rows unchanged: leave the file (and its stamp) alone
-        path.write_text(new)
     n_l = sum(1 for r in out if r.get("l"))
     print(f"videos: {len(out)} linked of {len(cache['videos'])} uploads; {sum(1 for r in out if r.get('q'))} name a queen, "
           f"{n_l} are a lip sync ({len({r['l'] for r in out if r.get('l')})} of {len(lips)} lip syncs); "
