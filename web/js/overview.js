@@ -464,6 +464,35 @@
     drTable(t, rows.map((l) => ({ ...l, date: (sBy.get(l.season_id) || {}).premiere_date })), cols, { sort: 'date', dir: 1 });
     return wrap;
   };
+  // a song's or artist's release year, genres and links (Wikidata, MusicBrainz), when known
+  const outLinks = (p, links) => links.filter(([, u]) => u).forEach(([t, u], i) => {
+    p.append(i || p.childNodes.length ? ' · ' : '');
+    const a = mk('a', null, t); a.href = u; a.rel = 'noopener'; p.append(a);
+  });
+  const songFacts = (rows) => {
+    const qid = (rows.find((l) => l.song_qid) || {}).song_qid;
+    const d = qid && dash.data('songs');
+    if (!d || d.status !== 'ok') return null;
+    const s = d.data.find((x) => x.song_qid === qid); if (!s) return null;
+    const p = mk('p', 'dr-muted dr-songpage-facts');
+    const bits = [s.year ? `Released ${s.year}` : null, (s.genres || []).length ? s.genres.join(', ') : null].filter(Boolean);
+    if (bits.length) p.append(bits.join(' · '));
+    outLinks(p, [['Wikidata', `https://www.wikidata.org/wiki/${qid}`],
+      ['MusicBrainz', s.musicbrainz_work ? `https://musicbrainz.org/work/${s.musicbrainz_work}` : s.musicbrainz_release_group ? `https://musicbrainz.org/release-group/${s.musicbrainz_release_group}` : null]]);
+    return p;
+  };
+  const artistFacts = (rows, name) => {
+    // the item of a lip sync credited to this artist alone
+    const one = rows.find((l) => (l.artist_qids || []).length === 1 && drArtists(l.artist).length === 1 && drSlug(drArtists(l.artist)[0]) === drSlug(name));
+    const qid = one && one.artist_qids[0];
+    const d = qid && dash.data('artists');
+    if (!d || d.status !== 'ok') return null;
+    const a = d.data.find((x) => x.artist_qid === qid); if (!a) return null;
+    const p = mk('p', 'dr-muted dr-songpage-facts');
+    if ((a.genres || []).length) p.append(a.genres.join(', '));
+    outLinks(p, [['Wikidata', `https://www.wikidata.org/wiki/${qid}`], ['MusicBrainz', a.musicbrainz_artist ? `https://musicbrainz.org/artist/${a.musicbrainz_artist}` : null]]);
+    return p;
+  };
   dash.draw('song-page', (el) => {
     const p = dash.params(); const open = !!(p.song || p.artist);
     el.closest('.dr-panel').classList.toggle('dr-song-open', open);
@@ -493,6 +522,7 @@
       const h = mk('h2', 'dr-episode-h'); h.append(drSongCredit(rows[0].song, rows[0].artist)); out.push(h);
       const [a, b] = span(rows);
       out.push(mk('p', 'dr-muted dr-episode-meta', `Lip synced ${rows.length === 1 ? 'once' : `${rows.length} times`}${franchises(rows) > 1 ? `, in ${franchises(rows)} franchises` : ''}: ${rows.length === 1 ? `on ${drSeasonTag(a.season_id)}` : `first on ${drSeasonTag(a.season_id)}, last on ${drSeasonTag(b.season_id)}`}.`));
+      const facts = songFacts(rows); if (facts) out.push(facts);
       const w = sayWinners(rows, 'Won with it'); if (w) out.push(w);
       out.push(lsTable(rows, false));
     } else {
@@ -500,6 +530,7 @@
       if (!rows.length) { out.push(mk('p', 'dr-muted', 'No lip sync to that artist in the data shown.')); el.replaceChildren(...out); return; }
       const name = drArtists(rows[0].artist).find((n) => drSlug(n) === p.artist);
       out.push(mk('h2', 'dr-episode-h', name));
+      const afacts = artistFacts(rows, name); if (afacts) out.push(afacts);
       const songs = d3.rollups(rows, (v) => ({ song: v[0].song, artist: v[0].artist, n: v.length }), (l) => drSongKey(l.song, l.artist)).map(([, v]) => v).sort((x, y) => y.n - x.n || x.song.trim().localeCompare(y.song.trim()));
       const [a, b] = span(rows);
       out.push(mk('p', 'dr-muted dr-episode-meta', `${rows.length} lip sync${rows.length === 1 ? '' : 's'} to ${songs.length} song${songs.length === 1 ? '' : 's'}${franchises(rows) > 1 ? `, in ${franchises(rows)} franchises` : ''}; ${rows.length === 1 ? `on ${drSeasonTag(a.season_id)}` : `first on ${drSeasonTag(a.season_id)}, last on ${drSeasonTag(b.season_id)}`}.`));
@@ -512,6 +543,61 @@
     el.replaceChildren(...out);
   });
   dash.draw('artists', songTable('artist'));
+
+  // ---------- when the songs came out: lip syncs by the decade of their song's release (Wikidata)
+  const decades = () => {
+    const st = drReady('lipsyncs', 'songs', 'seasons');
+    if (st !== 'ok') return { st };
+    const year = new Map(dash.data('songs').data.filter((s) => s.year != null).map((s) => [s.song_qid, +s.year]));
+    const sBy = drBy('seasons', 'season_id');
+    const ls = dash.data('lipsyncs').data.filter((l) => l.song);
+    const dated = ls.filter((l) => year.has(l.song_qid)).map((l) => ({ ...l, year: year.get(l.song_qid), aired: +(sBy.get(l.season_id) || {}).year || null }));
+    return { st, ls, dated };
+  };
+  dash.draw('song-decades', (el) => {
+    el.querySelectorAll('svg').forEach((n) => n.remove());
+    const { st, dated } = decades();
+    drMessage(el, st, 'The songs');
+    if (st !== 'ok' || !dated.length) return;
+    // decades from the 1950s on; anything older in one "earlier" bar
+    const key = (y) => (y < 1950 ? 1940 : Math.floor(y / 10) * 10);
+    const last = key(d3.max(dated, (d) => d.year));
+    const keys = d3.range(1940, last + 10, 10);
+    const groups = d3.group(dated, (d) => key(d.year));
+    const rows = keys.map((k) => ({ k, label: k === 1940 ? 'earlier' : `${String(k).slice(2)}s`, long: k === 1940 ? 'before 1950' : `the ${k}s`, v: groups.get(k) || [] }));
+    const W = el.clientWidth, H = 220, m = { t: 22, r: 8, b: 26, l: 8 };
+    const x = d3.scaleBand().domain(keys).range([m.l, W - m.r]).paddingInner(0.18);
+    const y = d3.scaleLinear().domain([0, d3.max(rows, (r) => r.v.length)]).nice().range([H - m.b, m.t]);
+    const total = dated.length, top = rows.slice().sort((a, b) => b.v.length - a.v.length)[0];
+    const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img')
+      .attr('aria-label', `Bars: lip syncs by the decade their song came out. ${rows.map((r) => `${r.long}: ${r.v.length}`).join('; ')}.`);
+    svg.append('g').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).tickFormat((k) => rows.find((r) => r.k === k).label).tickSizeOuter(0));
+    const bw = x.bandwidth(), r4 = Math.min(4, bw / 2);
+    // bars with rounded tops anchored to the baseline
+    const bar = (r) => { const x0 = x(r.k), y0 = y(r.v.length), y1 = y(0); if (y1 - y0 < 1) return ''; const rr = Math.min(r4, y1 - y0);
+      return `M${x0},${y1}V${y0 + rr}Q${x0},${y0} ${x0 + rr},${y0}H${x0 + bw - rr}Q${x0 + bw},${y0} ${x0 + bw},${y0 + rr}V${y1}Z`; };
+    svg.append('g').selectAll('path').data(rows).join('path').attr('d', bar).style('fill', dash.colors[0]);
+    svg.append('g').selectAll('text').data(rows.filter((r) => r.v.length)).join('text').attr('class', 'dr-axis-label')
+      .attr('x', (r) => x(r.k) + bw / 2).attr('y', (r) => y(r.v.length) - 5).attr('text-anchor', 'middle').text((r) => r.v.length);
+    const tip = drTip(el);
+    svg.append('g').selectAll('rect').data(rows).join('rect').attr('x', (r) => x(r.k) - (x.step() - bw) / 2).attr('width', x.step()).attr('y', m.t).attr('height', H - m.t - m.b).attr('fill', 'transparent')
+      .on('pointermove', (event, r) => {
+        const songs = d3.rollups(r.v, (v) => v.length, (l) => `${l.song.trim()} (${l.artist || '?'}, ${l.year})`).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, 4);
+        tip.show(event, [`Songs from ${r.long}`, `${r.v.length} lip syncs (${drPct(r.v.length / total)})`, ...songs.map(([s, n]) => `${s}${n > 1 ? ` ×${n}` : ''}`)]);
+      })
+      .on('pointerleave', () => tip.hide());
+    el.dataset.top = top.long;
+  });
+  dash.draw('song-decades-note', (el) => {
+    const { st, ls, dated } = decades();
+    if (st !== 'ok' || !dated.length) { el.textContent = ''; return; }
+    const ages = dated.filter((d) => d.aired).map((d) => d.aired - d.year).sort(d3.ascending);
+    const oldest = d3.least(dated, (d) => d.year);
+    const tunes = new Map(dash.data('songs').data.map((s) => [s.song_qid, s]));
+    const genres = d3.rollups(ls.flatMap((l) => (tunes.get(l.song_qid) || {}).genres || []), (v) => v.length, (g) => g).sort((a, b) => b[1] - a[1]).slice(0, 5);
+    el.textContent = `${drFmt(dated.length)} of ${drFmt(ls.length)} lip syncs have a song with a release year. Half the songs were at least ${d3.median(ages)} years old when the queens lip synced to them; the oldest by Wikidata's date is “${oldest.song.trim()}” (${oldest.year}).`
+      + (genres.length ? ` The genres Wikidata gives most often: ${genres.map(([g, n]) => `${g} (${n})`).join(', ')}.` : '');
+  });
 
   // ---------- on this day: the episodes that aired on today's date in earlier years (or, if
   // none did, within three days of it), newest first; ?day=MM-DD shows another day

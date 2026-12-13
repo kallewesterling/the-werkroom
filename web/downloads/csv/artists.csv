@@ -1,0 +1,582 @@
+artist_qid,name,genres,genre_qids,musicbrainz_artist
+Q100885871,Channel Tres,,,a9d53ca9-6c28-4be9-ab10-6c936a11d70b
+Q102385,The Pussycat Dolls,"[""contemporary R&B"", ""dance-pop"", ""pop music""]","[""Q850412"", ""Q211756"", ""Q37073""]",1fda852b-92e9-4562-82fa-c52820a77b23
+Q1024639,C+C Music Factory,"[""dance music"", ""dance-pop"", ""hip-hop"", ""house music"", ""rock and roll"", ""synth-pop""]","[""Q316930"", ""Q211756"", ""Q11401"", ""Q20502"", ""Q7749"", ""Q1298934""]",c9d4f63d-6c2c-47ae-84fe-819001e3d3ea
+Q10313914,Karol Conká ft. Tropkillaz,"[""hip-hop"", ""música popular brasileira"", ""pop music""]","[""Q11401"", ""Q1046768"", ""Q37073""]",b3f4d9ea-8f7d-408c-9c5f-061e7ef9be46
+Q105061784,Tina Burner,,,0e653bb1-cb7d-4674-b0da-e108199b9aa7
+Q105406247,Daniela Rathana,,,c785cc94-7671-4ef0-a5a5-9600eacdf2e1
+Q105580817,Tamisha Iman,,,928686d4-20a6-4c0c-849c-5e3a329aa93a
+Q105687525,Peach PRC,"[""pop music""]","[""Q37073""]",c69882c6-a9aa-4cf6-b3ef-100336d49ddd
+Q1060468,Danity Kane,"[""contemporary R&B"", ""dance-pop"", ""hip-hop"", ""rhythm and blues"", ""urban contemporary""]","[""Q850412"", ""Q211756"", ""Q11401"", ""Q45981"", ""Q2529400""]",6a0439a1-4520-443b-9bf1-02acdf692d6e
+Q106301562,Gracie Abrams,"[""bedroom pop"", ""folk-pop"", ""pop music""]","[""Q28746819"", ""Q11700058"", ""Q37073""]",f7441bc7-d7de-4813-a2fc-31a4033d396d
+Q106490087,LaLa Ri ft. Ocean Kelly,,,19b712cb-5148-414c-9d71-58f7e11df9b6
+Q1065451,Ninel Conde,"[""cumbia"", ""electronica"", ""grupera"", ""Latin pop""]","[""Q723418"", ""Q817138"", ""Q5612172"", ""Q547137""]",e8b57027-efb5-4914-853d-e021931ab8f3
+Q106629186,Doechii,"[""alternative hip-hop"", ""contemporary R&B"", ""hip-hop"", ""pop music"", ""pop rap""]","[""Q438503"", ""Q850412"", ""Q11401"", ""Q37073"", ""Q2572585""]",9f75277c-b283-4846-ac8c-f932255cd0ac
+Q106747932,JT,"[""dirty rap"", ""hip-hop"", ""trap music""]","[""Q3709211"", ""Q11401"", ""Q2913982""]",4b0e0fcf-87ac-4e40-bb3e-50edc88eae20
+Q1070743,Sister Sledge,"[""contemporary R&B"", ""disco"", ""rhythm and blues"", ""soul""]","[""Q850412"", ""Q58339"", ""Q45981"", ""Q131272""]",1ed00158-c6a3-45cd-819c-2f91997fc480
+Q107723113,Lemon,,,b485aead-bec6-4876-a73f-0502f1afec9e
+Q108291862,Tokischa,"[""dancehall"", ""diva house"", ""Dominican dembow"", ""reggaeton""]","[""Q474027"", ""Q3032212"", ""Q16491869"", ""Q202930""]",269b7311-66c8-4a07-bcc2-e6b31c5627ec
+Q108389830,Pangina Heals,,,
+Q109570655,KAPRI,,,c12ceed4-fe4d-4b1d-8506-40e207e008d7
+Q110281146,Chappell Roan,"[""electronic music"", ""pop music"", ""synth-pop""]","[""Q9778"", ""Q37073"", ""Q1298934""]",56a55378-f155-48de-80a5-d80104221267
+Q110292204,Paul Pablo,"[""pop music""]","[""Q37073""]",
+Q111311248,Belén Aguilera,"[""electronica"", ""pop music"", ""rhythm and blues""]","[""Q817138"", ""Q37073"", ""Q45981""]",f54449dc-fa40-40cd-959a-d3737f8fc41c
+Q111336885,María Peláe,"[""flamenco"", ""Latin pop"", ""pop music""]","[""Q9764"", ""Q547137"", ""Q37073""]",3b5001d1-784a-42ad-9dee-5546d3adfc4d
+Q111943020,Rêve,,,f6b56532-bff1-4ebc-ae8d-a5286958841d
+Q1122583,Indochine,"[""new wave"", ""rock music""]","[""Q187760"", ""Q11399""]",076caf66-1bb1-4486-8f46-910c83441eab
+Q112665787,Rigoberta Bandini,,,
+Q11336413,Hex Hector,"[""house music"", ""tech house""]","[""Q20502"", ""Q598593""]",b6af6466-ab4a-459a-b078-24e2fbd909c3
+Q113581,Conchita Wurst,"[""pop music""]","[""Q37073""]",fd3b212c-b65a-4f33-91de-1458ca1b5648
+Q1137304,En Vogue,"[""dance-pop"", ""funk"", ""hip-hop"", ""new jack swing"", ""pop music"", ""rhythm and blues"", ""soul"", ""swingbeat""]","[""Q211756"", ""Q164444"", ""Q11401"", ""Q840065"", ""Q37073"", ""Q45981"", ""Q131272"", ""Q105697907""]",9a883a69-436b-4d17-9ffd-122a9bf4419a
+Q114114977,Ice Spice,"[""Bronx drill"", ""East Coast hip-hop"", ""hip-hop"", ""Jersey club"", ""pop rap""]","[""Q124352838"", ""Q876171"", ""Q11401"", ""Q4965901"", ""Q2572585""]",6f2c949d-9540-4421-bf02-27ae27e00e33
+Q115689986,Sasha Colby,,,9335c6d5-b009-4e10-979c-26dde6ed185c
+Q1161836,The Pointer Sisters,"[""country music"", ""gospel music"", ""jazz"", ""new wave"", ""pop music"", ""post-disco"", ""rhythm and blues"", ""rock music"", ""soft rock"", ""soul""]","[""Q83440"", ""Q180268"", ""Q8341"", ""Q187760"", ""Q37073"", ""Q1190485"", ""Q45981"", ""Q11399"", ""Q217191"", ""Q131272""]",81bac815-97c5-4723-8f0b-4d8edfad1010
+Q11637,Judy Garland,"[""pop music""]","[""Q37073""]",b9348d59-b91b-423f-847b-8db155a0653b
+Q1165645,Lisa Lisa and Cult Jam,"[""brown-eyed soul"", ""contemporary R&B"", ""freestyle music"", ""pop music""]","[""Q4975996"", ""Q850412"", ""Q655514"", ""Q37073""]",504456e7-65c3-4088-9e63-e2bf04fa1ed4
+Q116666282,Vicco,,,f7084ccf-d91c-4871-82ae-6850d03b633c
+Q11687785,La Veneno,,,795930dc-e60c-4891-8910-7928c1b5ce5e
+Q118500145,Marina Summers,,,00c8dea3-15ab-41c8-acfc-87362fcab2ef
+Q11975,Britney Spears,"[""dance-pop"", ""electronic dance music"", ""electropop"", ""pop music"", ""synth-pop"", ""teen pop""]","[""Q211756"", ""Q851213"", ""Q188450"", ""Q37073"", ""Q1298934"", ""Q739138""]",45a663b5-b1cb-4a91-bff6-2bef7bbfdd76
+Q11998,Kylie Minogue,"[""dance-pop"", ""electropop"", ""nu-disco"", ""pop music""]","[""Q211756"", ""Q188450"", ""Q4045538"", ""Q37073""]",2fddb92d-24b2-46a5-bf28-3aed46f4684c
+Q12003,Cher,"[""dance music"", ""disco"", ""folk music"", ""folk rock"", ""glam metal"", ""house music"", ""pop music"", ""pop rock"", ""rock music""]","[""Q316930"", ""Q58339"", ""Q43343"", ""Q186472"", ""Q188539"", ""Q20502"", ""Q37073"", ""Q484641"", ""Q11399""]",bfcc6d75-a6a5-4bc6-8282-47aec8531818
+Q121507,Alicia Keys,"[""contemporary R&B"", ""pop music""]","[""Q850412"", ""Q37073""]",8ef1df30-ae4f-4dbd-9351-1a32b208a01e
+Q12309788,Ella Henderson,"[""pop music""]","[""Q37073""]",3a60a284-256b-4481-9c33-84d12ea481cd
+Q123121,Patrick Hernandez,"[""disco""]","[""Q58339""]",77cc643d-8e35-45e0-ae52-a8cf1e38f87a
+Q123370607,Santa,,,690443da-5fe7-41c2-9aec-dba9a22ae217
+Q123415152,Nebulossa,"[""electropop"", ""synth-pop""]","[""Q188450"", ""Q1298934""]",36105d8b-023f-4f5d-8075-d2ec8f891b5c
+Q123480242,Katseye,"[""pop music""]","[""Q37073""]",abbf7d85-9a7f-4a6c-80bd-bf71f2c7d520
+Q1247752,Paola & Chiara,"[""pop music""]","[""Q37073""]",34a3daac-6bd7-4b77-88f3-648ada48957f
+Q125121,Aretha Franklin,"[""funk"", ""gospel music"", ""jazz"", ""pop music"", ""pop rock"", ""rhythm and blues"", ""soul""]","[""Q164444"", ""Q180268"", ""Q8341"", ""Q37073"", ""Q484641"", ""Q45981"", ""Q131272""]",2f9ecbed-27be-40e6-abca-6de49d50299e
+Q1255077,Dragonette,"[""synth-pop""]","[""Q1298934""]",00ef5e52-582b-4d53-a03a-bbd5b3084197
+Q126083375,G22,,,
+Q127421515,Maxie,,,
+Q128799,Ricky Martin,"[""contemporary R&B"", ""dance-pop"", ""Latin pop"", ""music of Latin America"", ""pop music"", ""pop rock"", ""reggae"", ""reggaeton""]","[""Q850412"", ""Q211756"", ""Q547137"", ""Q727781"", ""Q37073"", ""Q484641"", ""Q9794"", ""Q202930""]",70ea63ea-70dc-4b63-951a-2c249d2b3b0a
+Q129087,Ethel Merman,"[""pop music""]","[""Q37073""]",a17eed36-fd8f-4d71-898b-2da805ac7492
+Q13016085,Kratae R-Siam,"[""pop music""]","[""Q37073""]",1d1c4fca-e871-4b17-baf1-f80c6a5ce2ef
+Q13017192,Pornchita na Songkhla,,,
+Q13019248,Rhatha Phongam,"[""pop music""]","[""Q37073""]",69a51870-826c-4be1-bdb1-2114e51fe23c
+Q130221183,Maki,,,69ad07c1-c512-4401-96fb-77c6eba243ca
+Q13023055,Yinglee Srijumpol,"[""luk thung"", ""mor lam""]","[""Q665286"", ""Q1753803""]",a2fa3034-0db8-4157-aee6-c587ad8e0644
+Q1303048,Mis-Teeq,"[""contemporary R&B""]","[""Q850412""]",55d648e3-60d0-4fce-851d-cf6fb1c4e398
+Q130569483,Ebony,,,
+Q130742,Alanis Morissette,"[""alternative rock"", ""dance-pop"", ""electronica"", ""experimental rock"", ""pop music"", ""pop rock"", ""post-grunge"", ""progressive rock"", ""rock music""]","[""Q11366"", ""Q211756"", ""Q817138"", ""Q1641839"", ""Q37073"", ""Q484641"", ""Q379671"", ""Q49451"", ""Q11399""]",4bdcee62-4902-4773-8cd1-e252e2e31225
+Q131324,Janet Jackson,"[""contemporary R&B"", ""pop music""]","[""Q850412"", ""Q37073""]",6be2828f-6c0d-4059-99d4-fa18acf1a296
+Q131433,Shania Twain,"[""country music"", ""country pop"", ""country rock"", ""dance music"", ""folk music"", ""pop music"", ""rock music"", ""soft rock""]","[""Q83440"", ""Q2280497"", ""Q613408"", ""Q316930"", ""Q43343"", ""Q37073"", ""Q11399"", ""Q217191""]",faabb55d-3c9e-4c23-8779-732ac2ee2c0d
+Q131577832,"Theodora, Jeez Suave","[""Afrobeat"", ""Amapiano"", ""bouyon"", ""calypso"", ""contemporary R&B"", ""hip-hop"", ""hyperpop"", ""new wave"", ""pop music"", ""rock music"", ""shatta"", ""zouk""]","[""Q388296"", ""Q85741139"", ""Q4950496"", ""Q752785"", ""Q850412"", ""Q11401"", ""Q104695865"", ""Q187760"", ""Q37073"", ""Q11399"", ""Q109653544"", ""Q227045""]",3d519348-d1eb-4e8d-aab4-85ebe819bc46
+Q131814,Tina Turner,"[""country music"", ""funk"", ""pop music"", ""rhythm and blues"", ""rock and roll"", ""rock music"", ""soul""]","[""Q83440"", ""Q164444"", ""Q37073"", ""Q45981"", ""Q7749"", ""Q11399"", ""Q131272""]",9072df14-b61e-42e2-b4f4-6bbb7fdb5586
+Q132739337,Tia Wood,,,53d4ab13-9834-4c1a-85f1-8e4c9031ae45
+Q1329303,Soft Cell,"[""art pop"", ""dance music"", ""dark wave"", ""electronic dance music"", ""electronic music"", ""electropop"", ""minimal synth"", ""minimal wave"", ""new wave"", ""pop music"", ""post-punk"", ""synth-pop""]","[""Q25094849"", ""Q316930"", ""Q3840596"", ""Q851213"", ""Q9778"", ""Q188450"", ""Q98528171"", ""Q6865341"", ""Q187760"", ""Q37073"", ""Q598929"", ""Q1298934""]",7fb50287-029d-47cc-825a-235ca28024b2
+Q133405,Bee Gees,"[""blue-eyed soul"", ""disco"", ""pop music"", ""pop rock"", ""rhythm and blues"", ""rock music"", ""soft rock"", ""soul""]","[""Q885561"", ""Q58339"", ""Q37073"", ""Q484641"", ""Q45981"", ""Q11399"", ""Q217191"", ""Q131272""]",bf0f7e29-dfe1-416c-b5c6-f9ebc19ea810
+Q133868926,Vernie Varga,,,
+Q134136917,Dia Maté,,,
+Q13434222,Trooper,"[""rock music""]","[""Q11399""]",5a85b5d9-5e6b-436c-9e13-a1cda395eb95
+Q1344793,Technotronic,"[""electronic dance music"", ""Eurodance"", ""house music""]","[""Q851213"", ""Q216961"", ""Q20502""]",62173ce5-37ef-41b1-86cd-45401a8955fc
+Q134541,Black Eyed Peas,"[""alternative hip-hop"", ""hip-hop"", ""Latin hip-hop"", ""pop music"", ""pop rap""]","[""Q438503"", ""Q11401"", ""Q3827483"", ""Q37073"", ""Q2572585""]",d5be5333-4171-427e-8e12-732087c6b78e
+Q13476175,Lorde,"[""art pop"", ""dream pop"", ""electronica"", ""indie pop""]","[""Q25094849"", ""Q592330"", ""Q817138"", ""Q842324""]",8e494408-8620-4c6a-82c2-c2ca4a1e4f12
+Q13476301,Anitta,"[""funk carioca"", ""funk melody"", ""Latin pop"", ""pop music"", ""reggaeton""]","[""Q1931130"", ""Q10286515"", ""Q547137"", ""Q37073"", ""Q202930""]",d606b860-cc03-4959-a3fd-3a24bccf2560
+Q13560423,Dove Cameron,"[""alternative pop"", ""pop music"", ""soul""]","[""Q95469495"", ""Q37073"", ""Q131272""]",831dcf03-b745-436b-922f-6a2baaf45e57
+Q13560560,Keala Settle,,,ad4653bc-ad04-4a41-a6cc-477ebe5cd96c
+Q135921763,Huntrix,"[""K-pop""]","[""Q213665""]",dc7fd424-6ba4-45cc-b407-7716c7bb3605
+Q1362028,Troye Sivan,"[""dream pop"", ""electropop"", ""indie pop"", ""pop music"", ""synth-pop""]","[""Q592330"", ""Q188450"", ""Q842324"", ""Q37073"", ""Q1298934""]",e5712ceb-c37a-4c49-a11c-ccf4e21852d4
+Q1364244,Alcazar,"[""disco"", ""Eurodance"", ""pop music""]","[""Q58339"", ""Q216961"", ""Q37073""]",8d5e244c-04f6-4d2d-ac98-3b0f0e33b3e2
+Q1369287,Yanou,"[""Eurodance""]","[""Q216961""]",433ccb7d-440a-4fa9-aeee-11cb74254f7b
+Q1384772,Exposé,"[""adult contemporary music"", ""freestyle music"", ""pop music"", ""rhythm and blues""]","[""Q378988"", ""Q655514"", ""Q37073"", ""Q45981""]",c9a9f9c2-2396-446e-8220-603114bef4dc
+Q138824,Danna Paola,"[""Latin pop"", ""Latin R&B"", ""reggaeton""]","[""Q547137"", ""Q85775929"", ""Q202930""]",3ad91c4e-ef5a-4d7c-99e7-21a8b0c9379d
+Q1393997,Becky G,"[""hip-hop"", ""Latin music"", ""Latin pop"", ""pop music"", ""reggaeton""]","[""Q11401"", ""Q18345375"", ""Q547137"", ""Q37073"", ""Q202930""]",eb90c8b8-d733-4c14-a293-105c3d1ba9b3
+Q1395622,Fangoria,"[""synth-pop""]","[""Q1298934""]",0579e174-f377-4fbb-a3bf-db7ddc7aabb1
+Q1395989,Patrick Cowley,"[""disco"", ""electronic music"", ""Hi-NRG""]","[""Q58339"", ""Q9778"", ""Q606393""]",32e68aa4-72cf-4421-95dc-6d46b55702dc
+Q1430509,Miami Sound Machine,,,72b3b981-92b7-4b5c-8a83-35717358b76e
+Q14441,Liza Minnelli,"[""jazz"", ""pop music"", ""traditional pop""]","[""Q8341"", ""Q37073"", ""Q1196752""]",34cdf83c-0ba8-4411-814f-c3ef44588521
+Q1450,Bruno Mars,"[""contemporary R&B"", ""funk"", ""hip-hop"", ""new wave"", ""pop music"", ""reggae""]","[""Q850412"", ""Q164444"", ""Q11401"", ""Q187760"", ""Q37073"", ""Q9794""]",afb680f2-b6eb-4cd7-a70b-a63b25c763d5
+Q1453598,Freemasons,"[""dance music"", ""electronica"", ""house music""]","[""Q316930"", ""Q817138"", ""Q20502""]",ae934b5b-0236-431f-a9dc-81406c10e66c
+Q145514,Wanessa Camargo,"[""electronic music"", ""pop music"", ""sertanejo""]","[""Q9778"", ""Q37073"", ""Q1958273""]",d3acca3b-2a75-4b2d-b15c-a5f6ee723b45
+Q1457831,Steps,"[""pop music""]","[""Q37073""]",19659aa7-cd3a-4bfe-bca0-6943e9e5c6e0
+Q151231,Annie Lennox,"[""new wave"", ""pop music"", ""rock music""]","[""Q187760"", ""Q37073"", ""Q11399""]",3e30aebd-0557-4cfd-8fb9-3945afa5d72b
+Q15123969,Sam Smith,"[""contemporary R&B"", ""pop music"", ""rhythm and blues"", ""soul""]","[""Q850412"", ""Q37073"", ""Q45981"", ""Q131272""]",5a85c140-dcf9-4dd2-b2c8-aff0471549f3
+Q151892,Ariana Grande,"[""contemporary R&B"", ""electronic dance music"", ""pop music""]","[""Q850412"", ""Q851213"", ""Q37073""]",f4fdbb4c-e4b7-47a0-b83b-d91bbfcfa387
+Q15279395,Ella Eyre,"[""pop music""]","[""Q37073""]",f7602b15-66cc-4b31-b3b6-ed3c0a29eea3
+Q1529105,Gladys Knight & the Pips,"[""rhythm and blues"", ""soul""]","[""Q45981"", ""Q131272""]",ca825016-f7fd-4ccf-a523-6ee36ea88828
+Q153056,Destiny's Child,"[""hip-hop"", ""rhythm and blues""]","[""Q11401"", ""Q45981""]",a796b92e-c137-4895-9c89-10f900617a4f
+Q153290,Ida Corr,"[""dance music"", ""pop music"", ""rhythm and blues""]","[""Q316930"", ""Q37073"", ""Q45981""]",83185ddf-b036-4255-bc1f-114f4746202a
+Q1533339,The Go-Go's,"[""new wave"", ""pop rock"", ""power pop"", ""punk rock""]","[""Q187760"", ""Q484641"", ""Q837837"", ""Q3071""]",eec163e4-a013-4af0-9641-c5b2df41fff7
+Q154454,NSYNC,"[""contemporary R&B"", ""dance-pop"", ""teen pop""]","[""Q850412"", ""Q211756"", ""Q739138""]",603ba565-3967-4be1-931e-9cb945394e86
+Q1545,Cyndi Lauper,"[""adult contemporary music"", ""blues"", ""country music"", ""dance-pop"", ""dance-rock"", ""new wave"", ""pop rock"", ""rock music""]","[""Q378988"", ""Q9759"", ""Q83440"", ""Q211756"", ""Q2281409"", ""Q187760"", ""Q484641"", ""Q11399""]",7bd9e20e-74b9-446a-a2ed-a223f82a36e7
+Q1545961,Salt-N-Pepa,"[""girl group"", ""hip-hop""]","[""Q641066"", ""Q11401""]",26bcd35d-56a3-4e4d-8ad7-7bc5787c3af1
+Q155079,Missy Elliott,"[""contemporary R&B"", ""hip-hop"", ""neo soul"", ""pop rap"", ""progressive rap""]","[""Q850412"", ""Q11401"", ""Q268253"", ""Q2572585"", ""Q107572242""]",a0b8cb9e-7532-45fe-a74c-30e7c4009a39
+Q155412,Toni Braxton,"[""adult contemporary music"", ""contemporary R&B"", ""rhythm and blues"", ""soul"", ""urban contemporary""]","[""Q378988"", ""Q850412"", ""Q45981"", ""Q131272"", ""Q2529400""]",3c8a8696-e176-4c46-a2d3-48b6b1525c7f
+Q156298,Boney M.,"[""disco"", ""Eurodisco"", ""Hi-NRG"", ""Italo disco"", ""pop music"", ""reggae"", ""soul""]","[""Q58339"", ""Q1374731"", ""Q606393"", ""Q744417"", ""Q37073"", ""Q9794"", ""Q131272""]",5403bf6e-bc1d-4e62-b31f-926a2bf66a14
+Q156305,A-ha,"[""alternative rock"", ""electronic rock"", ""new wave"", ""pop rock"", ""soft rock"", ""synth-pop""]","[""Q11366"", ""Q325504"", ""Q187760"", ""Q484641"", ""Q217191"", ""Q1298934""]",7364dea6-ca9a-48e3-be01-b44ad0d19897
+Q156491,Bonnie Tyler,"[""country music"", ""pop music"", ""pop rock"", ""soft rock""]","[""Q83440"", ""Q37073"", ""Q484641"", ""Q217191""]",0aa8294b-6332-4b65-b677-e3a1f8591d3b
+Q157400,Idina Menzel,"[""Broadway theatre"", ""musical play"", ""pop music""]","[""Q235065"", ""Q2743"", ""Q37073""]",929ca8c3-5df3-4fe9-bc59-f8d603780bce
+Q15744507,Jess Glynne,"[""contemporary R&B"", ""dance-pop"", ""house music"", ""pop music"", ""rhythm and blues"", ""soul""]","[""Q850412"", ""Q211756"", ""Q20502"", ""Q37073"", ""Q45981"", ""Q131272""]",89ccd7c3-b4f8-45a6-a53f-e903eaaf96be
+Q15838567,Rahim Redcar,"[""art pop"", ""electropop"", ""experimental pop"", ""indie pop"", ""synth-pop""]","[""Q25094849"", ""Q188450"", ""Q25094591"", ""Q842324"", ""Q1298934""]",9c90ffbf-b137-4dee-bfcc-b8010787840d
+Q158419,Little Mix,"[""contemporary R&B""]","[""Q850412""]",38f59974-2f4d-4bfa-b2e3-d2696de1b675
+Q15862,Queen,"[""art rock"", ""glam rock"", ""hard rock"", ""heavy metal music"", ""pop rock"", ""progressive rock"", ""rock music"", ""traditional heavy metal""]","[""Q217467"", ""Q76092"", ""Q83270"", ""Q38848"", ""Q484641"", ""Q49451"", ""Q11399"", ""Q1133657""]",0383dadf-2a4e-4d10-a46a-e9e041da8eb3
+Q15880363,Oscar and the Wolf,"[""synth-pop""]","[""Q1298934""]",74e6bd6b-46fd-4f6a-80e1-c16e8169a21c
+Q15897,Amy Winehouse,"[""blue-eyed soul"", ""contemporary R&B"", ""jazz"", ""neo soul"", ""reggae"", ""rhythm and blues"", ""soul""]","[""Q885561"", ""Q850412"", ""Q8341"", ""Q268253"", ""Q9794"", ""Q45981"", ""Q131272""]",dfe9a7c4-8cf2-47f4-9dcb-d233c2b86ec3
+Q15948790,Tove Lo,"[""electropop"", ""indie pop"", ""pop music"", ""synth-pop""]","[""Q188450"", ""Q842324"", ""Q37073"", ""Q1298934""]",56756959-1e78-429c-b897-e1d056cb0225
+Q160009,Pink,"[""contemporary R&B"", ""pop music"", ""pop rock""]","[""Q850412"", ""Q37073"", ""Q484641""]",f4d5cc07-3bc9-4836-9b15-88a08359bc63
+Q16149516,Morissette,"[""ballad"", ""contemporary R&B"", ""original Pilipino music"", ""pop music""]","[""Q182659"", ""Q850412"", ""Q107565104"", ""Q37073""]",fb0da61e-9d6f-4459-91fc-7ff7a603d89a
+Q16150821,Allie X,"[""synth-pop""]","[""Q1298934""]",7c922f2c-9d2b-4f37-a139-cddb83722ab3
+Q16185856,Bebe Rexha,"[""contemporary R&B"", ""pop music""]","[""Q850412"", ""Q37073""]",db8fad3a-e131-47a1-8782-c2ee93708cdd
+Q16202297,DJ Cassidy,,,6aec87f4-c4be-41a6-8ef4-2b5955261481
+Q162202,Nicki Minaj,"[""contemporary R&B"", ""dance music"", ""hip-hop"", ""pop music"", ""pop rap""]","[""Q850412"", ""Q316930"", ""Q11401"", ""Q37073"", ""Q2572585""]",1036b808-f58c-4a3e-b461-a2c4492ecf1b
+Q16232225,Lizzo,"[""contemporary R&B"", ""gospel music"", ""hip-hop"", ""soul""]","[""Q850412"", ""Q180268"", ""Q11401"", ""Q131272""]",8fb5370b-9568-4b61-9da5-2aa12c9928db
+Q16236194,Becky Hill,"[""bassline"", ""club/dance music"", ""contemporary R&B"", ""dance-pop"", ""deep house"", ""drum and bass"", ""electro"", ""electronic dance music"", ""house music"", ""pop music"", ""UK funky""]","[""Q4846346"", ""Q11787389"", ""Q850412"", ""Q211756"", ""Q874038"", ""Q188994"", ""Q217597"", ""Q851213"", ""Q20502"", ""Q37073"", ""Q9364028""]",27bc6f5b-4585-49ab-8d7d-c62b59f5f010
+Q16269806,Rosana Fiengo,"[""música popular brasileira"", ""post-punk""]","[""Q1046768"", ""Q598929""]",48b9a301-c49e-438a-8190-7bee614c4ea9
+Q1631,Édith Piaf,"[""ballade"", ""chanson"", ""chanson réaliste""]","[""Q805130"", ""Q1062400"", ""Q2956171""]",4f8ef4a3-40fa-46b5-8773-97686a8424f4
+Q163211,Lita Ford,"[""glam metal"", ""hard rock"", ""heavy metal music""]","[""Q188539"", ""Q83270"", ""Q38848""]",f20ba447-269a-445a-9347-c1ec8632c455
+Q16337938,Ludmilla,"[""Afrobeat"", ""axé"", ""contemporary R&B"", ""electropop"", ""funk carioca"", ""pagode"", ""pagode baiano"", ""pop music"", ""reggaeton"", ""trap music""]","[""Q388296"", ""Q1435485"", ""Q850412"", ""Q188450"", ""Q1931130"", ""Q3360459"", ""Q25448883"", ""Q37073"", ""Q202930"", ""Q2913982""]",cf71e106-1003-4390-8477-cf268229df66
+Q16337939,Pocah,"[""funk carioca""]","[""Q1931130""]",9df10c86-274d-469e-a303-83304b6a9715
+Q16730833,Kiesza,"[""electronic music"", ""folk music"", ""house music"", ""pop music""]","[""Q9778"", ""Q43343"", ""Q20502"", ""Q37073""]",87ff5ccd-64cd-45d6-bba3-ba2647e85d74
+Q168274,Taylor Dayne,"[""contemporary R&B"", ""house music"", ""pop music"", ""soul""]","[""Q850412"", ""Q20502"", ""Q37073"", ""Q131272""]",c0cd3de7-4654-482b-913b-6fd7dc4ce9a4
+Q16852093,Keys N Krates,"[""dancehall""]","[""Q474027""]",1ed5c328-840d-43b6-8455-8d1b4e7f3080
+Q169461,Anahi,"[""pop music""]","[""Q37073""]",4792522c-9eec-4491-9640-8922d5fbf2c5
+Q16954932,The Luvvers,,,
+Q16995320,Jax Jones,"[""house music""]","[""Q20502""]",a2507d4d-3387-4d31-a6e8-f2c9794fb37e
+Q171235,Thalía,"[""Latin pop"", ""Latin rock"", ""reggae"", ""reggaeton"", ""salsa""]","[""Q547137"", ""Q185162"", ""Q9794"", ""Q202930"", ""Q189825""]",ae33ce8d-f41a-4f6b-b9c6-7859acbd04ef
+Q17386593,Maris Racal,,,
+Q17403494,Meghan Trainor,"[""contemporary R&B"", ""dance-pop"", ""doo-wop"", ""pop music"", ""soul""]","[""Q850412"", ""Q211756"", ""Q546359"", ""Q37073"", ""Q131272""]",b2029169-2574-4305-820f-252a5fde3697
+Q1744,Madonna,"[""adult contemporary music"", ""contemporary R&B"", ""dance music"", ""dance-pop"", ""electronic music"", ""folk music"", ""jazz"", ""pop music"", ""pop rock""]","[""Q378988"", ""Q850412"", ""Q316930"", ""Q211756"", ""Q9778"", ""Q43343"", ""Q8341"", ""Q37073"", ""Q484641""]",79239441-bfd5-4981-a70c-55c3f15c1287
+Q1768,Ella Fitzgerald,"[""jazz"", ""soul"", ""swing"", ""traditional pop""]","[""Q8341"", ""Q131272"", ""Q203775"", ""Q1196752""]",54799c0e-eb45-4eea-996d-c4d71a63c499
+Q1777698,Evanescence,"[""alternative metal"", ""alternative rock"", ""gothic metal"", ""hard rock"", ""industrial rock"", ""symphonic metal""]","[""Q20378"", ""Q11366"", ""Q178145"", ""Q83270"", ""Q968730"", ""Q486415""]",f4a31f0a-51dd-4fa7-986d-3095c40c5ed9
+Q1790,Kim Wilde,"[""Hi-NRG"", ""new wave"", ""pop music"", ""pop rock"", ""rock music"", ""synth-pop""]","[""Q606393"", ""Q187760"", ""Q37073"", ""Q484641"", ""Q11399"", ""Q1298934""]",4b462375-c508-432a-8c88-ceeec38b16ae
+Q180004,Fergie,"[""contemporary R&B"", ""hip-hop"", ""pop music"", ""pop rap""]","[""Q850412"", ""Q11401"", ""Q37073"", ""Q2572585""]",1c46e82f-4764-4d82-a33b-5d5aee5e2881
+Q180453,Dolly Parton,"[""ballad"", ""bluegrass music"", ""country music"", ""country pop"", ""folk music"", ""gospel music"", ""pop music""]","[""Q182659"", ""Q213714"", ""Q83440"", ""Q2280497"", ""Q43343"", ""Q180268"", ""Q37073""]",1d543e07-d0d2-4834-a8db-d65c50c2a856
+Q181484,Sia,"[""electropop"", ""indie pop""]","[""Q188450"", ""Q842324""]",2f548675-008d-4332-876c-108b0c7ab9c5
+Q18233,ABBA,"[""dance music"", ""disco"", ""Eurodisco"", ""Europop"", ""glam rock"", ""music of Sweden"", ""pop music"", ""pop rock"", ""Scandinavian pop""]","[""Q316930"", ""Q58339"", ""Q1374731"", ""Q517415"", ""Q76092"", ""Q846784"", ""Q37073"", ""Q484641"", ""Q109833526""]",d87e52c5-bb8d-4da8-b941-9f4928627dc8
+Q182725,Etta James,"[""blues"", ""gospel music"", ""jazz"", ""rhythm and blues"", ""rock and roll"", ""soul""]","[""Q9759"", ""Q180268"", ""Q8341"", ""Q45981"", ""Q7749"", ""Q131272""]",e22d2f66-881e-41ca-9356-544697ee5f90
+Q183508,Tiësto,"[""deep house"", ""electro house"", ""electronic dance music"", ""electronica"", ""future house"", ""hardcore"", ""progressive house"", ""trance""]","[""Q874038"", ""Q627906"", ""Q851213"", ""Q817138"", ""Q20021059"", ""Q388906"", ""Q915152"", ""Q170435""]",aabb1d9f-be12-45b3-a84d-a1fc3e8181fd
+Q184249,Kelly Rowland,"[""contemporary R&B"", ""dance-pop"", ""electronic dance music"", ""hip-hop"", ""pop music"", ""soul""]","[""Q850412"", ""Q211756"", ""Q851213"", ""Q11401"", ""Q37073"", ""Q131272""]",31bea673-d23a-4889-8da1-7cb040863268
+Q18439233,Loïc Nottet,"[""indie pop"", ""pop music""]","[""Q842324"", ""Q37073""]",20607ae1-bc68-42b9-b727-ed58ae6f4318
+Q185002,Mylène Farmer,"[""dance music"", ""dark pop"", ""dark wave"", ""ethereal wave"", ""Europop"", ""French pop"", ""Gothic pop"", ""pop music"", ""pop rock"", ""synth-pop"", ""trip hop""]","[""Q316930"", ""Q23301960"", ""Q3840596"", ""Q284543"", ""Q517415"", ""Q1162954"", ""Q130392790"", ""Q37073"", ""Q484641"", ""Q1298934"", ""Q205560""]",18b23026-ed29-445a-9bb4-4e86598ab5a9
+Q185165,Olivia Newton-John,"[""country music"", ""dance-pop"", ""folk music"", ""pop music"", ""pop rock""]","[""Q83440"", ""Q211756"", ""Q43343"", ""Q37073"", ""Q484641""]",10ccb5d8-f9d5-4954-9441-3419b522a214
+Q18534249,Halsey,"[""alternative pop"", ""alternative R&B"", ""alternative rock"", ""art pop"", ""contemporary R&B"", ""electropop"", ""indie pop"", ""pop music"", ""synth-pop""]","[""Q95469495"", ""Q7118426"", ""Q11366"", ""Q25094849"", ""Q850412"", ""Q188450"", ""Q842324"", ""Q37073"", ""Q1298934""]",3377f3bb-60fc-4403-aea9-7e800612e060
+Q185465,Paula Abdul,"[""contemporary R&B"", ""pop music"", ""soul""]","[""Q850412"", ""Q37073"", ""Q131272""]",275d1fca-22e8-46b9-85e6-c3523098a599
+Q185610,will.i.am,"[""contemporary R&B"", ""electronic dance music"", ""hip-hop"", ""pop music""]","[""Q850412"", ""Q851213"", ""Q11401"", ""Q37073""]",d574c9bd-46f6-440a-8d6a-8412a283eeb1
+Q18574071,Yelle,"[""synth-pop""]","[""Q1298934""]",f43d43c8-eedf-4628-99b0-04120e7124c8
+Q18608591,Years & Years ft. Kylie Minogue,"[""alternative dance""]","[""Q2187392""]",9f23b7c3-baa6-4e38-b1a9-5c38359ad982
+Q1860888,Mai Charoenpura,"[""pop music""]","[""Q37073""]",ee19174f-49de-44d0-825b-bfaf0f73fb62
+Q18637137,Kelsea Ballerini,"[""country pop"", ""folk music""]","[""Q2280497"", ""Q43343""]",779d1126-e48c-43f2-8b51-005f3b116d7e
+Q187844,Pitbull,"[""crunk"", ""dancehall"", ""hip-hop"", ""Latin hip-hop"", ""pop music"", ""pop rap"", ""reggaeton""]","[""Q936573"", ""Q474027"", ""Q11401"", ""Q3827483"", ""Q37073"", ""Q2572585"", ""Q202930""]",d262ea27-3ffe-40f7-b922-85c42d625e67
+Q18804,Rebecca Black,"[""pop music""]","[""Q37073""]",312c7cc1-9b5c-4406-963b-9f73f50674c0
+Q18810940,Camila Cabello,"[""contemporary R&B"", ""Gothic pop"", ""Latin pop"", ""pop music""]","[""Q850412"", ""Q130392790"", ""Q547137"", ""Q37073""]",01b8b5bf-06cb-45da-85fb-61ada72fcd69
+Q18814,Jessie J,"[""pop music""]","[""Q37073""]",d24fb461-dee8-41fc-bb15-2f13bb2644a6
+Q1882185,M People,"[""dance-pop"", ""house music""]","[""Q211756"", ""Q20502""]",f6f69dba-4c49-4f1b-a6bc-678c1154f32d
+Q188461,Dannii Minogue,"[""dance music"", ""disco"", ""pop music"", ""synth-pop""]","[""Q316930"", ""Q58339"", ""Q37073"", ""Q1298934""]",4cab12f3-af12-4a55-ade2-606bd9524425
+Q190231,Adam Lambert,"[""dance-pop"", ""electronic music"", ""pop music"", ""pop rock"", ""synth-pop""]","[""Q211756"", ""Q9778"", ""Q37073"", ""Q484641"", ""Q1298934""]",e942594a-91cc-427a-8beb-6815c28e9254
+Q1906374,Mary Mary,"[""rhythm and blues"", ""urban contemporary gospel""]","[""Q45981"", ""Q5967604""]",6413506f-e22b-412c-9f19-239db7df21f2
+Q1918899,Mel and Kim,"[""dance-pop""]","[""Q211756""]",7a9e37d6-4396-415b-80f6-4b23b1c041df
+Q192402,Rufus Wainwright,"[""indie pop"", ""pop music""]","[""Q842324"", ""Q37073""]",78e46ae5-9bfd-433b-be3f-19e993d67ecc
+Q192410,Jennifer Hudson,"[""contemporary R&B"", ""pop music"", ""rhythm and blues"", ""soul""]","[""Q850412"", ""Q37073"", ""Q45981"", ""Q131272""]",95b5d5b5-46c4-4c3e-89d5-ffe9236427ac
+Q192655,Lara Fabian,"[""operatic pop"", ""pop music"", ""pop rock""]","[""Q2336819"", ""Q37073"", ""Q484641""]",7a1daf7f-b972-4808-bc03-2e1e3a79dce0
+Q1931208,Michel'le,"[""contemporary R&B""]","[""Q850412""]",106e8865-ab5f-44bd-8b47-454d4c7205e0
+Q193676,Ludacris,"[""Atlanta hip-hop"", ""crunk"", ""dirty rap"", ""dirty south"", ""gangsta rap"", ""hardcore hip-hop"", ""Southern hip-hop""]","[""Q4816198"", ""Q936573"", ""Q3709211"", ""Q8560269"", ""Q753679"", ""Q966564"", ""Q1253172""]",0638ba22-040f-438d-83a5-9b670c4adaf5
+Q193697,Sugababes,"[""contemporary R&B"", ""dance music"", ""electropop"", ""pop music""]","[""Q850412"", ""Q316930"", ""Q188450"", ""Q37073""]",dfa715ac-b536-44df-af43-570d3ea3edec
+Q19632119,Sofía Reyes,"[""Latin pop"", ""Latin R&B"", ""pop rock""]","[""Q547137"", ""Q85775929"", ""Q484641""]",d2f9426f-1dc9-4b95-9ed9-f101787378e4
+Q19750540,Jade,"[""adult contemporary music"", ""dance music"", ""dance-pop"", ""disco"", ""electro house"", ""hypertechno"", ""nu-disco"", ""pop music""]","[""Q378988"", ""Q316930"", ""Q211756"", ""Q58339"", ""Q627906"", ""Q126335126"", ""Q4045538"", ""Q37073""]",f4108df8-cf1f-4279-a840-599b2a291127
+Q19848,Lady Gaga,"[""art pop"", ""dance-pop"", ""electronic dance music"", ""electropop"", ""pop music"", ""synth-pop""]","[""Q25094849"", ""Q211756"", ""Q851213"", ""Q188450"", ""Q37073"", ""Q1298934""]",650e7db6-b795-4eb5-a702-5ea2fc46c848
+Q199369,Naomi Campbell,,,e24c9413-49b6-4d4b-9e31-cf07d02a9782
+Q20090091,Alessia Cara,"[""alternative R&B"", ""contemporary R&B"", ""indie pop"", ""pop music"", ""soul""]","[""Q7118426"", ""Q850412"", ""Q842324"", ""Q37073"", ""Q131272""]",97e69730-3791-423b-9770-287261588854
+Q202536,Paulina Rubio,"[""music of Latin America""]","[""Q727781""]",5938c629-1d06-480b-9780-859b153af11e
+Q202741,Blondie,"[""dance-rock"", ""new wave"", ""post-punk"", ""power pop"", ""rock music""]","[""Q2281409"", ""Q187760"", ""Q598929"", ""Q837837"", ""Q11399""]",4d2956d1-a3f7-44bb-9a41-67563e1a0c94
+Q202801,Vanessa Williams,"[""contemporary R&B"", ""dance music"", ""gospel music"", ""jazz"", ""pop music"", ""rapping"", ""soul""]","[""Q850412"", ""Q316930"", ""Q180268"", ""Q8341"", ""Q37073"", ""Q6010"", ""Q131272""]",7cce3b8e-623c-4078-b079-837cbcf638c4
+Q203223,Ciara,"[""contemporary R&B"", ""pop music""]","[""Q850412"", ""Q37073""]",03172286-f7ed-4864-a4db-459cd5ca9790
+Q205473,Girls Aloud,"[""dance-pop"", ""electropop"", ""pop music""]","[""Q211756"", ""Q188450"", ""Q37073""]",a0b2f210-cd3a-453d-937d-e4f2658d17c7
+Q207706,Eurythmics,"[""blue-eyed soul"", ""new wave""]","[""Q885561"", ""Q187760""]",b4d32cff-f19e-455f-86c4-f347d824ca61
+Q20973111,Sigala,,,14266c71-6680-43b4-8913-e15bf05bd788
+Q21088,Zedd,"[""electro house"", ""electronic dance music"", ""house music""]","[""Q627906"", ""Q851213"", ""Q20502""]",56c4b861-0922-4c3a-a9b9-3bfcb00f8274
+Q212772,Cheryl,"[""contemporary R&B"", ""dance-pop"", ""pop music""]","[""Q850412"", ""Q211756"", ""Q37073""]",2d499150-1c42-4ffb-a90c-1cc635519d33
+Q213388,Aqua,"[""bubblegum music"", ""Eurodance"", ""pop music""]","[""Q997481"", ""Q216961"", ""Q37073""]",a1ed5e33-22ff-4e7d-a457-42f4309e135f
+Q214418,The Bangles,"[""alternative rock"", ""Paisley Underground"", ""pop rock"", ""power pop""]","[""Q11366"", ""Q1432934"", ""Q484641"", ""Q837837""]",f31ec2ac-9071-4306-acd1-d2c8321033b5
+Q214959,Harry Belafonte,"[""calypso"", ""folk music"", ""pop music"", ""world music""]","[""Q752785"", ""Q43343"", ""Q37073"", ""Q205049""]",49c48b7f-1ff1-4f02-a1aa-ca1254b46ef2
+Q21520155,Hyphen Hyphen,"[""electropop""]","[""Q188450""]",0ca5a598-a6d4-4fa7-8285-a1dc2fbfe2c2
+Q216899,Sophie Ellis-Bextor,"[""disco"", ""folk music"", ""house music"", ""indie rock"", ""pop music""]","[""Q58339"", ""Q43343"", ""Q20502"", ""Q183504"", ""Q37073""]",c4b87e45-c07a-460f-9c58-8d15328e2964
+Q217360,Florence + the Machine,"[""art rock"", ""indie rock""]","[""Q217467"", ""Q183504""]",5fee3020-513b-48c2-b1f7-4681b01db0c6
+Q217427,La Toya Jackson,"[""dance-pop"", ""house music"", ""pop music"", ""rhythm and blues"", ""soul""]","[""Q211756"", ""Q20502"", ""Q37073"", ""Q45981"", ""Q131272""]",7a0a724b-6c98-4a7a-9991-2faf659d3f8b
+Q218042,Jessie Ware,"[""disco"", ""electronic music"", ""pop music"", ""rhythm and blues"", ""soul""]","[""Q58339"", ""Q9778"", ""Q37073"", ""Q45981"", ""Q131272""]",6ed40778-8d03-4a5c-ad35-93cf814627c9
+Q218837,Diana Ross & The Supremes,"[""disco"", ""doo-wop"", ""pop music"", ""rhythm and blues"", ""soul""]","[""Q58339"", ""Q546359"", ""Q37073"", ""Q45981"", ""Q131272""]",c1aa2ec9-53e7-4d90-8d36-bac75832e986
+Q21914464,Dua Lipa,"[""dream pop"", ""funktronica"", ""house music"", ""indie pop"", ""pop music"", ""post-disco"", ""synth-pop""]","[""Q592330"", ""Q1091056"", ""Q20502"", ""Q842324"", ""Q37073"", ""Q1190485"", ""Q1298934""]",6f1a58bf-9b1b-49cf-a44a-6cefad7ae04f
+Q219237,Rick Astley,"[""blue-eyed soul"", ""dance music"", ""dance-pop"", ""disco"", ""soul""]","[""Q885561"", ""Q316930"", ""Q211756"", ""Q58339"", ""Q131272""]",db92a151-1ac2-438b-bc43-b82e149ddd50
+Q219782,Dusty Springfield,"[""blue-eyed soul"", ""pop music"", ""rhythm and blues"", ""soul""]","[""Q885561"", ""Q37073"", ""Q45981"", ""Q131272""]",b896aa8c-2761-40ce-b485-0e1fffd26167
+Q219874,Village People,"[""disco""]","[""Q58339""]",f19d3d49-be22-4ca6-9903-64d86984fbf2
+Q223167,Bob Sinclar,"[""electronic dance music"", ""electronic music"", ""French house""]","[""Q851213"", ""Q9778"", ""Q1455292""]",8347752c-3d59-431d-bb73-f68e29450577
+Q223875,Erykah Badu,"[""neo soul"", ""soul""]","[""Q268253"", ""Q131272""]",321531fc-db73-4ffa-a959-61a61a2908c1
+Q224650,Sarah McLachlan,"[""adult contemporary music"", ""piano rock"", ""pop music"", ""pop rock"", ""rock music"", ""soft rock""]","[""Q378988"", ""Q2090023"", ""Q37073"", ""Q484641"", ""Q11399"", ""Q217191""]",ce58d854-7430-4231-aa44-97f0144b3372
+Q2248393,Kelly Price,"[""soul""]","[""Q131272""]",76afa937-2afb-4359-923f-5faa18070e81
+Q2262063,Seamus Haji,"[""dance music""]","[""Q316930""]",dee99b8d-c5b2-4293-8e95-af49114d6ea0
+Q22786422,Merel Baldé,,,c45ef00c-6156-4e5a-95c8-f187af5d13bd
+Q228909,Mary J. Blige,"[""contemporary R&B"", ""hip-hop soul""]","[""Q850412"", ""Q2256407""]",db76c5ca-d555-4f09-b1db-baa1b713d875
+Q228918,Gloria Gaynor,"[""dance-pop"", ""disco"", ""gospel music"", ""rhythm and blues"", ""soul""]","[""Q211756"", ""Q58339"", ""Q180268"", ""Q45981"", ""Q131272""]",d5c51c36-ac67-4727-91ed-ee9f0df81a2d
+Q229153,Michelle Williams,"[""contemporary R&B"", ""dance music"", ""gospel music"", ""pop music"", ""rhythm and blues""]","[""Q850412"", ""Q316930"", ""Q180268"", ""Q37073"", ""Q45981""]",fac0f203-eb89-4d34-a3c5-8e353356d756
+Q229379,Lil' Kim,"[""contemporary R&B"", ""dirty rap"", ""East Coast hip-hop"", ""gangsta rap"", ""hardcore hip-hop""]","[""Q850412"", ""Q3709211"", ""Q876171"", ""Q753679"", ""Q966564""]",bc1b5c95-e6d6-46b5-957a-5e8908b02c1e
+Q229430,Reba McEntire,"[""country music"", ""folk music"", ""gospel music""]","[""Q83440"", ""Q43343"", ""Q180268""]",3ec17e85-9284-4f4c-8831-4e56c2354cdb
+Q229445,Robyn,"[""contemporary R&B"", ""electropop"", ""pop music"", ""rhythm and blues"", ""synth-pop""]","[""Q850412"", ""Q188450"", ""Q37073"", ""Q45981"", ""Q1298934""]",5a8e07d5-d932-4484-a7f7-e700793a9c94
+Q229498,Chaka Khan,"[""jazz"", ""pop music"", ""rhythm and blues"", ""soul""]","[""Q8341"", ""Q37073"", ""Q45981"", ""Q131272""]",900e9144-019d-4043-86cb-ec0e127c39d0
+Q229716,Lulu,"[""pop music""]","[""Q37073""]",002e9f6e-13af-4347-83c5-f5ace70e0ec4
+Q229821,Agnes,"[""pop music""]","[""Q37073""]",54e93235-2034-478d-b47b-a985828193b7
+Q229891,María Isabel,"[""Latin pop"", ""pop music"", ""reggaeton""]","[""Q547137"", ""Q37073"", ""Q202930""]",03f2f28f-53ab-4d88-a659-0b8dfa0bfd70
+Q2300760,Mitsou,"[""pop music""]","[""Q37073""]",697ab32b-da7c-4b4f-a7f2-15b7c8e09cfd
+Q23013446,4th Impact,,,41a22746-1010-49dd-87fd-cfa70302823c
+Q230340,Soraya,"[""pop music""]","[""Q37073""]",6e17ea5a-0b00-4be1-aeb0-fc518fcb1174
+Q230451,Cher Lloyd,"[""pop music""]","[""Q37073""]",48fbfb0b-92ee-45eb-99c2-0bde4c05962e
+Q230544,Massiel,"[""pop music""]","[""Q37073""]",d797e11e-f963-48f1-8076-67d5748cc5d6
+Q230622,Estelle,"[""contemporary R&B"", ""hip-hop"", ""hip-hop soul"", ""reggae""]","[""Q850412"", ""Q11401"", ""Q2256407"", ""Q9794""]",4c7a5854-6b75-4623-a684-6a3d785d9015
+Q231106,Joan Jett and The Blackhearts,"[""hard rock"", ""punk rock"", ""rock music""]","[""Q83270"", ""Q3071"", ""Q11399""]",f376828a-b438-4fda-bb2e-dcd5fbe81f83
+Q2312716,Belanova,"[""synth-pop""]","[""Q1298934""]",39153756-5ffa-42a1-9b97-0468839021c3
+Q231291,Sandra Kim,"[""pop music""]","[""Q37073""]",60f5e324-d051-42b1-996f-a2a0e4b2c855
+Q231811,Kristin Chenoweth,"[""folk music"", ""gospel music"", ""jazz"", ""musical play"", ""opera"", ""pop music""]","[""Q43343"", ""Q180268"", ""Q8341"", ""Q2743"", ""Q1344"", ""Q37073""]",9031b393-ced7-4685-9e25-d0b43996158a
+Q231942,Natalie Cole,"[""funk"", ""pop music"", ""soul""]","[""Q164444"", ""Q37073"", ""Q131272""]",eb45032c-80da-469c-be20-1d09f08ef37f
+Q23215,Adele,"[""blue-eyed soul"", ""jazz"", ""pop music"", ""rhythm and blues"", ""rock music"", ""soul""]","[""Q885561"", ""Q8341"", ""Q37073"", ""Q45981"", ""Q11399"", ""Q131272""]",cc2c9c3c-b7bc-4b8b-84d8-4fbd8779e493
+Q232288,Fantasia,"[""soul""]","[""Q131272""]",4a5d70ad-89c8-47a1-afb2-4cc26471e113
+Q232479,Sabrina,"[""dance-pop"", ""Eurobeat"", ""freestyle music"", ""Hi-NRG"", ""Italo disco"", ""pop music""]","[""Q211756"", ""Q848852"", ""Q655514"", ""Q606393"", ""Q744417"", ""Q37073""]",3a4fc9e1-81af-4f1e-8ccf-e8e9ab77b3c1
+Q232514,Belinda,"[""dance-pop"", ""electropop"", ""gothic metal"", ""Latin pop"", ""pop music"", ""pop rock""]","[""Q211756"", ""Q188450"", ""Q178145"", ""Q547137"", ""Q37073"", ""Q484641""]",14d78134-bb77-4c1e-8c9b-b74284abf1cc
+Q2333745,Sarah Geronimo,"[""pop music""]","[""Q37073""]",d88dfcf8-72e6-4fb5-bf80-6c0e18d7c7ae
+Q233377,Amerie,"[""soul""]","[""Q131272""]",56ef1af4-5184-49f8-a972-583f35c2485c
+Q233736,Mýa,"[""contemporary R&B"", ""hip-hop"", ""pop music"", ""soul""]","[""Q850412"", ""Q11401"", ""Q37073"", ""Q131272""]",7c5e39c3-7645-4e37-968d-a4e45cd38c5d
+Q233817,Debbie Gibson,"[""dance-pop"", ""freestyle music"", ""house music"", ""pop music"", ""pop rock""]","[""Q211756"", ""Q655514"", ""Q20502"", ""Q37073"", ""Q484641""]",5c7c8529-dcbb-4ff8-b2c9-d363a91756ea
+Q233886,Tiffany,"[""pop music""]","[""Q37073""]",d29c21c5-8ee7-474f-b5fd-55ac9f459d08
+Q233937,Nancy Sinatra,"[""country music"", ""country pop"", ""folk music"", ""jazz"", ""pop music"", ""rock music"", ""traditional pop""]","[""Q83440"", ""Q2280497"", ""Q43343"", ""Q8341"", ""Q37073"", ""Q11399"", ""Q1196752""]",c2e36518-9c3b-4dcb-82ad-a3fc7fe99c67
+Q233962,Elaine Paige,"[""musical play""]","[""Q2743""]",03333a57-b696-44e2-9e19-588c268ebfc6
+Q234161,Alexandra Burke,"[""pop music""]","[""Q37073""]",ed3d345c-20e1-4c26-8384-427c5ac58c38
+Q234174,Marina,"[""dance-pop"", ""indie pop"", ""new wave"", ""synth-pop""]","[""Q211756"", ""Q842324"", ""Q187760"", ""Q1298934""]",7f3d82ee-3817-4367-9eec-f33a312247a1
+Q234356,Janelle Monáe,"[""alternative hip-hop"", ""alternative R&B"", ""contemporary R&B"", ""funk"", ""hip-hop soul"", ""pop music"", ""progressive soul"", ""psychedelic soul"", ""rock music"", ""soul""]","[""Q438503"", ""Q7118426"", ""Q850412"", ""Q164444"", ""Q2256407"", ""Q37073"", ""Q105334717"", ""Q2743435"", ""Q11399"", ""Q131272""]",ee190f6b-7d98-43ec-b924-da5f8018eca0
+Q234677,Pastora Soler,"[""pop music""]","[""Q37073""]",3a2f09c1-fb16-4a98-9dd6-3c67e40d70e8
+Q234687,Alannah Myles,"[""blues"", ""rock music""]","[""Q9759"", ""Q11399""]",14156fcd-ba0f-45be-88c0-e10fb6acf4b2
+Q234754,Shirley Bassey,"[""pop music""]","[""Q37073""]",05ec70a5-3858-4346-a649-fda0a297b8c1
+Q235095,Peaches,"[""electroclash""]","[""Q861823""]",270acfee-1fbe-413e-a0a8-6a35a8b3b66c
+Q235252,Pat Benatar,"[""hard rock"", ""pop rock"", ""rock music""]","[""Q83270"", ""Q484641"", ""Q11399""]",6bc658ea-005f-486b-8f94-33a2e40f7a72
+Q235421,Ana Belén,"[""pop rock""]","[""Q484641""]",f8dff62b-2cc1-4ce9-8def-05a45421f3fe
+Q23543,Selena,"[""contemporary R&B"", ""cumbia"", ""Latin pop"", ""mariachi"", ""pop music"", ""rhythm and blues"", ""soul"", ""tejano music""]","[""Q850412"", ""Q723418"", ""Q547137"", ""Q464129"", ""Q37073"", ""Q45981"", ""Q131272"", ""Q431415""]",03746227-c9f9-4b3b-b2c6-9b31f79564f7
+Q235931,Teena Marie,"[""disco"", ""funk"", ""hip-hop"", ""jazz"", ""rhythm and blues"", ""soul""]","[""Q58339"", ""Q164444"", ""Q11401"", ""Q8341"", ""Q45981"", ""Q131272""]",98cb2d05-0b47-4bc6-b345-792eecbe8449
+Q235940,Ivete Sangalo,"[""axé"", ""Latin jazz"", ""pop music""]","[""Q1435485"", ""Q837389"", ""Q37073""]",d553e89c-3c2a-4f10-9ce1-9eaa74de0129
+Q236318,Faith Evans,"[""contemporary R&B"", ""hip-hop"", ""rhythm and blues"", ""soul""]","[""Q850412"", ""Q11401"", ""Q45981"", ""Q131272""]",ebcd0bad-75ef-4203-b7b3-7af38a9ef198
+Q236361,Gal Costa,"[""bossa nova"", ""música popular brasileira"", ""pop music"", ""psychedelic rock""]","[""Q486263"", ""Q1046768"", ""Q37073"", ""Q206159""]",fc63a914-272d-4b95-9221-61adcce6f793
+Q236497,Loleatta Holloway,"[""soul""]","[""Q131272""]",346fa4f6-3f10-40ec-b8d0-4666e4e8b094
+Q236549,Helene Fischer,"[""folk music"", ""pop music"", ""schlager music""]","[""Q43343"", ""Q37073"", ""Q959583""]",167e1cd2-4a9e-4f34-bcda-2e0acf0a1797
+Q237197,Ladyhawke,"[""new wave"", ""pop music""]","[""Q187760"", ""Q37073""]",2e547c75-36c1-49d0-984e-b14498c936f0
+Q23893181,Pabllo Vittar,"[""forró"", ""funk carioca"", ""pop music"", ""tecno brega""]","[""Q586110"", ""Q1931130"", ""Q37073"", ""Q1634085""]",d9550ac2-7bcf-4655-a3fe-24922e254a74
+Q239030,Yma Sumac,"[""ballade"", ""big band music"", ""electronic dance music"", ""exotica"", ""folk music"", ""jazz"", ""Latin jazz"", ""lounge music"", ""mambo"", ""music of Peru"", ""opera"", ""pop music"", ""rock music""]","[""Q805130"", ""Q105756581"", ""Q851213"", ""Q916387"", ""Q43343"", ""Q8341"", ""Q837389"", ""Q1141081"", ""Q1646666"", ""Q3085344"", ""Q1344"", ""Q37073"", ""Q11399""]",53d86951-706c-41c8-9053-a713ea972395
+Q23907342,Elettra Lamborghini,,,f3a31b90-606a-4305-9e0f-6e7407efc8b0
+Q239195,Hayley Kiyoko,"[""pop music""]","[""Q37073""]",3abc7470-3d67-4272-a24c-439f411b42eb
+Q239917,Tina Arena,"[""pop music"", ""rhythm and blues"", ""soul""]","[""Q37073"", ""Q45981"", ""Q131272""]",c1ccc784-9f18-4369-96b1-38106419b5ad
+Q24006724,Kim Molina,,,95c164c2-8abd-40dd-8ef3-8a3153af0692
+Q240360,Dixie Carter as Julia Sugarbaker,,,20c0b269-d8de-4abf-801f-89dfecf95a0d
+Q242005,Diam's,"[""hip-hop""]","[""Q11401""]",abd74614-27a9-40c5-85e3-0d429f8fb834
+Q242084,Lola Flores,"[""copla"", ""flamenco"", ""ranchera""]","[""Q15042720"", ""Q9764"", ""Q727634""]",e9abb900-fba0-4e1b-ae09-a7ea8f72551b
+Q2423005,Isabel Pantoja,,,730e5c7d-4d24-4a43-bc30-85c9ce41e35b
+Q242408,Chenoa,"[""Latin pop"", ""pop music"", ""pop rock"", ""rhythm and blues""]","[""Q547137"", ""Q37073"", ""Q484641"", ""Q45981""]",84d36e65-e9a1-4259-80a5-1b92cbe45162
+Q242432,Shy'm,"[""contemporary R&B"", ""electronic dance music"", ""pop music"", ""soul""]","[""Q850412"", ""Q851213"", ""Q37073"", ""Q131272""]",13490c96-493c-46ea-89fa-cc823fd573e5
+Q242735,Elaine Stritch,,,8d484c99-7ec3-4a12-9514-d22b93c82891
+Q242889,Toni Basil,"[""new wave"", ""pop music""]","[""Q187760"", ""Q37073""]",918bdb15-3c8a-4123-b438-b3cf72782508
+Q248207,Rick James,"[""disco"", ""funk"", ""rhythm and blues"", ""rock music"", ""soul""]","[""Q58339"", ""Q164444"", ""Q45981"", ""Q11399"", ""Q131272""]",cba9cec2-be8d-41bd-91b4-a1cd7de39b0c
+Q249141,Crystal Waters,"[""house music"", ""pop music""]","[""Q20502"", ""Q37073""]",8f4c7ad3-c95c-4d62-a554-3416fb5204f4
+Q25056945,BLACKPINK,"[""electronic dance music"", ""hip-hop"", ""J-pop"", ""K-pop"", ""trap music""]","[""Q851213"", ""Q11401"", ""Q131578"", ""Q213665"", ""Q2913982""]",48646387-1664-4c9a-9139-9bfd091b823c
+Q253480,Vanessa Amorosi,"[""rock music""]","[""Q11399""]",2a94bc7d-d829-4869-b18e-2672c181510b
+Q253607,Tata Young,"[""pop music""]","[""Q37073""]",e6220f19-8fc2-4bc8-8b0e-a2e550445a2a
+Q2536304,La Prohibida,,,8641aa1e-9e72-43cf-a967-ce75a0fb77b9
+Q25396976,Anne-Marie,"[""contemporary R&B"", ""pop music""]","[""Q850412"", ""Q37073""]",e3d5b5ec-101a-4529-9f2d-01dca64cf44e
+Q25432114,Bad Gyal,"[""Latin trap"", ""neoperreo"", ""reggaeton""]","[""Q54329757"", ""Q96395212"", ""Q202930""]",9cb2e99f-d0ba-4aa5-a371-0006b0d34090
+Q258693,Lorie,"[""pop music""]","[""Q37073""]",33bb237a-b6aa-40bf-8122-ce91625f0f01
+Q259152,Rocío Jurado,"[""copla"", ""flamenco"", ""Latin ballad""]","[""Q15042720"", ""Q9764"", ""Q6496560""]",ad0a0af5-be4d-4302-84af-4e69bf91b201
+Q260933,Gina G,"[""pop music""]","[""Q37073""]",03424c93-e5f9-438a-ab9f-2e71440e2b26
+Q26255308,Damso,"[""contemporary R&B"", ""hip-hop"", ""trap music""]","[""Q850412"", ""Q11401"", ""Q2913982""]",71ff695e-896a-4043-aea4-93eadde08d09
+Q265053,Luz Casal,"[""ballad"", ""blues"", ""Latin pop"", ""Latin rock"", ""pop music"", ""pop rock"", ""rock music"", ""variety""]","[""Q182659"", ""Q9759"", ""Q547137"", ""Q185162"", ""Q37073"", ""Q484641"", ""Q11399"", ""Q7915876""]",d9502075-0f5c-4514-b443-de0890340001
+Q2658450,Pilar Montenegro,"[""cumbia""]","[""Q723418""]",411d0b59-1f96-430d-acaf-39261e5057a1
+Q2663405,Divinyls,"[""new wave""]","[""Q187760""]",01d8f486-874f-4914-a455-48446b7de51d
+Q266640,Raffaella Carrà,,,feeef0f7-33d3-4df7-a269-f811489a4125
+Q26876,Taylor Swift,"[""country music"", ""pop music""]","[""Q83440"", ""Q37073""]",20244d07-534f-4eff-b4d4-930878889970
+Q26978747,Elodie,"[""pop music""]","[""Q37073""]",9376f5f6-3d09-472c-b8f3-8137e949afde
+Q2699591,Tini Stoessel,"[""Argentine cumbia"", ""Latin pop"", ""Latin R&B"", ""reggaeton""]","[""Q4789437"", ""Q547137"", ""Q85775929"", ""Q202930""]",95bad1d4-ba1f-4060-940b-d415d66e934e
+Q27031148,Shirin David,,,846c1b6c-38ca-4d8c-829e-0b8a33cbcfe9
+Q270335,Jenifer,"[""pop music"", ""pop rock"", ""variety""]","[""Q37073"", ""Q484641"", ""Q7915876""]",853dbc3e-8e00-4a1c-a2c4-8153eaa96e85
+Q270817,Rosa López,"[""pop music""]","[""Q37073""]",6d8d0515-4316-4b29-93d1-3b700cfa306d
+Q270842,Mari Trini,"[""pop music""]","[""Q37073""]",dc8633d7-f4e8-4017-b037-8fd154fc8f00
+Q271874,Tamia,"[""contemporary R&B"", ""hip-hop"", ""rhythm and blues""]","[""Q850412"", ""Q11401"", ""Q45981""]",2de9f057-67d8-429d-b899-759be13131a9
+Q2748803,Iggy Azalea,"[""electronic dance music"", ""electronic music"", ""electropop"", ""hip-hop"", ""pop music"", ""pop rap"", ""trap music""]","[""Q851213"", ""Q9778"", ""Q188450"", ""Q11401"", ""Q37073"", ""Q2572585"", ""Q2913982""]",3a052c99-8c18-484a-8beb-9873b4fb3106
+Q2749198,Keshia Chanté,"[""contemporary R&B""]","[""Q850412""]",f45e686a-6360-4214-bb40-66ba24b6e7b5
+Q27581861,Charlotte Cardin,"[""bedroom pop"", ""electronic music"", ""jazz"", ""pop music""]","[""Q28746819"", ""Q9778"", ""Q8341"", ""Q37073""]",62a6ba5d-6e8a-406d-a768-44a433ff1f7f
+Q27655344,Rosé,"[""dance-pop"", ""electronic dance music"", ""hip-hop"", ""K-pop""]","[""Q211756"", ""Q851213"", ""Q11401"", ""Q213665""]",7f233cda-eacb-4235-b681-5f7be343a1a2
+Q27671269,Maymay Entrata,,,3b8c8165-f1ac-4f6b-99f2-80af319b133d
+Q277976,A-Trak,"[""electro""]","[""Q217597""]",47ea59b7-81c2-4001-8ac3-567877b3172a
+Q28071144,Raye,"[""contemporary R&B""]","[""Q850412""]",8be564c3-dfba-440b-af8c-4ffbceeef45e
+Q2808,Elton John,"[""glam rock"", ""pop rock"", ""rhythm and blues"", ""rock music"", ""soft rock""]","[""Q76092"", ""Q484641"", ""Q45981"", ""Q11399"", ""Q217191""]",b83bc61f-8451-4a5d-8b8e-7e9ed295e822
+Q282784,Corona,"[""Eurodance"", ""pop music""]","[""Q216961"", ""Q37073""]",098acbe6-c428-4ae2-9cd0-3ba80162befb
+Q2850715,Annalisa,"[""pop music""]","[""Q37073""]",d60d4edc-1b8f-48be-8eeb-2ada05e45c54
+Q285469,Siw Malmkvist,"[""schlager music""]","[""Q959583""]",a5be578c-864a-4de8-be45-c2cb6891c051
+Q287078,ABC,"[""new wave"", ""pop music""]","[""Q187760"", ""Q37073""]",87199477-b0df-4ead-84ee-9b54b4abfc3d
+Q28840001,Rina Sawayama,"[""alternative rock"", ""electropop"", ""J-pop"", ""pop music"", ""rhythm and blues""]","[""Q11366"", ""Q188450"", ""Q131578"", ""Q37073"", ""Q45981""]",52494f9b-789d-4467-bcaf-9915e70cc8f6
+Q28843759,Rosalía,"[""alternative rock"", ""art pop"", ""avant-garde"", ""flamenco"", ""folk music"", ""Latin pop"", ""Latin R&B"", ""new flamenco"", ""reggaeton"", ""urbano music""]","[""Q11366"", ""Q25094849"", ""Q102932"", ""Q9764"", ""Q43343"", ""Q547137"", ""Q85775929"", ""Q3053954"", ""Q202930"", ""Q9048261""]",25f3abd9-63b5-471a-bd25-feb9672dfa11
+Q28933211,Ana Mena,,,905d9c0c-0632-4fab-a7b5-7d33b9699907
+Q289692,Amber,"[""pop music""]","[""Q37073""]",52ee72de-e3d1-4429-9e39-d6bfedfe7295
+Q28974,"Earth, Wind & Fire","[""funk"", ""rhythm and blues""]","[""Q164444"", ""Q45981""]",535afeda-2538-435d-9dd1-5e10be586774
+Q29033668,Cardi B,"[""hip-hop"", ""pop music"", ""pop rap""]","[""Q11401"", ""Q37073"", ""Q2572585""]",2f3c4d70-0462-40da-bba3-0aec5772c556
+Q292386,Fefe Dobson,"[""pop music""]","[""Q37073""]",42f55e6a-7a8d-4e8f-bbc7-da411b41bd15
+Q2934725,Camela,"[""tecnorumba""]","[""Q30902501""]",9e4231ae-bcd3-4a3a-9b20-99260df477a1
+Q294979,Kelis,"[""alternative hip-hop"", ""neo soul"", ""rhythm and blues"", ""soul""]","[""Q438503"", ""Q268253"", ""Q45981"", ""Q131272""]",1239d1bc-cc09-43e0-bcd0-374f60346138
+Q29564107,Billie Eillish,"[""alternative pop"", ""electropop"", ""indie pop""]","[""Q95469495"", ""Q188450"", ""Q842324""]",f4abc0b5-3f7a-4eff-8f78-ac078dbce533
+Q29591607,Juliette Armanet,"[""disco"", ""Europop"", ""rock music""]","[""Q58339"", ""Q517415"", ""Q11399""]",bfc041af-595d-4a0d-9026-8bce9aab3e53
+Q29788794,Yseult,"[""alternative R&B"", ""electro"", ""French contemporary R&B"", ""French pop"", ""neo soul"", ""trap music""]","[""Q7118426"", ""Q217597"", ""Q113509746"", ""Q1162954"", ""Q268253"", ""Q2913982""]",50a948ac-3bf7-4097-ab73-773bc3cb8fed
+Q298209,Willow Smith,"[""alternative pop"", ""alternative R&B"", ""alternative rock"", ""contemporary R&B"", ""dream pop"", ""electronic dance music"", ""experimental pop"", ""hip-hop"", ""indie pop"", ""indie rock"", ""jazz"", ""neo soul"", ""pop music"", ""pop-punk"", ""progressive rock"", ""rock music""]","[""Q95469495"", ""Q7118426"", ""Q11366"", ""Q850412"", ""Q592330"", ""Q851213"", ""Q25094591"", ""Q11401"", ""Q842324"", ""Q183504"", ""Q8341"", ""Q268253"", ""Q37073"", ""Q487914"", ""Q49451"", ""Q11399""]",6bbfc71b-5f18-4e61-82fb-bee0c2a6b5f9
+Q29898660,Jessie Reyez,"[""contemporary R&B""]","[""Q850412""]",18f56081-ccd7-4e07-981a-558c20951ccd
+Q299132,Chamillionaire,"[""dirty south"", ""hip-hop"", ""Southern hip-hop""]","[""Q8560269"", ""Q11401"", ""Q1253172""]",4fbc55bb-61be-4eb7-b4b4-c08c68b4e060
+Q2992193,Vanity 6,"[""rhythm and blues""]","[""Q45981""]",8f8f8cad-974f-4029-9014-1da7cc1861c7
+Q29966238,BINI,"[""bubblegum music"", ""electronic dance music"", ""Pinoy pop"", ""teen pop""]","[""Q997481"", ""Q851213"", ""Q18370965"", ""Q739138""]",9e5e47a9-4fb0-4772-a11a-26a2e2e28671
+Q30449,Avril Lavigne,"[""alternative rock"", ""pop rock"", ""pop-punk"", ""post-grunge"", ""soft rock""]","[""Q11366"", ""Q484641"", ""Q487914"", ""Q379671"", ""Q217191""]",0103c1cc-4a09-4a5d-a344-56ad99a77193
+Q3058238,Tino Casal,"[""glam rock""]","[""Q76092""]",f0924425-e054-4e98-97e8-0f4be5ea89c3
+Q3087893,Fifth Harmony,"[""pop music""]","[""Q37073""]",e565610b-9a8f-451d-b594-ea658d76f725
+Q30933614,Gloria Groove,"[""contemporary R&B"", ""dancehall"", ""funk carioca"", ""hip-hop"", ""pop music"", ""trap music""]","[""Q850412"", ""Q474027"", ""Q1931130"", ""Q11401"", ""Q37073"", ""Q2913982""]",30af9387-037c-4f4f-9a81-17c6d9f5a26e
+Q31013,Patti LaBelle,"[""rhythm and blues"", ""soul""]","[""Q45981"", ""Q131272""]",f319ec6a-9290-449b-baef-4244809c487a
+Q311306,Luther Vandross,"[""funk"", ""soul""]","[""Q164444"", ""Q131272""]",816d9b5d-eaf9-4a97-b5f7-6e82cd01aafe
+Q313138,Redman,"[""East Coast hip-hop"", ""hardcore hip-hop"", ""psychedelic hip-hop"", ""psychedelic rap""]","[""Q876171"", ""Q966564"", ""Q2106887"", ""Q121667432""]",1f1f6737-b930-46fc-8d25-110bb99f7490
+Q313453,Stromae,"[""Belgian hip hop"", ""dance-pop"", ""disco house"", ""electro house"", ""electronic dance music"", ""electronic music"", ""electropop"", ""Eurodance"", ""hip-hop"", ""house music"", ""new beat"", ""pop music"", ""pop rap"", ""synth-pop""]","[""Q815536"", ""Q211756"", ""Q360596"", ""Q627906"", ""Q851213"", ""Q9778"", ""Q188450"", ""Q216961"", ""Q11401"", ""Q20502"", ""Q1890098"", ""Q37073"", ""Q2572585"", ""Q1298934""]",ab2528d9-719f-4261-8098-21849222a0f2
+Q3182888,Marsha Vadhanapanich,,,6fd36a81-23ed-4a2a-9739-34408898599b
+Q3190054,Junior,"[""soul"", ""swingbeat""]","[""Q131272"", ""Q105697907""]",a93ad03a-8ecd-4b2b-8b93-9a2cfc9d1d27
+Q3269965,Larusso,"[""pop music""]","[""Q37073""]",ce402926-ad80-4555-a24b-fca1dc84911a
+Q3291259,Marianas Trench,"[""pop rock""]","[""Q484641""]",e358276d-4377-4b9b-88dd-db0d17b0e3c6
+Q3296457,María Jiménez,,,9beb3dae-2bc8-4d05-afb7-2c9ddb06fe52
+Q33605,Kesha,"[""country music"", ""dance music"", ""dance-pop"", ""electropop"", ""pop rap"", ""pop rock"", ""rock music"", ""synth-pop""]","[""Q83440"", ""Q316930"", ""Q211756"", ""Q188450"", ""Q2572585"", ""Q484641"", ""Q11399"", ""Q1298934""]",fab34286-b8e1-4879-bce3-194e1358fbd2
+Q33952045,Maria Lynn Ehren,,,
+Q34086,Justin Bieber,"[""contemporary R&B"", ""electronic dance music"", ""pop music""]","[""Q850412"", ""Q851213"", ""Q37073""]",e0140a67-e4d1-4f13-8a01-364355bee46e
+Q34389,Whitney Houston,"[""gospel music"", ""pop music"", ""rhythm and blues"", ""soul"", ""urban contemporary""]","[""Q180268"", ""Q37073"", ""Q45981"", ""Q131272"", ""Q2529400""]",0307edfc-437c-4b48-8700-80680e66a228
+Q34424,Shakira,"[""contemporary R&B"", ""dance music"", ""folk music"", ""Latin pop"", ""Latin rock"", ""pop music"", ""pop rock"", ""rock music"", ""world music""]","[""Q850412"", ""Q316930"", ""Q43343"", ""Q547137"", ""Q185162"", ""Q37073"", ""Q484641"", ""Q11399"", ""Q205049""]",bf24ca37-25f4-4e34-9aec-460b94364cfc
+Q34584,Anastacia,"[""blue-eyed soul"", ""contemporary R&B"", ""dance-pop"", ""pop music"", ""pop rock"", ""rock music""]","[""Q885561"", ""Q850412"", ""Q211756"", ""Q37073"", ""Q484641"", ""Q11399""]",d3b2bec4-b70e-460e-b433-a865ceac2de8
+Q349041,Afrojack,"[""electro house"", ""electronic dance music"", ""moombahton""]","[""Q627906"", ""Q851213"", ""Q21092""]",a3ee920f-4e7f-4993-8aca-4b8538cfaa4a
+Q3543286,Pilita Corrales,"[""kundiman"", ""original Pilipino music"", ""Philippine classical music"", ""pop music""]","[""Q6444335"", ""Q107565104"", ""Q106877744"", ""Q37073""]",1118f708-d799-4ca6-8eb2-45d8ad81fc54
+Q3543715,Sam Concepcion,"[""pop music""]","[""Q37073""]",43c42a05-8502-499f-b54c-f138ccbbb855
+Q3545248,Gloc-9 ft. Ebe Dancel,"[""alternative hip-hop"", ""Pinoy hip hop"", ""political hip-hop"", ""rap rock""]","[""Q438503"", ""Q7196456"", ""Q969663"", ""Q877693""]",1b4b3173-6d95-446e-b5a2-35983c44703e
+Q3550451,K Brosas,,,
+Q359066,Martin Solveig,"[""house music""]","[""Q20502""]",06db73fd-57e2-4a6f-bcd3-699fb7bb7af4
+Q360377,DJ Sammy,"[""Eurodance""]","[""Q216961""]",c43e35b8-8234-408b-9a25-07f2fcbeb317
+Q36153,Beyoncé,"[""contemporary R&B"", ""country music"", ""pop music""]","[""Q850412"", ""Q83440"", ""Q37073""]",859d0860-d480-4efd-970c-c05d5f1776b8
+Q36290,Diana Ross,"[""dance music"", ""disco"", ""jazz"", ""pop music"", ""rhythm and blues"", ""soul""]","[""Q316930"", ""Q58339"", ""Q8341"", ""Q37073"", ""Q45981"", ""Q131272""]",60d41417-feda-4734-bbbf-7dcc30e08a83
+Q36844,Rihanna,"[""adult contemporary music"", ""contemporary R&B"", ""dancehall"", ""electronic dance music"", ""pop music""]","[""Q378988"", ""Q850412"", ""Q474027"", ""Q851213"", ""Q37073""]",73e5e69d-3554-40d8-8516-00cb38737a1c
+Q368961,Dead or Alive,"[""gothic rock"", ""post-punk"", ""rock music""]","[""Q485395"", ""Q598929"", ""Q11399""]",98720123-fcec-47be-9e88-29a310fb2942
+Q371238,Kardinal Offishall,"[""hip-hop""]","[""Q11401""]",03647192-f55b-42b2-9a74-db28fcae8fd1
+Q374138,Natalia,"[""pop music""]","[""Q37073""]",a900f340-3ebf-4b4f-89b9-b59a6e9d5337
+Q375820,Fedde le Grand,"[""techno""]","[""Q170611""]",ffa93e03-f6c5-4d78-b0d5-07d0d6de46aa
+Q3778496,Guè,"[""gangsta rap"", ""hip-hop""]","[""Q753679"", ""Q11401""]",16aa5cb9-8e51-4135-a0ad-120e65201468
+Q37793136,Aya Nakamura,"[""Afrobeat"", ""French contemporary R&B"", ""pop urbaine"", ""reggaeton"", ""zouk""]","[""Q388296"", ""Q113509746"", ""Q123707590"", ""Q202930"", ""Q227045""]",cf580d82-3f3e-4b86-8874-7e0fbe794f01
+Q3783993,Heather Parisi,,,72cf5ac2-6de1-4af5-ace8-62a214c54791
+Q3808524,Jo Squillo,,,386de769-a87c-4ea0-916a-e8297393257e
+Q3835554,Livin' Joy,"[""Eurodance""]","[""Q216961""]",3016b5eb-866d-4051-a7fb-d9175853049b
+Q3836525,Lollipop,"[""pop music""]","[""Q37073""]",accd9f28-c48c-4d22-aa98-6f0aa375b56d
+Q388035,Gloria Trevi,"[""pop rock""]","[""Q484641""]",f5b33d1b-e8bc-444e-bc5c-490473aa0f50
+Q388216,Deee-Lite,"[""dance music"", ""house music"", ""rock music""]","[""Q316930"", ""Q20502"", ""Q11399""]",83d401e8-3322-4491-98d3-ec3a567c5047
+Q3891117,Jully Black,"[""contemporary R&B""]","[""Q850412""]",874d16f9-e2e4-4441-be37-bf16ed32290e
+Q39069621,Mabel,"[""pop music""]","[""Q37073""]",3a592f93-5c88-4b7c-a10f-8eb3dcbadde7
+Q3964787,Sonia & Selena,"[""Latin pop""]","[""Q547137""]",9381d6c6-e7f9-4b87-8c39-49dbfdea8878
+Q4013793,Viola Valentino,,,0cbf6137-00e0-4c84-ae54-bf47945398b2
+Q4024856,Zoë Badwi,"[""dance-pop""]","[""Q211756""]",8c63006b-fa34-4c88-8a09-e620d9e3b5c6
+Q403587,Donatella Rettore,"[""middle of the road""]","[""Q3328660""]",98c454b8-aae1-4a0d-9890-8c765cf7f255
+Q40715,Jennifer Lopez,"[""electronic dance music"", ""hip-hop"", ""Latin music"", ""pop music"", ""rhythm and blues""]","[""Q851213"", ""Q11401"", ""Q18345375"", ""Q37073"", ""Q45981""]",f0602f55-1770-483d-89bd-4bae0d0ac086
+Q41076,Mariah Carey,"[""adult contemporary music"", ""contemporary R&B"", ""dance-pop"", ""hip-hop"", ""pop music""]","[""Q378988"", ""Q850412"", ""Q211756"", ""Q11401"", ""Q37073""]",494e8d09-f85b-4543-892f-a5096aed1cd4
+Q41173,Demi Lovato,"[""contemporary R&B"", ""dance-pop"", ""electropop"", ""nu metal"", ""pop music"", ""pop rock"", ""pop-punk"", ""power pop"", ""soul"", ""teen pop""]","[""Q850412"", ""Q211756"", ""Q188450"", ""Q263734"", ""Q37073"", ""Q484641"", ""Q487914"", ""Q837837"", ""Q131272"", ""Q739138""]",faf4cefb-036c-4c88-b93a-5b03dd0a0e6b
+Q41256249,Ralph,,,d393c207-0e06-4496-a663-1cea48c91176
+Q41594,Christina Aguilera,"[""adult contemporary music"", ""blues"", ""contemporary R&B"", ""dance-pop"", ""electro"", ""jazz"", ""pop music"", ""pop rock"", ""soul"", ""synth-pop""]","[""Q378988"", ""Q9759"", ""Q850412"", ""Q211756"", ""Q217597"", ""Q8341"", ""Q37073"", ""Q484641"", ""Q131272"", ""Q1298934""]",b202beb7-99bd-47e7-8b72-195c8d72ebdd
+Q4177928,Zara Larsson,"[""dance-pop"", ""electropop"", ""pop music""]","[""Q211756"", ""Q188450"", ""Q37073""]",134e6410-6954-45d1-bd4a-0f2d2ad5471d
+Q422853,Daniela Romo,,,d266087e-ba8c-4f73-b505-4e1bd69fd5c5
+Q4235,Miley Cyrus,"[""country music"", ""country pop"", ""dance-pop"", ""electropop"", ""hip-hop"", ""pop music"", ""pop rock"", ""rock music"", ""teen pop""]","[""Q83440"", ""Q2280497"", ""Q211756"", ""Q188450"", ""Q11401"", ""Q37073"", ""Q484641"", ""Q11399"", ""Q739138""]",7e9bd05a-117f-4cce-87bc-e011527a8b18
+Q42493,Katy Perry,"[""dance music"", ""electropop"", ""gospel music"", ""pop music"", ""pop rock"", ""rock music"", ""synth-pop""]","[""Q316930"", ""Q188450"", ""Q180268"", ""Q37073"", ""Q484641"", ""Q11399"", ""Q1298934""]",122d63fc-8671-43e4-9752-34e846d62a9c
+Q425821,Mark Ronson,"[""contemporary R&B"", ""hip-hop""]","[""Q850412"", ""Q11401""]",c3c82bdc-d9e7-4836-9746-c24ead47ca19
+Q43148140,Iza,"[""contemporary R&B"", ""pop music""]","[""Q850412"", ""Q37073""]",de25f861-7578-49b2-b646-31d2c561d5ed
+Q43193714,Luísa Sonza,"[""brega funk"", ""música popular brasileira"", ""pop music"", ""pop rock""]","[""Q97278139"", ""Q1046768"", ""Q37073"", ""Q484641""]",ed667cac-2fdb-4401-973b-81c5b4a1717d
+Q433226,Beth,"[""pop music""]","[""Q37073""]",9fda77e4-8235-4f5d-a05c-3657bb550971
+Q434016,Amii Stewart,"[""pop music"", ""soul""]","[""Q37073"", ""Q131272""]",8d1d5ded-96ed-4b5f-9cf0-a2174a2322f0
+Q434682,Deniece Williams,"[""dance music"", ""disco"", ""gospel music"", ""pop music"", ""rhythm and blues"", ""soul""]","[""Q316930"", ""Q58339"", ""Q180268"", ""Q37073"", ""Q45981"", ""Q131272""]",f28dc56d-0bd4-485f-92a2-5c3e0e9b57cd
+Q434907,Loredana Bertè,"[""blue-eyed soul"", ""pop music"", ""rhythm and blues""]","[""Q885561"", ""Q37073"", ""Q45981""]",160d593b-9539-4cdf-b80d-52bfbfef0304
+Q435487,Miquel Brown,"[""pop music""]","[""Q37073""]",cf758367-3438-46f7-8310-c0ef749e5665
+Q436051,Yazz,"[""Christian music"", ""pop music""]","[""Q6452410"", ""Q37073""]",6041bca6-d070-4894-8019-da9538f2c33d
+Q439626,Jennifer Holliday,"[""house music"", ""soul""]","[""Q20502"", ""Q131272""]",52a315e2-5bf1-49fe-b666-fca924c8a0d4
+Q440138,Nina,"[""pop music""]","[""Q37073""]",29716de2-e3bb-4c61-a52f-fcea7e45c941
+Q440551,Cathy Dennis,"[""pop music""]","[""Q37073""]",aee63f14-ab80-4b37-86e4-d06fe05a898c
+Q440676,Blu Cantrell,"[""soul""]","[""Q131272""]",f28cabfc-3cf5-4886-b832-36ab708fbb0a
+Q440893,Cheryl Lynn,"[""soul""]","[""Q131272""]",c2b8f775-455c-44c3-97ca-f377938da19e
+Q4412020,Fat Family,"[""contemporary R&B"", ""soul"", ""traditional black gospel""]","[""Q850412"", ""Q131272"", ""Q880270""]",7339cdf4-a846-48b9-886e-b588ee88fd7a
+Q44398,Falco,"[""hip-hop"", ""pop music"", ""rock music""]","[""Q11401"", ""Q37073"", ""Q11399""]",dcd95aa4-f3ff-492d-a621-8518ada0f58b
+Q444309,Ultra Naté,"[""contemporary R&B"", ""house music""]","[""Q850412"", ""Q20502""]",0004537a-4b12-43eb-a023-04009e738d2e
+Q446854,Regine Velasquez,"[""adult contemporary music"", ""pop music""]","[""Q378988"", ""Q37073""]",b7efc324-d12b-40b5-87a8-b67ffb34a91d
+Q447101,The Kiki Dee Band,"[""soul""]","[""Q131272""]",ccb4d559-44f9-4927-9cf3-cd1530cc5bcc
+Q44738788,Henri PFR,"[""tropical house""]","[""Q18342587""]",94e183b4-17f0-43fd-b57c-e2a3a0d6ad57
+Q44903,Lindsay Lohan,"[""dance music"", ""pop music"", ""pop rock"", ""teen pop""]","[""Q316930"", ""Q37073"", ""Q484641"", ""Q739138""]",63b43c69-b822-4268-bdad-bcde12531f50
+Q4493489,Eleni Foureira,"[""electropop"", ""pop music""]","[""Q188450"", ""Q37073""]",864f7d43-db8c-4d7c-a20b-1c58d8e6edf9
+Q450429,Grace Jones,"[""contemporary R&B"", ""disco"", ""new wave"", ""pop music"", ""rhythm and blues"", ""soul""]","[""Q850412"", ""Q58339"", ""Q187760"", ""Q37073"", ""Q45981"", ""Q131272""]",b1c124b3-cf60-41a6-8699-92728c8a3fe0
+Q451278,Bif Naked,"[""rock music""]","[""Q11399""]",e9a639e2-3840-410a-bd6d-4e7bdb66734d
+Q45192617,Angèle,"[""chanson"", ""pop music""]","[""Q1062400"", ""Q37073""]",dcd4701d-64ec-443d-bfbf-73fc87c44bd6
+Q453841,Tal,"[""chanson"", ""pop music""]","[""Q1062400"", ""Q37073""]",0c7083e0-d1fd-426a-a663-2ee49de4093e
+Q455248,Stacey Q,"[""house music"", ""new wave"", ""pop music""]","[""Q20502"", ""Q187760"", ""Q37073""]",55cf7705-e0bc-4b70-8cba-b85544e2eac9
+Q455704,Jimmy Somerville,"[""Hi-NRG"", ""pop music"", ""synth-pop""]","[""Q606393"", ""Q37073"", ""Q1298934""]",09bc57df-6fc7-40f7-b7e6-2261481f801e
+Q456964,Kristine W,"[""house music""]","[""Q20502""]",93a1aab7-bdbc-4334-bcf6-6889f7a2682a
+Q457622,Deborah Cox,"[""contemporary R&B""]","[""Q850412""]",1978391f-956e-4fe6-93c1-5053b43138c7
+Q4597579,Gwen Guthrie,"[""soul""]","[""Q131272""]",0116ef38-f596-440c-a911-8265c2122ab5
+Q459955,Steve Aoki,"[""electronica""]","[""Q817138""]",a39acc4a-985e-4173-a9ed-f325f2d3bc1c
+Q46087,Anouk,"[""pop rock"", ""rock music""]","[""Q484641"", ""Q11399""]",5e8da504-c75b-4bf5-9dfc-119057c1a9c0
+Q461767,Ophélie Winter,"[""pop music""]","[""Q37073""]",c4163ff6-1616-409e-ad70-614b6b8119b6
+Q462403,Lio,"[""chanson"", ""pop music""]","[""Q1062400"", ""Q37073""]",2793d3b1-9210-44b7-93fe-4c4005064e76
+Q4636,Barbra Streisand,"[""disco"", ""jazz"", ""traditional pop""]","[""Q58339"", ""Q8341"", ""Q1196752""]",56cd15a1-0d74-438b-8244-c96ffe1cae03
+Q464052,Samantha Fox,"[""dance-pop"", ""Eurobeat"", ""Hi-NRG"", ""house music"", ""pop music""]","[""Q211756"", ""Q848852"", ""Q606393"", ""Q20502"", ""Q37073""]",ffdb2b8f-ecbf-427a-abc7-c47f4ebc8ae3
+Q464232,Pam Tillis,"[""country music"", ""folk music""]","[""Q83440"", ""Q43343""]",db1e68dc-7e8a-4e0e-aaea-2f1cda1ac360
+Q465130,Wynonna Judd,"[""country music"", ""folk music""]","[""Q83440"", ""Q43343""]",47d5e136-57cc-4a82-9263-c5ec5ab7e2ee
+Q465302,Martha Wash,"[""contemporary R&B"", ""house music"", ""soul""]","[""Q850412"", ""Q20502"", ""Q131272""]",e34a3db6-ad81-44f1-aa85-fe1b020b5aef
+Q465897,Jody Watley,"[""house music"", ""soul""]","[""Q20502"", ""Q131272""]",699e687d-9e77-4fd0-9b7a-54d2aaadf05b
+Q465955,Thelma Houston,"[""soul""]","[""Q131272""]",cb327970-cf95-4f2d-91db-b1b787aa51f9
+Q465977,Sheena Easton,"[""adult contemporary music"", ""contemporary R&B"", ""country music"", ""dance-pop"", ""pop music"", ""pop rock"", ""soft rock""]","[""Q378988"", ""Q850412"", ""Q83440"", ""Q211756"", ""Q37073"", ""Q484641"", ""Q217191""]",7b004920-b04e-4ff2-b2e5-55d8f1cc0522
+Q466111,Melody,"[""flamenco"", ""Latin pop"", ""pop music"", ""rhumba""]","[""Q9764"", ""Q547137"", ""Q37073"", ""Q221438""]",8f4e0662-ab3d-4f69-8088-d406a440aac7
+Q466422,Patty Pravo,"[""pop music"", ""rock music""]","[""Q37073"", ""Q11399""]",0ac1c730-8510-4ee8-9fcb-5ad272da73ab
+Q466762,Lali,"[""pop music""]","[""Q37073""]",cd740aa2-dddf-4248-9c14-7075ee5f682c
+Q467129,CeCe Peniston,"[""house music"", ""pop music"", ""soul""]","[""Q20502"", ""Q37073"", ""Q131272""]",16b3f3fc-6c76-4fec-8f0b-9fa9a4ec8e91
+Q468692,Gabry Ponte,"[""dance music"", ""electro house"", ""Eurodance"", ""Italo dance""]","[""Q316930"", ""Q627906"", ""Q216961"", ""Q930592""]",5a578188-781d-46a3-ac29-1974060702ad
+Q470066,Robin S.,"[""house music""]","[""Q20502""]",37a0943e-9638-48fe-9a56-7192d7efbbed
+Q470152,Alejandra Guzmán,"[""pop music""]","[""Q37073""]",618bf47d-48ff-4aec-8d82-435b93dcca76
+Q4727124,Alison Limerick,"[""house music""]","[""Q20502""]",a4d6dbe6-da3b-428d-880d-2c6f985eb133
+Q4739703,Amanda Miguel,"[""Latin pop""]","[""Q547137""]",8ef7bbf6-04eb-43e4-ad3d-17cb8ad174b4
+Q4762765,Angeline Quinto,"[""ballad"", ""original Pilipino music""]","[""Q182659"", ""Q107565104""]",43478796-cc52-457b-a527-a8388a0df006
+Q4765883,Anjulie,"[""pop music""]","[""Q37073""]",218a882d-9c11-49f7-b5a9-57025c0fde32
+Q483376,Loreen,"[""dance-pop"", ""electropop"", ""Eurodance"", ""indie pop"", ""indie rock"", ""music of Sweden"", ""pop music"", ""trance"", ""trip hop""]","[""Q211756"", ""Q188450"", ""Q216961"", ""Q842324"", ""Q183504"", ""Q846784"", ""Q37073"", ""Q170435"", ""Q205560""]",1e234774-8e37-4378-b01d-b7dd6ced769c
+Q483507,Kelly Clarkson,"[""contemporary R&B"", ""pop music"", ""pop rock""]","[""Q850412"", ""Q37073"", ""Q484641""]",d339efbb-77b9-4147-ba9e-59f2f24550b2
+Q484885,Erasure,"[""new wave"", ""synth-pop""]","[""Q187760"", ""Q1298934""]",43b58c98-3779-4b04-9a23-1c95cca3a145
+Q48654131,Netta,"[""pop music""]","[""Q37073""]",6806600b-f824-4874-b574-f7b9a3e6cd3d
+Q4905738,RuPaul ft. Big Freedia,,,14637c9a-4156-4990-862d-02113db0bc07
+Q492029,Tiziano Ferro,"[""blue-eyed soul"", ""contemporary R&B"", ""hip-hop"", ""Latin pop"", ""pop music"", ""pop rock"", ""rhythm and blues"", ""soul""]","[""Q885561"", ""Q850412"", ""Q11401"", ""Q547137"", ""Q37073"", ""Q484641"", ""Q45981"", ""Q131272""]",d12b05b0-a0af-4c2c-8c8c-ab8bcf49439e
+Q4922848,Katreeya English,"[""pop music""]","[""Q37073""]",40ce0afb-77f6-44ca-bb7e-f8e7fab5c1ea
+Q497759,Nile Rodgers,"[""contemporary R&B"", ""pop music"", ""rhythm and blues""]","[""Q850412"", ""Q37073"", ""Q45981""]",c6d571dd-c0ae-4ac8-9500-780b1b9b25e5
+Q499971,La Oreja de Van Gogh,"[""Electropop"", ""Emo subculture"", ""folk rock"", ""pop music"", ""pop rock"", ""power pop""]","[""Q16836684"", ""Q934451"", ""Q186472"", ""Q37073"", ""Q484641"", ""Q837837""]",a7c38944-b3fa-4a3d-a4bd-d3b3b06f0cbf
+Q50037,Culture Club,"[""pop music""]","[""Q37073""]",81435053-e1a2-48a4-adfd-e89f310c7b38
+Q500683,Sylvester,"[""disco"", ""funk"", ""Hi-NRG"", ""new wave"", ""soul""]","[""Q58339"", ""Q164444"", ""Q606393"", ""Q187760"", ""Q131272""]",4d3b710b-a5f0-4772-97db-f09e47fbc6d8
+Q5017831,Caissie Levy,,,8ddbfd53-04a5-49a8-8ebb-18c8dd824001
+Q502058,The Communards,"[""synth-pop""]","[""Q1298934""]",7696c8a8-f971-4b8a-820e-b8bd922bfa57
+Q502328,L5,"[""pop music""]","[""Q37073""]",85fb3beb-7aba-4eb1-b67f-c872bfe48e8b
+Q50822527,Aitana,"[""pop music""]","[""Q37073""]",a24f2bd3-0d1b-4c03-8d91-6297ab5a2811
+Q5084390,Charli XCX,"[""avant-pop"", ""dance-pop"", ""electropop"", ""hyperpop"", ""indie pop"", ""new jack swing"", ""new wave"", ""pop music"", ""pop-punk"", ""synth-pop""]","[""Q9162904"", ""Q211756"", ""Q188450"", ""Q104695865"", ""Q842324"", ""Q840065"", ""Q187760"", ""Q37073"", ""Q487914"", ""Q1298934""]",260b6184-8828-48eb-945c-bc4cb6fc34ca
+Q508626,Do,"[""pop music""]","[""Q37073""]",16907f68-6858-4d64-8ab7-d33495e4e1a5
+Q508962,Fey,"[""Eurodance"", ""Latin pop"", ""pop music"", ""pop rock""]","[""Q216961"", ""Q547137"", ""Q37073"", ""Q484641""]",b3bc168f-24f6-4c46-b901-2c491c0a7abf
+Q5105,Céline Dion,"[""adult contemporary music"", ""chanson"", ""dance-pop"", ""electronic dance music"", ""pop music"", ""pop rock"", ""rock music"", ""soft rock""]","[""Q378988"", ""Q1062400"", ""Q211756"", ""Q851213"", ""Q37073"", ""Q484641"", ""Q11399"", ""Q217191""]",847e8a0c-cc20-4213-9e16-975515c2a926
+Q5110740,Christina Aguilar,"[""electronic dance music"", ""pop music""]","[""Q851213"", ""Q37073""]",da233e48-f7c2-4bdd-b888-09ca4efe0d84
+Q51120673,Doja Cat,"[""contemporary R&B"", ""dancehall"", ""electronic music"", ""hip-hop"", ""indie pop"", ""pop music"", ""pop rap""]","[""Q850412"", ""Q474027"", ""Q9778"", ""Q11401"", ""Q842324"", ""Q37073"", ""Q2572585""]",5df62a88-cac9-490a-b62c-c7c88f4020f4
+Q5125404,RuPaul ft. Clairy Browne,"[""soul""]","[""Q131272""]",bf8cc46f-f6b5-4452-bde8-32dc4876d687
+Q5155511,Company B,"[""dance-pop""]","[""Q211756""]",b4ac7833-73fc-4d72-a7f0-d9de80554b55
+Q516712,Chic,"[""disco"", ""funk rock"", ""rhythm and blues""]","[""Q58339"", ""Q835891"", ""Q45981""]",a4ed036b-5f18-439c-b1e1-96d205bab255
+Q518336,Vicki Sue Robinson,"[""soul""]","[""Q131272""]",a6c83f28-8960-4b7d-8f57-3e809ada5cf5
+Q521321,Valeria Lynch,"[""jazz""]","[""Q8341""]",703f087a-6c3c-42f3-8325-fa3ee89feeee
+Q5248182,Deborah Blando,"[""pop music""]","[""Q37073""]",d499f364-16f0-4b6f-9443-1846f8aa2a48
+Q52583,Carly Rae Jepsen,"[""disco"", ""folk-pop"", ""pop music"", ""pop rock"", ""teen pop""]","[""Q58339"", ""Q11700058"", ""Q37073"", ""Q484641"", ""Q739138""]",09887aa7-226e-4ecc-9a0c-02d2ae5777e1
+Q53469415,Charlotte Day Wilson,,,a78f1671-3ebf-4822-b2bd-70ccc3088c2d
+Q5364665,Elle King,"[""alternative country"", ""Americana"", ""blues rock"", ""country music""]","[""Q438476"", ""Q2407862"", ""Q193355"", ""Q83440""]",e7287972-ca8d-4133-a1d6-5446486ed075
+Q5383,David Bowie,"[""alternative rock"", ""ambient music"", ""art pop"", ""art rock"", ""avant-garde jazz"", ""blue-eyed soul"", ""electronic music"", ""experimental rock"", ""glam rock"", ""hard rock"", ""new wave"", ""pop music"", ""pop rock"", ""psychedelic pop"", ""psychedelic rock"", ""rapping"", ""rock music"", ""soul""]","[""Q11366"", ""Q193207"", ""Q25094849"", ""Q217467"", ""Q790188"", ""Q885561"", ""Q9778"", ""Q1641839"", ""Q76092"", ""Q83270"", ""Q187760"", ""Q37073"", ""Q484641"", ""Q383982"", ""Q206159"", ""Q6010"", ""Q11399"", ""Q131272""]",5441c29d-3602-4898-b1a1-b77fa23b8e50
+Q5386917,Eric Kupper,"[""house music""]","[""Q20502""]",6f6d8d41-5841-4b7b-93a1-cd8dc9812798
+Q539171,Dalida,"[""Arabic music"", ""chanson"", ""disco"", ""pop music"", ""traditional folk song""]","[""Q624044"", ""Q1062400"", ""Q58339"", ""Q37073"", ""Q943929""]",1598ccda-b164-4bff-9821-f9ff5a8587a8
+Q543561,Jeanne Mas,"[""pop music""]","[""Q37073""]",2d10e23c-a05b-4d72-915b-d471b57743b1
+Q546501,Booty Luv,"[""house music""]","[""Q20502""]",1b8c245a-32d5-4b3e-99fe-048a4234fd7f
+Q546696,Anita Meyer,"[""pop music""]","[""Q37073""]",79ae1ecf-c354-4ffc-9620-8f9e4a8abed0
+Q55128479,Clara Luciani,"[""chanson"", ""disco"", ""grunge"", ""indie rock"", ""new wave"", ""pop music"", ""rock music""]","[""Q1062400"", ""Q58339"", ""Q11365"", ""Q183504"", ""Q187760"", ""Q37073"", ""Q11399""]",a6386935-e6ee-4aaa-aaa8-70f56b79bc29
+Q55436,Natalia Jiménez,"[""Latin pop""]","[""Q547137""]",fe788ced-7566-45fa-8b01-c1e1e9c1554a
+Q55641,Spice Girls,"[""dance-pop"", ""Europop"", ""girl group"", ""pop music"", ""teen pop""]","[""Q211756"", ""Q517415"", ""Q641066"", ""Q37073"", ""Q739138""]",bf0caafc-2b20-4e07-ab85-87e14ff430ce
+Q56074,Rocío Dúrcal,"[""ballade"", ""bolero"", ""copla"", ""flamenco"", ""jota"", ""ranchera"", ""rock and roll"", ""tango""]","[""Q805130"", ""Q15830404"", ""Q15042720"", ""Q9764"", ""Q252626"", ""Q727634"", ""Q7749"", ""Q14390274""]",b8ba2ae6-a233-4b9c-bce3-ea7a7803c946
+Q561205,Raphael,"[""pop music""]","[""Q37073""]",b34cfe02-994d-40dc-854f-bf54a23dd405
+Q56260243,M¥SS KETA,"[""dance-pop"", ""hip-hop"", ""LGBT music""]","[""Q211756"", ""Q11401"", ""Q6457912""]",8f177087-7d43-4612-b939-f02864a7b174
+Q56467651,Darell,"[""Latin trap"", ""reggaeton""]","[""Q54329757"", ""Q202930""]",28e6d28f-e134-476f-bcad-26051c27c9ba
+Q56755505,Ava Max,"[""dance-pop""]","[""Q211756""]",add5f522-25df-41c4-815e-0ca9f60b83e4
+Q568193,B4-4,"[""pop music""]","[""Q37073""]",09f5dae1-c06c-4ffd-85f6-8f5f222abd96
+Q572077,La Bouche,"[""Eurodance""]","[""Q216961""]",b79a3909-7611-4b89-ab5a-5609c4aaacae
+Q57208379,Nathy Peluso,"[""Latin jazz"", ""Latin pop"", ""Latin R&B"", ""salsa""]","[""Q837389"", ""Q547137"", ""Q85775929"", ""Q208239""]",88e70937-92ae-4a15-bfc6-a94940ce916b
+Q574375,Mecano,"[""electropop"", ""synth-pop""]","[""Q188450"", ""Q1298934""]",3be5dee4-5fa6-45a5-97c2-98914580bafa
+Q578403,Alex Newell,"[""contemporary R&B""]","[""Q850412""]",25f48251-7e72-40c4-9643-c7067ac583be
+Q58381,Duran Duran,"[""alternative rock"", ""art pop"", ""electronic rock"", ""electropop"", ""hard rock"", ""heavy metal music"", ""New Romantic"", ""new wave"", ""pop rock"", ""progressive rock"", ""synth-pop""]","[""Q11366"", ""Q25094849"", ""Q325504"", ""Q188450"", ""Q83270"", ""Q38848"", ""Q597240"", ""Q187760"", ""Q484641"", ""Q49451"", ""Q1298934""]",1a1cd7f3-e5df-4eca-bae2-2757c9e656b5
+Q58462848,Lola Índigo,"[""flamenco"", ""funk"", ""Latin pop""]","[""Q9764"", ""Q164444"", ""Q547137""]",c56f7a49-0e17-4fd8-a830-d334fe773434
+Q584735,Les Rita Mitsouko,"[""new wave""]","[""Q187760""]",0bfe360b-4abf-4750-962c-981cc5bfc4cf
+Q58755094,Lalo Ebratt,,,aca765c2-f327-4e64-b521-4ea248401ab8
+Q58864122,Karencitta,,,dacbb435-3483-4d45-8d74-af49b8495231
+Q589248,Mónica Naranjo,"[""pop music""]","[""Q37073""]",b32ffdbf-87d8-4182-babc-88b566ee5a31
+Q59185,Busta Rhymes,"[""alternative hip-hop"", ""East Coast hip-hop"", ""hardcore hip-hop"", ""progressive rap""]","[""Q438503"", ""Q876171"", ""Q966564"", ""Q107572242""]",10a9ff92-9637-4498-afea-7044b2ab0dc0
+Q59268408,Megan Thee Stallion,"[""dirty rap"", ""hip-hop"", ""pop music"", ""pop rap"", ""trap music""]","[""Q3709211"", ""Q11401"", ""Q37073"", ""Q2572585"", ""Q2913982""]",ee27b2d8-648c-4a9d-a68c-e55066959975
+Q5931437,Joan Jett and the Blackhearts,"[""rock music""]","[""Q11399""]",46e63d3b-d91b-4791-bb73-e9f638a45ea0
+Q5944632,Malena Gracia,,,78a0c910-54f5-4b4b-9eb7-d5b7bc678ca7
+Q5950,James Brown,"[""blues"", ""doo-wop"", ""funk"", ""gospel music"", ""soul""]","[""Q9759"", ""Q546359"", ""Q164444"", ""Q180268"", ""Q131272""]",20ff3303-4fe2-4a47-a1b6-291e26aa3438
+Q60426261,SG Lewis,"[""contemporary R&B"", ""electronic dance music"", ""electronic music"", ""funk"", ""pop music"", ""synth-pop""]","[""Q850412"", ""Q851213"", ""Q9778"", ""Q164444"", ""Q37073"", ""Q1298934""]",ab413f29-71af-4f7f-8ca8-5ece68beeaf3
+Q6050393,Olé Olé,"[""dance-pop"", ""new wave"", ""synth-pop""]","[""Q211756"", ""Q187760"", ""Q1298934""]",014aa6e8-bf90-4aca-97a1-ae46b9ddede4
+Q606250,Goldfrapp,"[""electronica""]","[""Q817138""]",7b885d42-3c41-4f43-9944-a5855ec5155e
+Q6096,Snoop Dogg,"[""funk"", ""G-funk"", ""gangsta rap"", ""reggae"", ""West Coast hip-hop""]","[""Q164444"", ""Q1045541"", ""Q753679"", ""Q9794"", ""Q429264""]",f90e8b26-9e52-4669-a5c9-e28529c47894
+Q60964,Kim Petras,"[""pop music""]","[""Q37073""]",54fc0558-12b5-4854-9d57-9441bcd73a72
+Q6118074,Sampaguita,,,57ee82d0-d858-42d0-af1f-817109f06a4b
+Q6164033,Vita Chambers,"[""pop rock""]","[""Q484641""]",49200fc0-fb65-466a-b874-3773befa390e
+Q6169821,Yassi Pressman,,,bd23d263-94ea-4da7-bf7e-2ce25cc16a4e
+Q62008751,La Zowi,"[""Latin trap"", ""reggaeton"", ""urban contemporary""]","[""Q54329757"", ""Q202930"", ""Q2529400""]",5d704b62-ecb2-4129-93c5-6e40f9189fa8
+Q6207135,Jocelyn Enriquez,"[""house music"", ""pop music""]","[""Q20502"", ""Q37073""]",c61cc6fa-0e59-475d-807b-a8d265670529
+Q624790,Hole,"[""alternative rock"", ""grunge""]","[""Q11366"", ""Q11365""]",1dcc8968-f2cd-441c-beda-6270f70f2863
+Q62591281,Lil Nas X,"[""country music"", ""country rap"", ""hip-hop"", ""pop music"", ""pop rap"", ""pop rock"", ""rock music"", ""Southern hip-hop"", ""trap music""]","[""Q83440"", ""Q2706919"", ""Q11401"", ""Q37073"", ""Q2572585"", ""Q484641"", ""Q11399"", ""Q1253172"", ""Q2913982""]",0b30341b-b59d-4979-8130-b66c0e475321
+Q62766,Jay-Z,"[""East Coast hip-hop"", ""gangsta rap"", ""hardcore hip-hop"", ""mafioso rap""]","[""Q876171"", ""Q753679"", ""Q966564"", ""Q9302696""]",f82bcf78-5b69-4622-a5ef-73800768d9ac
+Q63243883,Olivia Rodrigo,"[""indie pop"", ""pop music"", ""rock music""]","[""Q842324"", ""Q37073"", ""Q11399""]",6925db17-f35e-42f3-a4eb-84ee6bf5d4b0
+Q6343770,Kabah,"[""Latin pop""]","[""Q547137""]",eae04d6c-28b9-4680-8ebc-72ad918b53e0
+Q634476,Peaches & Herb,"[""disco""]","[""Q58339""]",8423b7a8-4e6a-4c78-aa51-5e39764af467
+Q636,Kate Bush,"[""art pop"", ""art rock"", ""baroque pop"", ""experimental pop"", ""pop rock"", ""progressive pop"", ""singer-songwriter music""]","[""Q25094849"", ""Q217467"", ""Q46046"", ""Q25094591"", ""Q484641"", ""Q3397882"", ""Q89363113""]",4b585938-f271-45e2-b19a-91c634b5e396
+Q641858,Yeah Yeah Yeahs,"[""art punk"", ""dance-punk"", ""garage rock"", ""indie rock"", ""post-punk revival""]","[""Q659599"", ""Q1643549"", ""Q211573"", ""Q183504"", ""Q1899347""]",584c04d2-4acc-491b-8a0a-e63133f4bfc4
+Q6421559,Klymaxx,"[""pop music""]","[""Q37073""]",7b96d7c8-dd06-45ac-ab8a-5a6116950523
+Q6436578,Kreesha Turner,"[""contemporary R&B"", ""jazz"", ""neo soul""]","[""Q850412"", ""Q8341"", ""Q268253""]",8421b95c-e1de-4201-9dba-5e600e513732
+Q647279,Midnight Star,"[""contemporary R&B"", ""disco"", ""electro"", ""funk"", ""soul""]","[""Q850412"", ""Q58339"", ""Q217597"", ""Q164444"", ""Q131272""]",3d30a740-e36b-45b9-a395-a3b3696d1d7c
+Q64743886,Haviah Mighty,,,12728c30-4ecc-4771-a584-e3ab3067e919
+Q65029061,Self Esteem,,,3a83d5ba-e243-4940-a755-3b700779665e
+Q65040870,Amyl and the Sniffers,"[""punk rock""]","[""Q3071""]",0f74b263-65bf-4027-9708-45aadf40122d
+Q65041675,Haiku Hands,,,0b81bf13-c8f4-4852-95f0-86257b24d97b
+Q6509235,Leah Navarro,,,315d6519-6364-4190-8a29-b1bda05caf90
+Q65166137,Duda Beat,"[""pop music""]","[""Q37073""]",7587c0a4-98ef-4ecf-8d9d-81807b97942d
+Q6690654,Love Inc.,"[""house music""]","[""Q20502""]",c7b82f3e-ae98-4aba-b364-247eeee40007
+Q6696719,Lucian Piane,,,ad5079e2-f4d8-455a-9280-f34d80daa93e
+Q68110339,Emilia Mernes,"[""dance-pop"", ""Latin pop"", ""Latin trap"", ""reggaeton""]","[""Q211756"", ""Q547137"", ""Q54329757"", ""Q202930""]",0d5a1ad3-eaac-4aed-9ca2-96293cf6a2f4
+Q68224613,Lola Amour,"[""city pop"", ""funk rock"", ""indie rock""]","[""Q11307326"", ""Q835891"", ""Q183504""]",93278687-df38-40cd-8400-72ff16924298
+Q6837278,Michelle Visage,"[""dance music"", ""rhythm and blues""]","[""Q316930"", ""Q45981""]",530f4ebe-4947-45c5-bd7e-de20636d5430
+Q689823,Army of Lovers,"[""Eurodance""]","[""Q216961""]",868eb0cb-c33f-4484-bc5c-48ad1147e9da
+Q6927086,Moving Pictures,"[""pop rock""]","[""Q484641""]",8ef39705-3d95-4412-a6fb-2eab5e91e64c
+Q6957803,Nadine Lustre,,,6e03cbc0-02c4-471f-a371-8854d71e106e
+Q69821388,María Becerra,"[""dance-pop"", ""Latin trap"", ""trap music"", ""urban contemporary""]","[""Q211756"", ""Q54329757"", ""Q2913982"", ""Q2529400""]",a69b643d-2cd9-4914-8a1a-3f3797a7323c
+Q705715,RuPaul,"[""dance music"", ""dance-pop"", ""disco"", ""electronic music"", ""electronica"", ""Eurodance"", ""pop music"", ""rhythm and blues""]","[""Q316930"", ""Q211756"", ""Q58339"", ""Q9778"", ""Q817138"", ""Q216961"", ""Q37073"", ""Q45981""]",15257a48-d9f6-4fd1-b30e-323576b15aca
+Q707161,The Weather Girls,"[""rhythm and blues"", ""soul""]","[""Q45981"", ""Q131272""]",8bc23f36-2d1e-45c5-ad47-69e402b0923a
+Q721992,The Veronicas,"[""dance-rock"", ""electropop"", ""new wave"", ""pop rock"", ""synth-pop""]","[""Q2281409"", ""Q188450"", ""Q187760"", ""Q484641"", ""Q1298934""]",fd1baeb3-0ee9-4838-b4c7-615c78d68d10
+Q725926,Bananarama,"[""dance-pop"", ""new wave""]","[""Q211756"", ""Q187760""]",84d06499-0643-46b8-9e1f-45f743a53f5e
+Q7271441,Quest,"[""hip-hop""]","[""Q11401""]",4dca3485-992b-4b40-98d2-46f53e6aadf0
+Q7301634,Rebeca,"[""dance-pop""]","[""Q211756""]",673182de-d0e5-4a56-9879-1ef880ca05e5
+Q734756,Tegan and Sara,"[""indie pop"", ""indie rock""]","[""Q842324"", ""Q183504""]",d13f0f47-36f9-4661-87fe-2de56f45c649
+Q73597,Frankie Goes to Hollywood,"[""dance music"", ""electronic dance music"", ""Hi-NRG"", ""new wave"", ""pop rock"", ""synth-pop""]","[""Q316930"", ""Q851213"", ""Q606393"", ""Q187760"", ""Q484641"", ""Q1298934""]",c09c8263-40ef-4352-8031-e438b1ce68fc
+Q7370866,Rough Trade,"[""alternative rock""]","[""Q11366""]",4f4b0013-1704-4936-a769-e6e8a6e08ff8
+Q742804,TLC,"[""contemporary R&B"", ""hip-hop"", ""new jack swing"", ""pop music"", ""soul""]","[""Q850412"", ""Q11401"", ""Q840065"", ""Q37073"", ""Q131272""]",99790314-885a-4975-8614-9c5bc890364d
+Q744087,Wham!,"[""blue-eyed soul"", ""new wave"", ""pop music""]","[""Q885561"", ""Q187760"", ""Q37073""]",d570bb31-b9ca-45a4-a2d9-11b186d9c159
+Q7445407,Seduction,"[""dance music""]","[""Q316930""]",cd3fbab0-0649-431f-ba81-3fd0f7cd2c89
+Q750460,Jet,"[""alternative rock""]","[""Q11366""]",4efa55ba-93cf-497f-baf3-2ca9da7e193e
+Q7542,Prince,"[""contemporary R&B"", ""dance-pop"", ""disco"", ""funk"", ""funk rock"", ""jazz"", ""Minneapolis sound"", ""new jack swing"", ""pop rock"", ""pop soul"", ""rock music"", ""soul"", ""synth funk""]","[""Q850412"", ""Q211756"", ""Q58339"", ""Q164444"", ""Q835891"", ""Q8341"", ""Q6868046"", ""Q840065"", ""Q484641"", ""Q11700065"", ""Q11399"", ""Q131272"", ""Q30632022""]",070d193a-845c-479f-980e-bef15710653e
+Q75905366,SB19,"[""hip-hop"", ""Pinoy pop"", ""rhythm and blues""]","[""Q11401"", ""Q18370965"", ""Q45981""]",9252ca18-015c-484c-ae59-5670784887d3
+Q7808953,Tippy Dos Santos,,,eccd24c0-42db-4151-99d3-b11b98d4ae18
+Q78138804,Barbara Pravi,"[""chanson"", ""feminist music""]","[""Q1062400"", ""Q132531675""]",65e62f84-e581-4375-a650-8f2d394b05b3
+Q7826258,Toronto,"[""rock music""]","[""Q11399""]",1cadcedf-1a72-4071-bf24-54b03fa36d2f
+Q7925032,Vice Ganda,"[""character comedy"", ""observational comedy"", ""satire""]","[""Q5073733"", ""Q4209421"", ""Q128758""]",2c025d43-8b40-47bc-a2b4-b119c7eb0b87
+Q80424,Nelly Furtado,"[""contemporary R&B"", ""folk music"", ""hip-hop"", ""Latin music"", ""pop music"", ""rhythm and blues"", ""traditional folk music""]","[""Q850412"", ""Q43343"", ""Q11401"", ""Q18345375"", ""Q37073"", ""Q45981"", ""Q235858""]",13655113-cd16-4b43-9dca-cadbbf26ee05
+Q8058070,Young Divas,"[""dance music""]","[""Q316930""]",32943680-60ea-49b0-9fa9-b5f45a7b91a1
+Q808703,Icona Pop,"[""dance music"", ""electropop"", ""synth-pop""]","[""Q316930"", ""Q188450"", ""Q1298934""]",c5f259d0-abd8-418e-81ee-3965fd4e4e9a
+Q81637,Calvin Harris,"[""acid house"", ""electronic dance music"", ""electronic pop""]","[""Q341364"", ""Q851213"", ""Q116985035""]",8dd98bdc-80ec-4e93-8509-2f46bafc09a7
+Q818048,Benny Blanco,"[""pop music""]","[""Q37073""]",5a6131f9-f8db-4722-b4d7-6a0c7183c590
+Q82222,Little Richard,"[""funk"", ""gospel music"", ""rhythm and blues"", ""rock and roll"", ""rock music"", ""soul""]","[""Q164444"", ""Q180268"", ""Q45981"", ""Q7749"", ""Q11399"", ""Q131272""]",95c2339b-8277-49a6-9aaf-08d8eeeaa0be
+Q8298,David Guetta,"[""electro house"", ""electroclash"", ""electronic dance music"", ""house music""]","[""Q627906"", ""Q861823"", ""Q851213"", ""Q20502""]",302bd7b9-d012-4360-897a-93b00c855680
+Q831111,Men at Work,"[""new wave"", ""pop rock"", ""reggae"", ""rock music""]","[""Q187760"", ""Q484641"", ""Q9794"", ""Q11399""]",395cc503-63b5-4a0b-a20a-604e3fcacea2
+Q83287,Selena Gomez,"[""alternative R&B"", ""contemporary R&B"", ""dance-pop"", ""electropop"", ""pop music"", ""pop rock""]","[""Q7118426"", ""Q850412"", ""Q211756"", ""Q188450"", ""Q37073"", ""Q484641""]",e4bc69e2-a064-4f93-ada1-f7f209cc1cc3
+Q83493,Susan Boyle,"[""pop music""]","[""Q37073""]",eefcf168-6b1b-46ec-9b75-f8a01161abb5
+Q83610427,Suzane,"[""chanson à texte"", ""electro""]","[""Q2956176"", ""Q217597""]",d0fd9aec-0483-46ef-8126-4fcbb7dc5ab0
+Q837141,The Emotions,"[""rhythm and blues""]","[""Q45981""]",6ff13427-08ff-4da2-bee8-892e1fa22d3c
+Q84316322,María Escarmiento,,,8f1b0c50-eabe-4991-b91d-7bf4ccd208d3
+Q85184404,Chanel,"[""Latin pop"", ""pop music""]","[""Q547137"", ""Q37073""]",71eeadd0-ba47-4cc9-954f-600271a5e9a2
+Q858880,Cascada,"[""Eurotrance""]","[""Q890887""]",04af2581-6692-4f14-a7fe-151a36f20368
+Q863197,Billy More,"[""Eurodance""]","[""Q216961""]",2e193041-b5bc-4343-8b1d-467e66582c15
+Q867007,Dave Audé,"[""house music""]","[""Q20502""]",f8d03e4c-8393-4a15-9244-acd3f03bfecd
+Q869114,Girlicious,"[""rhythm and blues""]","[""Q45981""]",afa7180c-8333-4b9a-85f0-28a19bddf1bb
+Q869804,Cristina D'Avena,"[""anime song""]","[""Q608862""]",cd0871f1-0915-4576-8969-a600c098a53d
+Q880116,Black Box,"[""Italo house""]","[""Q2702280""]",d73596bb-a8f8-4aae-a323-d881f5245149
+Q887911,Bomba Estéreo,"[""cumbia""]","[""Q723418""]",aea8576d-7ad5-4430-bf2e-63725d80f05c
+Q90010759,Ladilla Rusa,"[""Catalan rumba"", ""Latin pop""]","[""Q2707994"", ""Q547137""]",4ca43a74-bcf5-4798-97f4-77e85b3cfd63
+Q908933,Donna Summer,"[""contemporary R&B"", ""disco"", ""house music"", ""pop music"", ""rock music"", ""synth-pop""]","[""Q850412"", ""Q58339"", ""Q20502"", ""Q37073"", ""Q11399"", ""Q1298934""]",b60527cc-54f3-4bbe-a01b-dcf34c95ae14
+Q913395,Crazy Frog,"[""Eurodance""]","[""Q216961""]",3df914b9-e0bc-493c-875a-c412f84ecdad
+Q936010,Vengaboys,"[""Eurodance""]","[""Q216961""]",90c7177f-4be5-413d-aabd-d228934c2b9b
+Q942278,Marisol,,,0b5b2f50-ba40-4e32-a3ec-1c5d24757ba4
+Q950309,The B-52's,"[""new wave"", ""pop rock""]","[""Q187760"", ""Q484641""]",127f591a-7e27-4435-92db-0780f219f3a1
+Q95129121,Tate McRae,"[""alternative pop"", ""dance-pop"", ""pop music""]","[""Q95469495"", ""Q211756"", ""Q37073""]",f9133869-f87c-459c-9aa7-2f176cda7e06
+Q952337,Hooverphonic,"[""art rock"", ""chill-out music"", ""downtempo"", ""dream pop"", ""lounge music"", ""trip hop""]","[""Q217467"", ""Q757143"", ""Q251192"", ""Q592330"", ""Q1141081"", ""Q205560""]",62dc94cc-f611-4345-87cb-b914796a4a45
+Q95478879,Nicky Doll,,,c75c2f89-8d1c-4c4d-823d-e5365bf76d7e
+Q98071049,Stell,"[""Pinoy pop"", ""pop music"", ""sentimental ballad""]","[""Q18370965"", ""Q37073"", ""Q1077388""]",8541e7c3-301f-4ffa-8a87-804c4836fe34
+Q98349429,Lu Kala,,,e0ed14a2-89e4-43f8-b173-ac0d4b4ff77b
+Q98901190,Priyanka,,,119549f3-89ae-4b49-8a18-0dd13698f23d

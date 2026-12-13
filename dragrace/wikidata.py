@@ -8,6 +8,9 @@
 - images(): each queen's picture (P18) on Wikimedia Commons, with a thumbnail, its author
   and its licence, so the site can show it with the credit the licence asks for.
 - places(): where each hometown is (P625 coordinates) and its country (P17), for the map.
+- music(): for songs and artists, their name, release year (songs), genres, and MusicBrainz
+  ids (work and release group for songs, artist for artists), from Wikidata: the MusicBrainz
+  ids are Wikidata's own statements, so nothing is asked of MusicBrainz itself.
 - episodes(): the episode items Wikidata has for each season (P4908 "season", or P361 "part
   of", with its P1545 number), matched to our episodes by number and title in build.py.
 - COUNTRIES: franchise country codes -> Wikidata items.
@@ -36,6 +39,7 @@ IMAGES_CACHE = Path("cache/wikidata_images.json")
 FILES_CACHE = Path("cache/commons_files.json")
 PLACES_CACHE = Path("cache/wikidata_places.json")
 EPISODES_CACHE = Path("cache/wikidata_episodes.json")
+MUSIC_CACHE = Path("cache/wikidata_music.json")
 COMMONS_API = "https://commons.wikimedia.org/w/api.php"
 THUMB_WIDTH = 240   # px; shown at up to 96 px, so sharp on 2x screens
 MAX_AGE = timedelta(days=7)
@@ -189,6 +193,50 @@ def participants(season_qids: dict[str, str], offline: bool = False,
         cache_file.parent.mkdir(parents=True, exist_ok=True)
         cache_file.write_text(json.dumps(cache, indent=1, ensure_ascii=False, sort_keys=True))
     return cache
+
+
+def music(qids: set[str], offline: bool = False, cache_file: Path = MUSIC_CACHE) -> dict[str, dict]:
+    """qid -> {label, year, genres: [[qid, label]], mb_work, mb_release_group, mb_artist} (any of
+    them None or empty) for songs and artists. year is the earliest publication date (P577);
+    genres are P136, sorted by label. Everything is asked again when the cache is a week old."""
+    cache = _load(cache_file)
+    if not _fresh(cache_file):
+        cache = {}
+    todo = sorted(q for q in qids if q and q not in cache)
+    if todo and not offline:
+        s = _session()
+        for i in range(0, len(todo), 200):
+            batch = todo[i:i + 200]
+            vals = " ".join(f"wd:{q}" for q in batch)
+            found = {q: {"label": None, "year": None, "genres": {}, "mb_work": None, "mb_release_group": None, "mb_artist": None}
+                     for q in batch}
+            rows = _sparql(s, f"""SELECT ?item ?itemLabel (MIN(YEAR(?d)) AS ?year) (SAMPLE(?w) AS ?work) (SAMPLE(?rg) AS ?group)
+                (SAMPLE(?a) AS ?artist) WHERE {{ VALUES ?item {{ {vals} }}
+                OPTIONAL {{ ?item wdt:P577 ?d }} OPTIONAL {{ ?item wdt:P435 ?w }} OPTIONAL {{ ?item wdt:P436 ?rg }}
+                OPTIONAL {{ ?item wdt:P434 ?a }}
+                SERVICE wikibase:label {{ bd:serviceParam wikibase:language "en,mul". ?item rdfs:label ?itemLabel }} }}
+                GROUP BY ?item ?itemLabel""")
+            for r in rows:
+                f = found[r["item"]["value"].rsplit("/", 1)[1]]
+                f["label"] = r.get("itemLabel", {}).get("value")
+                y = r.get("year", {}).get("value")
+                f["year"] = int(y) if y and y.lstrip("-").isdigit() else None
+                f["mb_work"] = r.get("work", {}).get("value")
+                f["mb_release_group"] = r.get("group", {}).get("value")
+                f["mb_artist"] = r.get("artist", {}).get("value")
+            time.sleep(1)
+            rows = _sparql(s, f"""SELECT ?item ?g ?gLabel WHERE {{ VALUES ?item {{ {vals} }} ?item wdt:P136 ?g .
+                SERVICE wikibase:label {{ bd:serviceParam wikibase:language "en,mul". }} }}""")
+            for r in rows:
+                g = r["g"]["value"].rsplit("/", 1)[1]
+                found[r["item"]["value"].rsplit("/", 1)[1]]["genres"][g] = r.get("gLabel", {}).get("value") or g
+            for f in found.values():
+                f["genres"] = sorted(([q, l] for q, l in f["genres"].items()), key=lambda x: (x[1].lower(), x[0]))
+            cache.update(found)
+            time.sleep(1)
+        cache_file.parent.mkdir(parents=True, exist_ok=True)
+        cache_file.write_text(json.dumps(cache, indent=1, ensure_ascii=False, sort_keys=True))
+    return {q: cache[q] for q in qids if q in cache}
 
 
 def episodes(season_qids: dict[str, str], offline: bool = False,

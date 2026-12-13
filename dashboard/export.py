@@ -42,6 +42,8 @@ TABLES = {
     "placement_codes": "one code in a season's progress-table legend, as Wikipedia defines it",
     "roles": "one role a queen played in an episode: a Snatch Game celebrity, a part in an acting challenge or Rusical",
     "places": "one hometown: where it is (latitude, longitude) and its country, from Wikidata",
+    "songs": "one lip sync song with a Wikidata item: release year, genres and MusicBrainz ids, from Wikidata",
+    "artists": "one lip sync artist with a Wikidata item: genres and MusicBrainz id, from Wikidata",
 }
 MODELS = {
     "placement.json": "Placement and casting models: coefficients, cross-validation, win probabilities per episode",
@@ -221,14 +223,20 @@ def main() -> None:
 
     # -- every lip sync, with its queens and their results
     lipsyncs = rows_of(con, """
-        SELECT l.lipsync_id, l.season_id, l.episode, l.seq, l.song, l.artist,
+        SELECT l.lipsync_id, l.season_id, l.episode, l.seq, l.song, l.artist, l.song_qid, l.artist_qids,
                list({'queen_id': p.queen_id, 'name': p.name, 'result': p.result, 'eliminated': p.eliminated}
                     ORDER BY p.result DESC, p.name) AS queens
         FROM lipsyncs l JOIN seasons s USING (season_id)
         LEFT JOIN lipsync_participants p USING (lipsync_id)
-        GROUP BY l.lipsync_id, l.season_id, l.episode, l.seq, l.song, l.artist, s.premiere_date
+        GROUP BY l.lipsync_id, l.season_id, l.episode, l.seq, l.song, l.artist, l.song_qid, l.artist_qids, s.premiere_date
         ORDER BY s.premiere_date, l.season_id, l.episode, l.seq""")
     write("lipsyncs", lipsyncs, db, built_at)
+
+    # -- songs and artists (Wikidata): release year, genres and MusicBrainz ids, for song and
+    # artist pages and the songs-by-decade chart; joined to the lip syncs in the page
+    write("songs", rows_of(con, """SELECT song_qid, year, genres, musicbrainz_work, musicbrainz_release_group
+        FROM songs ORDER BY song_qid"""), db, built_at)
+    write("artists", rows_of(con, """SELECT artist_qid, genres, musicbrainz_artist FROM artists ORDER BY artist_qid"""), db, built_at)
 
     # -- careers across franchises
     careers = rows_of(con, """

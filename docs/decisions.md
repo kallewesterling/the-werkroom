@@ -1493,3 +1493,20 @@ classes it was built with and asks again when they change. The re-ask changed no
 **Why it matters:** the people impersonated in Snatch Game become linked data: with their items,
 the roles join to birthplaces, occupations and dates in Wikidata, which a later post (or the
 site) can ask about.
+
+## 2026-12-13: Release years, genres and MusicBrainz ids for the lip sync songs, from Wikidata
+
+**Decision:** two new tables, `songs` and `artists`, with what Wikidata says about each song and
+artist item the lip syncs link to: release year (663 of 693 songs), genres, and MusicBrainz ids
+(581 of 693 songs, 568 of 581 artists). The MusicBrainz ids are Wikidata's own statements, so
+the build asks nothing of MusicBrainz: one source to cite, one cache, and no second service to
+identify ourselves to. The Overview gains "When the songs came out" (lip syncs by the decade of
+their song); song and artist pages show the year, genres and links to Wikidata and MusicBrainz.
+
+**Options:** MusicBrainz's own API (more recordings and dates, but a second source with a
+one-request-a-second limit, and its dates are per release, so "the" year needs rules of its
+own); Spotify or Discogs ids (closed APIs, or terms that don't suit open data).
+
+**Caveats to say in a post:** a year is the song's first release as Wikidata dates it, so covers
+take the original's year and a folk song can be centuries old ("Old MacDonald", 1706); genres are
+as fine-grained as Wikidata's ("dance-pop" and "pop music" are both counted).

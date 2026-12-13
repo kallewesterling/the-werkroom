@@ -30,9 +30,17 @@ ENTITY = {
     "season_id": SITE + "?tab=seasons&season={season_id}",
     "franchise_id": SITE + "?tab=franchises&franchise={franchise_id}",
     "episode": SITE + "?tab=seasons&season={season_id}&episode={episode}",
+    # songs and artists have no page of their own by id: the Wikidata item is the thing
+    "song_qid": WIKIDATA % "song_qid",
+    "artist_qid": WIKIDATA % "artist_qid",
 }
+# MusicBrainz ids (from Wikidata): column -> (its page, whether it is the same thing as the row's)
+MUSICBRAINZ = {"musicbrainz_work": ("https://musicbrainz.org/work/{musicbrainz_work}", True),
+               "musicbrainz_artist": ("https://musicbrainz.org/artist/{musicbrainz_artist}", True),
+               "musicbrainz_release_group": ("https://musicbrainz.org/release-group/{musicbrainz_release_group}", False)}
 # what one row is about, if it is one of those things
-ABOUT = {"queens": "queen_id", "seasons": "season_id", "franchises": "franchise_id", "episodes": "episode"}
+ABOUT = {"queens": "queen_id", "seasons": "season_id", "franchises": "franchise_id", "episodes": "episode",
+         "songs": "song_qid", "artists": "artist_qid"}
 
 PRIMARY_KEYS = {
     "franchises": ["franchise_id"],
@@ -46,6 +54,8 @@ PRIMARY_KEYS = {
     "placement_codes": ["season_id", "code"],
     "roles": ["season_id", "episode", "queen_id", "role"],
     "places": ["place_qid"],
+    "songs": ["song_qid"],
+    "artists": ["artist_qid"],
 }
 # column(s) -> (table, column(s)); only declared where they hold (checked)
 FOREIGN_KEYS = [
@@ -55,6 +65,7 @@ FOREIGN_KEYS = [
     (["lipsync_id"], "lipsyncs", ["lipsync_id"]),
     (["winner_queen_id"], "queens", ["queen_id"]),
     (["hometown_qid"], "places", ["place_qid"]),
+    (["song_qid"], "songs", ["song_qid"]),
 ]
 
 TYPES = {"BIGINT": "integer", "INTEGER": "integer", "DOUBLE": "double", "BOOLEAN": "boolean", "VARCHAR": "string"}
@@ -100,7 +111,12 @@ def csv_metadata(con, tables: dict[str, str], built_at: str, warn=print) -> dict
         columns = []
         for col, duck in cols:
             c = {"name": col, "titles": col, "datatype": _datatype(con, name, col, duck)}
-            if col == "wikidata_qid" and name in ABOUT:
+            if col in MUSICBRAINZ:
+                url, same = MUSICBRAINZ[col]
+                c["valueUrl"] = url
+                if same:
+                    c["propertyUrl"] = "http://www.w3.org/2002/07/owl#sameAs"
+            elif col == "wikidata_qid" and name in ABOUT:
                 # the row's own thing (queen, season, franchise) is the same as this item
                 c["propertyUrl"] = "http://www.w3.org/2002/07/owl#sameAs"
                 c["valueUrl"] = WIKIDATA % col

@@ -79,3 +79,18 @@ def test_episodes_and_roles_link_to_wikidata():
     assert any(r["role_qid"] for r in roles)
     assert all(r["role_wiki"] for r in roles if r["role_qid"]), "a role item without a Wikipedia link"
     assert all(re.fullmatch(r"Q\d+", r["role_qid"]) for r in roles if r["role_qid"])
+
+
+@pytest.mark.skipif(not META.exists(), reason="downloads not exported")
+def test_songs_and_artists_link_out():
+    meta = {t["url"]: t for t in json.loads(META.read_text())["tables"]}
+    cols = {c["name"]: c for c in meta["songs.csv"]["tableSchema"]["columns"]}
+    assert meta["songs.csv"]["tableSchema"]["aboutUrl"] == "http://www.wikidata.org/entity/{song_qid}"
+    assert cols["musicbrainz_work"]["valueUrl"].startswith("https://musicbrainz.org/work/")
+    assert cols["musicbrainz_work"]["propertyUrl"].endswith("owl#sameAs")
+    assert "propertyUrl" not in cols["musicbrainz_release_group"], "a release group is not the song itself"
+    songs = _read("songs.csv")
+    assert all(re.fullmatch(r"\d{1,4}", s["year"]) for s in songs if s["year"]), "years must be whole numbers"
+    uuid = re.compile(r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}")
+    assert all(uuid.fullmatch(s["musicbrainz_work"]) for s in songs if s["musicbrainz_work"])
+    assert all(uuid.fullmatch(a["musicbrainz_artist"]) for a in _read("artists.csv") if a["musicbrainz_artist"])

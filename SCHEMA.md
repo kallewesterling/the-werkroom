@@ -195,6 +195,20 @@ text elsewhere, or, with no link anywhere, its own text looked up as a Wikipedia
 is a place ("Bangkok", "Santiago, Chile"). Coordinates are a point for the whole place (a
 city's centre), good for a map, not for distances.
 
+### `songs`: what Wikidata says about a lip sync song
+`song_qid` (key; `lipsyncs.song_qid` refers to it), `title` (as the lip syncs name it most
+often), `year` (earliest publication date, P577), `genres` and `genre_qids` (P136, sorted by
+name), `musicbrainz_work` (P435) and `musicbrainz_release_group` (P436)
+
+One row per song item a lip sync links to. Everything is Wikidata's: the MusicBrainz ids are
+its statements, not looked up at MusicBrainz. A year is the song's first release as Wikidata
+dates it, so a cover or a folk song can be old ("Old MacDonald", 1706). Genres are as fine as
+Wikidata makes them ("dance-pop", "pop music" and "synth-pop" side by side).
+
+### `artists`: what Wikidata says about a lip sync artist
+`artist_qid` (key; each item in `lipsyncs.artist_qids`), `name` (as credited on a lip sync
+naming that artist alone, else Wikidata's label), `genres`, `genre_qids`, `musicbrainz_artist` (P434)
+
 ### `roles`: who a queen played in an episode
 `season_id`, `episode`, `queen_id`, `role`, `role_wiki` (the role's Wikipedia page, where linked),
 `role_qid` (the Wikidata item of the person or character played: only when the link goes to a
