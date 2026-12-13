@@ -1698,3 +1698,18 @@ and put them in schema.org `sameAs`. The RDF gives queens `schema:sameAs` to the
 **Why:** the fan sites and the queens' own accounts are where readers go next, and linking them (with `sameAs`)
 helps search engines tie the pages to the right people. Coverage: 450 of 802 queens have at least one link beyond
 Wikipedia and Wikidata (see `report.json`'s `external_links` for counts by site).
+
+## 2026-12-13: Plain pages for songs, artists and franchises
+
+Search engines index the plain pages in `web/share/`. Until now those covered only queens and seasons, so a search
+for a song ("Call Me Mother drag race") found nothing of ours. Now every song lip synced to has a plain page (915),
+every artist (622) and every franchise (26). There is an A to Z at `share/songs.html`, and everything is in the
+sitemap. Queen and season pages link each lip sync's song to its page, and season pages link their franchise.
+
+- **Spoilers.** Lip syncs from seasons in the spoiler window are left out. A song used only there gets no page until
+  the window passes. Franchise pages show "results hidden" for those seasons. `tests/test_share_pages.py` checks both.
+- **Same keys as the site.** The Python `slug`, `artists_of` and `song_key` port `drSlug`, `drArtists` and
+  `drSongKey`, so a plain page and its interactive page share an address. I checked all 1,047 lip syncs give the
+  same keys in both.
+- **No cards.** The site's own picture (`og.png`) stands in; drawing 1,500 more cards would add a lot of files for
+  little gain.
