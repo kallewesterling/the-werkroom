@@ -1369,3 +1369,17 @@ chosen region). The region buttons animate the same zoom.
 **Why:** a map that takes every scroll or swipe traps readers scrolling past it, the commonest
 complaint about embedded maps; Ctrl + scroll and two-finger pinch are the conventions people know
 from other maps.
+
+## 2026-12-13: A browser smoke test on every pull request
+
+**Decision:** `tests/smoke/smoke.py`, run by `.github/workflows/smoke.yml` on pull requests that
+change `web/`, opens every tab and the main pages (a queen, a season, an episode, a comparison, the
+search, Settings, the phone menu) at 390 px and 1200 px, light and dark, and fails on any console
+error, a page wider than the screen, or an axe-core violation.
+
+**Why:** in one day, four bugs reached Kalle's eyes that this would have caught: labels under the
+track-record cells, a zoom that stopped, a page 4 px too wide, a contrast failure. The pytest suite
+checks the engines and the data, not the page.
+
+**Not chosen:** screenshot diffing (noisy with live data that changes daily); a separate CI
+browser matrix (Chromium alone catches these).

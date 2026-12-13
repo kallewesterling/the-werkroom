@@ -288,7 +288,7 @@
     const step = (x, dir) => {
       if (!x) { const s = make('span', `dr-qnav-step dr-qnav-${dir} dr-qnav-none`); s.setAttribute('aria-hidden', 'true'); return s; }
       const a = drLink('', { tab: 'queens', queen: x.id, qorder: order() === 'season' ? 'season' : null, qseason: order() === 'season' ? n.season : null }, `dr-qnav-step dr-qnav-${dir}`);
-      a.rel = dir; a.setAttribute('aria-label', `${dir === 'prev' ? 'Previous' : 'Next'} queen: ${x.name}`);
+      a.rel = dir;   // named by its own text ("← Previous Jimbo"), which voice control can match
       const text = make('span', 'dr-qnav-text');
       text.append(make('span', 'dr-qnav-dir', dir === 'prev' ? '← Previous' : 'Next →'), make('span', 'dr-qnav-name', x.name));
       if (x.note) text.append(make('span', 'dr-qnav-note', x.note));

@@ -637,10 +637,10 @@
       .attr('x', (e, i) => m.l + i * cell + cell / 2).attr('y', 14).attr('text-anchor', 'middle')
       .style('font-size', cell < 20 ? '10px' : null).text((e) => e);
     if (opts.openEp) {
+      // (no <title> hover text: it would join the visible number in the name, "1Open episode 1")
       heads.attr('tabindex', 0).attr('role', 'link').attr('aria-label', (e) => `Episode ${e}`)
         .on('click', (event, e) => opts.openEp(e))
         .on('keydown', (event, e) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); opts.openEp(e); } });
-      heads.append('title').text((e) => `Open episode ${e}`);
     }
     svg.append('g').selectAll('text').data(groups).join('text').attr('class', 'dr-axis-label')
       .attr('x', 0).attr('y', (g, i) => m.t + i * cell + cell / 2 + 4).text((g) => g.label);
