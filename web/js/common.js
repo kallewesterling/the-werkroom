@@ -223,6 +223,67 @@
     return span;
   };
 
+  // ---------- official YouTube videos (data/videos.json, tools/youtube/videos.py): linked, never
+  // embedded, so a page doesn't load YouTube until the reader chooses to watch
+  let vidKey = null, vidIdx = null;
+  window.drVideos = () => {
+    const d = dash.data('videos');
+    if (d.status !== 'ok') return null;
+    if (vidKey !== d.data) {
+      vidKey = d.data;
+      const ch = (d.meta && d.meta.channels) || [];
+      const add = (m, k, v) => { if (k == null) return; const a = m.get(k); if (a) a.push(v); else m.set(k, [v]); };
+      const byQueen = new Map(), bySeason = new Map(), byEp = new Map(), byLs = new Map();
+      d.data.forEach((r) => {
+        const v = { id: r.v, title: r.t, channel: ch[r.c] || '', date: r.d, season_id: r.season_id, episode: r.e ?? null, lipsync_id: r.l || null };
+        (r.q || []).forEach((q) => add(byQueen, q, v));
+        if (r.s) add(bySeason, r.season_id, v);
+        if (r.s && r.e != null) add(byEp, `${r.season_id}:${r.e}`, v);
+        if (r.l) add(byLs, r.l, v);
+      });
+      vidIdx = { byQueen, bySeason, byEp, byLs };
+    }
+    return vidIdx;
+  };
+  const ytUrl = (id) => `https://www.youtube.com/watch?v=${encodeURIComponent(id)}`;
+  // ▶ Watch: the lip sync's clip, if an official channel has one
+  window.drClip = (lipsyncId) => {
+    const V = drVideos(); const vs = V && V.byLs.get(lipsyncId);
+    if (!vs) return null;
+    const a = document.createElement('a'); a.className = 'dr-clip'; a.href = ytUrl(vs[vs.length - 1].id); a.target = '_blank'; a.rel = 'noopener';
+    a.textContent = '▶ Watch'; a.title = `${vs[vs.length - 1].title} (${vs[vs.length - 1].channel}, on YouTube)`;
+    a.setAttribute('aria-label', `Watch the lip sync on YouTube: ${vs[vs.length - 1].title}`);
+    const s = document.createElement('span'); s.className = 'dr-clip-wrap'; s.append(' ', a); return s;
+  };
+  // a list of videos, newest first, the first few shown and a button for the rest
+  window.drVideoList = (vs, first = 6) => {
+    const wrap = document.createElement('div'); wrap.className = 'dr-videos';
+    const ul = document.createElement('ul'); ul.className = 'dr-video-list';
+    const fmt = (x) => new Date(x).toLocaleDateString('en-GB', { month: 'short', year: 'numeric' });
+    const item = (v) => {
+      const li = document.createElement('li');
+      const a = document.createElement('a'); a.href = ytUrl(v.id); a.target = '_blank'; a.rel = 'noopener'; a.textContent = v.title;
+      const m = document.createElement('span'); m.className = 'dr-muted'; m.textContent = ` ${v.channel} · ${fmt(v.date)}${v.lipsync_id ? ' · lip sync' : ''}`;
+      li.append(a, m); return li;
+    };
+    const seen = new Set(); const list = vs.filter((v) => !seen.has(v.id) && seen.add(v.id));
+    list.slice(0, first).forEach((v) => ul.append(item(v)));
+    wrap.append(ul);
+    if (list.length > first) {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'dr-btn'; b.textContent = `Show all ${list.length}`;
+      b.addEventListener('click', () => { list.slice(first).forEach((v) => ul.append(item(v))); b.remove(); });
+      wrap.append(b);
+    }
+    return wrap;
+  };
+  // a section's videos: the list, or a line saying there are none
+  window.drVideoSection = (el, vs, none) => {
+    const st = drReady('videos');
+    if (st !== 'ok') { el.replaceChildren(); const p = document.createElement('p'); p.className = 'dr-muted'; p.textContent = st === 'error' ? 'The videos could not be loaded.' : 'Loading videos…'; el.append(p); return; }
+    if (!vs || !vs.length) { const p = document.createElement('p'); p.className = 'dr-muted'; p.textContent = none; el.replaceChildren(p); return; }
+    el.replaceChildren(drVideoList(vs));
+  };
+
   // ---------- sharing: a button that shares a link (the phone's share sheet where there is
   // one, else copies it). A queen or a season shares its own small page (web/share/, made by
   // tools/share-card/pages.py), which previews with her or its card and sends readers on.

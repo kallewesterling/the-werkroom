@@ -579,3 +579,8 @@ html { background: radial-gradient(1200px 420px at 50% -120px, var(--dr-glow), t
 .dr-songpage, .dr-episode { min-width: 0; }
 .dr-songpage-songs { columns: 2 240px; padding-left: 1.2em; margin: 0; }
 .dr-songpage-won { margin: 16px 0 10px; }
+
+/* official YouTube videos: lists, and a ▶ Watch beside a lip sync with a clip */
+.dr-video-list { margin: 0 0 10px; padding-left: 1.2em; display: grid; gap: 5px; }
+.dr-video-list .dr-muted { font-size: 13px; }
+.dr-clip { white-space: nowrap; font-size: 13px; font-weight: 600; }
