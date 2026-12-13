@@ -114,3 +114,4 @@ Plain, dated notes: what was done, found, and left. Newest last.
 - 2026-12-13: What if?: Rise and fall has a readout (rule, dots, every queen's chance at that episode, and in a changed version what really was); the controls stick under the top bar (short labels on phones), so Back and Undo are at hand further down.
 - 2026-12-13: Wikidata ids for episodes (204 of 981) and roles (597 of 768); report.json wikidata_links; episodes get their own URI in the CSVW; kinds cache re-asks when KINDS changes.
 - 2026-12-13: songs and artists tables (Wikidata: years, genres, MusicBrainz ids); Overview chart "When the songs came out"; song/artist pages show year, genres, links.
+- 2026-12-13: RDF download (dashboard/rdf.py → downloads/rdf/the-werkroom.ttl, web/vocab.ttl), LCSH and Homosaurus subjects on the dataset, JSON-LD on every share page; tests/test_rdf.py (rdflib, dev group).

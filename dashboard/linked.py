@@ -23,6 +23,16 @@ AUTHOR = {"@type": "Person", "name": "Kalle Westerling", "url": "https://westerl
 LICENSE = "https://creativecommons.org/licenses/by-sa/4.0/"
 WIKIDATA = "http://www.wikidata.org/entity/{%s}"
 DOI = "10.5281/zenodo.25055050"  # Zenodo concept DOI: all versions, resolves to the latest
+# what the dataset is about: subject headings, checked 2026-12-13 (id.loc.gov, homosaurus.org v4)
+SUBJECTS = [
+    ("http://id.loc.gov/authorities/subjects/sh2021001448", "Drag queens on television"),
+    ("http://id.loc.gov/authorities/subjects/sh2021001445", "Drag queens"),
+    ("http://id.loc.gov/authorities/subjects/sh2006003334", "Drag shows"),
+    ("http://id.loc.gov/authorities/subjects/sh2019102459", "Lipsynching"),
+    ("http://id.loc.gov/authorities/subjects/sh95006119", "Reality television programs"),
+    ("https://homosaurus.org/v4/homoit0000367", "Drag"),
+    ("https://homosaurus.org/v4/homoit0000375", "Drag queens"),
+]
 
 # the page that stands for each kind of thing (its URI)
 ENTITY = {
@@ -170,7 +180,7 @@ def csv_metadata(con, tables: dict[str, str], built_at: str, warn=print) -> dict
 def dataset_jsonld(summary: dict, downloads: list[dict], built_at: str, countries: list[str]) -> dict:
     dist = [{"@type": "DataDownload", "name": d["name"], "description": d["description"],
              "contentUrl": SITE + d["file"],
-             "encodingFormat": {"zip": "application/zip", "duckdb": "application/vnd.duckdb"}.get(d["name"].rsplit(".", 1)[-1], "application/octet-stream")}
+             "encodingFormat": {"zip": "application/zip", "duckdb": "application/vnd.duckdb", "ttl": "text/turtle"}.get(d["name"].rsplit(".", 1)[-1], "application/octet-stream")}
             for d in downloads if d["kind"] == "bundle"]
     dist.append({"@type": "DataDownload", "name": "csv-metadata.json",
                  "description": "CSV on the Web (W3C) metadata for the CSV tables: types, keys, links to Wikidata",
@@ -195,6 +205,10 @@ def dataset_jsonld(summary: dict, downloads: list[dict], built_at: str, countrie
         "isBasedOn": {"@type": "WebSite", "name": "English Wikipedia", "url": "https://en.wikipedia.org/"},
         "keywords": ["Drag Race", "RuPaul's Drag Race", "reality television", "drag", "competition", "lip sync",
                      "Wikipedia", "Wikidata", "open data"],
+        # subject headings (Library of Congress, Homosaurus): the same as in the RDF (dashboard/rdf.py)
+        "about": [{"@type": "DefinedTerm", "@id": u, "name": n,
+                   "inDefinedTermSet": "https://homosaurus.org/v4" if "homosaurus" in u else "http://id.loc.gov/authorities/subjects"}
+                  for u, n in SUBJECTS],
         "temporalCoverage": f"{summary['first_year']}/{summary['last_year']}",
         "spatialCoverage": [{"@type": "Country", "name": c} for c in countries],
         "dateModified": str(built_at)[:10],

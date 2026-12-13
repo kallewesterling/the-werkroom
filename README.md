@@ -152,8 +152,15 @@ understand. Placement codes are classified from each season's own legend
   types, primary and foreign keys, and URIs. Each queen, season and franchise is identified
   by her page on the site (an episode by its own page) and declared `owl:sameAs` her Wikidata item, so a CSVW tool
   (such as `csvw2rdf`) turns the tables into RDF.
+- **RDF.** `web/downloads/rdf/the-werkroom.ttl` (`dashboard/rdf.py`, written by the export) is
+  the whole dataset as Turtle: schema.org (`TVSeries`, `TVSeason`, `TVEpisode`, `Person`,
+  `PerformanceRole`, `MusicComposition`, `Place`), our own terms for what schema.org lacks
+  (`web/vocab.ttl`: appearances, placements, lip syncs), `owl:sameAs` Wikidata and
+  MusicBrainz, and a DCAT description of the downloads. Same URIs as the CSVW.
 - **Dataset description.** The site's `<head>` carries a schema.org `Dataset` (JSON-LD), for
-  Google Dataset Search and other catalogues.
+  Google Dataset Search and other catalogues, with subject headings from the Library of
+  Congress and [Homosaurus](https://homosaurus.org/). Each share page (`web/share/`) carries a
+  schema.org description of its queen, season or pair, with their Wikidata items.
 - **DOI.** Each GitHub release is archived on Zenodo (`.zenodo.json`). [10.5281/zenodo.25055050](https://doi.org/10.5281/zenodo.25055050)
   always resolves to the latest; each release has its own DOI too, for citing an exact
   version. To archive a new build, publish a GitHub release (tag `vYYYY.MM.DD`).

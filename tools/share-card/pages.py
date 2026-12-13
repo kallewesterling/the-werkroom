@@ -15,6 +15,7 @@ changes, so unchanged cards don't churn in git. Cards have no photos (they would
 
 from __future__ import annotations
 
+import csv
 import html
 import io
 import json
@@ -224,9 +225,17 @@ def short(s: dict) -> str:
     return f"{f} {s['number']}" if s.get("number") is not None else f
 
 
-def page(title: str, desc: str, image: str, target: str, alt: str) -> str:
+def page(title: str, desc: str, image: str, target: str, alt: str, ld: dict | None = None) -> str:
+    """ld: a schema.org description of what the page is about (JSON-LD), for crawlers: these
+    pages are plain HTML, unlike the site, which draws everything with JavaScript."""
     e = lambda x: html.escape(x, quote=True)
     url = SITE + target
+    ld_block = ""
+    if ld:
+        doc = {"@context": "https://schema.org/", "@type": "WebPage", "url": url, "name": title, "description": desc,
+               "image": SITE + image, "isPartOf": {"@type": "Dataset", "@id": SITE, "name": "The Werkroom: Drag Race in Data"},
+               "license": "https://creativecommons.org/licenses/by-sa/4.0/", "about": ld}
+        ld_block = ('<script type="application/ld+json">' + json.dumps(doc, ensure_ascii=False).replace("</", "<\\/") + "</script>\n")
     return f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>{e(title)} · The Werkroom</title>
@@ -242,10 +251,26 @@ def page(title: str, desc: str, image: str, target: str, alt: str) -> str:
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="{e(alt)}">
 <meta name="twitter:card" content="summary_large_image">
-<meta http-equiv="refresh" content="0; url=../../{e(target)}">
+{ld_block}<meta http-equiv="refresh" content="0; url=../../{e(target)}">
 <script>location.replace("../../{target}" + location.hash)</script>
 </head><body><p><a href="../../{e(target)}">{e(title)} on The Werkroom</a></p></body></html>
 """
+
+
+def wikidata_ids(table: str, key: str) -> dict[str, str]:
+    """id -> Wikidata item, from the exported CSV (web/downloads/csv/), if it is there."""
+    p = ROOT / "web" / "downloads" / "csv" / f"{table}.csv"
+    if not p.exists():
+        return {}
+    with p.open(newline="", encoding="utf-8") as f:
+        return {r[key]: r["wikidata_qid"] for r in csv.DictReader(f) if r.get("wikidata_qid")}
+
+
+def person(qid: str, name: str, wd: dict[str, str]) -> dict:
+    d = {"@type": "Person", "@id": SITE + "?" + urlencode({"tab": "queens", "queen": qid}), "name": name}
+    if wd.get(qid):
+        d["sameAs"] = "http://www.wikidata.org/entity/" + wd[qid]
+    return d
 
 
 def write(path: Path, data: bytes | str) -> bool:
@@ -275,6 +300,7 @@ def main() -> None:
             elif q.get("result") in ("lost", "tie_lost"):
                 ls[q["queen_id"]][1] += 1
     order = {s["season_id"]: s.get("premiere_date") or "" for s in seasons}
+    wd_queen, wd_season = wikidata_ids("queens", "queen_id"), wikidata_ids("seasons", "season_id")
     wanted, changed, flags = set(), 0, []
 
     for qid, rs in by_queen.items():
@@ -298,7 +324,7 @@ def main() -> None:
         desc = f"{name}: " + "; ".join(parts) + f". {wins} challenge win{'s' if wins != 1 else ''}, lip syncs {w_}–{l_}."
         target = "?" + urlencode({"tab": "queens", "queen": qid})
         for path, data in ((OUT / "q" / f"{qid}.png", png),
-                           (OUT / "q" / f"{qid}.html", page(name, desc, f"share/q/{qid}.png", target, f"{name}'s Drag Race record: {desc}"))):
+                           (OUT / "q" / f"{qid}.html", page(name, desc, f"share/q/{qid}.png", target, f"{name}'s Drag Race record: {desc}", ld=person(qid, name, wd_queen)))):
             wanted.add(path)
             changed += write(path, data)
 
@@ -323,7 +349,10 @@ def main() -> None:
             flags.append({"kind": "s", "id": sid, "title": label, "issues": list(dict.fromkeys(ISSUES))})
         target = "?" + urlencode({"tab": "seasons", "season": sid})
         for path, data in ((OUT / "s" / f"{sid}.png", png),
-                           (OUT / "s" / f"{sid}.html", page(label, desc, f"share/s/{sid}.png", target, desc))):
+                           (OUT / "s" / f"{sid}.html", page(label, desc, f"share/s/{sid}.png", target, desc, ld={
+                               "@type": "TVSeason", "@id": SITE + target, "name": label, "seasonNumber": s.get("number"),
+                               "startDate": s.get("premiere_date"), "partOfSeries": {"@type": "TVSeries", "name": s.get("franchise")},
+                               **({"sameAs": "http://www.wikidata.org/entity/" + wd_season[sid]} if wd_season.get(sid) else {})}))):
             wanted.add(path)
             changed += write(path, data)
 
@@ -369,7 +398,8 @@ def main() -> None:
                 f"lip syncs won {ls[a][0]}–{ls[b][0]}. They lip synced against each other {times} ({wa}–{wb}).")
         target = "?" + urlencode({"tab": "queens", "find": f"{A['name']} vs {B['name']}"})
         for path, data in ((OUT / "c" / f"{a}--{b}.png", png),
-                           (OUT / "c" / f"{a}--{b}.html", page(title, desc, f"share/c/{a}--{b}.png", target, desc))):
+                           (OUT / "c" / f"{a}--{b}.html", page(title, desc, f"share/c/{a}--{b}.png", target, desc,
+                                ld=[person(a, A["name"], wd_queen), person(b, B["name"], wd_queen)]))):
             wanted.add(path)
             changed += write(path, data)
 

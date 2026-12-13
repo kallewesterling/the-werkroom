@@ -78,6 +78,50 @@
   "Wikidata",
   "open data"
  ],
+ "about": [
+  {
+   "@type": "DefinedTerm",
+   "@id": "http://id.loc.gov/authorities/subjects/sh2021001448",
+   "name": "Drag queens on television",
+   "inDefinedTermSet": "http://id.loc.gov/authorities/subjects"
+  },
+  {
+   "@type": "DefinedTerm",
+   "@id": "http://id.loc.gov/authorities/subjects/sh2021001445",
+   "name": "Drag queens",
+   "inDefinedTermSet": "http://id.loc.gov/authorities/subjects"
+  },
+  {
+   "@type": "DefinedTerm",
+   "@id": "http://id.loc.gov/authorities/subjects/sh2006003334",
+   "name": "Drag shows",
+   "inDefinedTermSet": "http://id.loc.gov/authorities/subjects"
+  },
+  {
+   "@type": "DefinedTerm",
+   "@id": "http://id.loc.gov/authorities/subjects/sh2019102459",
+   "name": "Lipsynching",
+   "inDefinedTermSet": "http://id.loc.gov/authorities/subjects"
+  },
+  {
+   "@type": "DefinedTerm",
+   "@id": "http://id.loc.gov/authorities/subjects/sh95006119",
+   "name": "Reality television programs",
+   "inDefinedTermSet": "http://id.loc.gov/authorities/subjects"
+  },
+  {
+   "@type": "DefinedTerm",
+   "@id": "https://homosaurus.org/v4/homoit0000367",
+   "name": "Drag",
+   "inDefinedTermSet": "https://homosaurus.org/v4"
+  },
+  {
+   "@type": "DefinedTerm",
+   "@id": "https://homosaurus.org/v4/homoit0000375",
+   "name": "Drag queens",
+   "inDefinedTermSet": "https://homosaurus.org/v4"
+  }
+ ],
  "temporalCoverage": "2009/2026",
  "spatialCoverage": [
   {
@@ -173,6 +217,13 @@
    "description": "Every table and view, as one DuckDB database",
    "contentUrl": "https://westerling.nu/the-werkroom/downloads/drag-race.duckdb",
    "encodingFormat": "application/vnd.duckdb"
+  },
+  {
+   "@type": "DataDownload",
+   "name": "the-werkroom.ttl",
+   "description": "Every table as linked data (RDF, Turtle): schema.org, owl:sameAs Wikidata and MusicBrainz, and our own terms (vocab.ttl)",
+   "contentUrl": "https://westerling.nu/the-werkroom/downloads/rdf/the-werkroom.ttl",
+   "encodingFormat": "text/turtle"
   },
   {
    "@type": "DataDownload",
@@ -572,7 +623,7 @@
     <h2>Everything at once</h2>
     <div class="dr-downloads" data-draw="downloads-bundles"></div>
     <p class="dr-muted">Tables join on <code>season_id</code>, <code>queen_id</code>, <code>lipsync_id</code> and <code>franchise_id</code>. A queen keeps one <code>queen_id</code> across all her seasons and franchises. What every column means, and the known gaps, are in <a href="https://github.com/kallewesterling/the-werkroom/blob/main/SCHEMA.md">SCHEMA.md</a>.</p>
-    <p class="dr-muted">Linked data: things are linked to their Wikidata items (columns ending <code>_qid</code>): all 92 seasons and 26 franchises with their countries and networks, 204 of 981 episodes (those Wikidata has, mostly US seasons 4 on), 644 of 802 queens (the rest have no item yet), guest judges, lip sync songs and artists, hometowns, and 597 of 768 roles: the people and characters queens played in Snatch Game and acting challenges. The <code>songs</code> and <code>artists</code> tables add what Wikidata says about the music: release years (663 of 693 songs), genres, and <a href="https://musicbrainz.org/">MusicBrainz</a> ids (581 of 693 songs, 568 of 581 artists). A link is only made when the item is the right kind of thing (a song must be a musical work), so a few are left empty rather than wrong. The CSV folder includes <a href="downloads/csv/csv-metadata.json">csv-metadata.json</a>, a W3C <a href="https://www.w3.org/TR/tabular-data-primer/">CSV on the Web</a> description of every table: column types, keys, and links to Wikidata. Lists inside a CSV cell are JSON arrays.</p>
+    <p class="dr-muted">Linked data: things are linked to their Wikidata items (columns ending <code>_qid</code>): all 92 seasons and 26 franchises with their countries and networks, 204 of 981 episodes (those Wikidata has, mostly US seasons 4 on), 644 of 802 queens (the rest have no item yet), guest judges, lip sync songs and artists, hometowns, and 597 of 768 roles: the people and characters queens played in Snatch Game and acting challenges. The <code>songs</code> and <code>artists</code> tables add what Wikidata says about the music: release years (663 of 693 songs), genres, and <a href="https://musicbrainz.org/">MusicBrainz</a> ids (581 of 693 songs, 568 of 581 artists). A link is only made when the item is the right kind of thing (a song must be a musical work), so a few are left empty rather than wrong. The CSV folder includes <a href="downloads/csv/csv-metadata.json">csv-metadata.json</a>, a W3C <a href="https://www.w3.org/TR/tabular-data-primer/">CSV on the Web</a> description of every table: column types, keys, and links to Wikidata. Lists inside a CSV cell are JSON arrays. The whole dataset is also one RDF file, <a href="downloads/rdf/the-werkroom.ttl">the-werkroom.ttl</a> (Turtle): schema.org terms where they exist (series, seasons, episodes, people, songs, places, roles played), a few of <a href="vocab.ttl">our own</a> for appearances, placements and lip syncs, and <code>owl:sameAs</code> links to Wikidata and MusicBrainz. The dataset is described with subject headings from the Library of Congress ("Drag queens on television", "Lipsynching") and <a href="https://homosaurus.org/">Homosaurus</a> ("Drag", "Drag queens"), and each share page carries a schema.org description of its queen or season.</p>
   </section>
 
   <section class="dr-section">
