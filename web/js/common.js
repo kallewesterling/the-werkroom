@@ -40,7 +40,16 @@
     if (!nav._fades) { nav._fades = true; nav.addEventListener('scroll', fades, { passive: true }); window.addEventListener('resize', fades); }
     requestAnimationFrame(fades);
     const label = TABS.find(([k]) => k === tab)[1];
-    document.title = tab === 'overview' ? 'The Werkroom: Drag Race in Data' : `${label} · The Werkroom`;
+    // the page's title names what it shows (a queen, a season, a song), for tabs, bookmarks and search engines
+    const p = dash.params();
+    const what = (() => {
+      if (tab === 'queens' && p.queen) { const c = dash.peek('careers'); const q = c && c.status === 'ok' && c.data.find((r) => r.queen_id === p.queen); return q ? q.name : null; }
+      if (tab === 'seasons' && p.season) { const s = dash.peek('seasons'); const r = s && s.status === 'ok' && s.data.find((x) => x.season_id === p.season); return r ? `${r.label}${p.episode ? `, episode ${p.episode}` : ''}` : null; }
+      if (tab === 'queens' && p.find) return `“${p.find}”`;
+      if (tab === 'overview' && (p.song || p.artist)) return (p.song || p.artist).split('--')[0].replace(/-/g, ' ').replace(/^./, (c) => c.toUpperCase());
+      return null;
+    })();
+    document.title = what ? `${what} · The Werkroom` : tab === 'overview' ? 'The Werkroom: Drag Race in Data' : `${label} · The Werkroom`;
   });
 
   // ---------- the menu button (small screens): the tabs fold into a list under the bar

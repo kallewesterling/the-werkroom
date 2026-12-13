@@ -115,3 +115,4 @@ Plain, dated notes: what was done, found, and left. Newest last.
 - 2026-12-13: Wikidata ids for episodes (204 of 981) and roles (597 of 768); report.json wikidata_links; episodes get their own URI in the CSVW; kinds cache re-asks when KINDS changes.
 - 2026-12-13: songs and artists tables (Wikidata: years, genres, MusicBrainz ids); Overview chart "When the songs came out"; song/artist pages show year, genres, links.
 - 2026-12-13: RDF download (dashboard/rdf.py → downloads/rdf/the-werkroom.ttl, web/vocab.ttl), LCSH and Homosaurus subjects on the dataset, JSON-LD on every share page; tests/test_rdf.py (rdflib, dev group).
+- 2026-12-13: Plain queen and season pages (tools/share-card/static.py) in place of the share redirects, share/index.html, sitemap.xml; page titles name the queen, season, episode or song; tests/test_share_pages.py (no spoilers, sitemap complete).
