@@ -14,8 +14,10 @@
   const DAY = 864e5;
 
   const load = () => {
-    try { const v = JSON.parse(localStorage.getItem(KEY)); return { all: !!(v && v.all), seasons: (v && v.seasons) || [] }; }
-    catch (e) { return { all: false, seasons: [] }; }
+    // all: show the seasons airing or just ended; seasons: those shown one at a time;
+    // behind: seasons the reader hasn't seen yet, hidden whatever their dates
+    try { const v = JSON.parse(localStorage.getItem(KEY)); return { all: !!(v && v.all), seasons: (v && v.seasons) || [], behind: (v && v.behind) || [] }; }
+    catch (e) { return { all: false, seasons: [], behind: [] }; }
   };
   let choice = load();
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(choice)); } catch (e) { /* private mode */ } };
@@ -25,13 +27,17 @@
   const sensitive = (rows) => rows.filter((s) => s.airing ||
     (s.finale_date && today() - Date.parse(s.finale_date) >= 0 && today() - Date.parse(s.finale_date) < RECENT_DAYS * DAY));
 
-  // seasons hidden right now: sensitive, and not shown by the reader (null until seasons load)
+  // seasons hidden right now: sensitive and not shown by the reader, and those she hasn't seen
+  // yet (null until seasons load)
   window.drHidden = () => {
     const s = dash.raw('seasons');
     if (s.status !== 'ok') return null;
-    if (choice.all) return new Set();
-    return new Set(sensitive(s.data).map((r) => r.season_id).filter((id) => !choice.seasons.includes(id)));
+    const known = new Set(s.data.map((r) => r.season_id));
+    const out = new Set(choice.behind.filter((id) => known.has(id)));
+    if (!choice.all) sensitive(s.data).forEach((r) => { if (!choice.seasons.includes(r.season_id)) out.add(r.season_id); });
+    return out;
   };
+  window.drBehind = () => choice.behind.slice();
   window.drSensitive = () => { const s = dash.raw('seasons'); return s.status === 'ok' ? sensitive(s.data) : []; };
 
   const setChoice = (next) => { choice = next; save(); dash.setFilter(filter); };
@@ -46,11 +52,17 @@
   const setBanner = (v) => { banner = v; try { if (v) localStorage.setItem(BANNER_KEY, JSON.stringify(v)); else localStorage.removeItem(BANNER_KEY); } catch (e) { /* private mode */ } dash.setParams({}); };
 
   window.drSpoilers = {
-    showAll: () => setChoice({ all: true, seasons: [] }),
-    hideAll: () => setChoice({ all: false, seasons: [] }),
-    show: (sid) => setChoice({ all: choice.all, seasons: [...new Set([...choice.seasons, sid])] }),
-    hide: (sid) => setChoice({ all: false, seasons: choice.seasons.filter((s) => s !== sid) }),
-    choice: () => ({ all: choice.all, seasons: choice.seasons.slice() }),
+    // the seasons airing or just ended (the "haven't seen" list stays)
+    showAll: () => setChoice({ ...choice, all: true, seasons: [] }),
+    hideAll: () => setChoice({ ...choice, all: false, seasons: [] }),
+    // everything, the list too
+    showEverything: () => setChoice({ all: true, seasons: [], behind: [] }),
+    show: (sid) => setChoice({ ...choice, seasons: [...new Set([...choice.seasons, sid])], behind: choice.behind.filter((s) => s !== sid) }),
+    hide: (sid) => setChoice({ ...choice, all: false, seasons: choice.seasons.filter((s) => s !== sid) }),
+    behindAdd: (sids) => setChoice({ ...choice, behind: [...new Set([...choice.behind, ...sids])] }),
+    behindRemove: (sid) => setChoice({ ...choice, behind: choice.behind.filter((s) => s !== sid) }),
+    behindClear: () => setChoice({ ...choice, behind: [] }),
+    choice: () => ({ all: choice.all, seasons: choice.seasons.slice(), behind: choice.behind.slice() }),
     bannerAway,
     bannerUntil: () => (bannerAway() ? banner.until : null),
     dismissBanner: () => setBanner({ until: Date.now() + BANNER_DAYS * DAY, seasons: ids() }),
@@ -108,6 +120,8 @@
         el('p', null, `You're seeing the results of ${list(open.map(label))}, which ${open.length > 1 ? 'are' : 'is'} ${why(open)}.`));
       acts.append(pill('Hide them again', drSpoilers.hideAll));
     }
+    const mineHidden = choice.behind.map((sid) => (dash.raw('seasons').data.find((r) => r.season_id === sid) || {}).label).filter(Boolean);
+    if (mineHidden.length) text.append(el('p', 'dr-spoiler-note', `Also hidden, as you asked (seasons you haven't seen): ${list(mineHidden)}.`));
     const ok = pill('Got it', drSpoilers.dismissBanner, 'dr-btn dr-btn-quiet');
     ok.setAttribute('aria-label', `Got it: hide this banner for ${BANNER_DAYS} days`);
     acts.append(ok);
@@ -127,7 +141,7 @@
     const fs = el('fieldset', 'dr-set-radios');
     fs.append(el('legend', 'dr-sr', 'Spoilers'));
     const some = !choice.all && choice.seasons.length;
-    [['hide', 'Hide them (recommended)', !choice.all], ['show', 'Show everything', choice.all]].forEach(([v, t, on]) => {
+    [['hide', 'Hide them (recommended)', !choice.all], ['show', 'Show them', choice.all]].forEach(([v, t, on]) => {
       const l = el('label'); const i = el('input'); i.type = 'radio'; i.name = 'dr-set-spoil'; i.value = v; i.checked = on;
       i.onchange = () => (v === 'show' ? drSpoilers.showAll() : drSpoilers.hideAll());
       l.append(i, ` ${t}`); fs.append(l);
@@ -142,6 +156,46 @@
         out.push(p);
       }
     }
+    // seasons the reader hasn't seen yet: hidden whatever their dates
+    out.push(el('h3', 'dr-set-sub', "Seasons you haven't seen yet"));
+    out.push(el('p', 'dr-muted', 'Behind on a season, or saving one for later? Add it here and its results are hidden everywhere, like a season still airing.'));
+    const S = dash.raw('seasons').data;
+    const pick = el('div', 'dr-set-behind');
+    const sel = el('select', 'dash-select'); sel.id = 'dr-set-behind-season'; sel.setAttribute('aria-label', 'A season you haven\'t seen');
+    sel.append(new Option('Choose a season…', ''));
+    d3.groups(S, (r) => r.franchise).forEach(([f, rows]) => {
+      const g = document.createElement('optgroup'); g.label = f;
+      rows.filter((r) => !choice.behind.includes(r.season_id)).forEach((r) => g.append(new Option(r.label, r.season_id)));
+      if (g.children.length) sel.append(g);
+    });
+    const later = el('label', 'dr-set-check dr-set-later');
+    const lcb = el('input'); lcb.type = 'checkbox'; lcb.checked = true; later.append(lcb, ' and the later seasons of that series');
+    const add = pill('Hide it', () => {
+      const sid = sel.value; if (!sid) { sel.focus(); return; }
+      const me = S.find((r) => r.season_id === sid);
+      // "later": the same franchise and kind of season (main, All Stars…), premiered on or after it
+      const kind = (id) => id.replace(/-\d+$/, '');
+      const ids = lcb.checked && me.premiere_date
+        ? S.filter((r) => kind(r.season_id) === kind(sid) && r.premiere_date && r.premiere_date >= me.premiere_date).map((r) => r.season_id)
+        : [sid];
+      drSpoilers.behindAdd(ids);
+    });
+    pick.append(sel, add);
+    out.push(pick, later);
+    if (choice.behind.length) {
+      const ul = el('ul', 'dr-set-chips'); ul.setAttribute('aria-label', "Seasons you haven't seen");
+      choice.behind.map((sid) => S.find((r) => r.season_id === sid)).filter(Boolean)
+        .sort((a, b) => (a.franchise + a.premiere_date < b.franchise + b.premiere_date ? -1 : 1))
+        .forEach((r) => {
+          const li = el('li', 'dr-chip'); li.append(r.label);
+          const x = el('button', 'dr-chip-x', '×'); x.type = 'button'; x.setAttribute('aria-label', `Show ${r.label} again`); x.title = 'Show it again';
+          x.onclick = () => drSpoilers.behindRemove(r.season_id);
+          li.append(x); ul.append(li);
+        });
+      out.push(ul);
+      const clr = el('p', 'dr-set-note'); clr.append(button('Clear the list', drSpoilers.behindClear)); out.push(clr);
+    }
+
     // the banner
     const bl = el('label', 'dr-set-check');
     const cb = el('input'); cb.type = 'checkbox'; cb.checked = !bannerAway();
@@ -183,13 +237,14 @@
     const names = seasons.map((sid) => (sBy.get(sid) || { label: sid }).label);
     const t = document.createElement('p');
     const airing = seasons.some((sid) => sBy.get(sid) && sBy.get(sid).airing);
-    const when = airing ? 'is still airing' : 'ended in the last two weeks';
+    const mine = seasons.every((sid) => choice.behind.includes(sid));
+    const when = mine ? (seasons.length > 1 ? "are on your list of seasons you haven't seen" : "is on your list of seasons you haven't seen") : airing ? 'is still airing' : 'ended in the last two weeks';
     if (el.dataset.scope === 'season') t.textContent = `Spoiler alert: ${names[0]} ${when}, so its results are hidden.`;
     else if (blocked) t.textContent = `Spoiler alert: ${who} has only been on ${names.join(', ')}, which ${when}, so her results are hidden.`;
     else t.textContent = `${names.join(', ')} ${seasons.length > 1 ? 'are' : 'is'} hidden here (spoilers): ${who}'s record below leaves ${seasons.length > 1 ? 'them' : 'it'} out.`;
     const row = document.createElement('p'); row.className = 'dr-gate-actions';
     seasons.forEach((sid, i) => row.append(button(`Show ${names[i]}`, () => drSpoilers.show(sid)), ' · '));
-    row.append(button('Show every season', drSpoilers.showAll));
+    row.append(button('Show every season', drSpoilers.showEverything));
     card.append(t, row);
     el.append(card);
   });

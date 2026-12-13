@@ -60,6 +60,7 @@ uv run python analysis/audit.py    # completeness audit → output/analysis/audi
 uv run pytest
 uv run python dashboard/export.py  # datasets → web/data/, downloads → web/downloads/ (commit both)
 python3 -m http.server -d web 8000 # preview the dashboard at http://localhost:8000
+uv run --with playwright python tests/smoke/smoke.py [--quick]  # browser smoke test (also on every PR: console errors, sideways scroll, axe)
 ```
 
 ## The web dashboard
@@ -85,14 +86,14 @@ python3 -m http.server -d web 8000 # preview the dashboard at http://localhost:8
   Change one, change the other: `tests/test_whatif_engine.py` fails if they disagree
   (exactly for model B, within simulation noise for the simulation). The tab and the chosen franchise, season, queen and measure live in the URL
   (`?tab=queens&queen=alyssa-edwards`), so every view can be linked.
-- Check changes with a phone-width screenshot as well as a desktop one.
+- Check changes with a phone-width screenshot as well as a desktop one. `tests/smoke/smoke.py` (the Smoke test workflow, on every PR touching `web/`) opens every tab at 390 and 1200 px, light and dark, and fails on console errors, sideways scroll and axe violations; add a view to its `VIEWS` when you add a page.
 - A dataset a chart reads must be exported by `dashboard/export.py`; a field renamed there
   must be renamed in `web/js/`.
 - `web/data/` is committed: the site is published from the repo, and the scraper's
   `output/` is not. The data are derived from Wikipedia and published under CC BY-SA 4.0
   with attribution (page footer, and `meta.license` in each file); keep both.
 - **Spoilers** (`spoilers.js`, loaded before `common.js`; the banner, which "Got it" puts away for 30 days, and the spoiler part of the ⚙ Settings dialog, `settings-spoilers`): seasons airing or with a finale
-  in the last 14 days are hidden by default through `dash.setFilter`, which filters every
+  in the last 14 days, and seasons on the reader's "haven't seen yet" list (`behind`), are hidden by default through `dash.setFilter`, which filters every
   dataset by `season_id` (or a `seasons` list). So: any new dataset with season rows needs a
   `season_id` column, and anything summed across seasons must be summed in the page from
   per-season rows (as `careers` and `summary` are, from `career_seasons` and `seasons`), not

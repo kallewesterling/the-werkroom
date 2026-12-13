@@ -63,23 +63,31 @@
     if (st.status !== 'ok') { el.replaceChildren(); return; }
     const n = st.pred.length, e = st.upto ? st.pred[st.upto - 1] : 0;
     const changed = Object.keys(st.alt).length;
+    // label: text, or [long, short] (the short one on phones, where the bar sticks and must stay small)
     const btn = (label, fn, disabled, primary) => {
       const b = document.createElement('button'); b.type = 'button'; b.className = 'dr-btn' + (primary ? ' dr-btn-primary' : '');
-      b.textContent = label; b.disabled = !!disabled; b.onclick = fn; return b;
+      if (Array.isArray(label)) {
+        const [long, short] = label;
+        b.append(Object.assign(document.createElement('span'), { className: 'dr-long', textContent: long }), Object.assign(document.createElement('span'), { className: 'dr-short', textContent: short }));
+        b.setAttribute('aria-label', long);
+      } else b.textContent = label;
+      b.disabled = !!disabled; b.onclick = fn; return b;
     };
     const status = document.createElement('p'); status.className = 'dr-whatif-status';
-    status.textContent = st.upto === 0 ? 'Before the first episode.' : `After episode ${e}: ${st.upto} of ${n} called` + (changed ? ` · ${changed} episode${changed > 1 ? 's' : ''} changed` : ' · as it happened');
+    const long = st.upto === 0 ? 'Before the first episode.' : `After episode ${e}: ${st.upto} of ${n} called` + (changed ? ` · ${changed} episode${changed > 1 ? 's' : ''} changed` : ' · as it happened');
+    const short = st.upto === 0 ? 'Before episode 1' : `Episode ${e} · ${st.upto}/${n}` + (changed ? ` · ${changed} changed` : '');
+    status.append(Object.assign(document.createElement('span'), { className: 'dr-long', textContent: long }), Object.assign(document.createElement('span'), { className: 'dr-short', textContent: short }));
     const row = document.createElement('div'); row.className = 'dr-controls';
     const nextReal = st.upto < st.S.pred.length;
     row.append(
-      btn('↺ Start', () => go(st, 0, {}), st.upto === 0 && !changed),
-      btn('◀ Back', () => {
+      btn(['↺ Start', '↺'], () => go(st, 0, {}), st.upto === 0 && !changed),
+      btn(['◀ Back', '◀'], () => {
         const keep = Object.fromEntries(Object.entries(st.alt).filter(([ep]) => +ep <= (st.upto > 1 ? st.pred[st.upto - 2] : 0)));
         go(st, st.upto - 1, keep);
       }, st.upto === 0),
-      btn(nextReal ? 'Next episode, as it happened ▶' : 'No more aired episodes', () => go(st, st.upto + 1, st.alt), !nextReal, true),
-      btn('Undo my changes', () => go(st, Math.min(st.upto, st.S.pred.length), {}), !changed),
-      btn('Skip to the end', () => go(st, st.S.pred.length, st.alt), st.upto >= st.S.pred.length),
+      btn(nextReal ? ['Next episode, as it happened ▶', 'Next ▶'] : ['No more aired episodes', 'The end'], () => go(st, st.upto + 1, st.alt), !nextReal, true),
+      btn(['Undo my changes', 'Undo'], () => go(st, Math.min(st.upto, st.S.pred.length), {}), !changed),
+      btn(['Skip to the end', '▶▶'], () => go(st, st.S.pred.length, st.alt), st.upto >= st.S.pred.length),
     );
     el.replaceChildren(status, row);
   });
@@ -301,6 +309,38 @@
       }
       svg.append('path').datum(snaps.map((s) => (s.p.has(q) ? s.p.get(q) : 0))).attr('d', line).attr('fill', 'none').style('stroke', dash.colors[k]).attr('stroke-width', 2.5).attr('stroke-linejoin', 'round');
     });
+    // the readout: a rule at the nearest episode, a dot on each line, and every queen's chance there
+    const rule = svg.append('line').attr('class', 'dr-rule').attr('y1', m.t).attr('y2', H - m.b).style('display', 'none');
+    const dots = svg.append('g').selectAll('circle').data(lead).join('circle').attr('r', 4.5).style('fill', (q, k) => dash.colors[k])
+      .style('stroke', 'var(--color-panel)').attr('stroke-width', 2).attr('pointer-events', 'none').style('display', 'none');
+    const tip = drTip(el);
+    const pct = (v) => (v >= 0.995 ? '>99%' : v > 0 && v < 0.005 ? '<1%' : d3.format('.0%')(v));
+    const row = (q, v, real) => {
+      const d = document.createElement('span'); d.className = 'dr-tip-row';
+      const k = lead.indexOf(q);
+      const sw = document.createElement('i'); sw.className = 'dr-swatch'; sw.style.background = k >= 0 ? dash.colors[k] : 'transparent';
+      const t = document.createElement('span'); t.textContent = `${st.name.get(q)}: ${pct(v)}`;
+      if (real != null && Math.abs(real - v) >= 0.005) t.append(Object.assign(document.createElement('span'), { className: 'dr-tip-real', textContent: ` (really ${pct(real)})` }));
+      d.append(sw, t);
+      return d;
+    };
+    const hide = () => { rule.style('display', 'none'); dots.style('display', 'none'); tip.hide(); };
+    svg.append('rect').attr('x', m.l).attr('y', m.t).attr('width', W_ - m.l - m.r).attr('height', H - m.t - m.b).attr('fill', 'transparent')
+      .style('cursor', 'crosshair')
+      .on('pointermove', (event) => {
+        const [mx] = d3.pointer(event);
+        const i = Math.max(0, Math.min(st.upto, Math.round(x.invert(mx))));
+        const s = snaps[i], real = changed ? st.real.snaps[i] : null;
+        rule.attr('x1', x(i)).attr('x2', x(i)).style('display', null);
+        dots.attr('cx', x(i)).attr('cy', (q) => y(s.p.get(q) || 0)).style('display', (q) => (s.p.has(q) ? null : 'none'));
+        const all = ranked(s.p);
+        const shown = all.slice(0, 12);
+        tip.show(event, [i ? `After episode ${st.pred[i - 1]}${changed ? ' (your version)' : ''}` : 'Before the first episode',
+          ...shown.map(([q, v]) => row(q, v, real && real.p ? (real.p.get(q) || 0) : null)),
+          all.length > shown.length ? `and ${all.length - shown.length} more, each under ${pct(shown[shown.length - 1][1])}` : null]);
+      })
+      .on('pointerleave', hide);
+
     const legend = document.createElement('div'); legend.className = 'dr-legend';
     legend.append(...lead.map((q, k) => { const s = document.createElement('span'); const sw = document.createElement('i'); sw.className = 'dr-swatch'; sw.style.background = dash.colors[k]; s.append(sw, document.createTextNode(st.name.get(q))); return s; }));
     if (changed) { const s = document.createElement('span'); s.textContent = 'dashed: what really happened'; legend.append(s); }

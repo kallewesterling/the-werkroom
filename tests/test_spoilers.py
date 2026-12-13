@@ -24,4 +24,7 @@ def test_spoiler_filter():
     assert r["summary_equal"], r.get("summary")
     assert r["leaks"] == [], f"hidden seasons in: {r['leaks']}"
     assert r["fewer_seasons"]
+    assert r["behind_hidden"], "a season on the haven't-seen list is not hidden"
+    assert r["behind_leaks"] == [], f"a haven't-seen season in: {r['behind_leaks']}"
+    assert r["behind_fewer"]
     assert r["errors"] == []
