@@ -242,6 +242,105 @@
     el.replaceChildren(...out);
   });
 
+  // ---------- replay the season: the cast after each episode, still in (by record so far) above
+  // those who went home (latest first); rows keep their element and slide to their new place
+  const OUTS = new Set(['eliminated', 'quit', 'withdrew', 'disqualified', 'returned_lost']);
+  const reducedMotion = () => window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  dash.draw('season-replay', (el) => {
+    const sid = drSeason();
+    const st = drReady('track_records', 'episodes', 'season_records');
+    if (st !== 'ok' || !sid) { if (el._replay) { el._replay.stop(); el._replay = null; } drMessage(el, st, 'The replay'); return; }
+    const rows = drGroup('track_records', 'season_id').get(sid) || [];
+    const key = rows;
+    if (el._replay && el._replay.key === key) return;   // drawn: the slider drives it from here
+    if (el._replay) el._replay.stop();
+    const eps = [...new Set(rows.map((r) => +r.episode))].sort((a, b) => a - b);
+    if (!eps.length) { el.replaceChildren(make('p', 'dr-muted', 'No episode-by-episode results for this season.')); el._replay = { key, stop() {} }; return; }
+    const titles = new Map((drGroup('episodes', 'season_id').get(sid) || []).map((e) => [+e.episode, e.title]));
+    const names = new Map((drGroup('season_records', 'season_id').get(sid) || []).map((r) => [r.queen_id, r.name]));
+    const byQ = d3.group(rows, (r) => r.queen_id);
+
+    // controls
+    const ctl = make('div', 'dr-replay-ctl');
+    const play = make('button', 'dr-btn', '▶ Play'); play.type = 'button';
+    const range = make('input'); range.type = 'range'; range.min = 0; range.max = eps.length; range.step = 1; range.value = eps.length;
+    range.id = `dr-replay-${sid}`; range.setAttribute('aria-label', 'Episode');
+    ctl.append(play, range);
+    const say = make('p', 'dr-replay-say'); say.setAttribute('aria-live', 'polite');
+    const board = make('ol', 'dr-replay-board');
+    const rowEl = new Map();
+    byQ.forEach((rs, qid) => {
+      const li = make('li', 'dr-replay-row');
+      const strip = make('span', 'dr-replay-strip');
+      const status = make('span', 'dr-replay-status');
+      li.append(drQueenFaced(qid, names.get(qid) || rs[0].queen, 'sm'), strip, status);
+      rowEl.set(qid, { li, strip, status, rs: rs.slice().sort((a, b) => a.episode - b.episode) });
+    });
+    el.replaceChildren(ctl, say, board);
+
+    const render = (t, animate) => {
+      const upto = t ? eps[t - 1] : 0;
+      range.value = t;
+      range.setAttribute('aria-valuetext', t ? `After episode ${upto}` : 'Before the first episode');
+      const before = animate ? new Map([...rowEl].map(([q, r]) => [q, r.li.getBoundingClientRect().top])) : null;
+      const state = [...rowEl].map(([qid, r]) => {
+        const mine = r.rs.filter((x) => +x.episode <= upto);
+        let out = 0, end = null;
+        mine.forEach((x) => { if (OUTS.has(x.placement)) out = +x.episode; if (x.placement === 'returned') out = 0; if (x.placement === 'winner' || x.placement === 'runner_up') end = x.placement; });
+        const n = (p) => mine.filter((x) => x.placement === p).length;
+        return { qid, r, mine, out, end, wins: n('win'), highs: n('high'), lows: n('low'), bottoms: n('bottom') + n('eliminated') };
+      });
+      const name = (s) => names.get(s.qid) || '';
+      state.sort((a, b) => (!!a.out - !!b.out) || (a.end === 'winner' ? -1 : b.end === 'winner' ? 1 : 0)
+        || (a.out ? b.out - a.out : (b.wins - a.wins) || (b.highs - a.highs) || (a.bottoms - b.bottoms) || (a.lows - b.lows)) || name(a).localeCompare(name(b)));
+      state.forEach((s) => {
+        const { li, strip, status } = s.r;
+        strip.replaceChildren(...s.mine.map((x) => {
+          const c = make('i', 'dr-replay-cell', drPlacement.letter[x.placement] || '·');
+          c.style.background = drPlacement.fill(x.placement); c.style.color = drPlacement.ink(x.placement);
+          c.title = `Episode ${x.episode}: ${drPlacement.label[x.placement] || x.placement}`;
+          return c;
+        }));
+        status.textContent = s.end === 'winner' ? 'Winner' : s.end === 'runner_up' ? 'Runner-up' : s.out ? `Out, episode ${s.out}` : '';
+        li.classList.toggle('dr-replay-out', !!s.out && !s.end);
+        li.classList.toggle('dr-replay-win', s.end === 'winner');
+        board.append(li);
+      });
+      // what happened in this episode
+      if (!t) say.textContent = `Before the first episode: ${state.length} queens.`;
+      else {
+        const here = rows.filter((x) => +x.episode === upto);
+        const who = (p) => here.filter((x) => (Array.isArray(p) ? p : [p]).includes(x.placement)).map((x) => names.get(x.queen_id) || x.queen);
+        const list = (xs) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`);
+        const crowned = who('winner'), won = who('win'), bottom = who(['bottom', 'eliminated']), gone = who([...OUTS]);
+        const left = state.filter((s) => !s.out).length;
+        const bits = [];
+        if (crowned.length) bits.push(`${list(crowned)} won the crown`);
+        if (won.length) bits.push(`${list(won)} won the challenge`);
+        // the bottom, unless it's just who went home (a double elimination)
+        if (bottom.length > 1 && !(bottom.length === gone.length && bottom.every((n) => gone.includes(n)))) bits.push(`${list(bottom)} were in the bottom`);
+        if (gone.length) bits.push(`${list(gone)} went home`);
+        say.textContent = `Episode ${upto}${titles.get(upto) ? ` (“${titles.get(upto)}”)` : ''}: ${bits.join('; ') || 'no one went home'}. ${t === eps.length ? '' : `${left} queens left.`}`;
+      }
+      if (before && !reducedMotion()) rowEl.forEach((r, q) => {
+        const dy = before.get(q) - r.li.getBoundingClientRect().top;
+        if (Math.abs(dy) > 1) r.li.animate([{ transform: `translateY(${dy}px)` }, { transform: 'none' }], { duration: 450, easing: 'cubic-bezier(.2,.7,.2,1)' });
+      });
+    };
+    let timer = null;
+    const stop = () => { if (timer) { clearInterval(timer); timer = null; } play.textContent = '▶ Play'; };
+    play.addEventListener('click', () => {
+      if (timer) { stop(); return; }
+      let t = +range.value >= eps.length ? 0 : +range.value;
+      render(t, false);
+      play.textContent = '❚❚ Pause';
+      timer = setInterval(() => { t += 1; render(t, true); if (t >= eps.length) stop(); }, reducedMotion() ? 1800 : 1300);
+    });
+    range.addEventListener('input', () => { stop(); render(+range.value, true); });
+    render(eps.length, false);
+    el._replay = { key, stop };
+  });
+
   dash.draw('season-videos', (el) => {
     const sid = drSeason(); const V = sid ? drVideos([sid]) : null;
     drVideoSection(el, V && (V.bySeason.get(sid) || []), 'No video from the official channels names this season in its title.');

@@ -684,6 +684,24 @@ html { background: radial-gradient(1200px 420px at 50% -120px, var(--dr-glow), t
 .dr-qindex-seasons { font-size: 12px; padding-left: 2px; }
 .dr-qnav-all { font-size: 13px; }
 
+/* replay the season */
+.dr-replay-ctl { display: flex; align-items: center; gap: 10px; }
+.dr-replay-ctl input[type=range] { flex: 1; accent-color: var(--dr-accent); }
+.dr-replay-ctl .dr-btn { flex: none; min-width: 6.5em; }
+.dr-replay-say { margin: 4px 0 8px !important; min-height: 2.8em; font-size: 15px; }
+.dr-replay-board { list-style: none; padding: 0; margin: 0; display: grid; gap: 4px; }
+.dr-replay-row { display: grid; grid-template-columns: minmax(0, 13em) minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 4px 8px;
+                 border-radius: 8px; background: var(--color-panel); border: 1px solid var(--color-border-line); }
+.dr-replay-out { opacity: .5; }
+.dr-replay-win { border-color: var(--dr-accent); box-shadow: 0 0 0 1px var(--dr-accent) inset; }
+.dr-replay-strip { display: flex; flex-wrap: wrap; gap: 2px; min-width: 0; }
+.dr-replay-cell { display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 3px; font-size: 10px; font-weight: 600; font-style: normal; }
+.dr-replay-status { font-size: 13px; color: var(--color-fg-muted); white-space: nowrap; }
+.dr-replay-win .dr-replay-status { color: var(--color-link); font-weight: 600; }
+@media (max-width: 600px) {
+  .dr-replay-row { grid-template-columns: minmax(0, 1fr) auto; }
+  .dr-replay-strip { grid-column: 1 / -1; grid-row: 2; }
+}
 /* queens with a record like hers */
 .dr-similar { list-style: none; padding: 0; margin: 4px 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 12px 20px; }
 .dr-similar-item { display: grid; gap: 2px; }

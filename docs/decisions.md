@@ -1370,6 +1370,15 @@ chosen region). The region buttons animate the same zoom.
 complaint about embedded maps; Ctrl + scroll and two-finger pinch are the conventions people know
 from other maps.
 
+## 2026-12-13: Replay the season
+
+**Decision:** a section on each season page with a slider (and Play) over its episodes. Each step
+shows the cast after that episode: the queens still in, ordered by their record so far (wins,
+then highs, then fewest bottoms and lows), and those who went home below, latest first. Rows keep
+their element and slide to their new place (no motion with reduced motion). A line says what the
+episode did ("Alyssa Edwards won the challenge; Honey Mahogany and Vivienne Pinay went home"), read
+out by screen readers. It reads the spoiler-filtered track records, so a hidden season has nothing
+to replay; it starts at the last episode, the same state the track record already shows.
 ## 2026-12-13: Queens with a record like hers
 
 **Decision:** each queen page lists the six queens whose runs look most like hers. A run is six
