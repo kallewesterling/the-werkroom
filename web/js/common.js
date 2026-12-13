@@ -431,6 +431,17 @@
     return d.status === 'ok' ? drBy('queen_images', 'queen_id').get(qid) || null : null;
   };
   window.drInitials = (name) => (name || '?').replace(/[^\p{L}\p{N}\s'-]/gu, ' ').split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join('').toUpperCase();
+  // a shimmer's own start and speed, from a hash of a key (a queen, a tile's label): neighbours start
+  // out of step and drift further apart, and the same thing keeps its phase when the page redraws
+  window.drSheen = (el, key, base = 4.5) => {
+    let h = 2166136261;
+    for (const ch of String(key)) { h ^= ch.codePointAt(0); h = Math.imul(h, 16777619); }
+    h >>>= 0;
+    const dur = base * (0.85 + ((h & 1023) / 1023) * 0.4);   // 85% to 125% of the base
+    el.style.setProperty('--sheen-dur', `${dur.toFixed(2)}s`);
+    el.style.setProperty('--sheen-delay', `-${((((h >>> 10) & 1023) / 1023) * dur).toFixed(2)}s`);
+    return el;
+  };
   // opts.gold: whether to give the gold ring (default: she has won any season)
   window.drPortrait = (qid, name, size = 'sm', opts = {}) => {
     const face = drFace(qid);
@@ -438,6 +449,7 @@
     const gold = opts.gold ?? !!(c && c.n_titles);
     const el = document.createElement('span');
     el.className = `dr-face dr-face-${size}` + (gold ? ' dr-face-gold' : '');
+    if (gold) drSheen(el, qid);
     if (face && face.thumb_url) {
       const img = document.createElement('img');
       img.src = face.thumb_url; img.loading = 'lazy'; img.decoding = 'async';
@@ -489,6 +501,7 @@
   window.drTiles = (el, items) => {
     el.replaceChildren(...items.map(([label, value, metal, note]) => {
       const card = document.createElement('div'); card.className = 'dr-card' + (metal ? ` dr-medal dr-medal-${metal}` : '');
+      if (metal) drSheen(card, label);
       const l = document.createElement('div'); l.className = 'dr-tile-label'; l.textContent = label;
       const v = document.createElement('div'); v.className = 'dr-tile-value' + (typeof value === 'string' && value.length > 8 ? ' dr-tile-text' : '');
       if (value instanceof Node) { v.classList.add('dr-tile-text'); v.append(value); } else v.textContent = value == null ? '–' : (typeof value === 'number' ? fmt(value) : value);
