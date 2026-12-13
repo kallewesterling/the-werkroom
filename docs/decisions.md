@@ -1370,6 +1370,15 @@ chosen region). The region buttons animate the same zoom.
 complaint about embedded maps; Ctrl + scroll and two-finger pinch are the conventions people know
 from other maps.
 
+## 2026-12-13: Seasons you haven't seen yet
+
+**Decision:** besides the automatic rule (airing, or finale in the last 14 days), readers can list
+seasons they haven't seen; those are hidden whatever their dates, by the same filter, so nothing
+from them reaches any count or page. Adding a season can take the later seasons of the same series
+with it (by premiere date, within the id's series: `uk-`, `us-as-`…), since being behind usually
+means the latest seasons. "Show them" on the banner reveals only the airing seasons; "Show every
+season" on a gate clears the list too. Kept in the browser (`behind` in `dr-spoilers`), never in
+the URL. `tests/test_spoilers.py` checks a listed season leaks nowhere.
 ## 2026-12-13: A browser smoke test on every pull request
 
 **Decision:** `tests/smoke/smoke.py`, run by `.github/workflows/smoke.yml` on pull requests that

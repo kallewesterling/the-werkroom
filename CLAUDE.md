@@ -93,7 +93,7 @@ uv run --with playwright python tests/smoke/smoke.py [--quick]  # browser smoke 
   `output/` is not. The data are derived from Wikipedia and published under CC BY-SA 4.0
   with attribution (page footer, and `meta.license` in each file); keep both.
 - **Spoilers** (`spoilers.js`, loaded before `common.js`; the banner, which "Got it" puts away for 30 days, and the spoiler part of the ⚙ Settings dialog, `settings-spoilers`): seasons airing or with a finale
-  in the last 14 days are hidden by default through `dash.setFilter`, which filters every
+  in the last 14 days, and seasons on the reader's "haven't seen yet" list (`behind`), are hidden by default through `dash.setFilter`, which filters every
   dataset by `season_id` (or a `seasons` list). So: any new dataset with season rows needs a
   `season_id` column, and anything summed across seasons must be summed in the page from
   per-season rows (as `careers` and `summary` are, from `career_seasons` and `seasons`), not
