@@ -230,11 +230,21 @@
           if (j) li.append(' vs. ');
           li.append(drQueenLink(q.queen_id, q.name)); li.append(make('span', 'dr-muted', ` (${drLipsyncResult(q)})`));
         });
+        const clip = drClip(l.lipsync_id); if (clip) li.append(clip);
         ul.append(li);
       });
       out.push(ul);
     }
+    // the episode's videos from the official channels (its lip sync's clip is linked above)
+    const V = drVideos();
+    const vs = V && (V.byEp.get(`${sid}:${n}`) || []);
+    if (vs && vs.length) { out.push(make('h3', 'dr-episode-sub', 'Videos'), drVideoList(vs, 5)); }
     el.replaceChildren(...out);
+  });
+
+  dash.draw('season-videos', (el) => {
+    const sid = drSeason(); const V = drVideos();
+    drVideoSection(el, V && V.bySeason.get(sid), 'No video from the official channels names this season in its title.');
   });
   // ← and → step through the episodes on an episode's page
   document.addEventListener('keydown', (ev) => {
@@ -253,7 +263,7 @@
     const rows = drGroup('lipsyncs', 'season_id').get(drSeason()) || [];
     drTable(table, rows, [
       { key: 'episode', label: 'Ep.', num: true },
-      { key: 'song', label: 'Song', cell: (l) => drSongCredit(l.song, l.artist, false) },
+      { key: 'song', label: 'Song', cell: (l) => { const s = drSongCredit(l.song, l.artist, false); const c = drClip(l.lipsync_id); if (c) s.append(c); return s; } },
       { key: 'queens', label: 'Queens', nosort: true, cell: (l) => {
         const span = document.createElement('span');
         (l.queens || []).filter((q) => q.name).forEach((q, i) => {

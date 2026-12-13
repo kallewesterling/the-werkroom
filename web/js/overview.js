@@ -450,6 +450,7 @@
       { key: 'episode', label: 'Episode', num: true, cell: (l) => drLink(String(l.episode), { tab: 'seasons', season: l.season_id, episode: l.episode, song: null, artist: null }) },
     ];
     if (withSong) cols.push({ key: 'song', label: 'Song', cell: (l) => drSongLink(l.song, l.artist) });
+    cols.push({ key: 'clip', label: 'Clip', nosort: true, cell: (l) => drClip(l.lipsync_id) || '–' });
     cols.push({ key: 'queens', label: 'Queens', nosort: true, cell: (l) => {
       const span = mk('span');
       (l.queens || []).filter((q) => q.name).forEach((q, i) => {
