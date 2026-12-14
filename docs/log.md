@@ -131,3 +131,4 @@ Plain, dated notes: what was done, found, and left. Newest last.
 - 2026-12-13: Stories: Snatch Game, Who gets invited back?, New hits or classics? (six stories in all).
 - 2026-12-13: Episode view: mini-challenge, runway, Wikipedia's summary, chances before and after. Parser: bilingual titles split (`title_alt`), `{{ill}}` "[xx]" tags dropped (43 songs, judges, roles, Laca Udilla's id). Models refitted.
 - 2026-12-14: Merged main into episode-pages: share pages regenerated (47 song and artist pages renamed without their language tags); the weekly view's bilingual-title workaround replaced by title_alt.
+- 2026-12-13: Review queue: `queen_match`, likely Wikidata items for queens with none (8 of 157 have candidates); the build reads the answers.

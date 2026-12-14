@@ -1767,3 +1767,17 @@ language's article, and `clean_text` kept the tag as part of the name. It is now
 - guest judges' and Snatch Game roles' names;
 - one queen, Laca Udilla (España 5): her id was `laca-udilla-es`, and is now `laca-udilla`, which also lets
   her Wikidata item match (Q136758439). Old links to her by the old id no longer open her page.
+
+## 2026-12-13: Likely Wikidata items for queens without one, for review
+
+157 queens have no Wikidata item: no article links one, and no season lists her as a participant. The
+review queue now offers likely items for them (kind `queen_match`). It searches her names (and a fuzzy
+search), and keeps only humans whose occupation is drag queen, drag performer or drag king, whose
+description says drag, or who are listed as taking part in a Drag Race season. Those participants come
+first. An item another queen already has is never offered. The build takes the item picked
+(`apply_queen_matches`, tested), as with the other review kinds.
+
+Only 8 queens get candidates. The other 149 have no likely item on Wikidata, and we don't create one:
+we never edit Wikidata. Some candidates are listed under a real name (Harry Mulvany for Scarlett Harlett),
+and some may be someone else of the same name or style (Botota Fox for Stephanie Fox), so each needs a
+person's check.

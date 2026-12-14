@@ -132,7 +132,7 @@ uv run --with playwright python tests/smoke/smoke.py [--quick]  # browser smoke 
 `tools/review/` (service `werkroom-review`, http://herdr:8795/): `make_queue.py` writes
 `review/queue.json` (git-ignored; re-run after a build in this checkout, ~10 s with the
 search cache) and `serve.py` appends answers to `review/answers.jsonl` (commit it). The
-build reads answers for kinds judge, song, artist, queen_link, duplicate, queen_photo and song_year (a year typed or picked from MusicBrainz's near misses)
+build reads answers for kinds judge, song, artist, queen_link, queen_match (a queen with no item: likely items from a search), duplicate, queen_photo and song_year (a year typed or picked from MusicBrainz's near misses)
 (`load_review_answers` in `dragrace/build.py`). Kinds conflict, mc_code,
 miss_congeniality and share_card (a card that reads badly: fix `tools/share-card/pages.py`) are for you to apply (errata, a code mapping, an award) at the start of a
 session: read the new answers, apply them, log what you did. Anything needing Kalle's
