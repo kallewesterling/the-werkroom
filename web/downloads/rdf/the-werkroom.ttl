@@ -17,8 +17,8 @@
     dct:license <https://creativecommons.org/licenses/by-sa/4.0/> ;
     schema:creator <https://westerling.nu/> ;
     dct:creator <https://westerling.nu/> ;
-    schema:dateModified "2026-12-13"^^xsd:date ;
-    dct:modified "2026-12-13"^^xsd:date ;
+    schema:dateModified "2026-12-14"^^xsd:date ;
+    dct:modified "2026-12-14"^^xsd:date ;
     schema:isBasedOn <https://en.wikipedia.org/> ;
     schema:about <http://id.loc.gov/authorities/subjects/sh2021001448>, <http://id.loc.gov/authorities/subjects/sh2021001445>, <http://id.loc.gov/authorities/subjects/sh2006003334>, <http://id.loc.gov/authorities/subjects/sh2019102459>, <http://id.loc.gov/authorities/subjects/sh95006119>, <https://homosaurus.org/v4/homoit0000367>, <https://homosaurus.org/v4/homoit0000375> ;
     dct:subject <http://id.loc.gov/authorities/subjects/sh2021001448>, <http://id.loc.gov/authorities/subjects/sh2021001445>, <http://id.loc.gov/authorities/subjects/sh2006003334>, <http://id.loc.gov/authorities/subjects/sh2019102459>, <http://id.loc.gov/authorities/subjects/sh95006119>, <https://homosaurus.org/v4/homoit0000367>, <https://homosaurus.org/v4/homoit0000375> ;
@@ -1206,7 +1206,8 @@
     schema:name "Bonjour Iedereen" ;
     schema:datePublished "2023-02-16"^^xsd:date ;
     wr:challengeType "talent_show" ;
-    wr:mainChallenge "Perform a talent show in front of the judges" .
+    wr:mainChallenge "Perform a talent show in front of the judges" ;
+    wr:judge wd:Q85118274 .
 <https://westerling.nu/the-werkroom/?tab=seasons&season=be-01&episode=2> a schema:TVEpisode ;
     schema:partOfSeason <https://westerling.nu/the-werkroom/?tab=seasons&season=be-01> ;
     schema:episodeNumber 2 ;
@@ -1221,7 +1222,8 @@
     schema:name "Festival Realness" ;
     schema:datePublished "2023-03-02"^^xsd:date ;
     wr:challengeType "design" ;
-    wr:mainChallenge "Create two looks made out of festival materials" .
+    wr:mainChallenge "Create two looks made out of festival materials" ;
+    wr:judge wd:Q3168574 .
 <https://westerling.nu/the-werkroom/?tab=seasons&season=be-01&episode=4> a schema:TVEpisode ;
     schema:partOfSeason <https://westerling.nu/the-werkroom/?tab=seasons&season=be-01> ;
     schema:episodeNumber 4 ;
@@ -1244,7 +1246,7 @@
     schema:datePublished "2023-03-23"^^xsd:date ;
     wr:challengeType "makeover" ;
     wr:mainChallenge "Makeover Belgian TV personalities" ;
-    wr:judge wd:Q231291 .
+    wr:judge wd:Q231291, wd:Q89060276 .
 <https://westerling.nu/the-werkroom/?tab=seasons&season=be-01&episode=7> a schema:TVEpisode ;
     schema:partOfSeason <https://westerling.nu/the-werkroom/?tab=seasons&season=be-01> ;
     schema:episodeNumber 7 ;
@@ -1283,7 +1285,8 @@
     schema:name "Jawadde Dadde" ;
     schema:datePublished "2024-02-15"^^xsd:date ;
     wr:challengeType "music" ;
-    wr:mainChallenge "Write, record, and perform verses to \"Attitude\"and\"Be Yourself\"" .
+    wr:mainChallenge "Write, record, and perform verses to \"Attitude\"and\"Be Yourself\"" ;
+    wr:judge wd:Q2363749 .
 <https://westerling.nu/the-werkroom/?tab=seasons&season=be-02&episode=4> a schema:TVEpisode ;
     schema:partOfSeason <https://westerling.nu/the-werkroom/?tab=seasons&season=be-02> ;
     schema:episodeNumber 4 ;
@@ -1298,7 +1301,8 @@
     schema:name "Snatch Game" ;
     schema:datePublished "2024-02-29"^^xsd:date ;
     wr:challengeType "snatch_game" ;
-    wr:mainChallenge "Snatch Game" .
+    wr:mainChallenge "Snatch Game" ;
+    wr:judge wd:Q110585018 .
 <https://westerling.nu/the-werkroom/?tab=seasons&season=be-02&episode=6> a schema:TVEpisode ;
     schema:partOfSeason <https://westerling.nu/the-werkroom/?tab=seasons&season=be-02> ;
     schema:episodeNumber 6 ;
@@ -2797,7 +2801,8 @@
     schema:name "Drags de la Comedia" ;
     schema:datePublished "2021-07-04"^^xsd:date ;
     wr:challengeType "roast" ;
-    wr:mainChallenge "Perform a roast of the judges" .
+    wr:mainChallenge "Perform a roast of the judges" ;
+    wr:judge wd:Q95743355 .
 <https://westerling.nu/the-werkroom/?tab=seasons&season=es-01&episode=7> a schema:TVEpisode ;
     schema:partOfSeason <https://westerling.nu/the-werkroom/?tab=seasons&season=es-01> ;
     schema:episodeNumber 7 ;
@@ -3419,7 +3424,7 @@
     schema:datePublished "2024-06-28"^^xsd:date ;
     wr:challengeType "snatch_game" ;
     wr:mainChallenge "Snatch Game" ;
-    wr:judge wd:Q3002878 .
+    wr:judge wd:Q3002878, wd:Q75093360 .
 <https://westerling.nu/the-werkroom/?tab=seasons&season=fr-03&episode=6> a schema:TVEpisode ;
     schema:partOfSeason <https://westerling.nu/the-werkroom/?tab=seasons&season=fr-03> ;
     schema:episodeNumber 6 ;
@@ -3471,7 +3476,8 @@
     schema:name "Le Grand Snatch Game" ;
     schema:datePublished "2026-07-30"^^xsd:date ;
     wr:challengeType "snatch_game" ;
-    wr:mainChallenge "Snatch Game" .
+    wr:mainChallenge "Snatch Game" ;
+    wr:judge wd:Q111223616, wd:Q28149575 .
 <https://westerling.nu/the-werkroom/?tab=seasons&season=fr-04&episode=5> a schema:TVEpisode ;
     schema:partOfSeason <https://westerling.nu/the-werkroom/?tab=seasons&season=fr-04> ;
     schema:episodeNumber 5 ;
@@ -3487,7 +3493,7 @@
     schema:datePublished "2026-08-13"^^xsd:date ;
     wr:challengeType "makeover" ;
     wr:mainChallenge "Makeover" ;
-    wr:judge wd:Q135975516 .
+    wr:judge wd:Q135975516, wd:Q54898264 .
 <https://westerling.nu/the-werkroom/?tab=seasons&season=fr-04&episode=7> a schema:TVEpisode ;
     schema:partOfSeason <https://westerling.nu/the-werkroom/?tab=seasons&season=fr-04> ;
     schema:episodeNumber 7 ;
@@ -3668,7 +3674,7 @@
     schema:datePublished "2021-11-26"^^xsd:date ;
     wr:challengeType "acting" ;
     wr:mainChallenge "Create your own infomercial about a specific item" ;
-    wr:judge wd:Q28924408 .
+    wr:judge wd:Q28924408, wd:Q60841385 .
 <https://westerling.nu/the-werkroom/?tab=seasons&season=it-01&episode=3> a schema:TVEpisode ;
     schema:partOfSeason <https://westerling.nu/the-werkroom/?tab=seasons&season=it-01> ;
     schema:episodeNumber 3 ;
@@ -3731,7 +3737,8 @@
     schema:name "Daughters of the Stars" ;
     schema:datePublished "2022-11-10"^^xsd:date ;
     wr:challengeType "comedy" ;
-    wr:mainChallenge "Improvise as fortune tellers reading tarots to the queens from Season 1" .
+    wr:mainChallenge "Improvise as fortune tellers reading tarots to the queens from Season 1" ;
+    wr:judge wd:Q3609672 .
 <https://westerling.nu/the-werkroom/?tab=seasons&season=it-02&episode=5> a schema:TVEpisode ;
     schema:partOfSeason <https://westerling.nu/the-werkroom/?tab=seasons&season=it-02> ;
     schema:episodeNumber 5 ;
@@ -4194,7 +4201,7 @@
     schema:datePublished "2021-08-27"^^xsd:date ;
     wr:challengeType "rusical" ;
     wr:mainChallenge "Cinderulla: The Rusical" ;
-    wr:judge wd:Q1893906 .
+    wr:judge wd:Q1893906, wd:Q2487042 .
 <https://westerling.nu/the-werkroom/?tab=seasons&season=nl-02&episode=5> a schema:TVEpisode ;
     schema:partOfSeason <https://westerling.nu/the-werkroom/?tab=seasons&season=nl-02> ;
     schema:episodeNumber 5 ;
@@ -4202,7 +4209,7 @@
     schema:datePublished "2021-09-03"^^xsd:date ;
     wr:challengeType "makeover" ;
     wr:mainChallenge "Makeover a family member, partner or friend" ;
-    wr:judge wd:Q1893906 .
+    wr:judge wd:Q1893906, wd:Q2654088 .
 <https://westerling.nu/the-werkroom/?tab=seasons&season=nl-02&episode=6> a schema:TVEpisode ;
     schema:partOfSeason <https://westerling.nu/the-werkroom/?tab=seasons&season=nl-02> ;
     schema:episodeNumber 6 ;
@@ -4702,7 +4709,7 @@
     schema:datePublished "2018-03-22"^^xsd:date ;
     wr:challengeType "acting" ;
     wr:mainChallenge "In pairs, create parodies of Line Mobile commercials" ;
-    wr:judge wd:Q13023986 .
+    wr:judge wd:Q13023986, wd:Q16140030 .
 <https://westerling.nu/the-werkroom/?tab=seasons&season=th-01&episode=7> a schema:TVEpisode ;
     schema:partOfSeason <https://westerling.nu/the-werkroom/?tab=seasons&season=th-01> ;
     schema:episodeNumber 7 ;
@@ -8755,6 +8762,8 @@
     schema:url <https://westerling.nu/the-werkroom/?tab=queens&queen=adriana> .
 <https://westerling.nu/the-werkroom/?tab=queens&queen=adriana-picasso> a schema:Person ;
     schema:name "Adriana Picasso" ;
+    owl:sameAs wd:Q124980975 ;
+    schema:sameAs <https://rupaulsdragrace.fandom.com/wiki/Adriana_Picasso> ;
     schema:url <https://westerling.nu/the-werkroom/?tab=queens&queen=adriana-picasso> .
 <https://westerling.nu/the-werkroom/?tab=queens&queen=afrodite-amour> a schema:Person ;
     schema:name "Afrodite Amour" ;
@@ -9272,6 +9281,8 @@
     schema:url <https://westerling.nu/the-werkroom/?tab=queens&queen=cara-melle> .
 <https://westerling.nu/the-werkroom/?tab=queens&queen=carlotta-carlisle> a schema:Person ;
     schema:name "Carlotta Carlisle" ;
+    owl:sameAs wd:Q142466169 ;
+    schema:sameAs <https://rupaulsdragrace.fandom.com/wiki/Carlotta_Carlisle>, <https://www.instagram.com/carlottacarlisle/>, <https://www.tiktok.com/@carlottacarlisle>, <https://x.com/carlottaTO>, <https://www.youtube.com/channel/UCGo1nRH81VE03XS5se6nU8g>, <https://www.facebook.com/carlotta.carlisle> ;
     schema:url <https://westerling.nu/the-werkroom/?tab=queens&queen=carlotta-carlisle> .
 <https://westerling.nu/the-werkroom/?tab=queens&queen=carmen-carrera> a schema:Person ;
     schema:name "Carmen Carrera" ;
@@ -9815,6 +9826,7 @@
     schema:url <https://westerling.nu/the-werkroom/?tab=queens&queen=faux-fur> .
 <https://westerling.nu/the-werkroom/?tab=queens&queen=fernanda-brown> a schema:Person ;
     schema:name "Fernanda Brown" ;
+    owl:sameAs wd:Q110817936 ;
     schema:url <https://westerling.nu/the-werkroom/?tab=queens&queen=fernanda-brown> .
 <https://westerling.nu/the-werkroom/?tab=queens&queen=ferrxn> a schema:Person ;
     schema:name "Ferrxn" ;
@@ -10541,7 +10553,7 @@
 <https://westerling.nu/the-werkroom/?tab=queens&queen=kim-miller> a schema:Person ;
     schema:name "Kim Miller" ;
     owl:sameAs wd:Q141714270 ;
-    schema:sameAs <https://rupaulsdragrace.fandom.com/wiki/Kim_Miller>, <https://www.imdb.com/name/nm18907235/>, <https://www.instagram.com/imkimmiller/> ;
+    schema:sameAs <https://rupaulsdragrace.fandom.com/wiki/Kim_Miller>, <https://www.imdb.com/name/nm18907235/>, <https://www.instagram.com/imkimmiller/>, <https://www.tiktok.com/@iimkimmillerr> ;
     schema:url <https://westerling.nu/the-werkroom/?tab=queens&queen=kim-miller> .
 <https://westerling.nu/the-werkroom/?tab=queens&queen=kimmy-couture> a schema:Person ;
     schema:name "Kimmy Couture" ;
@@ -10702,6 +10714,7 @@
 <https://westerling.nu/the-werkroom/?tab=queens&queen=laca-udilla> a schema:Person ;
     schema:name "Laca Udilla" ;
     owl:sameAs wd:Q136758439 ;
+    schema:sameAs <https://rupaulsdragrace.fandom.com/wiki/Laca_Udilla>, <https://www.imdb.com/name/nm14276681/>, <https://www.instagram.com/laca.udilla/> ;
     schema:url <https://westerling.nu/the-werkroom/?tab=queens&queen=laca-udilla> .
 <https://westerling.nu/the-werkroom/?tab=queens&queen=lady-boom-boom> a schema:Person ;
     schema:name "Lady Boom Boom" ;
@@ -11678,6 +11691,7 @@
     schema:url <https://westerling.nu/the-werkroom/?tab=queens&queen=pasty> .
 <https://westerling.nu/the-werkroom/?tab=queens&queen=patty-pam-pam> a schema:Person ;
     schema:name "Patty Pam-Pam" ;
+    owl:sameAs wd:Q118500131 ;
     schema:image <https://commons.wikimedia.org/wiki/File:DragCon_2023_@_DVSROSS_Photgraphy_-85_(cropped).jpg> ;
     schema:url <https://westerling.nu/the-werkroom/?tab=queens&queen=patty-pam-pam> .
 <https://westerling.nu/the-werkroom/?tab=queens&queen=paulette-palmery> a schema:Person ;
@@ -12068,7 +12082,9 @@
     schema:url <https://westerling.nu/the-werkroom/?tab=queens&queen=scarlett-bobo> .
 <https://westerling.nu/the-werkroom/?tab=queens&queen=scarlett-harlett> a schema:Person ;
     schema:name "Scarlett Harlett" ;
+    owl:sameAs wd:Q108330486 ;
     schema:image <https://commons.wikimedia.org/wiki/File:Facetune_21-11-2022-17-25-20_(cropped).jpg> ;
+    schema:sameAs <https://rupaulsdragrace.fandom.com/wiki/Scarlett_Harlett>, <https://www.imdb.com/name/nm11191251/> ;
     schema:url <https://westerling.nu/the-werkroom/?tab=queens&queen=scarlett-harlett> .
 <https://westerling.nu/the-werkroom/?tab=queens&queen=sederginne> a schema:Person ;
     schema:name "Sederginne" ;
@@ -12245,6 +12261,8 @@
     schema:url <https://westerling.nu/the-werkroom/?tab=queens&queen=starlet> .
 <https://westerling.nu/the-werkroom/?tab=queens&queen=stephanie-fox> a schema:Person ;
     schema:name "Stephanie Fox" ;
+    owl:sameAs wd:Q122189261 ;
+    schema:sameAs <https://www.instagram.com/labototafox/> ;
     schema:url <https://westerling.nu/the-werkroom/?tab=queens&queen=stephanie-fox> .
 <https://westerling.nu/the-werkroom/?tab=queens&queen=stephanie-prince> a schema:Person ;
     schema:name "Stephanie Prince" ;
@@ -12762,6 +12780,7 @@
     schema:url <https://westerling.nu/the-werkroom/?tab=queens&queen=yuhua-hamasaki> .
 <https://westerling.nu/the-werkroom/?tab=queens&queen=yume-hime> a schema:Person ;
     schema:name "Yume Hime" ;
+    owl:sameAs wd:Q122213160 ;
     schema:url <https://westerling.nu/the-werkroom/?tab=queens&queen=yume-hime> .
 <https://westerling.nu/the-werkroom/?tab=queens&queen=yuri-guaii> a schema:Person ;
     schema:name "Yuri Guaii" ;
@@ -65125,6 +65144,7 @@
     wr:loser <https://westerling.nu/the-werkroom/?tab=queens&queen=tristan-soledade> .
 <https://westerling.nu/the-werkroom/?tab=seasons&season=br-01&episode=4#br-01-e04-03> a wr:LipSync ;
     wr:episode <https://westerling.nu/the-werkroom/?tab=seasons&season=br-01&episode=4> ;
+    wr:song wd:Q56346792 ;
     wr:songTitle "Cheguei" ;
     wr:artist wd:Q16337938 ;
     wr:artistCredit "Ludmilla" ;
@@ -66692,6 +66712,7 @@
 <https://westerling.nu/the-werkroom/?tab=seasons&season=es-01&episode=3#es-01-e03-03> a wr:LipSync ;
     wr:episode <https://westerling.nu/the-werkroom/?tab=seasons&season=es-01&episode=3> ;
     wr:songTitle "Mocatriz" ;
+    wr:artist wd:Q61976633 ;
     wr:artistCredit "Ojete Calor" ;
     wr:participant <https://westerling.nu/the-werkroom/?tab=queens&queen=dovima-nurmi> .
 <https://westerling.nu/the-werkroom/?tab=seasons&season=es-01&episode=4#es-01-e04-04> a wr:LipSync ;
@@ -67132,6 +67153,7 @@
 <https://westerling.nu/the-werkroom/?tab=seasons&season=es-06&episode=2#es-06-e02-02> a wr:LipSync ;
     wr:episode <https://westerling.nu/the-werkroom/?tab=seasons&season=es-06&episode=2> ;
     wr:songTitle "El twist del autobús" ;
+    wr:artist wd:Q9054145 ;
     wr:artistCredit "Paco Clavel" ;
     wr:participant <https://westerling.nu/the-werkroom/?tab=queens&queen=alex-marteen>, <https://westerling.nu/the-werkroom/?tab=queens&queen=liz-dust> ;
     wr:winner <https://westerling.nu/the-werkroom/?tab=queens&queen=liz-dust> ;
@@ -67526,7 +67548,9 @@
     wr:loser <https://westerling.nu/the-werkroom/?tab=queens&queen=margarette> .
 <https://westerling.nu/the-werkroom/?tab=seasons&season=fr-04&episode=4#fr-04-e04-04> a wr:LipSync ;
     wr:episode <https://westerling.nu/the-werkroom/?tab=seasons&season=fr-04&episode=4> ;
+    wr:song wd:Q132778238 ;
     wr:songTitle "Clic clic pan pan" ;
+    wr:artist wd:Q115747225 ;
     wr:artistCredit "Yanns" ;
     wr:participant <https://westerling.nu/the-werkroom/?tab=queens&queen=azemylia>, <https://westerling.nu/the-werkroom/?tab=queens&queen=holly-white> ;
     wr:winner <https://westerling.nu/the-werkroom/?tab=queens&queen=azemylia> ;
@@ -67809,6 +67833,7 @@
     wr:loser <https://westerling.nu/the-werkroom/?tab=queens&queen=kitty-scott-claus>, <https://westerling.nu/the-werkroom/?tab=queens&queen=kween-kong>, <https://westerling.nu/the-werkroom/?tab=queens&queen=nehellenia> .
 <https://westerling.nu/the-werkroom/?tab=seasons&season=it-01&episode=1#it-01-e01-01> a wr:LipSync ;
     wr:episode <https://westerling.nu/the-werkroom/?tab=seasons&season=it-01&episode=1> ;
+    wr:song wd:Q3880650 ;
     wr:songTitle "Occhi di gatto" ;
     wr:artist wd:Q869804 ;
     wr:artistCredit "Cristina D'Avena" ;
@@ -68237,6 +68262,7 @@
     wr:loser <https://westerling.nu/the-werkroom/?tab=queens&queen=miss-abby-omg> .
 <https://westerling.nu/the-werkroom/?tab=seasons&season=mx-lr-01&episode=3#mx-lr-01-e03-03> a wr:LipSync ;
     wr:episode <https://westerling.nu/the-werkroom/?tab=seasons&season=mx-lr-01&episode=3> ;
+    wr:song wd:Q137373567 ;
     wr:songTitle "Pobre Secretaria" ;
     wr:artist wd:Q422853 ;
     wr:artistCredit "Daniela Romo" ;
@@ -68263,6 +68289,7 @@
     wr:loser <https://westerling.nu/the-werkroom/?tab=queens&queen=elektra-vandergeld> .
 <https://westerling.nu/the-werkroom/?tab=seasons&season=mx-lr-01&episode=6#mx-lr-01-e06-06> a wr:LipSync ;
     wr:episode <https://westerling.nu/the-werkroom/?tab=seasons&season=mx-lr-01&episode=6> ;
+    wr:song wd:Q99937703 ;
     wr:songTitle "Échalo Pa' Ca" ;
     wr:artist wd:Q19632119, wd:Q56467651, wd:Q58755094 ;
     wr:artistCredit "Sofía Reyes, Darell, Lalo Ebratt" ;
@@ -69055,6 +69082,7 @@
 <https://westerling.nu/the-werkroom/?tab=seasons&season=th-01&episode=6#th-01-e06-06> a wr:LipSync ;
     wr:episode <https://westerling.nu/the-werkroom/?tab=seasons&season=th-01&episode=6> ;
     wr:songTitle "เพลงสุดท้าย (Last Song)" ;
+    wr:artist wd:Q13022830 ;
     wr:artistCredit "Suda Chuenban" ;
     wr:participant <https://westerling.nu/the-werkroom/?tab=queens&queen=amadiva>, <https://westerling.nu/the-werkroom/?tab=queens&queen=jaja> ;
     wr:loser <https://westerling.nu/the-werkroom/?tab=queens&queen=amadiva>, <https://westerling.nu/the-werkroom/?tab=queens&queen=jaja> .
@@ -78388,6 +78416,10 @@ wd:Q132773912 a schema:MusicComposition ;
     schema:name "Call Me When You Break Up" ;
     schema:datePublished "2025"^^xsd:gYear ;
     wr:releaseGroup <https://musicbrainz.org/release-group/a2aae0c4-0191-4f03-9e86-b03129452afd> .
+wd:Q132778238 a schema:MusicComposition ;
+    schema:name "Clic clic pan pan" ;
+    schema:datePublished "2021"^^xsd:gYear ;
+    owl:sameAs <https://musicbrainz.org/work/ffe87c37-fb0f-4bdd-8a39-94e5bca42078> .
 wd:Q132857926 a schema:MusicComposition ;
     schema:name "Feel Good" ;
     schema:datePublished "2023"^^xsd:gYear ;
@@ -78454,6 +78486,10 @@ wd:Q13637157 a schema:MusicComposition ;
     schema:name "I've Got to Use My Imagination" ;
     schema:datePublished "1973"^^xsd:gYear ;
     owl:sameAs <https://musicbrainz.org/work/2830df5a-4548-4c97-8309-22bdeab24c55> .
+wd:Q137373567 a schema:MusicComposition ;
+    schema:name "Pobre Secretaria" ;
+    schema:datePublished "1983"^^xsd:gYear ;
+    schema:genre wd:Q547137 .
 wd:Q138410 a schema:MusicComposition ;
     schema:name "Total Eclipse of the Heart" ;
     schema:datePublished "1983"^^xsd:gYear ;
@@ -79965,6 +80001,10 @@ wd:Q387838 a schema:MusicComposition ;
     schema:genre wd:Q131272 ;
     owl:sameAs <https://musicbrainz.org/work/58b02872-54a6-3b00-b50c-31422c32a302> ;
     wr:releaseGroup <https://musicbrainz.org/release-group/eb9b396c-fb1d-3efa-800f-b33b490717de> .
+wd:Q3880650 a schema:MusicComposition ;
+    schema:name "Occhi di gatto" ;
+    schema:datePublished "1985"^^xsd:gYear ;
+    schema:genre wd:Q37073 .
 wd:Q39069672 a schema:MusicComposition ;
     schema:name "Greedy" ;
     schema:datePublished "2016"^^xsd:gYear ;
@@ -80367,6 +80407,10 @@ wd:Q56043480 a schema:MusicComposition ;
     schema:datePublished "1985"^^xsd:gYear ;
     schema:genre wd:Q373342 ;
     owl:sameAs <https://musicbrainz.org/work/0dffe206-0a59-34e3-996e-665b8638ff76> .
+wd:Q56346792 a schema:MusicComposition ;
+    schema:name "Cheguei" ;
+    schema:datePublished "2016"^^xsd:gYear ;
+    wr:releaseGroup <https://musicbrainz.org/release-group/5313251e-96e6-46d2-9d6e-6446c2fa5ff8> .
 wd:Q568065 a schema:MusicComposition ;
     schema:name "Another One Bites the Dust" ;
     schema:datePublished "1980"^^xsd:gYear ;
@@ -81236,6 +81280,9 @@ wd:Q995862 a schema:MusicComposition ;
     schema:genre wd:Q45981, wd:Q131272 ;
     owl:sameAs <https://musicbrainz.org/work/be17894e-ad03-3ed9-a976-ca7bd09648c6> ;
     wr:releaseGroup <https://musicbrainz.org/release-group/adbb6589-64e0-3c07-a836-6d81eda1c937> .
+wd:Q99937703 a schema:MusicComposition ;
+    schema:name "Échalo Pa' Ca" ;
+    schema:datePublished "2020"^^xsd:gYear .
 wd:Q100885871 schema:name "Channel Tres" ;
     owl:sameAs <https://musicbrainz.org/artist/a9d53ca9-6c28-4be9-ab10-6c936a11d70b> .
 wd:Q102385 schema:name "The Pussycat Dolls" ;
@@ -81315,6 +81362,8 @@ wd:Q114114977 schema:name "Ice Spice" ;
     owl:sameAs <https://musicbrainz.org/artist/6f2c949d-9540-4421-bf02-27ae27e00e33> .
 wd:Q115689986 schema:name "Sasha Colby" ;
     owl:sameAs <https://musicbrainz.org/artist/9335c6d5-b009-4e10-979c-26dde6ed185c> .
+wd:Q115747225 schema:name "Yanns" ;
+    owl:sameAs <https://musicbrainz.org/artist/f4703541-0e73-411f-a5ff-dc8a0cb972ac> .
 wd:Q1161836 schema:name "The Pointer Sisters" ;
     schema:genre wd:Q83440, wd:Q180268, wd:Q8341, wd:Q187760, wd:Q37073, wd:Q1190485, wd:Q45981, wd:Q11399, wd:Q217191, wd:Q131272 ;
     owl:sameAs <https://musicbrainz.org/artist/81bac815-97c5-4723-8f0b-4d8edfad1010> .
@@ -81382,6 +81431,7 @@ wd:Q13019248 schema:name "Rhatha Phongam" ;
     owl:sameAs <https://musicbrainz.org/artist/69a51870-826c-4be1-bdb1-2114e51fe23c> .
 wd:Q130221183 schema:name "Maki" ;
     owl:sameAs <https://musicbrainz.org/artist/69ad07c1-c512-4401-96fb-77c6eba243ca> .
+wd:Q13022830 schema:name "Suda Chuenban" .
 wd:Q13023055 schema:name "Yinglee Srijumpol" ;
     schema:genre wd:Q665286, wd:Q1753803 ;
     owl:sameAs <https://musicbrainz.org/artist/a2fa3034-0db8-4157-aee6-c587ad8e0644> .
@@ -82667,6 +82717,9 @@ wd:Q6164033 schema:name "Vita Chambers" ;
     owl:sameAs <https://musicbrainz.org/artist/49200fc0-fb65-466a-b874-3773befa390e> .
 wd:Q6169821 schema:name "Yassi Pressman" ;
     owl:sameAs <https://musicbrainz.org/artist/bd23d263-94ea-4da7-bf7e-2ce25cc16a4e> .
+wd:Q61976633 schema:name "Ojete Calor" ;
+    schema:genre wd:Q1298934 ;
+    owl:sameAs <https://musicbrainz.org/artist/da434948-9b81-45d7-81fb-5aa62355d06e> .
 wd:Q62008751 schema:name "La Zowi" ;
     schema:genre wd:Q54329757, wd:Q202930, wd:Q2529400 ;
     owl:sameAs <https://musicbrainz.org/artist/5d704b62-ecb2-4129-93c5-6e40f9189fa8> .
@@ -82866,6 +82919,9 @@ wd:Q887911 schema:name "Bomba Estéreo" ;
 wd:Q90010759 schema:name "Ladilla Rusa" ;
     schema:genre wd:Q2707994, wd:Q547137 ;
     owl:sameAs <https://musicbrainz.org/artist/4ca43a74-bcf5-4798-97f4-77e85b3cfd63> .
+wd:Q9054145 schema:name "Paco Clavel" ;
+    schema:genre wd:Q5795111 ;
+    owl:sameAs <https://musicbrainz.org/artist/d9a8c76b-2963-4a33-8f78-2cad1d1003dc> .
 wd:Q908933 schema:name "Donna Summer" ;
     schema:genre wd:Q850412, wd:Q58339, wd:Q20502, wd:Q37073, wd:Q11399, wd:Q1298934 ;
     owl:sameAs <https://musicbrainz.org/artist/b60527cc-54f3-4bbe-a01b-dcf34c95ae14> .
