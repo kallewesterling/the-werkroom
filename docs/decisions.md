@@ -1731,3 +1731,17 @@ sitemap. Queen and season pages link each lip sync's song to its page, and seaso
   same keys in both.
 - **No cards.** The site's own picture (`og.png`) stands in; drawing 1,500 more cards would add a lot of files for
   little gain.
+
+## 2026-12-13: Three more stories
+
+The Stories page gains three stories, each worked out from the data as it is read:
+- **Snatch Game:** the most impersonated celebrities, and whether winning it wins the season. It does more often
+  than chance, but the challenge model finds nothing clear beyond the rest of her record, which the story says,
+  linking the plain-words page. It also lists recent winners and whom they played, where the part is recorded.
+- **Who gets invited back?:** casting by placement (the top quarter far more often than winners) and by fame (having
+  a Wikipedia article matters; its views don't), plus the queens who came back from furthest down to win.
+- **New hits or classics?:** the song's age at the lip sync, its median by era, the oldest songs and the newest.
+  Traditional songs are left out of "the oldest" (Wikidata dates them from when they were written, such as "Old
+  MacDonald", 1706), and the story's note says so.
+
+The song-age bands are shared with the chart (`window.drSongAgeBands`), so the two can't disagree.

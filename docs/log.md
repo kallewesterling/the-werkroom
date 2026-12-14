@@ -128,3 +128,4 @@ Plain, dated notes: what was done, found, and left. Newest last.
 - 2026-12-13: Elsewhere links: external_links table (Wikipedia, Wikidata, Fandom, IMDb, Instagram, TikTok, X, YouTube, Facebook, website, from Wikidata identifiers, cached weekly); a row on queen and season pages, on the share pages with schema.org sameAs, and schema:sameAs in the RDF.
 - 2026-12-13: This week (airing seasons): latest episode, chances and their moves at the top of the season page; Airing now strip on the Overview; spoiler-safe.
 - 2026-12-13: Plain pages for songs (915), artists (622) and franchises (26), with an A to Z and sitemap entries; lip syncs on queen and season pages link to their songs; spoiler tests for the new pages.
+- 2026-12-13: Stories: Snatch Game, Who gets invited back?, New hits or classics? (six stories in all).
