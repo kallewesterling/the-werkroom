@@ -1228,11 +1228,11 @@
     schema:name "L'émission qui vous déshabille" ;
     schema:datePublished "2023-03-09"^^xsd:date ;
     wr:challengeType "comedy" ;
-    wr:mainChallenge "Act in a parody of Ni juge, ni soumise [fr] (\"So Help Me God\")" .
+    wr:mainChallenge "Act in a parody of Ni juge, ni soumise (\"So Help Me God\")" .
 <https://westerling.nu/the-werkroom/?tab=seasons&season=be-01&episode=5> a schema:TVEpisode ;
     schema:partOfSeason <https://westerling.nu/the-werkroom/?tab=seasons&season=be-01> ;
     schema:episodeNumber 5 ;
-    schema:name " Snatch Game - Belgique Season 1" ;
+    schema:name "Snatch Game - Belgique Season 1" ;
     schema:datePublished "2023-03-16"^^xsd:date ;
     wr:challengeType "snatch_game" ;
     wr:mainChallenge "Snatch Game" ;
@@ -1259,7 +1259,7 @@
     schema:name "Grande Finale" ;
     schema:datePublished "2023-04-06"^^xsd:date ;
     wr:challengeType "music" ;
-    wr:mainChallenge "Write and record your own verse for and perform to Laura Crowet and Eric Renwart [fr] 's song \"Fierce\"" ;
+    wr:mainChallenge "Write and record your own verse for and perform to Laura Crowet and Eric Renwart 's song \"Fierce\"" ;
     wr:judge wd:Q108698046 .
 <https://westerling.nu/the-werkroom/?tab=seasons&season=be-02&episode=1> a schema:TVEpisode ;
     schema:partOfSeason <https://westerling.nu/the-werkroom/?tab=seasons&season=be-02> ;
@@ -1326,7 +1326,7 @@
 <https://westerling.nu/the-werkroom/?tab=seasons&season=br-01&episode=1> a schema:TVEpisode ;
     schema:partOfSeason <https://westerling.nu/the-werkroom/?tab=seasons&season=br-01> ;
     schema:episodeNumber 1 ;
-    schema:name "What's Up, Lindas!\" \"What's up, Lindas!" ;
+    schema:name "What's Up, Lindas!" ;
     schema:datePublished "2023-08-30"^^xsd:date ;
     wr:challengeType "music" ;
     wr:mainChallenge "Write, record, perform verses and choreograph a music video to \"Festa com Mozão\" (Party with Bae)" ;
@@ -1334,7 +1334,7 @@
 <https://westerling.nu/the-werkroom/?tab=seasons&season=br-01&episode=2> a schema:TVEpisode ;
     schema:partOfSeason <https://westerling.nu/the-werkroom/?tab=seasons&season=br-01> ;
     schema:episodeNumber 2 ;
-    schema:name "Frenemies\" \"Rinha de Picumãs" ;
+    schema:name "Frenemies" ;
     schema:datePublished "2023-09-06"^^xsd:date ;
     wr:challengeType "music" ;
     wr:mainChallenge "Write, record, perform verses and choreograph a music video to \"Madrugatas\" (Hotties of the Night)" ;
@@ -1342,7 +1342,7 @@
 <https://westerling.nu/the-werkroom/?tab=seasons&season=br-01&episode=3> a schema:TVEpisode ;
     schema:partOfSeason <https://westerling.nu/the-werkroom/?tab=seasons&season=br-01> ;
     schema:episodeNumber 3 ;
-    schema:name "Tupiniquees\" \"Tupiniqueens" ;
+    schema:name "Tupiniquees" ;
     schema:datePublished "2023-09-13"^^xsd:date ;
     wr:challengeType "comedy" ;
     wr:mainChallenge "Act in the sketch \"As Chuteiras de Trovão\" (Trovão's Soccer Shoes)" ;
@@ -1350,14 +1350,14 @@
 <https://westerling.nu/the-werkroom/?tab=seasons&season=br-01&episode=4> a schema:TVEpisode ;
     schema:partOfSeason <https://westerling.nu/the-werkroom/?tab=seasons&season=br-01> ;
     schema:episodeNumber 4 ;
-    schema:name "Atlantic Mermaids\" \"Sereias do Atlântico" ;
+    schema:name "Atlantic Mermaids" ;
     schema:datePublished "2023-09-20"^^xsd:date ;
     wr:challengeType "design" ;
     wr:mainChallenge "Create a mermaid look made from unconventional materials" .
 <https://westerling.nu/the-werkroom/?tab=seasons&season=br-01&episode=5> a schema:TVEpisode ;
     schema:partOfSeason <https://westerling.nu/the-werkroom/?tab=seasons&season=br-01> ;
     schema:episodeNumber 5 ;
-    schema:name "Glamazonia\" \"Glamazônia" ;
+    schema:name "Glamazonia" ;
     schema:datePublished "2023-09-27"^^xsd:date ;
     wr:challengeType "branding" ;
     wr:mainChallenge "Create a 30-second campaign with the theme \"Você Não Está Só\" (You Are Not Alone)" .
@@ -1372,7 +1372,7 @@
 <https://westerling.nu/the-werkroom/?tab=seasons&season=br-01&episode=7> a schema:TVEpisode ;
     schema:partOfSeason <https://westerling.nu/the-werkroom/?tab=seasons&season=br-01> ;
     schema:episodeNumber 7 ;
-    schema:name "O Brasil ama Puppets!\" \"Brazil love puppets!" ;
+    schema:name "O Brasil ama Puppets!" ;
     schema:datePublished "2023-10-11"^^xsd:date ;
     wr:challengeType "other" ;
     wr:mainChallenge "Present two looks on the runway" ;
@@ -1380,7 +1380,7 @@
 <https://westerling.nu/the-werkroom/?tab=seasons&season=br-01&episode=8> a schema:TVEpisode ;
     schema:partOfSeason <https://westerling.nu/the-werkroom/?tab=seasons&season=br-01> ;
     schema:episodeNumber 8 ;
-    schema:name "Extravangância das Festas Brasileiras\" \"Brazilian Parties Extravaganza" ;
+    schema:name "Extravangância das Festas Brasileiras" ;
     schema:datePublished "2023-10-18"^^xsd:date ;
     wr:challengeType "ball" ;
     wr:mainChallenge "The Brazilian Festivals Ball" ;
@@ -1388,14 +1388,14 @@
 <https://westerling.nu/the-werkroom/?tab=seasons&season=br-01&episode=9> a schema:TVEpisode ;
     schema:partOfSeason <https://westerling.nu/the-werkroom/?tab=seasons&season=br-01> ;
     schema:episodeNumber 9 ;
-    schema:name "Drag Shade Brazil\" \"Drag Shade Brasil" ;
+    schema:name "Drag Shade Brazil" ;
     schema:datePublished "2023-10-25"^^xsd:date ;
     wr:challengeType "roast" ;
     wr:mainChallenge "Perform a roast of the judges and fellow queens" .
 <https://westerling.nu/the-werkroom/?tab=seasons&season=br-01&episode=10> a schema:TVEpisode ;
     schema:partOfSeason <https://westerling.nu/the-werkroom/?tab=seasons&season=br-01> ;
     schema:episodeNumber 10 ;
-    schema:name "Carnival Makeover\" \"Carnaval Makeover" ;
+    schema:name "Carnival Makeover" ;
     schema:datePublished "2023-11-01"^^xsd:date ;
     wr:challengeType "makeover" ;
     wr:mainChallenge "Makeover Drag Race superfans" ;
@@ -1403,12 +1403,12 @@
 <https://westerling.nu/the-werkroom/?tab=seasons&season=br-01&episode=11> a schema:TVEpisode ;
     schema:partOfSeason <https://westerling.nu/the-werkroom/?tab=seasons&season=br-01> ;
     schema:episodeNumber 11 ;
-    schema:name "The Reunion - Brasil Season 1\" \"Quiprocó Drag" ;
+    schema:name "The Reunion - Brasil Season 1" ;
     schema:datePublished "2023-11-08"^^xsd:date .
 <https://westerling.nu/the-werkroom/?tab=seasons&season=br-01&episode=12> a schema:TVEpisode ;
     schema:partOfSeason <https://westerling.nu/the-werkroom/?tab=seasons&season=br-01> ;
     schema:episodeNumber 12 ;
-    schema:name "Grand Finale - Brasil Season 1\" \"Drag Race Brasil - Grand Finale" ;
+    schema:name "Grand Finale - Brasil Season 1" ;
     schema:datePublished "2023-11-15"^^xsd:date ;
     wr:challengeType "music" ;
     wr:mainChallenge "Star and perform in a music video for Grag Queen's song \"Party Everyday\"" .
@@ -2016,7 +2016,7 @@
 <https://westerling.nu/the-werkroom/?tab=seasons&season=ca-vtw-01&episode=2> a schema:TVEpisode ;
     schema:partOfSeason <https://westerling.nu/the-werkroom/?tab=seasons&season=ca-vtw-01> ;
     schema:episodeNumber 2 ;
-    schema:name " Snatch Summit" ;
+    schema:name "Snatch Summit" ;
     schema:datePublished "2022-11-25"^^xsd:date ;
     wr:challengeType "snatch_game" ;
     wr:mainChallenge "Impersonate celebrities in the Snatch Summit" ;
@@ -2374,7 +2374,7 @@
 <https://westerling.nu/the-werkroom/?tab=seasons&season=de-01&episode=1> a schema:TVEpisode ;
     schema:partOfSeason <https://westerling.nu/the-werkroom/?tab=seasons&season=de-01> ;
     schema:episodeNumber 1 ;
-    schema:name "Willkommen in Deutschland\" \"Auftakt" ;
+    schema:name "Willkommen in Deutschland" ;
     schema:datePublished "2023-09-05"^^xsd:date ;
     wr:challengeType "other" ;
     wr:mainChallenge "Present your signature drag look on the runway" ;
@@ -2382,28 +2382,28 @@
 <https://westerling.nu/the-werkroom/?tab=seasons&season=de-01&episode=2> a schema:TVEpisode ;
     schema:partOfSeason <https://westerling.nu/the-werkroom/?tab=seasons&season=de-01> ;
     schema:episodeNumber 2 ;
-    schema:name "Fetish\" \"Fetisch" ;
+    schema:name "Fetish" ;
     schema:datePublished "2023-09-12"^^xsd:date ;
     wr:challengeType "design" ;
     wr:mainChallenge "Create an outfit made from fetish materials" .
 <https://westerling.nu/the-werkroom/?tab=seasons&season=de-01&episode=3> a schema:TVEpisode ;
     schema:partOfSeason <https://westerling.nu/the-werkroom/?tab=seasons&season=de-01> ;
     schema:episodeNumber 3 ;
-    schema:name "Dragort: The Rusical\" \"DRAGORT" ;
+    schema:name "Dragort: The Rusical" ;
     schema:datePublished "2023-09-19"^^xsd:date ;
     wr:challengeType "rusical" ;
     wr:mainChallenge "Dragort: The Rusical (CSI: Drag - The Crime Rusical)" .
 <https://westerling.nu/the-werkroom/?tab=seasons&season=de-01&episode=4> a schema:TVEpisode ;
     schema:partOfSeason <https://westerling.nu/the-werkroom/?tab=seasons&season=de-01> ;
     schema:episodeNumber 4 ;
-    schema:name "Funny Shops\" \"Lustige Geschäfte" ;
+    schema:name "Funny Shops" ;
     schema:datePublished "2023-09-26"^^xsd:date ;
     wr:challengeType "acting" ;
     wr:mainChallenge "In teams, film a commercial selling an \"impossible product\"" .
 <https://westerling.nu/the-werkroom/?tab=seasons&season=de-01&episode=5> a schema:TVEpisode ;
     schema:partOfSeason <https://westerling.nu/the-werkroom/?tab=seasons&season=de-01> ;
     schema:episodeNumber 5 ;
-    schema:name "Barbie Salesh\" \"Barbie Zalesh" ;
+    schema:name "Barbie Salesh" ;
     schema:datePublished "2023-10-03"^^xsd:date ;
     wr:challengeType "comedy" ;
     wr:mainChallenge "In pairs, improvise in a courtroom drama" .
@@ -2417,7 +2417,7 @@
 <https://westerling.nu/the-werkroom/?tab=seasons&season=de-01&episode=7> a schema:TVEpisode ;
     schema:partOfSeason <https://westerling.nu/the-werkroom/?tab=seasons&season=de-01> ;
     schema:episodeNumber 7 ;
-    schema:name "Poor But Sexy\" \"Arm aber sexy" ;
+    schema:name "Poor But Sexy" ;
     schema:datePublished "2023-10-17"^^xsd:date ;
     wr:challengeType "ball" ;
     wr:mainChallenge "The German Ball" .
@@ -2438,7 +2438,7 @@
 <https://westerling.nu/the-werkroom/?tab=seasons&season=de-01&episode=10> a schema:TVEpisode ;
     schema:partOfSeason <https://westerling.nu/the-werkroom/?tab=seasons&season=de-01> ;
     schema:episodeNumber 10 ;
-    schema:name "Dirndl Makeover\" \"Makeover" ;
+    schema:name "Dirndl Makeover" ;
     schema:datePublished "2023-11-07"^^xsd:date ;
     wr:challengeType "makeover" ;
     wr:mainChallenge "Makeover Drag Race fans" ;
@@ -2446,12 +2446,12 @@
 <https://westerling.nu/the-werkroom/?tab=seasons&season=de-01&episode=11> a schema:TVEpisode ;
     schema:partOfSeason <https://westerling.nu/the-werkroom/?tab=seasons&season=de-01> ;
     schema:episodeNumber 11 ;
-    schema:name "The Reunion - Germany Season 1\" \"Reunion" ;
+    schema:name "The Reunion - Germany Season 1" ;
     schema:datePublished "2023-11-14"^^xsd:date .
 <https://westerling.nu/the-werkroom/?tab=seasons&season=de-01&episode=12> a schema:TVEpisode ;
     schema:partOfSeason <https://westerling.nu/the-werkroom/?tab=seasons&season=de-01> ;
     schema:episodeNumber 12 ;
-    schema:name "Grand Finale - Germany Season 1\" \"Finale" ;
+    schema:name "Grand Finale - Germany Season 1" ;
     schema:datePublished "2023-11-21"^^xsd:date ;
     wr:challengeType "dance" ;
     wr:mainChallenge "Perform a lip-syncing dance number to RuPaul 's song \"Call Me Mother\"" .
@@ -2754,7 +2754,7 @@
 <https://westerling.nu/the-werkroom/?tab=seasons&season=es-01&episode=1> a schema:TVEpisode ;
     schema:partOfSeason <https://westerling.nu/the-werkroom/?tab=seasons&season=es-01> ;
     schema:episodeNumber 1 ;
-    schema:name "¡Bienvenidas a España!\" \"Bienvenidas Reinas" ;
+    schema:name "¡Bienvenidas a España!" ;
     schema:datePublished "2021-05-30"^^xsd:date ;
     wr:challengeType "design" ;
     wr:mainChallenge "Create a look made out of rummage sale items" ;
@@ -2778,7 +2778,7 @@
 <https://westerling.nu/the-werkroom/?tab=seasons&season=es-01&episode=4> a schema:TVEpisode ;
     schema:partOfSeason <https://westerling.nu/the-werkroom/?tab=seasons&season=es-01> ;
     schema:episodeNumber 4 ;
-    schema:name "Snatch Game - España Season 1\" \"Snatch Game" ;
+    schema:name "Snatch Game - España Season 1" ;
     schema:datePublished "2021-06-20"^^xsd:date ;
     wr:challengeType "snatch_game" ;
     wr:mainChallenge "Snatch Game" ;
@@ -2786,7 +2786,7 @@
 <https://westerling.nu/the-werkroom/?tab=seasons&season=es-01&episode=5> a schema:TVEpisode ;
     schema:partOfSeason <https://westerling.nu/the-werkroom/?tab=seasons&season=es-01> ;
     schema:episodeNumber 5 ;
-    schema:name "The Art of Drag\" \"Básica o cínica" ;
+    schema:name "The Art of Drag" ;
     schema:datePublished "2021-06-27"^^xsd:date ;
     wr:challengeType "acting" ;
     wr:mainChallenge "Act in a drag version of the series Física o Química called \"Básica o Cínica\"" ;
@@ -2801,7 +2801,7 @@
 <https://westerling.nu/the-werkroom/?tab=seasons&season=es-01&episode=7> a schema:TVEpisode ;
     schema:partOfSeason <https://westerling.nu/the-werkroom/?tab=seasons&season=es-01> ;
     schema:episodeNumber 7 ;
-    schema:name "Final Four\" \"Titanes del drag" ;
+    schema:name "Final Four" ;
     schema:datePublished "2021-07-11"^^xsd:date ;
     wr:challengeType "makeover" ;
     wr:mainChallenge "Makeover rugby players from the LGBTI+ inclusive club Madrid Titanes" ;
@@ -2809,19 +2809,19 @@
 <https://westerling.nu/the-werkroom/?tab=seasons&season=es-01&episode=8> a schema:TVEpisode ;
     schema:partOfSeason <https://westerling.nu/the-werkroom/?tab=seasons&season=es-01> ;
     schema:episodeNumber 8 ;
-    schema:name "The Reunion\" \"El reencuentro" ;
+    schema:name "The Reunion" ;
     schema:datePublished "2021-07-18"^^xsd:date .
 <https://westerling.nu/the-werkroom/?tab=seasons&season=es-01&episode=9> a schema:TVEpisode ;
     schema:partOfSeason <https://westerling.nu/the-werkroom/?tab=seasons&season=es-01> ;
     schema:episodeNumber 9 ;
-    schema:name "Grand Finale\" \"La gran final" ;
+    schema:name "Grand Finale" ;
     schema:datePublished "2021-07-25"^^xsd:date ;
     wr:challengeType "dance" ;
     wr:mainChallenge "Perform a dance routine and lip-sync to RuPaul's song \"U Wear It Well\"" .
 <https://westerling.nu/the-werkroom/?tab=seasons&season=es-02&episode=1> a schema:TVEpisode ;
     schema:partOfSeason <https://westerling.nu/the-werkroom/?tab=seasons&season=es-02> ;
     schema:episodeNumber 1 ;
-    schema:name "The New Presentation\" \"La nueva promoción" ;
+    schema:name "The New Presentation" ;
     schema:datePublished "2022-03-27"^^xsd:date ;
     wr:challengeType "other" ;
     wr:mainChallenge "Present two looks on the runway" ;
@@ -2837,7 +2837,7 @@
 <https://westerling.nu/the-werkroom/?tab=seasons&season=es-02&episode=3> a schema:TVEpisode ;
     schema:partOfSeason <https://westerling.nu/the-werkroom/?tab=seasons&season=es-02> ;
     schema:episodeNumber 3 ;
-    schema:name "Putricia's Diary\" \"El diario de Putricia" ;
+    schema:name "Putricia's Diary" ;
     schema:datePublished "2022-04-10"^^xsd:date ;
     wr:challengeType "comedy" ;
     wr:mainChallenge "In teams, improvise in the talk show \"El diario de Putricia\"" ;
@@ -2845,7 +2845,7 @@
 <https://westerling.nu/the-werkroom/?tab=seasons&season=es-02&episode=4> a schema:TVEpisode ;
     schema:partOfSeason <https://westerling.nu/the-werkroom/?tab=seasons&season=es-02> ;
     schema:episodeNumber 4 ;
-    schema:name "The Drag Calling\" \"La Llamadrag" ;
+    schema:name "The Drag Calling" ;
     schema:datePublished "2022-04-17"^^xsd:date ;
     wr:challengeType "other" ;
     wr:mainChallenge "Perform in La Llamadrag (Holy Drag Camp)" ;
@@ -2861,7 +2861,7 @@
 <https://westerling.nu/the-werkroom/?tab=seasons&season=es-02&episode=6> a schema:TVEpisode ;
     schema:partOfSeason <https://westerling.nu/the-werkroom/?tab=seasons&season=es-02> ;
     schema:episodeNumber 6 ;
-    schema:name "The Spanish Ball - 10th, 20th, and 30th Century\" \"The Spanish Ball, siglos X, XX y XXX" ;
+    schema:name "The Spanish Ball - 10th, 20th, and 30th Century" ;
     schema:datePublished "2022-05-01"^^xsd:date ;
     wr:challengeType "ball" ;
     wr:mainChallenge "The Spanish Ball" ;
@@ -2877,7 +2877,7 @@
 <https://westerling.nu/the-werkroom/?tab=seasons&season=es-02&episode=8> a schema:TVEpisode ;
     schema:partOfSeason <https://westerling.nu/the-werkroom/?tab=seasons&season=es-02> ;
     schema:episodeNumber 8 ;
-    schema:name "Comedy Club Roast\" \"Drags de la comedia" ;
+    schema:name "Comedy Club Roast" ;
     schema:datePublished "2022-05-15"^^xsd:date ;
     wr:challengeType "roast" ;
     wr:mainChallenge "Perform a roast of the other queens" ;
@@ -2893,19 +2893,19 @@
 <https://westerling.nu/the-werkroom/?tab=seasons&season=es-02&episode=10> a schema:TVEpisode ;
     schema:partOfSeason <https://westerling.nu/the-werkroom/?tab=seasons&season=es-02> ;
     schema:episodeNumber 10 ;
-    schema:name "The Reunion\" \"El reencuentro" ;
+    schema:name "The Reunion" ;
     schema:datePublished "2022-05-29"^^xsd:date .
 <https://westerling.nu/the-werkroom/?tab=seasons&season=es-02&episode=11> a schema:TVEpisode ;
     schema:partOfSeason <https://westerling.nu/the-werkroom/?tab=seasons&season=es-02> ;
     schema:episodeNumber 11 ;
-    schema:name "Take Me to Heaven\" \"Llévame al cielo" ;
+    schema:name "Take Me to Heaven" ;
     schema:datePublished "2022-06-05"^^xsd:date ;
     wr:challengeType "music" ;
     wr:mainChallenge "Write, record and perform their own verses to Supremme's new music video \"Llévame al Cielo\" (\"Take Me to Heaven\")" .
 <https://westerling.nu/the-werkroom/?tab=seasons&season=es-03&episode=1> a schema:TVEpisode ;
     schema:partOfSeason <https://westerling.nu/the-werkroom/?tab=seasons&season=es-03> ;
     schema:episodeNumber 1 ;
-    schema:name "Spain is Different\" \"Supremme Eleganza Talent Extravaganza" ;
+    schema:name "Spain is Different" ;
     schema:datePublished "2023-04-16"^^xsd:date ;
     wr:challengeType "talent_show" ;
     wr:mainChallenge "Perform in the Supremme Eleganza Talent Extravaganza" ;
@@ -2913,7 +2913,7 @@
 <https://westerling.nu/the-werkroom/?tab=seasons&season=es-03&episode=2> a schema:TVEpisode ;
     schema:partOfSeason <https://westerling.nu/the-werkroom/?tab=seasons&season=es-03> ;
     schema:episodeNumber 2 ;
-    schema:name "Drag Vision\" \"Dragvisión" ;
+    schema:name "Drag Vision" ;
     schema:datePublished "2023-04-23"^^xsd:date ;
     wr:challengeType "dance" ;
     wr:mainChallenge "Perform a choreographed dance number to Chanel's song \"SloMo\"" ;
@@ -2921,14 +2921,14 @@
 <https://westerling.nu/the-werkroom/?tab=seasons&season=es-03&episode=3> a schema:TVEpisode ;
     schema:partOfSeason <https://westerling.nu/the-werkroom/?tab=seasons&season=es-03> ;
     schema:episodeNumber 3 ;
-    schema:name "The Great Ball of Regions\" \"El gran ball de las regiones" ;
+    schema:name "The Great Ball of Regions" ;
     schema:datePublished "2023-04-30"^^xsd:date ;
     wr:challengeType "ball" ;
     wr:mainChallenge "The Great Ball of Regions" .
 <https://westerling.nu/the-werkroom/?tab=seasons&season=es-03&episode=4> a schema:TVEpisode ;
     schema:partOfSeason <https://westerling.nu/the-werkroom/?tab=seasons&season=es-03> ;
     schema:episodeNumber 4 ;
-    schema:name "Drag Sequels\" \"Secuelas de terror drag" ;
+    schema:name "Drag Sequels" ;
     schema:datePublished "2023-05-07"^^xsd:date ;
     wr:challengeType "acting" ;
     wr:mainChallenge "In teams, act in three different Spanish horror films" ;
@@ -2936,7 +2936,7 @@
 <https://westerling.nu/the-werkroom/?tab=seasons&season=es-03&episode=5> a schema:TVEpisode ;
     schema:partOfSeason <https://westerling.nu/the-werkroom/?tab=seasons&season=es-03> ;
     schema:episodeNumber 5 ;
-    schema:name "Snatch Game - España Season 3\" \"Snatch Game" ;
+    schema:name "Snatch Game - España Season 3" ;
     schema:datePublished "2023-05-14"^^xsd:date ;
     wr:challengeType "snatch_game" ;
     wr:mainChallenge "Snatch Game" ;
@@ -2952,7 +2952,7 @@
 <https://westerling.nu/the-werkroom/?tab=seasons&season=es-03&episode=7> a schema:TVEpisode ;
     schema:partOfSeason <https://westerling.nu/the-werkroom/?tab=seasons&season=es-03> ;
     schema:episodeNumber 7 ;
-    schema:name "The Second Chance\" \"Segunda oportunidrag" ;
+    schema:name "The Second Chance" ;
     schema:datePublished "2023-05-28"^^xsd:date ;
     wr:challengeType "comedy" ;
     wr:mainChallenge "Perform a live stand-up comedy routine partnered with a previous eliminated queen" ;
@@ -2960,7 +2960,7 @@
 <https://westerling.nu/the-werkroom/?tab=seasons&season=es-03&episode=8> a schema:TVEpisode ;
     schema:partOfSeason <https://westerling.nu/the-werkroom/?tab=seasons&season=es-03> ;
     schema:episodeNumber 8 ;
-    schema:name "One, Two, Drags!\" \"¡Un, dos, drags!" ;
+    schema:name "One, Two, Drags!" ;
     schema:datePublished "2023-06-04"^^xsd:date ;
     wr:challengeType "comedy" ;
     wr:mainChallenge "In pairs, improvise in the game show \"Un, dos, drags... respondes o te vas\" (One, two, three... answer or leave)" ;
@@ -2968,7 +2968,7 @@
 <https://westerling.nu/the-werkroom/?tab=seasons&season=es-03&episode=9> a schema:TVEpisode ;
     schema:partOfSeason <https://westerling.nu/the-werkroom/?tab=seasons&season=es-03> ;
     schema:episodeNumber 9 ;
-    schema:name "Makeover: Barricientas\" \"Make Over: Barriencientas" ;
+    schema:name "Makeover: Barricientas" ;
     schema:datePublished "2023-06-11"^^xsd:date ;
     wr:challengeType "makeover" ;
     wr:mainChallenge "Makeover a group of cleaners" ;
@@ -2976,19 +2976,19 @@
 <https://westerling.nu/the-werkroom/?tab=seasons&season=es-03&episode=10> a schema:TVEpisode ;
     schema:partOfSeason <https://westerling.nu/the-werkroom/?tab=seasons&season=es-03> ;
     schema:episodeNumber 10 ;
-    schema:name "The Reunion - España Season 3\" \"El reencuentro" ;
+    schema:name "The Reunion - España Season 3" ;
     schema:datePublished "2023-06-18"^^xsd:date .
 <https://westerling.nu/the-werkroom/?tab=seasons&season=es-03&episode=11> a schema:TVEpisode ;
     schema:partOfSeason <https://westerling.nu/the-werkroom/?tab=seasons&season=es-03> ;
     schema:episodeNumber 11 ;
-    schema:name "Grand Finale - España Season 3\" \"Fiebre - La final" ;
+    schema:name "Grand Finale - España Season 3" ;
     schema:datePublished "2023-06-25"^^xsd:date ;
     wr:challengeType "music" ;
     wr:mainChallenge "Write, record and perform their own verses to Supremme de Luxe's song \"Fiebre\"" .
 <https://westerling.nu/the-werkroom/?tab=seasons&season=es-04&episode=1> a schema:TVEpisode ;
     schema:partOfSeason <https://westerling.nu/the-werkroom/?tab=seasons&season=es-04> ;
     schema:episodeNumber 1 ;
-    schema:name "Travel In Time\" \"Viaje en el tiempo" ;
+    schema:name "Travel In Time" ;
     schema:datePublished "2024-09-22"^^xsd:date ;
     wr:challengeType "other" ;
     wr:mainChallenge "Showcase three looks including one made in the workroom" ;
@@ -2996,7 +2996,7 @@
 <https://westerling.nu/the-werkroom/?tab=seasons&season=es-04&episode=2> a schema:TVEpisode ;
     schema:partOfSeason <https://westerling.nu/the-werkroom/?tab=seasons&season=es-04> ;
     schema:episodeNumber 2 ;
-    schema:name "Night of the Stars\" \"Noche de Estrellas" ;
+    schema:name "Night of the Stars" ;
     schema:datePublished "2024-09-29"^^xsd:date ;
     wr:challengeType "talent_show" ;
     wr:mainChallenge "Perform in the Supremme Eleganza Talent Extravaganza" ;
@@ -3012,7 +3012,7 @@
 <https://westerling.nu/the-werkroom/?tab=seasons&season=es-04&episode=4> a schema:TVEpisode ;
     schema:partOfSeason <https://westerling.nu/the-werkroom/?tab=seasons&season=es-04> ;
     schema:episodeNumber 4 ;
-    schema:name "I'm That Girl from School\" \"Soy aquella niña de la escuela" ;
+    schema:name "I'm That Girl from School" ;
     schema:datePublished "2024-10-13"^^xsd:date ;
     wr:challengeType "music" ;
     wr:mainChallenge "Write, record, and perform verses to \"Mis Amigas y Yo\"" ;
@@ -3020,7 +3020,7 @@
 <https://westerling.nu/the-werkroom/?tab=seasons&season=es-04&episode=5> a schema:TVEpisode ;
     schema:partOfSeason <https://westerling.nu/the-werkroom/?tab=seasons&season=es-04> ;
     schema:episodeNumber 5 ;
-    schema:name "Snatch Game - España Season 4\" \"Snatch Game" ;
+    schema:name "Snatch Game - España Season 4" ;
     schema:datePublished "2024-10-20"^^xsd:date ;
     wr:challengeType "snatch_game" ;
     wr:mainChallenge "Snatch Game" ;
@@ -3028,7 +3028,7 @@
 <https://westerling.nu/the-werkroom/?tab=seasons&season=es-04&episode=6> a schema:TVEpisode ;
     schema:partOfSeason <https://westerling.nu/the-werkroom/?tab=seasons&season=es-04> ;
     schema:episodeNumber 6 ;
-    schema:name "Legendary Queens, The Musical\" \"Eternas, el musical" ;
+    schema:name "Legendary Queens, The Musical" ;
     schema:datePublished "2024-10-27"^^xsd:date ;
     wr:challengeType "rusical" ;
     wr:mainChallenge "Star and perform in Eternas, el musical (Eternals Queens, The Musical)" ;
@@ -3044,7 +3044,7 @@
 <https://westerling.nu/the-werkroom/?tab=seasons&season=es-04&episode=8> a schema:TVEpisode ;
     schema:partOfSeason <https://westerling.nu/the-werkroom/?tab=seasons&season=es-04> ;
     schema:episodeNumber 8 ;
-    schema:name "Roast: Marichocho Awards\" \"¡Llega el roast!" ;
+    schema:name "Roast: Marichocho Awards" ;
     schema:datePublished "2024-11-10"^^xsd:date ;
     wr:challengeType "roast" ;
     wr:mainChallenge "Perform a roast of the judges and the other queens while presenting awards for different categories at the first ever Marichocho Awards" ;
@@ -3072,7 +3072,7 @@
 <https://westerling.nu/the-werkroom/?tab=seasons&season=es-05&episode=1> a schema:TVEpisode ;
     schema:partOfSeason <https://westerling.nu/the-werkroom/?tab=seasons&season=es-05> ;
     schema:episodeNumber 1 ;
-    schema:name "My Heart Is Rejoicing\" \"Tengo el corazón contento" ;
+    schema:name "My Heart Is Rejoicing" ;
     schema:datePublished "2025-09-28"^^xsd:date ;
     wr:challengeType "talent_show" ;
     wr:mainChallenge "Perform in a talent show" ;
@@ -3080,7 +3080,7 @@
 <https://westerling.nu/the-werkroom/?tab=seasons&season=es-05&episode=2> a schema:TVEpisode ;
     schema:partOfSeason <https://westerling.nu/the-werkroom/?tab=seasons&season=es-05> ;
     schema:episodeNumber 2 ;
-    schema:name "The Secret of Boner Bridge\" \"El secreto de Puente Tieso" ;
+    schema:name "The Secret of Boner Bridge" ;
     schema:datePublished "2025-10-05"^^xsd:date ;
     wr:challengeType "comedy" ;
     wr:mainChallenge "Act in a parody of the soap opera El secreto de Puente Viejo" ;
@@ -3088,7 +3088,7 @@
 <https://westerling.nu/the-werkroom/?tab=seasons&season=es-05&episode=3> a schema:TVEpisode ;
     schema:partOfSeason <https://westerling.nu/the-werkroom/?tab=seasons&season=es-05> ;
     schema:episodeNumber 3 ;
-    schema:name "Red and Rossy Carpet\" \"La alfombra Rossy" ;
+    schema:name "Red and Rossy Carpet" ;
     schema:datePublished "2025-10-12"^^xsd:date ;
     wr:challengeType "other" ;
     wr:mainChallenge "Showcase two looks including one made in the workroom" ;
@@ -3096,7 +3096,7 @@
 <https://westerling.nu/the-werkroom/?tab=seasons&season=es-05&episode=4> a schema:TVEpisode ;
     schema:partOfSeason <https://westerling.nu/the-werkroom/?tab=seasons&season=es-05> ;
     schema:episodeNumber 4 ;
-    schema:name "Manifest, The Festival\" \"Manifest" ;
+    schema:name "Manifest, The Festival" ;
     schema:datePublished "2025-10-19"^^xsd:date ;
     wr:challengeType "music" ;
     wr:mainChallenge "In groups, write, record, and perform verses to \"Match Travesti\", \"Hater\"and\"Un mundo sin armarios\"" ;
@@ -3104,7 +3104,7 @@
 <https://westerling.nu/the-werkroom/?tab=seasons&season=es-05&episode=5> a schema:TVEpisode ;
     schema:partOfSeason <https://westerling.nu/the-werkroom/?tab=seasons&season=es-05> ;
     schema:episodeNumber 5 ;
-    schema:name "Snatch and Serve\" \"Snatch Game" ;
+    schema:name "Snatch and Serve" ;
     schema:datePublished "2025-10-26"^^xsd:date ;
     wr:challengeType "snatch_game" ;
     wr:mainChallenge "Snatch Game" ;
@@ -3112,7 +3112,7 @@
 <https://westerling.nu/the-werkroom/?tab=seasons&season=es-05&episode=6> a schema:TVEpisode ;
     schema:partOfSeason <https://westerling.nu/the-werkroom/?tab=seasons&season=es-05> ;
     schema:episodeNumber 6 ;
-    schema:name "The Musical: Vais A Volverme Lorca\" \"Vais a volverme Lorca" ;
+    schema:name "The Musical: Vais A Volverme Lorca" ;
     schema:datePublished "2025-11-02"^^xsd:date ;
     wr:challengeType "rusical" ;
     wr:mainChallenge "Star and perform in the musical \"Vais a volverme Lorca\"" ;
@@ -3145,17 +3145,17 @@
 <https://westerling.nu/the-werkroom/?tab=seasons&season=es-06&episode=1> a schema:TVEpisode ;
     schema:partOfSeason <https://westerling.nu/the-werkroom/?tab=seasons&season=es-06> ;
     schema:episodeNumber 1 ;
-    schema:name "Heads and Tails\" \"Cara o cruz" ;
+    schema:name "Heads and Tails" ;
     schema:datePublished "2026-09-27"^^xsd:date .
 <https://westerling.nu/the-werkroom/?tab=seasons&season=es-06&episode=2> a schema:TVEpisode ;
     schema:partOfSeason <https://westerling.nu/the-werkroom/?tab=seasons&season=es-06> ;
     schema:episodeNumber 2 ;
-    schema:name "Home-Outfit Battle\" \"Un ball de andar por casa" ;
+    schema:name "Home-Outfit Battle" ;
     schema:datePublished "2026-10-04"^^xsd:date .
 <https://westerling.nu/the-werkroom/?tab=seasons&season=es-06&episode=3> a schema:TVEpisode ;
     schema:partOfSeason <https://westerling.nu/the-werkroom/?tab=seasons&season=es-06> ;
     schema:episodeNumber 3 ;
-    schema:name "On-Duty Parapharmacy\" \"Parafarmacia de guardia" ;
+    schema:name "On-Duty Parapharmacy" ;
     schema:datePublished "2026-10-11"^^xsd:date .
 <https://westerling.nu/the-werkroom/?tab=seasons&season=es-06&episode=4> a schema:TVEpisode ;
     schema:partOfSeason <https://westerling.nu/the-werkroom/?tab=seasons&season=es-06> ;
@@ -3165,37 +3165,37 @@
 <https://westerling.nu/the-werkroom/?tab=seasons&season=es-06&episode=5> a schema:TVEpisode ;
     schema:partOfSeason <https://westerling.nu/the-werkroom/?tab=seasons&season=es-06> ;
     schema:episodeNumber 5 ;
-    schema:name "Snatch and Deliver\" \"Snatch Game" ;
+    schema:name "Snatch and Deliver" ;
     schema:datePublished "2026-10-25"^^xsd:date .
 <https://westerling.nu/the-werkroom/?tab=seasons&season=es-06&episode=6> a schema:TVEpisode ;
     schema:partOfSeason <https://westerling.nu/the-werkroom/?tab=seasons&season=es-06> ;
     schema:episodeNumber 6 ;
-    schema:name "The Golden Brick, Tribute To Federico Chueca\" \"El ladrillo de oro" ;
+    schema:name "The Golden Brick, Tribute To Federico Chueca" ;
     schema:datePublished "2026-11-01"^^xsd:date .
 <https://westerling.nu/the-werkroom/?tab=seasons&season=es-06&episode=7> a schema:TVEpisode ;
     schema:partOfSeason <https://westerling.nu/the-werkroom/?tab=seasons&season=es-06> ;
     schema:episodeNumber 7 ;
-    schema:name "Drag New Year's Eve\" \"Las campanadrags" ;
+    schema:name "Drag New Year's Eve" ;
     schema:datePublished "2026-11-08"^^xsd:date .
 <https://westerling.nu/the-werkroom/?tab=seasons&season=es-06&episode=8> a schema:TVEpisode ;
     schema:partOfSeason <https://westerling.nu/the-werkroom/?tab=seasons&season=es-06> ;
     schema:episodeNumber 8 ;
-    schema:name "Old Sister\" \"Makeover: Hermana mayor" ;
+    schema:name "Old Sister" ;
     schema:datePublished "2026-11-15"^^xsd:date .
 <https://westerling.nu/the-werkroom/?tab=seasons&season=es-06&episode=9> a schema:TVEpisode ;
     schema:partOfSeason <https://westerling.nu/the-werkroom/?tab=seasons&season=es-06> ;
     schema:episodeNumber 9 ;
-    schema:name "I Am Not A Bitch, But Woof\" \"No soy perra, pero guau" ;
+    schema:name "I Am Not A Bitch, But Woof" ;
     schema:datePublished "2026-11-22"^^xsd:date .
 <https://westerling.nu/the-werkroom/?tab=seasons&season=es-06&episode=10> a schema:TVEpisode ;
     schema:partOfSeason <https://westerling.nu/the-werkroom/?tab=seasons&season=es-06> ;
     schema:episodeNumber 10 ;
-    schema:name "The Grand Re-Union\" \"El reencuentro" ;
+    schema:name "The Grand Re-Union" ;
     schema:datePublished "2026-11-29"^^xsd:date .
 <https://westerling.nu/the-werkroom/?tab=seasons&season=es-06&episode=11> a schema:TVEpisode ;
     schema:partOfSeason <https://westerling.nu/the-werkroom/?tab=seasons&season=es-06> ;
     schema:episodeNumber 11 ;
-    schema:name "Grand Finale - España Season 6\" \"La final" ;
+    schema:name "Grand Finale - España Season 6" ;
     schema:datePublished "2026-12-13"^^xsd:date .
 <https://westerling.nu/the-werkroom/?tab=seasons&season=es-as-01&episode=1> a schema:TVEpisode ;
     schema:partOfSeason <https://westerling.nu/the-werkroom/?tab=seasons&season=es-as-01> ;
@@ -3314,7 +3314,7 @@
 <https://westerling.nu/the-werkroom/?tab=seasons&season=fr-02&episode=1> a schema:TVEpisode ;
     schema:partOfSeason <https://westerling.nu/the-werkroom/?tab=seasons&season=fr-02> ;
     schema:episodeNumber 1 ;
-    schema:name "A Lé-Gen-Daire Return\" \"Un retour LÉ-GEN-DAIRE" ;
+    schema:name "A Lé-Gen-Daire Return" ;
     schema:datePublished "2023-06-30"^^xsd:date ;
     wr:challengeType "music" ;
     wr:mainChallenge "Write, record, and perform verses to “We Are Légendaires”" ;
@@ -3322,7 +3322,7 @@
 <https://westerling.nu/the-werkroom/?tab=seasons&season=fr-02&episode=2> a schema:TVEpisode ;
     schema:partOfSeason <https://westerling.nu/the-werkroom/?tab=seasons&season=fr-02> ;
     schema:episodeNumber 2 ;
-    schema:name "It’s Show Night\" \"C’est show ce soir" ;
+    schema:name "It’s Show Night" ;
     schema:datePublished "2023-07-07"^^xsd:date ;
     wr:challengeType "talent_show" ;
     wr:mainChallenge "Perform a talent show in front of the judges" ;
@@ -3330,7 +3330,7 @@
 <https://westerling.nu/the-werkroom/?tab=seasons&season=fr-02&episode=3> a schema:TVEpisode ;
     schema:partOfSeason <https://westerling.nu/the-werkroom/?tab=seasons&season=fr-02> ;
     schema:episodeNumber 3 ;
-    schema:name "Motor, Dragtion!\" \"Moteur, dragtion!" ;
+    schema:name "Motor, Dragtion!" ;
     schema:datePublished "2023-07-14"^^xsd:date ;
     wr:challengeType "other" ;
     wr:mainChallenge "Host in the new morning show \"Le Croissant Show\"" ;
@@ -3338,7 +3338,7 @@
 <https://westerling.nu/the-werkroom/?tab=seasons&season=fr-02&episode=4> a schema:TVEpisode ;
     schema:partOfSeason <https://westerling.nu/the-werkroom/?tab=seasons&season=fr-02> ;
     schema:episodeNumber 4 ;
-    schema:name "Snatch Game - France Season 2\" \"Le Snatch Game" ;
+    schema:name "Snatch Game - France Season 2" ;
     schema:datePublished "2023-07-21"^^xsd:date ;
     wr:challengeType "snatch_game" ;
     wr:mainChallenge "Snatch Game" ;
@@ -3346,7 +3346,7 @@
 <https://westerling.nu/the-werkroom/?tab=seasons&season=fr-02&episode=5> a schema:TVEpisode ;
     schema:partOfSeason <https://westerling.nu/the-werkroom/?tab=seasons&season=fr-02> ;
     schema:episodeNumber 5 ;
-    schema:name "The Musidrag\" \"Le Bossu de Notre Drag" ;
+    schema:name "The Musidrag" ;
     schema:datePublished "2023-07-28"^^xsd:date ;
     wr:challengeType "rusical" ;
     wr:mainChallenge "Le Bossu de Notre Drag: The Rusical (The Hunchback of Notre Drag: The Rusical)" ;
@@ -3354,7 +3354,7 @@
 <https://westerling.nu/the-werkroom/?tab=seasons&season=fr-02&episode=6> a schema:TVEpisode ;
     schema:partOfSeason <https://westerling.nu/the-werkroom/?tab=seasons&season=fr-02> ;
     schema:episodeNumber 6 ;
-    schema:name "Time Ball\" \"Time Ball" ;
+    schema:name "Time Ball" ;
     schema:datePublished "2023-08-04"^^xsd:date ;
     wr:challengeType "ball" ;
     wr:mainChallenge "The Time Ball" ;
@@ -3362,7 +3362,7 @@
 <https://westerling.nu/the-werkroom/?tab=seasons&season=fr-02&episode=7> a schema:TVEpisode ;
     schema:partOfSeason <https://westerling.nu/the-werkroom/?tab=seasons&season=fr-02> ;
     schema:episodeNumber 7 ;
-    schema:name "Showtime!\" \"Showtime!" ;
+    schema:name "Showtime!" ;
     schema:datePublished "2023-08-11"^^xsd:date ;
     wr:challengeType "music" ;
     wr:mainChallenge "Perform in a girl group performance to Nicky Doll's \"Attention\" against the eliminated queens" ;
@@ -3370,7 +3370,7 @@
 <https://westerling.nu/the-werkroom/?tab=seasons&season=fr-02&episode=8> a schema:TVEpisode ;
     schema:partOfSeason <https://westerling.nu/the-werkroom/?tab=seasons&season=fr-02> ;
     schema:episodeNumber 8 ;
-    schema:name "Queen Twice Over\" \"Plutôt deux fois queen" ;
+    schema:name "Queen Twice Over" ;
     schema:datePublished "2023-08-18"^^xsd:date ;
     wr:challengeType "makeover" ;
     wr:mainChallenge "Makeover rugby players" ;
@@ -3378,7 +3378,7 @@
 <https://westerling.nu/the-werkroom/?tab=seasons&season=fr-02&episode=9> a schema:TVEpisode ;
     schema:partOfSeason <https://westerling.nu/the-werkroom/?tab=seasons&season=fr-02> ;
     schema:episodeNumber 9 ;
-    schema:name "Grand Finale\" \"La Grande Finale" ;
+    schema:name "Grand Finale" ;
     schema:datePublished "2023-08-25"^^xsd:date .
 <https://westerling.nu/the-werkroom/?tab=seasons&season=fr-03&episode=1> a schema:TVEpisode ;
     schema:partOfSeason <https://westerling.nu/the-werkroom/?tab=seasons&season=fr-03> ;
@@ -3656,7 +3656,7 @@
 <https://westerling.nu/the-werkroom/?tab=seasons&season=it-01&episode=1> a schema:TVEpisode ;
     schema:partOfSeason <https://westerling.nu/the-werkroom/?tab=seasons&season=it-01> ;
     schema:episodeNumber 1 ;
-    schema:name "Ciao Italia\" \"Ciao Italia!" ;
+    schema:name "Ciao Italia" ;
     schema:datePublished "2021-11-18"^^xsd:date ;
     wr:challengeType "design" ;
     wr:mainChallenge "Create an Italian Style look out of materials inside old suitcases" ;
@@ -3664,7 +3664,7 @@
 <https://westerling.nu/the-werkroom/?tab=seasons&season=it-01&episode=2> a schema:TVEpisode ;
     schema:partOfSeason <https://westerling.nu/the-werkroom/?tab=seasons&season=it-01> ;
     schema:episodeNumber 2 ;
-    schema:name "Divas\" \"Grandi Dive" ;
+    schema:name "Divas" ;
     schema:datePublished "2021-11-26"^^xsd:date ;
     wr:challengeType "acting" ;
     wr:mainChallenge "Create your own infomercial about a specific item" ;
@@ -3672,7 +3672,7 @@
 <https://westerling.nu/the-werkroom/?tab=seasons&season=it-01&episode=3> a schema:TVEpisode ;
     schema:partOfSeason <https://westerling.nu/the-werkroom/?tab=seasons&season=it-01> ;
     schema:episodeNumber 3 ;
-    schema:name "Night of a Thousand Raffaella Carràs\" \"Raffaella, una di noi" ;
+    schema:name "Night of a Thousand Raffaella Carràs" ;
     schema:datePublished "2021-12-03"^^xsd:date ;
     wr:challengeType "rusical" ;
     wr:mainChallenge "Raffaella Carrà: The Rusical" ;
@@ -3688,7 +3688,7 @@
 <https://westerling.nu/the-werkroom/?tab=seasons&season=it-01&episode=5> a schema:TVEpisode ;
     schema:partOfSeason <https://westerling.nu/the-werkroom/?tab=seasons&season=it-01> ;
     schema:episodeNumber 5 ;
-    schema:name "Long Live the Drag Bride\" \"Il giorno più bello" ;
+    schema:name "Long Live the Drag Bride" ;
     schema:datePublished "2021-12-17"^^xsd:date ;
     wr:challengeType "makeover" ;
     wr:mainChallenge "Makeover one of your loved ones as your best woman and yourself as the bride" ;
@@ -3696,7 +3696,7 @@
 <https://westerling.nu/the-werkroom/?tab=seasons&season=it-01&episode=6> a schema:TVEpisode ;
     schema:partOfSeason <https://westerling.nu/the-werkroom/?tab=seasons&season=it-01> ;
     schema:episodeNumber 6 ;
-    schema:name "Grand Finale\" \"Gran Finale" ;
+    schema:name "Grand Finale" ;
     schema:datePublished "2021-12-23"^^xsd:date ;
     wr:challengeType "music" ;
     wr:mainChallenge "Write, record and perform their own verses to RuPaul's song \"A Little Bit of Love\"" ;
@@ -3712,7 +3712,7 @@
 <https://westerling.nu/the-werkroom/?tab=seasons&season=it-02&episode=2> a schema:TVEpisode ;
     schema:partOfSeason <https://westerling.nu/the-werkroom/?tab=seasons&season=it-02> ;
     schema:episodeNumber 2 ;
-    schema:name "Colorful Drag, Lucky Drag\" \"Drag colorata - Drag fortunata" ;
+    schema:name "Colorful Drag, Lucky Drag" ;
     schema:datePublished "2022-10-27"^^xsd:date ;
     wr:challengeType "acting" ;
     wr:mainChallenge "In teams, act in the soap opera \"Il segreto... mica poi tanto!!\"" ;
@@ -3720,7 +3720,7 @@
 <https://westerling.nu/the-werkroom/?tab=seasons&season=it-02&episode=3> a schema:TVEpisode ;
     schema:partOfSeason <https://westerling.nu/the-werkroom/?tab=seasons&season=it-02> ;
     schema:episodeNumber 3 ;
-    schema:name "Snatch Game\" \"Snatch Game! Tutto può succedere" ;
+    schema:name "Snatch Game" ;
     schema:datePublished "2022-11-03"^^xsd:date ;
     wr:challengeType "snatch_game" ;
     wr:mainChallenge "Snatch Game" ;
@@ -3728,7 +3728,7 @@
 <https://westerling.nu/the-werkroom/?tab=seasons&season=it-02&episode=4> a schema:TVEpisode ;
     schema:partOfSeason <https://westerling.nu/the-werkroom/?tab=seasons&season=it-02> ;
     schema:episodeNumber 4 ;
-    schema:name "Daughters of the Stars\" \"Figlie delle stelle" ;
+    schema:name "Daughters of the Stars" ;
     schema:datePublished "2022-11-10"^^xsd:date ;
     wr:challengeType "comedy" ;
     wr:mainChallenge "Improvise as fortune tellers reading tarots to the queens from Season 1" .
@@ -3743,15 +3743,15 @@
 <https://westerling.nu/the-werkroom/?tab=seasons&season=it-02&episode=6> a schema:TVEpisode ;
     schema:partOfSeason <https://westerling.nu/the-werkroom/?tab=seasons&season=it-02> ;
     schema:episodeNumber 6 ;
-    schema:name "Sporty Queens\" \"Una Drag nel pallone" ;
+    schema:name "Sporty Queens" ;
     schema:datePublished "2022-11-24"^^xsd:date ;
     wr:challengeType "makeover" ;
-    wr:mainChallenge "Makeover football players from the LGBTI+ inclusive club Lupi Roma [it]" ;
+    wr:mainChallenge "Makeover football players from the LGBTI+ inclusive club Lupi Roma" ;
     wr:judge wd:Q468793 .
 <https://westerling.nu/the-werkroom/?tab=seasons&season=it-02&episode=7> a schema:TVEpisode ;
     schema:partOfSeason <https://westerling.nu/the-werkroom/?tab=seasons&season=it-02> ;
     schema:episodeNumber 7 ;
-    schema:name "A Walk in Time\" \"A spasso nel tempo" ;
+    schema:name "A Walk in Time" ;
     schema:datePublished "2022-12-01"^^xsd:date ;
     wr:challengeType "roast" ;
     wr:mainChallenge "Perform a roast of the judges and an audience of Italian sciure" ;
@@ -3759,7 +3759,7 @@
 <https://westerling.nu/the-werkroom/?tab=seasons&season=it-02&episode=8> a schema:TVEpisode ;
     schema:partOfSeason <https://westerling.nu/the-werkroom/?tab=seasons&season=it-02> ;
     schema:episodeNumber 8 ;
-    schema:name "Grand Finale\" \"Gran Finale" ;
+    schema:name "Grand Finale" ;
     schema:datePublished "2022-12-08"^^xsd:date ;
     wr:challengeType "music" ;
     wr:mainChallenge "Write, record and perform their own verses to the song \"Portento (Na Na Na Na)\"" ;
@@ -3775,7 +3775,7 @@
 <https://westerling.nu/the-werkroom/?tab=seasons&season=it-03&episode=2> a schema:TVEpisode ;
     schema:partOfSeason <https://westerling.nu/the-werkroom/?tab=seasons&season=it-03> ;
     schema:episodeNumber 2 ;
-    schema:name "Walk of Fame\" \"Walk of fame" ;
+    schema:name "Walk of Fame" ;
     schema:datePublished "2023-10-20"^^xsd:date ;
     wr:challengeType "acting" ;
     wr:mainChallenge "In teams, act in a Grease -inspired scene called \"Pink Queens\"" ;
@@ -3783,7 +3783,7 @@
 <https://westerling.nu/the-werkroom/?tab=seasons&season=it-03&episode=3> a schema:TVEpisode ;
     schema:partOfSeason <https://westerling.nu/the-werkroom/?tab=seasons&season=it-03> ;
     schema:episodeNumber 3 ;
-    schema:name "Night of a Thousand Paola and Chiaras\" \"Night of a thousand Paola e Chiara" ;
+    schema:name "Night of a Thousand Paola and Chiaras" ;
     schema:datePublished "2023-10-27"^^xsd:date ;
     wr:challengeType "rusical" ;
     wr:mainChallenge "Paola & Chiara: Un Rusical Da Favola Non Autorizzato (Paola & Chiara: A Fabulous Unauthorized Rusical)" ;
@@ -3791,7 +3791,7 @@
 <https://westerling.nu/the-werkroom/?tab=seasons&season=it-03&episode=4> a schema:TVEpisode ;
     schema:partOfSeason <https://westerling.nu/the-werkroom/?tab=seasons&season=it-03> ;
     schema:episodeNumber 4 ;
-    schema:name "The Devil Wears Drag!\" \"Il diavolo veste drag!" ;
+    schema:name "The Devil Wears Drag!" ;
     schema:datePublished "2023-11-03"^^xsd:date ;
     wr:challengeType "design" ;
     wr:mainChallenge "Create a look made from different red fabrics and materials" ;
@@ -3815,14 +3815,14 @@
 <https://westerling.nu/the-werkroom/?tab=seasons&season=it-03&episode=7> a schema:TVEpisode ;
     schema:partOfSeason <https://westerling.nu/the-werkroom/?tab=seasons&season=it-03> ;
     schema:episodeNumber 7 ;
-    schema:name "A Rhythm of Drag\" \"A ritmo di drag" ;
+    schema:name "A Rhythm of Drag" ;
     schema:datePublished "2023-11-24"^^xsd:date ;
     wr:challengeType "dance" ;
     wr:mainChallenge "Perform a choreographed dance routine in different styles" .
 <https://westerling.nu/the-werkroom/?tab=seasons&season=it-03&episode=8> a schema:TVEpisode ;
     schema:partOfSeason <https://westerling.nu/the-werkroom/?tab=seasons&season=it-03> ;
     schema:episodeNumber 8 ;
-    schema:name "Death Drags You\" \"La morte ti fa drag" ;
+    schema:name "Death Drags You" ;
     schema:datePublished "2023-12-01"^^xsd:date ;
     wr:challengeType "roast" ;
     wr:mainChallenge "Perform a roast of Chiara Francini in front of the judges and a live audience" ;
@@ -3830,7 +3830,7 @@
 <https://westerling.nu/the-werkroom/?tab=seasons&season=it-03&episode=9> a schema:TVEpisode ;
     schema:partOfSeason <https://westerling.nu/the-werkroom/?tab=seasons&season=it-03> ;
     schema:episodeNumber 9 ;
-    schema:name "Social Media Queens\" \"Social media queens" ;
+    schema:name "Social Media Queens" ;
     schema:datePublished "2023-12-08"^^xsd:date ;
     wr:challengeType "makeover" ;
     wr:mainChallenge "Makeover social media influencers" ;
@@ -3846,12 +3846,12 @@
 <https://westerling.nu/the-werkroom/?tab=seasons&season=it-03&episode=11> a schema:TVEpisode ;
     schema:partOfSeason <https://westerling.nu/the-werkroom/?tab=seasons&season=it-03> ;
     schema:episodeNumber 11 ;
-    schema:name "The Reunion - Italia Season 3\" \"Reunion" ;
+    schema:name "The Reunion - Italia Season 3" ;
     schema:datePublished "2023-12-22"^^xsd:date .
 <https://westerling.nu/the-werkroom/?tab=seasons&season=it-03&episode=12> a schema:TVEpisode ;
     schema:partOfSeason <https://westerling.nu/the-werkroom/?tab=seasons&season=it-03> ;
     schema:episodeNumber 12 ;
-    schema:name "Grand Finale - Italia Season 3\" \"Gran Finale" ;
+    schema:name "Grand Finale - Italia Season 3" ;
     schema:datePublished "2023-12-29"^^xsd:date ;
     wr:challengeType "music" ;
     wr:mainChallenge "Write, record and perform their own verses to Paola Iezzi 's song \"Queens\"" ;
@@ -3859,7 +3859,7 @@
 <https://westerling.nu/the-werkroom/?tab=seasons&season=mx-01&episode=1> a schema:TVEpisode ;
     schema:partOfSeason <https://westerling.nu/the-werkroom/?tab=seasons&season=mx-01> ;
     schema:episodeNumber 1 ;
-    schema:name "My Land\" \"Drag Mi Tierra México" ;
+    schema:name "My Land" ;
     schema:datePublished "2023-06-22"^^xsd:date ;
     wr:challengeType "other" ;
     wr:mainChallenge "Present a runway look representing your hometown and region" ;
@@ -3867,14 +3867,14 @@
 <https://westerling.nu/the-werkroom/?tab=seasons&season=mx-01&episode=2> a schema:TVEpisode ;
     schema:partOfSeason <https://westerling.nu/the-werkroom/?tab=seasons&season=mx-01> ;
     schema:episodeNumber 2 ;
-    schema:name "My Drag Quinceañera\" \"Mi quinceañera drag" ;
+    schema:name "My Drag Quinceañera" ;
     schema:datePublished "2023-06-29"^^xsd:date ;
     wr:challengeType "design" ;
     wr:mainChallenge "Design a Quinceañera look with unconventional materials and party supplies" .
 <https://westerling.nu/the-werkroom/?tab=seasons&season=mx-01&episode=3> a schema:TVEpisode ;
     schema:partOfSeason <https://westerling.nu/the-werkroom/?tab=seasons&season=mx-01> ;
     schema:episodeNumber 3 ;
-    schema:name "Drag Business\" \"Noche de María Félix" ;
+    schema:name "Drag Business" ;
     schema:datePublished "2023-07-06"^^xsd:date ;
     wr:challengeType "acting" ;
     wr:mainChallenge "In pairs, create and star in a commercial promoting a different business" ;
@@ -3882,7 +3882,7 @@
 <https://westerling.nu/the-werkroom/?tab=seasons&season=mx-01&episode=4> a schema:TVEpisode ;
     schema:partOfSeason <https://westerling.nu/the-werkroom/?tab=seasons&season=mx-01> ;
     schema:episodeNumber 4 ;
-    schema:name "Dragapulco Shore\" \"Dragapulco Shore: El rusical" ;
+    schema:name "Dragapulco Shore" ;
     schema:datePublished "2023-07-13"^^xsd:date ;
     wr:challengeType "rusical" ;
     wr:mainChallenge "Dragapulco Shore: El Rusical (Dragapulco Shore: The Rusical)" ;
@@ -3890,7 +3890,7 @@
 <https://westerling.nu/the-werkroom/?tab=seasons&season=mx-01&episode=5> a schema:TVEpisode ;
     schema:partOfSeason <https://westerling.nu/the-werkroom/?tab=seasons&season=mx-01> ;
     schema:episodeNumber 5 ;
-    schema:name "Girl Band\" \"Girl Band mexicana" ;
+    schema:name "Girl Band" ;
     schema:datePublished "2023-07-20"^^xsd:date ;
     wr:challengeType "music" ;
     wr:mainChallenge "Write, record, and perform verses to \"Así soy yo\" (That's Me)" ;
@@ -3898,7 +3898,7 @@
 <https://westerling.nu/the-werkroom/?tab=seasons&season=mx-01&episode=6> a schema:TVEpisode ;
     schema:partOfSeason <https://westerling.nu/the-werkroom/?tab=seasons&season=mx-01> ;
     schema:episodeNumber 6 ;
-    schema:name "Snatch Game – Mexico Season 1\" \"Snatch Game" ;
+    schema:name "Snatch Game – Mexico Season 1" ;
     schema:datePublished "2023-07-27"^^xsd:date ;
     wr:challengeType "snatch_game" ;
     wr:mainChallenge "Snatch Game" ;
@@ -3906,7 +3906,7 @@
 <https://westerling.nu/the-werkroom/?tab=seasons&season=mx-01&episode=7> a schema:TVEpisode ;
     schema:partOfSeason <https://westerling.nu/the-werkroom/?tab=seasons&season=mx-01> ;
     schema:episodeNumber 7 ;
-    schema:name "Mexican Telenovela\" \"Terapia Villanas De Telenovela" ;
+    schema:name "Mexican Telenovela" ;
     schema:datePublished "2023-08-03"^^xsd:date ;
     wr:challengeType "acting" ;
     wr:mainChallenge "Act as soap opera villains in the telenovela \"Villa no más\" (Villain no more)" ;
@@ -3914,7 +3914,7 @@
 <https://westerling.nu/the-werkroom/?tab=seasons&season=mx-01&episode=8> a schema:TVEpisode ;
     schema:partOfSeason <https://westerling.nu/the-werkroom/?tab=seasons&season=mx-01> ;
     schema:episodeNumber 8 ;
-    schema:name "Levi's Runway\" \"Re-Diseña Con Levi's" ;
+    schema:name "Levi's Runway" ;
     schema:datePublished "2023-08-10"^^xsd:date ;
     wr:challengeType "design" ;
     wr:mainChallenge "Create a look made from denim from Levi's" ;
@@ -3922,7 +3922,7 @@
 <https://westerling.nu/the-werkroom/?tab=seasons&season=mx-01&episode=9> a schema:TVEpisode ;
     schema:partOfSeason <https://westerling.nu/the-werkroom/?tab=seasons&season=mx-01> ;
     schema:episodeNumber 9 ;
-    schema:name "Spicy Roast\" \"Roast y Stan Up Comedy" ;
+    schema:name "Spicy Roast" ;
     schema:datePublished "2023-08-17"^^xsd:date ;
     wr:challengeType "comedy" ;
     wr:mainChallenge "Perform a stand-up comedy routine" ;
@@ -3930,7 +3930,7 @@
 <https://westerling.nu/the-werkroom/?tab=seasons&season=mx-01&episode=10> a schema:TVEpisode ;
     schema:partOfSeason <https://westerling.nu/the-werkroom/?tab=seasons&season=mx-01> ;
     schema:episodeNumber 10 ;
-    schema:name "Latinas Makeover\" \"Reinas de Belleza Latinas" ;
+    schema:name "Latinas Makeover" ;
     schema:datePublished "2023-08-24"^^xsd:date ;
     wr:challengeType "makeover" ;
     wr:mainChallenge "Makeover a Drag Race fan from Chile, Colombia, Mexico or Venezuela" ;
@@ -3938,7 +3938,7 @@
 <https://westerling.nu/the-werkroom/?tab=seasons&season=mx-01&episode=11> a schema:TVEpisode ;
     schema:partOfSeason <https://westerling.nu/the-werkroom/?tab=seasons&season=mx-01> ;
     schema:episodeNumber 11 ;
-    schema:name "The Reunion\" \"Reunión" ;
+    schema:name "The Reunion" ;
     schema:datePublished "2023-08-31"^^xsd:date .
 <https://westerling.nu/the-werkroom/?tab=seasons&season=mx-01&episode=12> a schema:TVEpisode ;
     schema:partOfSeason <https://westerling.nu/the-werkroom/?tab=seasons&season=mx-01> ;
@@ -4105,7 +4105,8 @@
     schema:name "Land of the Queens" ;
     schema:datePublished "2020-09-18"^^xsd:date ;
     wr:challengeType "other" ;
-    wr:mainChallenge "Present a look based on your favorite queen" .
+    wr:mainChallenge "Present a look based on your favorite queen" ;
+    wr:judge wd:Q15711751, wd:Q2171998 .
 <https://westerling.nu/the-werkroom/?tab=seasons&season=nl-01&episode=2> a schema:TVEpisode ;
     schema:partOfSeason <https://westerling.nu/the-werkroom/?tab=seasons&season=nl-01> ;
     schema:episodeNumber 2 ;
@@ -4113,7 +4114,7 @@
     schema:datePublished "2020-09-25"^^xsd:date ;
     wr:challengeType "music" ;
     wr:mainChallenge "Record a group workout video" ;
-    wr:judge wd:Q28112642 .
+    wr:judge wd:Q2787606, wd:Q28112642 .
 <https://westerling.nu/the-werkroom/?tab=seasons&season=nl-01&episode=3> a schema:TVEpisode ;
     schema:partOfSeason <https://westerling.nu/the-werkroom/?tab=seasons&season=nl-01> ;
     schema:episodeNumber 3 ;
@@ -4331,7 +4332,7 @@
 <https://westerling.nu/the-werkroom/?tab=seasons&season=ph-02&episode=4> a schema:TVEpisode ;
     schema:partOfSeason <https://westerling.nu/the-werkroom/?tab=seasons&season=ph-02> ;
     schema:episodeNumber 4 ;
-    schema:name "Snatch Game\" \"Snatch Game KNB?" ;
+    schema:name "Snatch Game" ;
     schema:datePublished "2023-08-23"^^xsd:date ;
     wr:challengeType "snatch_game" ;
     wr:mainChallenge "Snatch Game" ;
@@ -4417,7 +4418,7 @@
 <https://westerling.nu/the-werkroom/?tab=seasons&season=ph-03&episode=5> a schema:TVEpisode ;
     schema:partOfSeason <https://westerling.nu/the-werkroom/?tab=seasons&season=ph-03> ;
     schema:episodeNumber 5 ;
-    schema:name "Snatch Game\" \"Snatch Game KNB?" ;
+    schema:name "Snatch Game" ;
     schema:datePublished "2024-09-04"^^xsd:date ;
     wr:challengeType "snatch_game" ;
     wr:mainChallenge "Snatch Game" ;
@@ -4457,7 +4458,7 @@
 <https://westerling.nu/the-werkroom/?tab=seasons&season=ph-03&episode=10> a schema:TVEpisode ;
     schema:partOfSeason <https://westerling.nu/the-werkroom/?tab=seasons&season=ph-03> ;
     schema:episodeNumber 10 ;
-    schema:name "Grand Finale\" \"GRAND T.I.T.E! (Totally Impressive Talent Extravaganza!)" ;
+    schema:name "Grand Finale" ;
     schema:datePublished "2024-10-09"^^xsd:date ;
     wr:challengeType "talent_show" ;
     wr:mainChallenge "Perform an individual performance at the Grand T.I.T.E.: Totally Impressive Talent Extravaganza" ;
@@ -4595,7 +4596,7 @@
 <https://westerling.nu/the-werkroom/?tab=seasons&season=se-01&episode=1> a schema:TVEpisode ;
     schema:partOfSeason <https://westerling.nu/the-werkroom/?tab=seasons&season=se-01> ;
     schema:episodeNumber 1 ;
-    schema:name "Start Your Engines!\" \"Tävlande, växla upp!" ;
+    schema:name "Start Your Engines!" ;
     schema:datePublished "2023-03-04"^^xsd:date ;
     wr:challengeType "other" ;
     wr:mainChallenge "Present two looks on the runway" ;
@@ -4603,7 +4604,7 @@
 <https://westerling.nu/the-werkroom/?tab=seasons&season=se-01&episode=2> a schema:TVEpisode ;
     schema:partOfSeason <https://westerling.nu/the-werkroom/?tab=seasons&season=se-01> ;
     schema:episodeNumber 2 ;
-    schema:name "MARATHON Talent Hunt\" \"MARAton-talangjakt" ;
+    schema:name "MARATHON Talent Hunt" ;
     schema:datePublished "2023-03-11"^^xsd:date ;
     wr:challengeType "talent_show" ;
     wr:mainChallenge "Perform in the C-U-N-Talent Show" ;
@@ -4611,7 +4612,7 @@
 <https://westerling.nu/the-werkroom/?tab=seasons&season=se-01&episode=3> a schema:TVEpisode ;
     schema:partOfSeason <https://westerling.nu/the-werkroom/?tab=seasons&season=se-01> ;
     schema:episodeNumber 3 ;
-    schema:name "Drag-a'-mera!\" \"Drag-a-mera" ;
+    schema:name "Drag-a'-mera!" ;
     schema:datePublished "2023-03-18"^^xsd:date ;
     wr:challengeType "design" ;
     wr:mainChallenge "Create an avant-garde outfit made from recycled materials" ;
@@ -4619,7 +4620,7 @@
 <https://westerling.nu/the-werkroom/?tab=seasons&season=se-01&episode=4> a schema:TVEpisode ;
     schema:partOfSeason <https://westerling.nu/the-werkroom/?tab=seasons&season=se-01> ;
     schema:episodeNumber 4 ;
-    schema:name "Snatch Game\" \"Parningsleken" ;
+    schema:name "Snatch Game" ;
     schema:datePublished "2023-03-25"^^xsd:date ;
     wr:challengeType "snatch_game" ;
     wr:mainChallenge "Snatch Game" ;
@@ -4627,7 +4628,7 @@
 <https://westerling.nu/the-werkroom/?tab=seasons&season=se-01&episode=5> a schema:TVEpisode ;
     schema:partOfSeason <https://westerling.nu/the-werkroom/?tab=seasons&season=se-01> ;
     schema:episodeNumber 5 ;
-    schema:name "The Dragodi Festival\" \"Dragodifestivalen" ;
+    schema:name "The Dragodi Festival" ;
     schema:datePublished "2023-04-01"^^xsd:date ;
     wr:challengeType "music" ;
     wr:mainChallenge "Write, record, and perform verses for The Drag Queen Song Contest" ;
@@ -4635,15 +4636,15 @@
 <https://westerling.nu/the-werkroom/?tab=seasons&season=se-01&episode=6> a schema:TVEpisode ;
     schema:partOfSeason <https://westerling.nu/the-werkroom/?tab=seasons&season=se-01> ;
     schema:episodeNumber 6 ;
-    schema:name "Dream Sisters\" \"Drömsystrar" ;
+    schema:name "Dream Sisters" ;
     schema:datePublished "2023-04-08"^^xsd:date ;
     wr:challengeType "makeover" ;
-    wr:mainChallenge "Makeover MMA fighter Simon Sköld [sv] and his macho gang of guys" ;
+    wr:mainChallenge "Makeover MMA fighter Simon Sköld and his macho gang of guys" ;
     wr:judge wd:Q808703 .
 <https://westerling.nu/the-werkroom/?tab=seasons&season=se-01&episode=7> a schema:TVEpisode ;
     schema:partOfSeason <https://westerling.nu/the-werkroom/?tab=seasons&season=se-01> ;
     schema:episodeNumber 7 ;
-    schema:name "Diva Assoluta\" \"Diva assoluta" ;
+    schema:name "Diva Assoluta" ;
     schema:datePublished "2023-04-15"^^xsd:date ;
     wr:challengeType "acting" ;
     wr:mainChallenge "Act in a crime drama" ;
@@ -4651,7 +4652,7 @@
 <https://westerling.nu/the-werkroom/?tab=seasons&season=se-01&episode=8> a schema:TVEpisode ;
     schema:partOfSeason <https://westerling.nu/the-werkroom/?tab=seasons&season=se-01> ;
     schema:episodeNumber 8 ;
-    schema:name "Grande Finale - Sverige Season 1\" \"Drottningen kröns" ;
+    schema:name "Grande Finale - Sverige Season 1" ;
     schema:datePublished "2023-04-22"^^xsd:date ;
     wr:challengeType "music" ;
     wr:mainChallenge "Write, record and perform verses to Robert Fux and Kayo's song \"Every Queen\"" .
@@ -4781,7 +4782,7 @@
     schema:name "Thai Musical" ;
     schema:datePublished "2019-03-08"^^xsd:date ;
     wr:challengeType "rusical" ;
-    wr:mainChallenge "Perform in a musical tribute to Apaporn Nakornsawan [th]" ;
+    wr:mainChallenge "Perform in a musical tribute to Apaporn Nakornsawan" ;
     wr:judge wd:Q13023981, wd:Q13024611 .
 <https://westerling.nu/the-werkroom/?tab=seasons&season=th-02&episode=10> a schema:TVEpisode ;
     schema:partOfSeason <https://westerling.nu/the-werkroom/?tab=seasons&season=th-02> ;
@@ -6122,7 +6123,7 @@
     owl:sameAs wd:Q125407855 ;
     schema:partOfSeason <https://westerling.nu/the-werkroom/?tab=seasons&season=us-05> ;
     schema:episodeNumber 6 ;
-    schema:name " Can I Get an Amen?" ;
+    schema:name "Can I Get an Amen?" ;
     schema:datePublished "2013-03-04"^^xsd:date ;
     wr:challengeType "music" ;
     wr:mainChallenge "Record a \"We Are the World\"-inspired anthem, \"Can I Get An Amen?\"" ;
@@ -10698,9 +10699,10 @@
     schema:image <https://commons.wikimedia.org/wiki/File:La_Voix_at_Brighton_Pride_2014.jpg> ;
     schema:sameAs <https://en.wikipedia.org/wiki/La_Voix_(drag_queen)>, <https://rupaulsdragrace.fandom.com/wiki/La_Voix>, <https://www.imdb.com/name/nm8257995/>, <https://www.instagram.com/lavoixtheshow/>, <https://x.com/lavoixtheshow>, <https://www.youtube.com/@Lavoixtheshow>, <https://www.facebook.com/lavoixfanpage>, <https://www.lavoix.co.uk> ;
     schema:url <https://westerling.nu/the-werkroom/?tab=queens&queen=la-voix> .
-<https://westerling.nu/the-werkroom/?tab=queens&queen=laca-udilla-es> a schema:Person ;
-    schema:name "Laca Udilla [es]" ;
-    schema:url <https://westerling.nu/the-werkroom/?tab=queens&queen=laca-udilla-es> .
+<https://westerling.nu/the-werkroom/?tab=queens&queen=laca-udilla> a schema:Person ;
+    schema:name "Laca Udilla" ;
+    owl:sameAs wd:Q136758439 ;
+    schema:url <https://westerling.nu/the-werkroom/?tab=queens&queen=laca-udilla> .
 <https://westerling.nu/the-werkroom/?tab=queens&queen=lady-boom-boom> a schema:Person ;
     schema:name "Lady Boom Boom" ;
     owl:sameAs wd:Q107488648 ;
@@ -15757,16 +15759,16 @@
     wr:ageAtSeason 26 ;
     wr:hometown wd:Q1492 .
 <https://westerling.nu/the-werkroom/?tab=seasons&season=es-05> schema:actor <https://westerling.nu/the-werkroom/?tab=queens&queen=la-escandalo> .
-<https://westerling.nu/the-werkroom/?tab=queens&queen=laca-udilla-es#es-05> a wr:Appearance ;
-    wr:queen <https://westerling.nu/the-werkroom/?tab=queens&queen=laca-udilla-es> ;
+<https://westerling.nu/the-werkroom/?tab=queens&queen=laca-udilla#es-05> a wr:Appearance ;
+    wr:queen <https://westerling.nu/the-werkroom/?tab=queens&queen=laca-udilla> ;
     wr:season <https://westerling.nu/the-werkroom/?tab=seasons&season=es-05> ;
-    schema:name "Laca Udilla [es]" ;
+    schema:name "Laca Udilla" ;
     wr:finalRank "3"^^xsd:decimal ;
     wr:isWinner false ;
     wr:outcome "3rd place" ;
     wr:ageAtSeason 27 ;
     wr:hometown wd:Q8818 .
-<https://westerling.nu/the-werkroom/?tab=seasons&season=es-05> schema:actor <https://westerling.nu/the-werkroom/?tab=queens&queen=laca-udilla-es> .
+<https://westerling.nu/the-werkroom/?tab=seasons&season=es-05> schema:actor <https://westerling.nu/the-werkroom/?tab=queens&queen=laca-udilla> .
 <https://westerling.nu/the-werkroom/?tab=queens&queen=margarita-kalifata#es-05> a wr:Appearance ;
     wr:queen <https://westerling.nu/the-werkroom/?tab=queens&queen=margarita-kalifata> ;
     wr:season <https://westerling.nu/the-werkroom/?tab=seasons&season=es-05> ;
@@ -34168,8 +34170,8 @@
     wr:episode <https://westerling.nu/the-werkroom/?tab=seasons&season=es-05&episode=1> ;
     wr:placement "safe" ;
     wr:code "SAFE" .
-<https://westerling.nu/the-werkroom/?tab=queens&queen=laca-udilla-es#es-05-e1> a wr:Placement ;
-    wr:queen <https://westerling.nu/the-werkroom/?tab=queens&queen=laca-udilla-es> ;
+<https://westerling.nu/the-werkroom/?tab=queens&queen=laca-udilla#es-05-e1> a wr:Placement ;
+    wr:queen <https://westerling.nu/the-werkroom/?tab=queens&queen=laca-udilla> ;
     wr:episode <https://westerling.nu/the-werkroom/?tab=seasons&season=es-05&episode=1> ;
     wr:placement "safe" ;
     wr:code "SAFE" .
@@ -34228,8 +34230,8 @@
     wr:episode <https://westerling.nu/the-werkroom/?tab=seasons&season=es-05&episode=2> ;
     wr:placement "safe" ;
     wr:code "SAFE" .
-<https://westerling.nu/the-werkroom/?tab=queens&queen=laca-udilla-es#es-05-e2> a wr:Placement ;
-    wr:queen <https://westerling.nu/the-werkroom/?tab=queens&queen=laca-udilla-es> ;
+<https://westerling.nu/the-werkroom/?tab=queens&queen=laca-udilla#es-05-e2> a wr:Placement ;
+    wr:queen <https://westerling.nu/the-werkroom/?tab=queens&queen=laca-udilla> ;
     wr:episode <https://westerling.nu/the-werkroom/?tab=seasons&season=es-05&episode=2> ;
     wr:placement "safe" ;
     wr:code "SAFE" .
@@ -34288,8 +34290,8 @@
     wr:episode <https://westerling.nu/the-werkroom/?tab=seasons&season=es-05&episode=3> ;
     wr:placement "safe" ;
     wr:code "SAFE" .
-<https://westerling.nu/the-werkroom/?tab=queens&queen=laca-udilla-es#es-05-e3> a wr:Placement ;
-    wr:queen <https://westerling.nu/the-werkroom/?tab=queens&queen=laca-udilla-es> ;
+<https://westerling.nu/the-werkroom/?tab=queens&queen=laca-udilla#es-05-e3> a wr:Placement ;
+    wr:queen <https://westerling.nu/the-werkroom/?tab=queens&queen=laca-udilla> ;
     wr:episode <https://westerling.nu/the-werkroom/?tab=seasons&season=es-05&episode=3> ;
     wr:placement "safe" ;
     wr:code "SAFE" .
@@ -34343,8 +34345,8 @@
     wr:episode <https://westerling.nu/the-werkroom/?tab=seasons&season=es-05&episode=4> ;
     wr:placement "eliminated" ;
     wr:code "ELIM" .
-<https://westerling.nu/the-werkroom/?tab=queens&queen=laca-udilla-es#es-05-e4> a wr:Placement ;
-    wr:queen <https://westerling.nu/the-werkroom/?tab=queens&queen=laca-udilla-es> ;
+<https://westerling.nu/the-werkroom/?tab=queens&queen=laca-udilla#es-05-e4> a wr:Placement ;
+    wr:queen <https://westerling.nu/the-werkroom/?tab=queens&queen=laca-udilla> ;
     wr:episode <https://westerling.nu/the-werkroom/?tab=seasons&season=es-05&episode=4> ;
     wr:placement "win" ;
     wr:code "WIN" .
@@ -34388,8 +34390,8 @@
     wr:episode <https://westerling.nu/the-werkroom/?tab=seasons&season=es-05&episode=5> ;
     wr:placement "eliminated" ;
     wr:code "ELIM" .
-<https://westerling.nu/the-werkroom/?tab=queens&queen=laca-udilla-es#es-05-e5> a wr:Placement ;
-    wr:queen <https://westerling.nu/the-werkroom/?tab=queens&queen=laca-udilla-es> ;
+<https://westerling.nu/the-werkroom/?tab=queens&queen=laca-udilla#es-05-e5> a wr:Placement ;
+    wr:queen <https://westerling.nu/the-werkroom/?tab=queens&queen=laca-udilla> ;
     wr:episode <https://westerling.nu/the-werkroom/?tab=seasons&season=es-05&episode=5> ;
     wr:placement "safe" ;
     wr:code "SAFE" .
@@ -34428,8 +34430,8 @@
     wr:episode <https://westerling.nu/the-werkroom/?tab=seasons&season=es-05&episode=6> ;
     wr:placement "safe" ;
     wr:code "SAFE" .
-<https://westerling.nu/the-werkroom/?tab=queens&queen=laca-udilla-es#es-05-e6> a wr:Placement ;
-    wr:queen <https://westerling.nu/the-werkroom/?tab=queens&queen=laca-udilla-es> ;
+<https://westerling.nu/the-werkroom/?tab=queens&queen=laca-udilla#es-05-e6> a wr:Placement ;
+    wr:queen <https://westerling.nu/the-werkroom/?tab=queens&queen=laca-udilla> ;
     wr:episode <https://westerling.nu/the-werkroom/?tab=seasons&season=es-05&episode=6> ;
     wr:placement "safe" ;
     wr:code "SAFE" .
@@ -34463,8 +34465,8 @@
     wr:episode <https://westerling.nu/the-werkroom/?tab=seasons&season=es-05&episode=7> ;
     wr:placement "eliminated" ;
     wr:code "ELIM" .
-<https://westerling.nu/the-werkroom/?tab=queens&queen=laca-udilla-es#es-05-e7> a wr:Placement ;
-    wr:queen <https://westerling.nu/the-werkroom/?tab=queens&queen=laca-udilla-es> ;
+<https://westerling.nu/the-werkroom/?tab=queens&queen=laca-udilla#es-05-e7> a wr:Placement ;
+    wr:queen <https://westerling.nu/the-werkroom/?tab=queens&queen=laca-udilla> ;
     wr:episode <https://westerling.nu/the-werkroom/?tab=seasons&season=es-05&episode=7> ;
     wr:placement "low" ;
     wr:code "HRT" .
@@ -34518,8 +34520,8 @@
     wr:episode <https://westerling.nu/the-werkroom/?tab=seasons&season=es-05&episode=8> ;
     wr:placement "guest" ;
     wr:code "Guest" .
-<https://westerling.nu/the-werkroom/?tab=queens&queen=laca-udilla-es#es-05-e8> a wr:Placement ;
-    wr:queen <https://westerling.nu/the-werkroom/?tab=queens&queen=laca-udilla-es> ;
+<https://westerling.nu/the-werkroom/?tab=queens&queen=laca-udilla#es-05-e8> a wr:Placement ;
+    wr:queen <https://westerling.nu/the-werkroom/?tab=queens&queen=laca-udilla> ;
     wr:episode <https://westerling.nu/the-werkroom/?tab=seasons&season=es-05&episode=8> ;
     wr:placement "safe" ;
     wr:code "SAFE" .
@@ -34548,8 +34550,8 @@
     wr:episode <https://westerling.nu/the-werkroom/?tab=seasons&season=es-05&episode=9> ;
     wr:placement "eliminated" ;
     wr:code "ELIM" .
-<https://westerling.nu/the-werkroom/?tab=queens&queen=laca-udilla-es#es-05-e9> a wr:Placement ;
-    wr:queen <https://westerling.nu/the-werkroom/?tab=queens&queen=laca-udilla-es> ;
+<https://westerling.nu/the-werkroom/?tab=queens&queen=laca-udilla#es-05-e9> a wr:Placement ;
+    wr:queen <https://westerling.nu/the-werkroom/?tab=queens&queen=laca-udilla> ;
     wr:episode <https://westerling.nu/the-werkroom/?tab=seasons&season=es-05&episode=9> ;
     wr:placement "win" ;
     wr:code "WIN" .
@@ -34603,8 +34605,8 @@
     wr:episode <https://westerling.nu/the-werkroom/?tab=seasons&season=es-05&episode=10> ;
     wr:placement "guest" ;
     wr:code "Guest" .
-<https://westerling.nu/the-werkroom/?tab=queens&queen=laca-udilla-es#es-05-e10> a wr:Placement ;
-    wr:queen <https://westerling.nu/the-werkroom/?tab=queens&queen=laca-udilla-es> ;
+<https://westerling.nu/the-werkroom/?tab=queens&queen=laca-udilla#es-05-e10> a wr:Placement ;
+    wr:queen <https://westerling.nu/the-werkroom/?tab=queens&queen=laca-udilla> ;
     wr:episode <https://westerling.nu/the-werkroom/?tab=seasons&season=es-05&episode=10> ;
     wr:placement "guest" ;
     wr:code "Guest" .
@@ -34663,8 +34665,8 @@
     wr:episode <https://westerling.nu/the-werkroom/?tab=seasons&season=es-05&episode=11> ;
     wr:placement "guest" ;
     wr:code "Guest" .
-<https://westerling.nu/the-werkroom/?tab=queens&queen=laca-udilla-es#es-05-e11> a wr:Placement ;
-    wr:queen <https://westerling.nu/the-werkroom/?tab=queens&queen=laca-udilla-es> ;
+<https://westerling.nu/the-werkroom/?tab=queens&queen=laca-udilla#es-05-e11> a wr:Placement ;
+    wr:queen <https://westerling.nu/the-werkroom/?tab=queens&queen=laca-udilla> ;
     wr:episode <https://westerling.nu/the-werkroom/?tab=seasons&season=es-05&episode=11> ;
     wr:placement "eliminated" ;
     wr:code "Eliminated" .
@@ -65106,7 +65108,7 @@
 <https://westerling.nu/the-werkroom/?tab=seasons&season=br-01&episode=2#br-01-e02-01> a wr:LipSync ;
     wr:episode <https://westerling.nu/the-werkroom/?tab=seasons&season=br-01&episode=2> ;
     wr:song wd:Q104387536 ;
-    wr:songTitle "Bandida [pt]" ;
+    wr:songTitle "Bandida" ;
     wr:artist wd:Q23893181, wd:Q16337939 ;
     wr:artistCredit "Pabllo Vittar ft. Pocah" ;
     wr:participant <https://westerling.nu/the-werkroom/?tab=queens&queen=betina-polaroid>, <https://westerling.nu/the-werkroom/?tab=queens&queen=diva-more> ;
@@ -65123,7 +65125,7 @@
     wr:loser <https://westerling.nu/the-werkroom/?tab=queens&queen=tristan-soledade> .
 <https://westerling.nu/the-werkroom/?tab=seasons&season=br-01&episode=4#br-01-e04-03> a wr:LipSync ;
     wr:episode <https://westerling.nu/the-werkroom/?tab=seasons&season=br-01&episode=4> ;
-    wr:songTitle "Cheguei [pt]" ;
+    wr:songTitle "Cheguei" ;
     wr:artist wd:Q16337938 ;
     wr:artistCredit "Ludmilla" ;
     wr:participant <https://westerling.nu/the-werkroom/?tab=queens&queen=aquarela>, <https://westerling.nu/the-werkroom/?tab=queens&queen=melusine-sparkle> ;
@@ -65141,7 +65143,7 @@
 <https://westerling.nu/the-werkroom/?tab=seasons&season=br-01&episode=6#br-01-e06-05> a wr:LipSync ;
     wr:episode <https://westerling.nu/the-werkroom/?tab=seasons&season=br-01&episode=6> ;
     wr:song wd:Q20050459 ;
-    wr:songTitle "Shine It On [pt]" ;
+    wr:songTitle "Shine It On" ;
     wr:artist wd:Q145514 ;
     wr:artistCredit "Wanessa Camargo" ;
     wr:participant <https://westerling.nu/the-werkroom/?tab=queens&queen=naza>, <https://westerling.nu/the-werkroom/?tab=queens&queen=rubi-ocean> ;
@@ -65172,7 +65174,7 @@
     wr:winner <https://westerling.nu/the-werkroom/?tab=queens&queen=organzza>, <https://westerling.nu/the-werkroom/?tab=queens&queen=shannon-skarllet> .
 <https://westerling.nu/the-werkroom/?tab=seasons&season=br-01&episode=10#br-01-e10-09> a wr:LipSync ;
     wr:episode <https://westerling.nu/the-werkroom/?tab=seasons&season=br-01&episode=10> ;
-    wr:songTitle "Gueto [pt]" ;
+    wr:songTitle "Gueto" ;
     wr:artist wd:Q43148140 ;
     wr:artistCredit "Iza" ;
     wr:participant <https://westerling.nu/the-werkroom/?tab=queens&queen=miranda-lebrao>, <https://westerling.nu/the-werkroom/?tab=queens&queen=shannon-skarllet> ;
@@ -66223,7 +66225,7 @@
     wr:loser <https://westerling.nu/the-werkroom/?tab=queens&queen=alexis-mateo> .
 <https://westerling.nu/the-werkroom/?tab=seasons&season=de-01&episode=1#de-01-e01-01> a wr:LipSync ;
     wr:episode <https://westerling.nu/the-werkroom/?tab=seasons&season=de-01&episode=1> ;
-    wr:songTitle "Lieben wir [de]" ;
+    wr:songTitle "Lieben wir" ;
     wr:artist wd:Q27031148 ;
     wr:artistCredit "Shirin David" ;
     wr:participant <https://westerling.nu/the-werkroom/?tab=queens&queen=tessa-testicle>, <https://westerling.nu/the-werkroom/?tab=queens&queen=victoria-shakespears> ;
@@ -66681,7 +66683,7 @@
 <https://westerling.nu/the-werkroom/?tab=seasons&season=es-01&episode=2#es-01-e02-02> a wr:LipSync ;
     wr:episode <https://westerling.nu/the-werkroom/?tab=seasons&season=es-01&episode=2> ;
     wr:song wd:Q90691614 ;
-    wr:songTitle "Veneno pa tu piel [es]" ;
+    wr:songTitle "Veneno pa tu piel" ;
     wr:artist wd:Q11687785 ;
     wr:artistCredit "La Veneno" ;
     wr:participant <https://westerling.nu/the-werkroom/?tab=queens&queen=arantxa-castilla-la-mancha>, <https://westerling.nu/the-werkroom/?tab=queens&queen=drag-vulcano> ;
@@ -66690,7 +66692,7 @@
 <https://westerling.nu/the-werkroom/?tab=seasons&season=es-01&episode=3#es-01-e03-03> a wr:LipSync ;
     wr:episode <https://westerling.nu/the-werkroom/?tab=seasons&season=es-01&episode=3> ;
     wr:songTitle "Mocatriz" ;
-    wr:artistCredit "Ojete Calor [es]" ;
+    wr:artistCredit "Ojete Calor" ;
     wr:participant <https://westerling.nu/the-werkroom/?tab=queens&queen=dovima-nurmi> .
 <https://westerling.nu/the-werkroom/?tab=seasons&season=es-01&episode=4#es-01-e04-04> a wr:LipSync ;
     wr:episode <https://westerling.nu/the-werkroom/?tab=seasons&season=es-01&episode=4> ;
@@ -66720,7 +66722,7 @@
 <https://westerling.nu/the-werkroom/?tab=seasons&season=es-01&episode=7#es-01-e07-07> a wr:LipSync ;
     wr:episode <https://westerling.nu/the-werkroom/?tab=seasons&season=es-01&episode=7> ;
     wr:song wd:Q5793118 ;
-    wr:songTitle "Cuando tú vas [es]" ;
+    wr:songTitle "Cuando tú vas" ;
     wr:artist wd:Q242408 ;
     wr:artistCredit "Chenoa" ;
     wr:participant <https://westerling.nu/the-werkroom/?tab=queens&queen=killer-queen>, <https://westerling.nu/the-werkroom/?tab=queens&queen=pupi-poisson>, <https://westerling.nu/the-werkroom/?tab=queens&queen=sagittaria> ;
@@ -66782,7 +66784,7 @@
 <https://westerling.nu/the-werkroom/?tab=seasons&season=es-02&episode=6#es-02-e06-06> a wr:LipSync ;
     wr:episode <https://westerling.nu/the-werkroom/?tab=seasons&season=es-02&episode=6> ;
     wr:song wd:Q64210932 ;
-    wr:songTitle "Se nos rompió el amor [es]" ;
+    wr:songTitle "Se nos rompió el amor" ;
     wr:artist wd:Q259152 ;
     wr:artistCredit "Rocío Jurado" ;
     wr:participant <https://westerling.nu/the-werkroom/?tab=queens&queen=diamante-merybrown>, <https://westerling.nu/the-werkroom/?tab=queens&queen=estrella-xtravaganza> ;
@@ -66790,7 +66792,7 @@
     wr:loser <https://westerling.nu/the-werkroom/?tab=queens&queen=diamante-merybrown> .
 <https://westerling.nu/the-werkroom/?tab=seasons&season=es-02&episode=7#es-02-e07-07> a wr:LipSync ;
     wr:episode <https://westerling.nu/the-werkroom/?tab=seasons&season=es-02&episode=7> ;
-    wr:songTitle "Qué dolor [it]" ;
+    wr:songTitle "Qué dolor" ;
     wr:artist wd:Q266640 ;
     wr:artistCredit "Raffaella Carrà" ;
     wr:participant <https://westerling.nu/the-werkroom/?tab=queens&queen=drag-sethlas>, <https://westerling.nu/the-werkroom/?tab=queens&queen=marina> ;
@@ -66815,7 +66817,7 @@
     wr:winner <https://westerling.nu/the-werkroom/?tab=queens&queen=estrella-xtravaganza>, <https://westerling.nu/the-werkroom/?tab=queens&queen=marina> .
 <https://westerling.nu/the-werkroom/?tab=seasons&season=es-02&episode=11#es-02-e11-10> a wr:LipSync ;
     wr:episode <https://westerling.nu/the-werkroom/?tab=seasons&season=es-02&episode=11> ;
-    wr:songTitle "Ni tú ni nadie [es]" ;
+    wr:songTitle "Ni tú ni nadie" ;
     wr:artist wd:Q1395622 ;
     wr:artistCredit "Alaska y Dinarama" ;
     wr:participant <https://westerling.nu/the-werkroom/?tab=queens&queen=estrella-xtravaganza>, <https://westerling.nu/the-werkroom/?tab=queens&queen=sharonne>, <https://westerling.nu/the-werkroom/?tab=queens&queen=venedita-von-dash> ;
@@ -66860,7 +66862,7 @@
 <https://westerling.nu/the-werkroom/?tab=seasons&season=es-03&episode=5#es-03-e05-05> a wr:LipSync ;
     wr:episode <https://westerling.nu/the-werkroom/?tab=seasons&season=es-03&episode=5> ;
     wr:song wd:Q5804582 ;
-    wr:songTitle "Desátame [es]" ;
+    wr:songTitle "Desátame" ;
     wr:artist wd:Q589248 ;
     wr:artistCredit "Mónica Naranjo" ;
     wr:participant <https://westerling.nu/the-werkroom/?tab=queens&queen=pakita>, <https://westerling.nu/the-werkroom/?tab=queens&queen=the-macarena> ;
@@ -67109,9 +67111,9 @@
     wr:songTitle "Otro amor vendrá" ;
     wr:artist wd:Q192655 ;
     wr:artistCredit "Lara Fabian" ;
-    wr:participant <https://westerling.nu/the-werkroom/?tab=queens&queen=laca-udilla-es>, <https://westerling.nu/the-werkroom/?tab=queens&queen=satin-greco> ;
+    wr:participant <https://westerling.nu/the-werkroom/?tab=queens&queen=laca-udilla>, <https://westerling.nu/the-werkroom/?tab=queens&queen=satin-greco> ;
     wr:winner <https://westerling.nu/the-werkroom/?tab=queens&queen=satin-greco> ;
-    wr:loser <https://westerling.nu/the-werkroom/?tab=queens&queen=laca-udilla-es> .
+    wr:loser <https://westerling.nu/the-werkroom/?tab=queens&queen=laca-udilla> .
 <https://westerling.nu/the-werkroom/?tab=seasons&season=es-05&episode=11#es-05-e11-12> a wr:LipSync ;
     wr:episode <https://westerling.nu/the-werkroom/?tab=seasons&season=es-05&episode=11> ;
     wr:songTitle "Déjala correr" ;
@@ -67130,13 +67132,13 @@
 <https://westerling.nu/the-werkroom/?tab=seasons&season=es-06&episode=2#es-06-e02-02> a wr:LipSync ;
     wr:episode <https://westerling.nu/the-werkroom/?tab=seasons&season=es-06&episode=2> ;
     wr:songTitle "El twist del autobús" ;
-    wr:artistCredit "Paco Clavel [es]" ;
+    wr:artistCredit "Paco Clavel" ;
     wr:participant <https://westerling.nu/the-werkroom/?tab=queens&queen=alex-marteen>, <https://westerling.nu/the-werkroom/?tab=queens&queen=liz-dust> ;
     wr:winner <https://westerling.nu/the-werkroom/?tab=queens&queen=liz-dust> ;
     wr:loser <https://westerling.nu/the-werkroom/?tab=queens&queen=alex-marteen> .
 <https://westerling.nu/the-werkroom/?tab=seasons&season=es-06&episode=3#es-06-e03-03> a wr:LipSync ;
     wr:episode <https://westerling.nu/the-werkroom/?tab=seasons&season=es-06&episode=3> ;
-    wr:songTitle "Qué ganas de no verte nunca más [es]" ;
+    wr:songTitle "Qué ganas de no verte nunca más" ;
     wr:artist wd:Q521321 ;
     wr:artistCredit "Valeria Lynch" ;
     wr:participant <https://westerling.nu/the-werkroom/?tab=queens&queen=joan-chevalier>, <https://westerling.nu/the-werkroom/?tab=queens&queen=liak> ;
@@ -67160,7 +67162,7 @@
     wr:loser <https://westerling.nu/the-werkroom/?tab=queens&queen=marcus-massalami> .
 <https://westerling.nu/the-werkroom/?tab=seasons&season=es-06&episode=6#es-06-e06-06> a wr:LipSync ;
     wr:episode <https://westerling.nu/the-werkroom/?tab=seasons&season=es-06&episode=6> ;
-    wr:songTitle "Escándalo [es]" ;
+    wr:songTitle "Escándalo" ;
     wr:artist wd:Q561205 ;
     wr:artistCredit "Raphael" ;
     wr:participant <https://westerling.nu/the-werkroom/?tab=queens&queen=maitetxu-mia>, <https://westerling.nu/the-werkroom/?tab=queens&queen=vanessa-artiles> ;
@@ -67169,7 +67171,7 @@
 <https://westerling.nu/the-werkroom/?tab=seasons&season=es-06&episode=7#es-06-e07-07> a wr:LipSync ;
     wr:episode <https://westerling.nu/the-werkroom/?tab=seasons&season=es-06&episode=7> ;
     wr:song wd:Q5970949 ;
-    wr:songTitle "Las campanas del amor [es]" ;
+    wr:songTitle "Las campanas del amor" ;
     wr:artist wd:Q589248 ;
     wr:artistCredit "Mónica Naranjo" ;
     wr:participant <https://westerling.nu/the-werkroom/?tab=queens&queen=liak>, <https://westerling.nu/the-werkroom/?tab=queens&queen=maitetxu-mia> ;
@@ -67195,7 +67197,7 @@
 <https://westerling.nu/the-werkroom/?tab=seasons&season=es-as-01&episode=1#es-as-01-e01-01> a wr:LipSync ;
     wr:episode <https://westerling.nu/the-werkroom/?tab=seasons&season=es-as-01&episode=1> ;
     wr:song wd:Q21003270 ;
-    wr:songTitle "Me gustas mucho [es]" ;
+    wr:songTitle "Me gustas mucho" ;
     wr:artist wd:Q56074 ;
     wr:artistCredit "Rocío Dúrcal" ;
     wr:participant <https://westerling.nu/the-werkroom/?tab=queens&queen=drag-sethlas>, <https://westerling.nu/the-werkroom/?tab=queens&queen=hornella-gongora> ;
@@ -67213,7 +67215,7 @@
 <https://westerling.nu/the-werkroom/?tab=seasons&season=es-as-01&episode=3#es-as-01-e03-03> a wr:LipSync ;
     wr:episode <https://westerling.nu/the-werkroom/?tab=seasons&season=es-as-01&episode=3> ;
     wr:songTitle "Estoy llorando por ti" ;
-    wr:artistCredit "K.U. Minerva [es]" ;
+    wr:artistCredit "K.U. Minerva" ;
     wr:participant <https://westerling.nu/the-werkroom/?tab=queens&queen=drag-sethlas>, <https://westerling.nu/the-werkroom/?tab=queens&queen=juriji-der-klee> ;
     wr:winner <https://westerling.nu/the-werkroom/?tab=queens&queen=drag-sethlas> ;
     wr:loser <https://westerling.nu/the-werkroom/?tab=queens&queen=juriji-der-klee> .
@@ -67228,7 +67230,7 @@
 <https://westerling.nu/the-werkroom/?tab=seasons&season=es-as-01&episode=5#es-as-01-e05-05> a wr:LipSync ;
     wr:episode <https://westerling.nu/the-werkroom/?tab=seasons&season=es-as-01&episode=5> ;
     wr:song wd:Q63974996 ;
-    wr:songTitle "La zarzamora [es]" ;
+    wr:songTitle "La zarzamora" ;
     wr:artist wd:Q242084 ;
     wr:artistCredit "Lola Flores" ;
     wr:participant <https://westerling.nu/the-werkroom/?tab=queens&queen=drag-sethlas>, <https://westerling.nu/the-werkroom/?tab=queens&queen=samantha-ballentines> ;
@@ -67237,7 +67239,7 @@
 <https://westerling.nu/the-werkroom/?tab=seasons&season=es-as-01&episode=7#es-as-01-e07-06> a wr:LipSync ;
     wr:episode <https://westerling.nu/the-werkroom/?tab=seasons&season=es-as-01&episode=7> ;
     wr:song wd:Q6082588 ;
-    wr:songTitle "Pop [es]" ;
+    wr:songTitle "Pop" ;
     wr:artist wd:Q499971 ;
     wr:artistCredit "La Oreja de Van Gogh" ;
     wr:participant <https://westerling.nu/the-werkroom/?tab=queens&queen=juriji-der-klee>, <https://westerling.nu/the-werkroom/?tab=queens&queen=samantha-ballentines> ;
@@ -67289,7 +67291,7 @@
 <https://westerling.nu/the-werkroom/?tab=seasons&season=fr-01&episode=4#fr-01-e04-04> a wr:LipSync ;
     wr:episode <https://westerling.nu/the-werkroom/?tab=seasons&season=fr-01&episode=4> ;
     wr:song wd:Q55259391 ;
-    wr:songTitle "DJ [fr]" ;
+    wr:songTitle "DJ" ;
     wr:artist wd:Q242005 ;
     wr:artistCredit "Diam's" ;
     wr:participant <https://westerling.nu/the-werkroom/?tab=queens&queen=la-big-bertha>, <https://westerling.nu/the-werkroom/?tab=queens&queen=kam-hugh> ;
@@ -67306,7 +67308,7 @@
     wr:loser <https://westerling.nu/the-werkroom/?tab=queens&queen=elips> .
 <https://westerling.nu/the-werkroom/?tab=seasons&season=fr-01&episode=6#fr-01-e06-06> a wr:LipSync ;
     wr:episode <https://westerling.nu/the-werkroom/?tab=seasons&season=fr-01&episode=6> ;
-    wr:songTitle "Corps [fr]" ;
+    wr:songTitle "Corps" ;
     wr:artist wd:Q29788794 ;
     wr:artistCredit "Yseult" ;
     wr:participant <https://westerling.nu/the-werkroom/?tab=queens&queen=la-big-bertha>, <https://westerling.nu/the-werkroom/?tab=queens&queen=lolita-banana> ;
@@ -67350,7 +67352,7 @@
     wr:loser <https://westerling.nu/the-werkroom/?tab=queens&queen=la-grande-dame>, <https://westerling.nu/the-werkroom/?tab=queens&queen=soa-de-muse> .
 <https://westerling.nu/the-werkroom/?tab=seasons&season=fr-02&episode=1#fr-02-e01-01> a wr:LipSync ;
     wr:episode <https://westerling.nu/the-werkroom/?tab=seasons&season=fr-02&episode=1> ;
-    wr:songTitle "3SEX [fr]" ;
+    wr:songTitle "3SEX" ;
     wr:artist wd:Q1122583, wd:Q15838567 ;
     wr:artistCredit "Indochine, Christine and the Queens" ;
     wr:participant <https://westerling.nu/the-werkroom/?tab=queens&queen=kitty-space>, <https://westerling.nu/the-werkroom/?tab=queens&queen=rose--fr> ;
@@ -67358,7 +67360,7 @@
     wr:loser <https://westerling.nu/the-werkroom/?tab=queens&queen=rose--fr> .
 <https://westerling.nu/the-werkroom/?tab=seasons&season=fr-02&episode=2#fr-02-e02-02> a wr:LipSync ;
     wr:episode <https://westerling.nu/the-werkroom/?tab=seasons&season=fr-02&episode=2> ;
-    wr:songTitle "Tout [fr]" ;
+    wr:songTitle "Tout" ;
     wr:artist wd:Q192655 ;
     wr:artistCredit "Lara Fabian" ;
     wr:participant <https://westerling.nu/the-werkroom/?tab=queens&queen=cookie-kunty>, <https://westerling.nu/the-werkroom/?tab=queens&queen=vespi> ;
@@ -67385,7 +67387,7 @@
 <https://westerling.nu/the-werkroom/?tab=seasons&season=fr-02&episode=5#fr-02-e05-05> a wr:LipSync ;
     wr:episode <https://westerling.nu/the-werkroom/?tab=seasons&season=fr-02&episode=5> ;
     wr:song wd:Q119583212 ;
-    wr:songTitle "Le dernier jour du disco [fr]" ;
+    wr:songTitle "Le dernier jour du disco" ;
     wr:artist wd:Q29591607 ;
     wr:artistCredit "Juliette Armanet" ;
     wr:participant <https://westerling.nu/the-werkroom/?tab=queens&queen=ginger-bitch>, <https://westerling.nu/the-werkroom/?tab=queens&queen=punani> ;
@@ -67428,7 +67430,7 @@
 <https://westerling.nu/the-werkroom/?tab=seasons&season=fr-03&episode=1#fr-03-e01-01> a wr:LipSync ;
     wr:episode <https://westerling.nu/the-werkroom/?tab=seasons&season=fr-03&episode=1> ;
     wr:song wd:Q3505047 ;
-    wr:songTitle "Sur le fil [fr]" ;
+    wr:songTitle "Sur le fil" ;
     wr:artist wd:Q270335 ;
     wr:artistCredit "Jenifer" ;
     wr:participant <https://westerling.nu/the-werkroom/?tab=queens&queen=afrodite-amour>, <https://westerling.nu/the-werkroom/?tab=queens&queen=edeha-noire> ;
@@ -67524,8 +67526,8 @@
     wr:loser <https://westerling.nu/the-werkroom/?tab=queens&queen=margarette> .
 <https://westerling.nu/the-werkroom/?tab=seasons&season=fr-04&episode=4#fr-04-e04-04> a wr:LipSync ;
     wr:episode <https://westerling.nu/the-werkroom/?tab=seasons&season=fr-04&episode=4> ;
-    wr:songTitle "Clic clic pan pan [fr]" ;
-    wr:artistCredit "Yanns [fr]" ;
+    wr:songTitle "Clic clic pan pan" ;
+    wr:artistCredit "Yanns" ;
     wr:participant <https://westerling.nu/the-werkroom/?tab=queens&queen=azemylia>, <https://westerling.nu/the-werkroom/?tab=queens&queen=holly-white> ;
     wr:winner <https://westerling.nu/the-werkroom/?tab=queens&queen=azemylia> ;
     wr:loser <https://westerling.nu/the-werkroom/?tab=queens&queen=holly-white> .
@@ -67807,14 +67809,14 @@
     wr:loser <https://westerling.nu/the-werkroom/?tab=queens&queen=kitty-scott-claus>, <https://westerling.nu/the-werkroom/?tab=queens&queen=kween-kong>, <https://westerling.nu/the-werkroom/?tab=queens&queen=nehellenia> .
 <https://westerling.nu/the-werkroom/?tab=seasons&season=it-01&episode=1#it-01-e01-01> a wr:LipSync ;
     wr:episode <https://westerling.nu/the-werkroom/?tab=seasons&season=it-01&episode=1> ;
-    wr:songTitle "Occhi di gatto [it]" ;
+    wr:songTitle "Occhi di gatto" ;
     wr:artist wd:Q869804 ;
     wr:artistCredit "Cristina D'Avena" ;
     wr:participant <https://westerling.nu/the-werkroom/?tab=queens&queen=divinity>, <https://westerling.nu/the-werkroom/?tab=queens&queen=luquisha-lubamba> ;
     wr:winner <https://westerling.nu/the-werkroom/?tab=queens&queen=divinity>, <https://westerling.nu/the-werkroom/?tab=queens&queen=luquisha-lubamba> .
 <https://westerling.nu/the-werkroom/?tab=seasons&season=it-01&episode=2#it-01-e02-02> a wr:LipSync ;
     wr:episode <https://westerling.nu/the-werkroom/?tab=seasons&season=it-01&episode=2> ;
-    wr:songTitle "Comprami [it]" ;
+    wr:songTitle "Comprami" ;
     wr:artist wd:Q4013793 ;
     wr:artistCredit "Viola Valentino" ;
     wr:participant <https://westerling.nu/the-werkroom/?tab=queens&queen=ivana-vamp>, <https://westerling.nu/the-werkroom/?tab=queens&queen=le-riche> ;
@@ -67822,7 +67824,7 @@
     wr:loser <https://westerling.nu/the-werkroom/?tab=queens&queen=ivana-vamp> .
 <https://westerling.nu/the-werkroom/?tab=seasons&season=it-01&episode=3#it-01-e03-03> a wr:LipSync ;
     wr:episode <https://westerling.nu/the-werkroom/?tab=seasons&season=it-01&episode=3> ;
-    wr:songTitle "Fiesta [it] (Spanish version)" ;
+    wr:songTitle "Fiesta (Spanish version)" ;
     wr:artist wd:Q266640 ;
     wr:artistCredit "Raffaella Carrà" ;
     wr:participant <https://westerling.nu/the-werkroom/?tab=queens&queen=ava-hangar>, <https://westerling.nu/the-werkroom/?tab=queens&queen=le-riche> ;
@@ -67837,7 +67839,7 @@
     wr:loser <https://westerling.nu/the-werkroom/?tab=queens&queen=enorma-jean> .
 <https://westerling.nu/the-werkroom/?tab=seasons&season=it-01&episode=4#it-01-e04-05> a wr:LipSync ;
     wr:episode <https://westerling.nu/the-werkroom/?tab=seasons&season=it-01&episode=4> ;
-    wr:songTitle "Kobra [it]" ;
+    wr:songTitle "Kobra" ;
     wr:artist wd:Q403587 ;
     wr:artistCredit "Donatella Rettore" ;
     wr:participant <https://westerling.nu/the-werkroom/?tab=queens&queen=ava-hangar>, <https://westerling.nu/the-werkroom/?tab=queens&queen=divinity> ;
@@ -67845,7 +67847,7 @@
     wr:loser <https://westerling.nu/the-werkroom/?tab=queens&queen=divinity> .
 <https://westerling.nu/the-werkroom/?tab=seasons&season=it-01&episode=5#it-01-e05-06> a wr:LipSync ;
     wr:episode <https://westerling.nu/the-werkroom/?tab=seasons&season=it-01&episode=5> ;
-    wr:songTitle "Cicale [it]" ;
+    wr:songTitle "Cicale" ;
     wr:artist wd:Q3783993 ;
     wr:artistCredit "Heather Parisi" ;
     wr:participant <https://westerling.nu/the-werkroom/?tab=queens&queen=ava-hangar>, <https://westerling.nu/the-werkroom/?tab=queens&queen=luquisha-lubamba> ;
@@ -67889,7 +67891,7 @@
     wr:loser <https://westerling.nu/the-werkroom/?tab=queens&queen=obama> .
 <https://westerling.nu/the-werkroom/?tab=seasons&season=it-02&episode=4#it-02-e04-04> a wr:LipSync ;
     wr:episode <https://westerling.nu/the-werkroom/?tab=seasons&season=it-02&episode=4> ;
-    wr:songTitle "Jem [it]" ;
+    wr:songTitle "Jem" ;
     wr:artist wd:Q869804 ;
     wr:artistCredit "Cristina D'Avena" ;
     wr:participant <https://westerling.nu/the-werkroom/?tab=queens&queen=gioffre>, <https://westerling.nu/the-werkroom/?tab=queens&queen=panthera-virus> ;
@@ -67925,7 +67927,7 @@
 <https://westerling.nu/the-werkroom/?tab=seasons&season=it-02&episode=8#it-02-e08-08> a wr:LipSync ;
     wr:episode <https://westerling.nu/the-werkroom/?tab=seasons&season=it-02&episode=8> ;
     wr:song wd:Q3744002 ;
-    wr:songTitle "Festival [it]" ;
+    wr:songTitle "Festival" ;
     wr:artist wd:Q1247752 ;
     wr:artistCredit "Paola & Chiara" ;
     wr:participant <https://westerling.nu/the-werkroom/?tab=queens&queen=aura-eternal>, <https://westerling.nu/the-werkroom/?tab=queens&queen=la-diamond>, <https://westerling.nu/the-werkroom/?tab=queens&queen=nehellenia> ;
@@ -67934,7 +67936,7 @@
 <https://westerling.nu/the-werkroom/?tab=seasons&season=it-03&episode=1#it-03-e01-01> a wr:LipSync ;
     wr:episode <https://westerling.nu/the-werkroom/?tab=seasons&season=it-03&episode=1> ;
     wr:song wd:Q67036483 ;
-    wr:songTitle "Pazzeska [it]" ;
+    wr:songTitle "Pazzeska" ;
     wr:artist wd:Q56260243, wd:Q3778496 ;
     wr:artistCredit "Myss Keta ft. Gué" ;
     wr:participant <https://westerling.nu/the-werkroom/?tab=queens&queen=adriana-picasso>, <https://westerling.nu/the-werkroom/?tab=queens&queen=la-prada> ;
@@ -67952,7 +67954,7 @@
 <https://westerling.nu/the-werkroom/?tab=seasons&season=it-03&episode=3#it-03-e03-03> a wr:LipSync ;
     wr:episode <https://westerling.nu/the-werkroom/?tab=seasons&season=it-03&episode=3> ;
     wr:song wd:Q118153792 ;
-    wr:songTitle "Mare caos [it]" ;
+    wr:songTitle "Mare caos" ;
     wr:artist wd:Q1247752 ;
     wr:artistCredit "Paola & Chiara" ;
     wr:participant <https://westerling.nu/the-werkroom/?tab=queens&queen=sissy-lea>, <https://westerling.nu/the-werkroom/?tab=queens&queen=vezirja> ;
@@ -67988,7 +67990,7 @@
 <https://westerling.nu/the-werkroom/?tab=seasons&season=it-03&episode=7#it-03-e07-07> a wr:LipSync ;
     wr:episode <https://westerling.nu/the-werkroom/?tab=seasons&season=it-03&episode=7> ;
     wr:song wd:Q4006214 ;
-    wr:songTitle "Up & Down (Don't Fall in Love with Me) [it]" ;
+    wr:songTitle "Up & Down (Don't Fall in Love with Me)" ;
     wr:artist wd:Q863197 ;
     wr:artistCredit "Billy More" ;
     wr:participant <https://westerling.nu/the-werkroom/?tab=queens&queen=la-prada>, <https://westerling.nu/the-werkroom/?tab=queens&queen=lina-galore> ;
@@ -68023,7 +68025,7 @@
 <https://westerling.nu/the-werkroom/?tab=seasons&season=it-03&episode=12#it-03-e12-11> a wr:LipSync ;
     wr:episode <https://westerling.nu/the-werkroom/?tab=seasons&season=it-03&episode=12> ;
     wr:song wd:Q116695057 ;
-    wr:songTitle "Furore [it]" ;
+    wr:songTitle "Furore" ;
     wr:artist wd:Q1247752 ;
     wr:artistCredit "Paola & Chiara" ;
     wr:participant <https://westerling.nu/the-werkroom/?tab=queens&queen=lina-galore>, <https://westerling.nu/the-werkroom/?tab=queens&queen=melissa-bianchini> ;
@@ -68048,7 +68050,7 @@
 <https://westerling.nu/the-werkroom/?tab=seasons&season=mx-01&episode=3#mx-01-e03-03> a wr:LipSync ;
     wr:episode <https://westerling.nu/the-werkroom/?tab=seasons&season=mx-01&episode=3> ;
     wr:song wd:Q114713517 ;
-    wr:songTitle "XT4S1S [es]" ;
+    wr:songTitle "XT4S1S" ;
     wr:artist wd:Q138824 ;
     wr:artistCredit "Danna Paola" ;
     wr:participant <https://westerling.nu/the-werkroom/?tab=queens&queen=serena-morena>, <https://westerling.nu/the-werkroom/?tab=queens&queen=vermelha-noir> ;
@@ -68125,7 +68127,7 @@
 <https://westerling.nu/the-werkroom/?tab=seasons&season=mx-02&episode=1#mx-02-e01-01> a wr:LipSync ;
     wr:episode <https://westerling.nu/the-werkroom/?tab=seasons&season=mx-02&episode=1> ;
     wr:song wd:Q6008106 ;
-    wr:songTitle "Me río de ti [es]" ;
+    wr:songTitle "Me río de ti" ;
     wr:artist wd:Q388035 ;
     wr:artistCredit "Gloria Trevi" ;
     wr:participant <https://westerling.nu/the-werkroom/?tab=queens&queen=ava-pocket>, <https://westerling.nu/the-werkroom/?tab=queens&queen=ignus-ars> ;
@@ -68167,7 +68169,7 @@
     wr:loser <https://westerling.nu/the-werkroom/?tab=queens&queen=ava-pocket> .
 <https://westerling.nu/the-werkroom/?tab=seasons&season=mx-02&episode=6#mx-02-e06-06> a wr:LipSync ;
     wr:episode <https://westerling.nu/the-werkroom/?tab=seasons&season=mx-02&episode=6> ;
-    wr:songTitle "Agüita [es]" ;
+    wr:songTitle "Agüita" ;
     wr:artist wd:Q138824 ;
     wr:artistCredit "Danna Paola" ;
     wr:participant <https://westerling.nu/the-werkroom/?tab=queens&queen=suculenta>, <https://westerling.nu/the-werkroom/?tab=queens&queen=unique> ;
@@ -68235,7 +68237,7 @@
     wr:loser <https://westerling.nu/the-werkroom/?tab=queens&queen=miss-abby-omg> .
 <https://westerling.nu/the-werkroom/?tab=seasons&season=mx-lr-01&episode=3#mx-lr-01-e03-03> a wr:LipSync ;
     wr:episode <https://westerling.nu/the-werkroom/?tab=seasons&season=mx-lr-01&episode=3> ;
-    wr:songTitle "Pobre Secretaria [es]" ;
+    wr:songTitle "Pobre Secretaria" ;
     wr:artist wd:Q422853 ;
     wr:artistCredit "Daniela Romo" ;
     wr:participant <https://westerling.nu/the-werkroom/?tab=queens&queen=alexis-mateo>, <https://westerling.nu/the-werkroom/?tab=queens&queen=matraka> ;
@@ -68261,7 +68263,7 @@
     wr:loser <https://westerling.nu/the-werkroom/?tab=queens&queen=elektra-vandergeld> .
 <https://westerling.nu/the-werkroom/?tab=seasons&season=mx-lr-01&episode=6#mx-lr-01-e06-06> a wr:LipSync ;
     wr:episode <https://westerling.nu/the-werkroom/?tab=seasons&season=mx-lr-01&episode=6> ;
-    wr:songTitle "Échalo Pa' Ca [es]" ;
+    wr:songTitle "Échalo Pa' Ca" ;
     wr:artist wd:Q19632119, wd:Q56467651, wd:Q58755094 ;
     wr:artistCredit "Sofía Reyes, Darell, Lalo Ebratt" ;
     wr:participant <https://westerling.nu/the-werkroom/?tab=queens&queen=horacio-potasio>, <https://westerling.nu/the-werkroom/?tab=queens&queen=mariana-stars> ;
@@ -68270,7 +68272,7 @@
 <https://westerling.nu/the-werkroom/?tab=seasons&season=mx-lr-01&episode=7#mx-lr-01-e07-07> a wr:LipSync ;
     wr:episode <https://westerling.nu/the-werkroom/?tab=seasons&season=mx-lr-01&episode=7> ;
     wr:song wd:Q131468648 ;
-    wr:songTitle "De Maravisha [es]" ;
+    wr:songTitle "De Maravisha" ;
     wr:artist wd:Q108291862, wd:Q57208379 ;
     wr:artistCredit "Tokischa, Nathy Peluso" ;
     wr:participant <https://westerling.nu/the-werkroom/?tab=queens&queen=eva-blunt>, <https://westerling.nu/the-werkroom/?tab=queens&queen=mariana-stars> ;
@@ -68342,7 +68344,7 @@
 <https://westerling.nu/the-werkroom/?tab=seasons&season=nl-01&episode=5#nl-01-e05-05> a wr:LipSync ;
     wr:episode <https://westerling.nu/the-werkroom/?tab=seasons&season=nl-01&episode=5> ;
     wr:song wd:Q2102016 ;
-    wr:songTitle "Girl [nl]" ;
+    wr:songTitle "Girl" ;
     wr:artist wd:Q46087 ;
     wr:artistCredit "Anouk" ;
     wr:participant <https://westerling.nu/the-werkroom/?tab=queens&queen=miss-abby-omg>, <https://westerling.nu/the-werkroom/?tab=queens&queen=sederginne> ;
@@ -68959,7 +68961,7 @@
     wr:loser <https://westerling.nu/the-werkroom/?tab=queens&queen=almighty-aphroditey> .
 <https://westerling.nu/the-werkroom/?tab=seasons&season=se-01&episode=2#se-01-e02-02> a wr:LipSync ;
     wr:episode <https://westerling.nu/the-werkroom/?tab=seasons&season=se-01&episode=2> ;
-    wr:songTitle "Jazzbacillen [sv]" ;
+    wr:songTitle "Jazzbacillen" ;
     wr:artist wd:Q285469 ;
     wr:artistCredit "Siw Malmkvist" ;
     wr:participant <https://westerling.nu/the-werkroom/?tab=queens&queen=antonina-nutshell>, <https://westerling.nu/the-werkroom/?tab=queens&queen=vanity-vain> ;
@@ -69053,7 +69055,7 @@
 <https://westerling.nu/the-werkroom/?tab=seasons&season=th-01&episode=6#th-01-e06-06> a wr:LipSync ;
     wr:episode <https://westerling.nu/the-werkroom/?tab=seasons&season=th-01&episode=6> ;
     wr:songTitle "เพลงสุดท้าย (Last Song)" ;
-    wr:artistCredit "Suda Chuenban [th]" ;
+    wr:artistCredit "Suda Chuenban" ;
     wr:participant <https://westerling.nu/the-werkroom/?tab=queens&queen=amadiva>, <https://westerling.nu/the-werkroom/?tab=queens&queen=jaja> ;
     wr:loser <https://westerling.nu/the-werkroom/?tab=queens&queen=amadiva>, <https://westerling.nu/the-werkroom/?tab=queens&queen=jaja> .
 <https://westerling.nu/the-werkroom/?tab=seasons&season=th-01&episode=7#th-01-e07-07> a wr:LipSync ;
@@ -74100,7 +74102,7 @@
 <https://westerling.nu/the-werkroom/?tab=seasons&season=br-01&episode=6> schema:actor <https://westerling.nu/the-werkroom/?tab=seasons&season=br-01&episode=6#role-naza-21> .
 <https://westerling.nu/the-werkroom/?tab=seasons&season=br-01&episode=6#role-naza-21> a schema:PerformanceRole ;
     schema:actor <https://westerling.nu/the-werkroom/?tab=queens&queen=naza> ;
-    schema:characterName "Márcia Sensitiva [pt]" .
+    schema:characterName "Márcia Sensitiva" .
 <https://westerling.nu/the-werkroom/?tab=seasons&season=br-01&episode=6> schema:actor <https://westerling.nu/the-werkroom/?tab=seasons&season=br-01&episode=6#role-organzza-22> .
 <https://westerling.nu/the-werkroom/?tab=seasons&season=br-01&episode=6#role-organzza-22> a schema:PerformanceRole ;
     schema:actor <https://westerling.nu/the-werkroom/?tab=queens&queen=organzza> ;
@@ -74465,7 +74467,7 @@
 <https://westerling.nu/the-werkroom/?tab=seasons&season=de-01&episode=6> schema:actor <https://westerling.nu/the-werkroom/?tab=seasons&season=de-01&episode=6#role-nikita-vegaz-96> .
 <https://westerling.nu/the-werkroom/?tab=seasons&season=de-01&episode=6#role-nikita-vegaz-96> a schema:PerformanceRole ;
     schema:actor <https://westerling.nu/the-werkroom/?tab=queens&queen=nikita-vegaz> ;
-    schema:characterName "Silvia Wollny [de]" .
+    schema:characterName "Silvia Wollny" .
 <https://westerling.nu/the-werkroom/?tab=seasons&season=de-01&episode=6> schema:actor <https://westerling.nu/the-werkroom/?tab=seasons&season=de-01&episode=6#role-pandora-nox-97> .
 <https://westerling.nu/the-werkroom/?tab=seasons&season=de-01&episode=6#role-pandora-nox-97> a schema:PerformanceRole ;
     schema:actor <https://westerling.nu/the-werkroom/?tab=queens&queen=pandora-nox> ;
@@ -74479,7 +74481,7 @@
 <https://westerling.nu/the-werkroom/?tab=seasons&season=de-01&episode=6> schema:actor <https://westerling.nu/the-werkroom/?tab=seasons&season=de-01&episode=6#role-yvonne-nightstand-99> .
 <https://westerling.nu/the-werkroom/?tab=seasons&season=de-01&episode=6#role-yvonne-nightstand-99> a schema:PerformanceRole ;
     schema:actor <https://westerling.nu/the-werkroom/?tab=queens&queen=yvonne-nightstand> ;
-    schema:characterName "Vincent Raven [de]" .
+    schema:characterName "Vincent Raven" .
 <https://westerling.nu/the-werkroom/?tab=seasons&season=du-01&episode=2> schema:actor <https://westerling.nu/the-werkroom/?tab=seasons&season=du-01&episode=2#role-anita-wigl-it-100> .
 <https://westerling.nu/the-werkroom/?tab=seasons&season=du-01&episode=2#role-anita-wigl-it-100> a schema:PerformanceRole ;
     schema:actor <https://westerling.nu/the-werkroom/?tab=queens&queen=anita-wigl-it> ;
@@ -74735,7 +74737,7 @@
 <https://westerling.nu/the-werkroom/?tab=seasons&season=es-02&episode=5> schema:actor <https://westerling.nu/the-werkroom/?tab=seasons&season=es-02&episode=5#role-marina-152> .
 <https://westerling.nu/the-werkroom/?tab=seasons&season=es-02&episode=5#role-marina-152> a schema:PerformanceRole ;
     schema:actor <https://westerling.nu/the-werkroom/?tab=queens&queen=marina> ;
-    schema:characterName "Antonia Dell'Atte [it]" .
+    schema:characterName "Antonia Dell'Atte" .
 <https://westerling.nu/the-werkroom/?tab=seasons&season=es-02&episode=5> schema:actor <https://westerling.nu/the-werkroom/?tab=seasons&season=es-02&episode=5#role-onyx-153> .
 <https://westerling.nu/the-werkroom/?tab=seasons&season=es-02&episode=5#role-onyx-153> a schema:PerformanceRole ;
     schema:actor <https://westerling.nu/the-werkroom/?tab=queens&queen=onyx> ;
@@ -74781,7 +74783,7 @@
 <https://westerling.nu/the-werkroom/?tab=seasons&season=es-03&episode=5> schema:actor <https://westerling.nu/the-werkroom/?tab=seasons&season=es-03&episode=5#role-the-macarena-162> .
 <https://westerling.nu/the-werkroom/?tab=seasons&season=es-03&episode=5#role-the-macarena-162> a schema:PerformanceRole ;
     schema:actor <https://westerling.nu/the-werkroom/?tab=queens&queen=the-macarena> ;
-    schema:characterName "Paca La Piraña [es]" ;
+    schema:characterName "Paca La Piraña" ;
     wr:character wd:Q100573746 .
 <https://westerling.nu/the-werkroom/?tab=seasons&season=es-03&episode=5> schema:actor <https://westerling.nu/the-werkroom/?tab=seasons&season=es-03&episode=5#role-vania-vainilla-163> .
 <https://westerling.nu/the-werkroom/?tab=seasons&season=es-03&episode=5#role-vania-vainilla-163> a schema:PerformanceRole ;
@@ -74806,7 +74808,7 @@
 <https://westerling.nu/the-werkroom/?tab=seasons&season=es-04&episode=5> schema:actor <https://westerling.nu/the-werkroom/?tab=seasons&season=es-04&episode=5#role-la-nina-delantro-167> .
 <https://westerling.nu/the-werkroom/?tab=seasons&season=es-04&episode=5#role-la-nina-delantro-167> a schema:PerformanceRole ;
     schema:actor <https://westerling.nu/the-werkroom/?tab=queens&queen=la-nina-delantro> ;
-    schema:characterName "El Neng de Castefa [es]" .
+    schema:characterName "El Neng de Castefa" .
 <https://westerling.nu/the-werkroom/?tab=seasons&season=es-04&episode=5> schema:actor <https://westerling.nu/the-werkroom/?tab=seasons&season=es-04&episode=5#role-le-coco-168> .
 <https://westerling.nu/the-werkroom/?tab=seasons&season=es-04&episode=5#role-le-coco-168> a schema:PerformanceRole ;
     schema:actor <https://westerling.nu/the-werkroom/?tab=queens&queen=le-coco> ;
@@ -74863,7 +74865,7 @@
 <https://westerling.nu/the-werkroom/?tab=seasons&season=es-as-01&episode=2> schema:actor <https://westerling.nu/the-werkroom/?tab=seasons&season=es-as-01&episode=2#role-hornella-gongora-179> .
 <https://westerling.nu/the-werkroom/?tab=seasons&season=es-as-01&episode=2#role-hornella-gongora-179> a schema:PerformanceRole ;
     schema:actor <https://westerling.nu/the-werkroom/?tab=queens&queen=hornella-gongora> ;
-    schema:characterName "José Luis Moreno [es]" .
+    schema:characterName "José Luis Moreno" .
 <https://westerling.nu/the-werkroom/?tab=seasons&season=es-as-01&episode=2> schema:actor <https://westerling.nu/the-werkroom/?tab=seasons&season=es-as-01&episode=2#role-juriji-der-klee-180> .
 <https://westerling.nu/the-werkroom/?tab=seasons&season=es-as-01&episode=2#role-juriji-der-klee-180> a schema:PerformanceRole ;
     schema:actor <https://westerling.nu/the-werkroom/?tab=queens&queen=juriji-der-klee> ;
@@ -74871,7 +74873,7 @@
 <https://westerling.nu/the-werkroom/?tab=seasons&season=es-as-01&episode=2> schema:actor <https://westerling.nu/the-werkroom/?tab=seasons&season=es-as-01&episode=2#role-onyx-181> .
 <https://westerling.nu/the-werkroom/?tab=seasons&season=es-as-01&episode=2#role-onyx-181> a schema:PerformanceRole ;
     schema:actor <https://westerling.nu/the-werkroom/?tab=queens&queen=onyx> ;
-    schema:characterName "Lorenzo Caprile [es]" .
+    schema:characterName "Lorenzo Caprile" .
 <https://westerling.nu/the-werkroom/?tab=seasons&season=es-as-01&episode=2> schema:actor <https://westerling.nu/the-werkroom/?tab=seasons&season=es-as-01&episode=2#role-pakita-182> .
 <https://westerling.nu/the-werkroom/?tab=seasons&season=es-as-01&episode=2#role-pakita-182> a schema:PerformanceRole ;
     schema:actor <https://westerling.nu/the-werkroom/?tab=queens&queen=pakita> ;
@@ -74979,7 +74981,7 @@
 <https://westerling.nu/the-werkroom/?tab=seasons&season=fr-03&episode=5> schema:actor <https://westerling.nu/the-werkroom/?tab=seasons&season=fr-03&episode=5#role-leona-winter-203> .
 <https://westerling.nu/the-werkroom/?tab=seasons&season=fr-03&episode=5#role-leona-winter-203> a schema:PerformanceRole ;
     schema:actor <https://westerling.nu/the-werkroom/?tab=queens&queen=leona-winter> ;
-    schema:characterName "Armande Altaï [fr]" .
+    schema:characterName "Armande Altaï" .
 <https://westerling.nu/the-werkroom/?tab=seasons&season=fr-03&episode=5> schema:actor <https://westerling.nu/the-werkroom/?tab=seasons&season=fr-03&episode=5#role-leona-winter-204> .
 <https://westerling.nu/the-werkroom/?tab=seasons&season=fr-03&episode=5#role-leona-winter-204> a schema:PerformanceRole ;
     schema:actor <https://westerling.nu/the-werkroom/?tab=queens&queen=leona-winter> ;
@@ -75099,7 +75101,7 @@
 <https://westerling.nu/the-werkroom/?tab=seasons&season=it-01&episode=4> schema:actor <https://westerling.nu/the-werkroom/?tab=seasons&season=it-01&episode=4#role-farida-kant-228> .
 <https://westerling.nu/the-werkroom/?tab=seasons&season=it-01&episode=4#role-farida-kant-228> a schema:PerformanceRole ;
     schema:actor <https://westerling.nu/the-werkroom/?tab=queens&queen=farida-kant> ;
-    schema:characterName "Alessandra Celentano [it]" .
+    schema:characterName "Alessandra Celentano" .
 <https://westerling.nu/the-werkroom/?tab=seasons&season=it-01&episode=4> schema:actor <https://westerling.nu/the-werkroom/?tab=seasons&season=it-01&episode=4#role-le-riche-229> .
 <https://westerling.nu/the-werkroom/?tab=seasons&season=it-01&episode=4#role-le-riche-229> a schema:PerformanceRole ;
     schema:actor <https://westerling.nu/the-werkroom/?tab=queens&queen=le-riche> ;
@@ -75146,7 +75148,7 @@
 <https://westerling.nu/the-werkroom/?tab=seasons&season=it-02&episode=3> schema:actor <https://westerling.nu/the-werkroom/?tab=seasons&season=it-02&episode=3#role-skandalove-238> .
 <https://westerling.nu/the-werkroom/?tab=seasons&season=it-02&episode=3#role-skandalove-238> a schema:PerformanceRole ;
     schema:actor <https://westerling.nu/the-werkroom/?tab=queens&queen=skandalove> ;
-    schema:characterName "Jill Cooper [it]" .
+    schema:characterName "Jill Cooper" .
 <https://westerling.nu/the-werkroom/?tab=seasons&season=it-03&episode=6> schema:actor <https://westerling.nu/the-werkroom/?tab=seasons&season=it-03&episode=6#role-la-prada-239> .
 <https://westerling.nu/the-werkroom/?tab=seasons&season=it-03&episode=6#role-la-prada-239> a schema:PerformanceRole ;
     schema:actor <https://westerling.nu/the-werkroom/?tab=queens&queen=la-prada> ;
@@ -75206,7 +75208,7 @@
 <https://westerling.nu/the-werkroom/?tab=seasons&season=mx-01&episode=6> schema:actor <https://westerling.nu/the-werkroom/?tab=seasons&season=mx-01&episode=6#role-margaret-y-ya-251> .
 <https://westerling.nu/the-werkroom/?tab=seasons&season=mx-01&episode=6#role-margaret-y-ya-251> a schema:PerformanceRole ;
     schema:actor <https://westerling.nu/the-werkroom/?tab=queens&queen=margaret-y-ya> ;
-    schema:characterName "Martha Debayle [es]" .
+    schema:characterName "Martha Debayle" .
 <https://westerling.nu/the-werkroom/?tab=seasons&season=mx-01&episode=6> schema:actor <https://westerling.nu/the-werkroom/?tab=seasons&season=mx-01&episode=6#role-matraka-252> .
 <https://westerling.nu/the-werkroom/?tab=seasons&season=mx-01&episode=6#role-matraka-252> a schema:PerformanceRole ;
     schema:actor <https://westerling.nu/the-werkroom/?tab=queens&queen=matraka> ;
@@ -75254,7 +75256,7 @@
 <https://westerling.nu/the-werkroom/?tab=seasons&season=mx-02&episode=5> schema:actor <https://westerling.nu/the-werkroom/?tab=seasons&season=mx-02&episode=5#role-suculenta-261> .
 <https://westerling.nu/the-werkroom/?tab=seasons&season=mx-02&episode=5#role-suculenta-261> a schema:PerformanceRole ;
     schema:actor <https://westerling.nu/the-werkroom/?tab=queens&queen=suculenta> ;
-    schema:characterName "Perro Bermúdez [es]" .
+    schema:characterName "Perro Bermúdez" .
 <https://westerling.nu/the-werkroom/?tab=seasons&season=mx-02&episode=5> schema:actor <https://westerling.nu/the-werkroom/?tab=seasons&season=mx-02&episode=5#role-unique-262> .
 <https://westerling.nu/the-werkroom/?tab=seasons&season=mx-02&episode=5#role-unique-262> a schema:PerformanceRole ;
     schema:actor <https://westerling.nu/the-werkroom/?tab=queens&queen=unique> ;
@@ -75305,11 +75307,11 @@
 <https://westerling.nu/the-werkroom/?tab=seasons&season=nl-01&episode=5> schema:actor <https://westerling.nu/the-werkroom/?tab=seasons&season=nl-01&episode=5#role-ma-ma-queen-273> .
 <https://westerling.nu/the-werkroom/?tab=seasons&season=nl-01&episode=5#role-ma-ma-queen-273> a schema:PerformanceRole ;
     schema:actor <https://westerling.nu/the-werkroom/?tab=queens&queen=ma-ma-queen> ;
-    schema:characterName "Ryanne van Dorst [nl]" .
+    schema:characterName "Ryanne van Dorst" .
 <https://westerling.nu/the-werkroom/?tab=seasons&season=nl-01&episode=5> schema:actor <https://westerling.nu/the-werkroom/?tab=seasons&season=nl-01&episode=5#role-miss-abby-omg-274> .
 <https://westerling.nu/the-werkroom/?tab=seasons&season=nl-01&episode=5#role-miss-abby-omg-274> a schema:PerformanceRole ;
     schema:actor <https://westerling.nu/the-werkroom/?tab=queens&queen=miss-abby-omg> ;
-    schema:characterName "Michella Kox [nl]" .
+    schema:characterName "Michella Kox" .
 <https://westerling.nu/the-werkroom/?tab=seasons&season=nl-01&episode=5> schema:actor <https://westerling.nu/the-werkroom/?tab=seasons&season=nl-01&episode=5#role-sederginne-275> .
 <https://westerling.nu/the-werkroom/?tab=seasons&season=nl-01&episode=5#role-sederginne-275> a schema:PerformanceRole ;
     schema:actor <https://westerling.nu/the-werkroom/?tab=queens&queen=sederginne> ;
@@ -75348,7 +75350,7 @@
 <https://westerling.nu/the-werkroom/?tab=seasons&season=nl-02&episode=3> schema:actor <https://westerling.nu/the-werkroom/?tab=seasons&season=nl-02&episode=3#role-my-little-puny-283> .
 <https://westerling.nu/the-werkroom/?tab=seasons&season=nl-02&episode=3#role-my-little-puny-283> a schema:PerformanceRole ;
     schema:actor <https://westerling.nu/the-werkroom/?tab=queens&queen=my-little-puny> ;
-    schema:characterName "Marijke Helwegen [nl]" .
+    schema:characterName "Marijke Helwegen" .
 <https://westerling.nu/the-werkroom/?tab=seasons&season=nl-02&episode=3> schema:actor <https://westerling.nu/the-werkroom/?tab=seasons&season=nl-02&episode=3#role-tabitha-284> .
 <https://westerling.nu/the-werkroom/?tab=seasons&season=nl-02&episode=3#role-tabitha-284> a schema:PerformanceRole ;
     schema:actor <https://westerling.nu/the-werkroom/?tab=queens&queen=tabitha> ;
@@ -75367,7 +75369,7 @@
 <https://westerling.nu/the-werkroom/?tab=seasons&season=nl-02&episode=3> schema:actor <https://westerling.nu/the-werkroom/?tab=seasons&season=nl-02&episode=3#role-vivaldi-287> .
 <https://westerling.nu/the-werkroom/?tab=seasons&season=nl-02&episode=3#role-vivaldi-287> a schema:PerformanceRole ;
     schema:actor <https://westerling.nu/the-werkroom/?tab=queens&queen=vivaldi> ;
-    schema:characterName "Nikkie Plessen [nl]" .
+    schema:characterName "Nikkie Plessen" .
 <https://westerling.nu/the-werkroom/?tab=seasons&season=ph-01&episode=6> schema:actor <https://westerling.nu/the-werkroom/?tab=seasons&season=ph-01&episode=6#role-brigiding-288> .
 <https://westerling.nu/the-werkroom/?tab=seasons&season=ph-01&episode=6#role-brigiding-288> a schema:PerformanceRole ;
     schema:actor <https://westerling.nu/the-werkroom/?tab=queens&queen=brigiding> ;
@@ -75564,7 +75566,7 @@
 <https://westerling.nu/the-werkroom/?tab=seasons&season=th-02&episode=8> schema:actor <https://westerling.nu/the-werkroom/?tab=seasons&season=th-02&episode=8#role-angele-anang-328> .
 <https://westerling.nu/the-werkroom/?tab=seasons&season=th-02&episode=8#role-angele-anang-328> a schema:PerformanceRole ;
     schema:actor <https://westerling.nu/the-werkroom/?tab=queens&queen=angele-anang> ;
-    schema:characterName "Vatanika [th]" .
+    schema:characterName "Vatanika" .
 <https://westerling.nu/the-werkroom/?tab=seasons&season=th-02&episode=8> schema:actor <https://westerling.nu/the-werkroom/?tab=seasons&season=th-02&episode=8#role-bandit-329> .
 <https://westerling.nu/the-werkroom/?tab=seasons&season=th-02&episode=8#role-bandit-329> a schema:PerformanceRole ;
     schema:actor <https://westerling.nu/the-werkroom/?tab=queens&queen=bandit> ;
@@ -77705,7 +77707,7 @@ wd:Q104175596 a schema:MusicComposition ;
     schema:genre wd:Q211756, wd:Q2281409, wd:Q606393, wd:Q187760, wd:Q1298934 ;
     wr:releaseGroup <https://musicbrainz.org/release-group/cc8e8460-b5f8-3fb1-a8a3-6b79d3490c27> .
 wd:Q104387536 a schema:MusicComposition ;
-    schema:name "Bandida [pt]" ;
+    schema:name "Bandida" ;
     schema:datePublished "2020"^^xsd:gYear .
 wd:Q1044354 a schema:MusicComposition ;
     schema:name "So What" ;
@@ -78023,7 +78025,7 @@ wd:Q1145539 a schema:MusicComposition ;
     schema:genre wd:Q164444 ;
     owl:sameAs <https://musicbrainz.org/work/f5ff0e89-7977-3071-895a-a716c911e4b2> .
 wd:Q114713517 a schema:MusicComposition ;
-    schema:name "XT4S1S [es]" ;
+    schema:name "XT4S1S" ;
     schema:datePublished "2022"^^xsd:gYear ;
     schema:genre wd:Q547137 .
 wd:Q1150469 a schema:MusicComposition ;
@@ -78072,7 +78074,7 @@ wd:Q116457686 a schema:MusicComposition ;
     owl:sameAs <https://musicbrainz.org/work/0e498ab1-e529-4e71-95f4-01e2d5decb04> ;
     wr:releaseGroup <https://musicbrainz.org/release-group/cfe9815f-8c04-48fa-a448-64da5a4a41a1> .
 wd:Q116695057 a schema:MusicComposition ;
-    schema:name "Furore [it]" ;
+    schema:name "Furore" ;
     schema:datePublished "2023"^^xsd:gYear .
 wd:Q116741118 a schema:MusicComposition ;
     schema:name "Pearls" ;
@@ -78111,7 +78113,7 @@ wd:Q11798409 a schema:MusicComposition ;
     owl:sameAs <https://musicbrainz.org/work/4cbbda19-f3a8-4016-8ed1-b22fd9fcf58e> ;
     wr:releaseGroup <https://musicbrainz.org/release-group/f73882ce-6570-3c5d-a165-3c7f80487c8d> .
 wd:Q118153792 a schema:MusicComposition ;
-    schema:name "Mare caos [it]" ;
+    schema:name "Mare caos" ;
     schema:datePublished "2023"^^xsd:gYear .
 wd:Q118534203 a schema:MusicComposition ;
     schema:name "Padam Padam" ;
@@ -78129,7 +78131,7 @@ wd:Q1194567 a schema:MusicComposition ;
     schema:genre wd:Q373342 ;
     owl:sameAs <https://musicbrainz.org/work/6b2fc651-80eb-399c-84f4-19c801d835cd> .
 wd:Q119583212 a schema:MusicComposition ;
-    schema:name "Le dernier jour du disco [fr]" ;
+    schema:name "Le dernier jour du disco" ;
     schema:datePublished "2021"^^xsd:gYear ;
     schema:genre wd:Q58339, wd:Q164444, wd:Q7915876 .
 wd:Q11988 a schema:MusicComposition ;
@@ -78340,7 +78342,7 @@ wd:Q130601340 a schema:MusicComposition ;
     schema:genre wd:Q211756, wd:Q851213, wd:Q188450, wd:Q37073, wd:Q1298934 ;
     owl:sameAs <https://musicbrainz.org/work/8278c35e-f2d1-4138-8fc4-7eaee000eaf0> .
 wd:Q131468648 a schema:MusicComposition ;
-    schema:name "De Maravisha [es]" ;
+    schema:name "De Maravisha" ;
     schema:datePublished "2024"^^xsd:gYear ;
     schema:genre wd:Q3827483, wd:Q54329757, wd:Q202930 .
 wd:Q131577583 a schema:MusicComposition ;
@@ -79033,7 +79035,7 @@ wd:Q2003125 a schema:MusicComposition ;
     owl:sameAs <https://musicbrainz.org/work/442c9ca8-ea7a-4769-b349-2c11cb078c61> ;
     wr:releaseGroup <https://musicbrainz.org/release-group/643f00d3-7fbe-4986-95aa-5a4a0123a6c4> .
 wd:Q20050459 a schema:MusicComposition ;
-    schema:name "Shine It On [pt]" ;
+    schema:name "Shine It On" ;
     schema:datePublished "2013"^^xsd:gYear .
 wd:Q202567 a schema:MusicComposition ;
     schema:name "The Look of Love" ;
@@ -79109,10 +79111,10 @@ wd:Q2094841 a schema:MusicComposition ;
     owl:sameAs <https://musicbrainz.org/work/4ef8978a-8bdb-474a-ba37-4c9f2b4c92bb> ;
     wr:releaseGroup <https://musicbrainz.org/release-group/af3a3375-fb89-4868-9c8e-39b8b5945577> .
 wd:Q21003270 a schema:MusicComposition ;
-    schema:name "Me gustas mucho [es]" ;
+    schema:name "Me gustas mucho" ;
     schema:datePublished "1978"^^xsd:gYear .
 wd:Q2102016 a schema:MusicComposition ;
-    schema:name "Girl [nl]" ;
+    schema:name "Girl" ;
     schema:datePublished "2004"^^xsd:gYear .
 wd:Q21198197 a schema:MusicComposition ;
     schema:name "Focus" ;
@@ -79857,7 +79859,7 @@ wd:Q3503685 a schema:MusicComposition ;
     schema:genre wd:Q58339, wd:Q37073 ;
     owl:sameAs <https://musicbrainz.org/work/826dcd07-fc1d-34d9-9ef3-12749c7325de> .
 wd:Q3505047 a schema:MusicComposition ;
-    schema:name "Sur le fil [fr]" ;
+    schema:name "Sur le fil" ;
     schema:datePublished "2012"^^xsd:gYear ;
     schema:genre wd:Q217597 ;
     wr:releaseGroup <https://musicbrainz.org/release-group/ba7ed950-642b-4db8-b39e-f589347ce2a2> .
@@ -79920,7 +79922,7 @@ wd:Q3739481 a schema:MusicComposition ;
     schema:genre wd:Q20502 ;
     wr:releaseGroup <https://musicbrainz.org/release-group/b861680e-56c8-4819-987b-e76e4f6aee12> .
 wd:Q3744002 a schema:MusicComposition ;
-    schema:name "Festival [it]" ;
+    schema:name "Festival" ;
     schema:datePublished "2002"^^xsd:gYear ;
     wr:releaseGroup <https://musicbrainz.org/release-group/cd044ba2-6a4e-4fd2-9f92-7bdc2f120247> .
 wd:Q379751 a schema:MusicComposition ;
@@ -80008,7 +80010,7 @@ wd:Q3990547 a schema:MusicComposition ;
     schema:genre wd:Q131272 ;
     owl:sameAs <https://musicbrainz.org/work/55165574-e3fd-46dc-8e60-3da6b3708975> .
 wd:Q4006214 a schema:MusicComposition ;
-    schema:name "Up & Down (Don't Fall in Love with Me) [it]" ;
+    schema:name "Up & Down (Don't Fall in Love with Me)" ;
     schema:datePublished "2000"^^xsd:gYear .
 wd:Q4008439 a schema:MusicComposition ;
     schema:name "Vamos a bailar" ;
@@ -80332,7 +80334,7 @@ wd:Q5500872 a schema:MusicComposition ;
     schema:datePublished "2010"^^xsd:gYear ;
     schema:genre wd:Q211756 .
 wd:Q55259391 a schema:MusicComposition ;
-    schema:name "DJ [fr]" ;
+    schema:name "DJ" ;
     schema:datePublished "2003"^^xsd:gYear ;
     schema:genre wd:Q138020 ;
     owl:sameAs <https://musicbrainz.org/work/0d95082b-0e05-3bea-bd8d-808b8bcf4b5d> .
@@ -80405,11 +80407,11 @@ wd:Q5756482 a schema:MusicComposition ;
     schema:datePublished "1980"^^xsd:gYear ;
     wr:releaseGroup <https://musicbrainz.org/release-group/3160709b-3198-44a3-b4d6-edb40c2fb45d> .
 wd:Q5793118 a schema:MusicComposition ;
-    schema:name "Cuando tú vas [es]" ;
+    schema:name "Cuando tú vas" ;
     schema:datePublished "2002"^^xsd:gYear ;
     wr:releaseGroup <https://musicbrainz.org/release-group/c04c27e4-362a-4236-a9d5-a6fe9056e256> .
 wd:Q5804582 a schema:MusicComposition ;
-    schema:name "Desátame [es]" ;
+    schema:name "Desátame" ;
     schema:datePublished "1997"^^xsd:gYear ;
     schema:genre wd:Q851213 .
 wd:Q582091 a schema:MusicComposition ;
@@ -80450,7 +80452,7 @@ wd:Q5967319 a schema:MusicComposition ;
     owl:sameAs <https://musicbrainz.org/work/b2d73529-3bf9-4fc3-bd9f-78ade4af79c5> ;
     wr:releaseGroup <https://musicbrainz.org/release-group/4ae971e0-031a-4c1b-8f46-6d219e513ddd> .
 wd:Q5970949 a schema:MusicComposition ;
-    schema:name "Las campanas del amor [es]" .
+    schema:name "Las campanas del amor" .
 wd:Q5977607 a schema:MusicComposition ;
     schema:name "I Heard a Rumour" ;
     schema:datePublished "1987"^^xsd:gYear ;
@@ -80489,7 +80491,7 @@ wd:Q600718 a schema:MusicComposition ;
     schema:genre wd:Q373342 ;
     owl:sameAs <https://musicbrainz.org/work/aac565c7-1b94-3460-8ddd-577aec608ae4> .
 wd:Q6008106 a schema:MusicComposition ;
-    schema:name "Me río de ti [es]" ;
+    schema:name "Me río de ti" ;
     schema:datePublished "2011"^^xsd:gYear .
 wd:Q60200417 a schema:MusicComposition ;
     schema:name "7 Rings" ;
@@ -80524,7 +80526,7 @@ wd:Q60772052 a schema:MusicComposition ;
     schema:genre wd:Q164444, wd:Q37073, wd:Q6010 ;
     owl:sameAs <https://musicbrainz.org/work/8bc36c01-d79d-45c7-8b77-a0100f127c01> .
 wd:Q6082588 a schema:MusicComposition ;
-    schema:name "Pop [es]" ;
+    schema:name "Pop" ;
     schema:datePublished "2000"^^xsd:gYear .
 wd:Q6130689 a schema:MusicComposition ;
     schema:name "Sobreviviré" ;
@@ -80566,11 +80568,11 @@ wd:Q637919 a schema:MusicComposition ;
     owl:sameAs <https://musicbrainz.org/work/96e2f3a7-1a61-45ed-9202-91bcd7587157> ;
     wr:releaseGroup <https://musicbrainz.org/release-group/c3046701-4c63-3286-8230-0dcc14290ee7> .
 wd:Q63974996 a schema:MusicComposition ;
-    schema:name "La zarzamora [es]" ;
+    schema:name "La zarzamora" ;
     schema:datePublished "1946"^^xsd:gYear ;
     schema:genre wd:Q15042720 .
 wd:Q64210932 a schema:MusicComposition ;
-    schema:name "Se nos rompió el amor [es]" ;
+    schema:name "Se nos rompió el amor" ;
     schema:datePublished "1986"^^xsd:gYear ;
     owl:sameAs <https://musicbrainz.org/work/438e06fd-0375-4595-9639-1ceb041f2bd3> .
 wd:Q64212442 a schema:MusicComposition ;
@@ -80627,7 +80629,7 @@ wd:Q6692370 a schema:MusicComposition ;
     schema:datePublished "1984"^^xsd:gYear ;
     wr:releaseGroup <https://musicbrainz.org/release-group/373305d5-bf3e-4e89-bb99-eb48389f475f> .
 wd:Q67036483 a schema:MusicComposition ;
-    schema:name "Pazzeska [it]" ;
+    schema:name "Pazzeska" ;
     schema:datePublished "2019"^^xsd:gYear .
 wd:Q6745729 a schema:MusicComposition ;
     schema:name "Mamma Knows Best" ;
@@ -81105,7 +81107,7 @@ wd:Q903910 a schema:MusicComposition ;
     schema:genre wd:Q217597 ;
     owl:sameAs <https://musicbrainz.org/work/6d8f0373-11bb-3906-833f-de485d1b3d5e> .
 wd:Q90691614 a schema:MusicComposition ;
-    schema:name "Veneno pa tu piel [es]" ;
+    schema:name "Veneno pa tu piel" ;
     schema:datePublished "1996"^^xsd:gYear .
 wd:Q90735184 a schema:MusicComposition ;
     schema:name "Hallucinate" ;

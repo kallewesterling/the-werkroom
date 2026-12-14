@@ -1,7 +1,8 @@
 from dragrace.codes import classify, parse_legend
 from dragrace.html import soup_of, table_grid
 from dragrace.names import CastResolver, split_names
-from dragrace.parse import extract_critiques, fact_key, parse_rank, parse_song
+from dragrace.html import clean_text
+from dragrace.parse import extract_critiques, fact_key, parse_rank, parse_song, split_title
 from dragrace.html import Cell
 
 
@@ -98,3 +99,16 @@ def test_wikidata_point():
     assert point("Point(-122.33 47.605)") == (47.605, -122.33)
     assert point("Point(2.3522 48.8567)") == (48.8567, 2.3522)
     assert point(None) is None and point("nonsense") is None
+
+
+def test_split_title_keeps_a_translation_apart():
+    assert split_title('"I Am Not A Bitch, But Woof" "No soy perra, pero guau"') == {
+        "title": "I Am Not A Bitch, But Woof", "title_alt": "No soy perra, pero guau"}
+    assert split_title('"Screech"') == {"title": "Screech", "title_alt": None}
+    assert split_title("Ñ-Pop") == {"title": "Ñ-Pop", "title_alt": None}
+
+
+def test_clean_text_drops_interlanguage_link_tags():
+    td = soup_of("""<table><tr><td>"<a href="./La_Zarzamora">La zarzamora</a><span class="noprint"> [<a rel="mw:WikiLink/Interwiki"
+        href="https://es.wikipedia.org/wiki/La_Zarzamora">es</a>]</span>" (Lola Flores)</td></tr></table>""").td
+    assert clean_text(td) == '"La zarzamora" (Lola Flores)'

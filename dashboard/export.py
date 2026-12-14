@@ -166,7 +166,7 @@ def main() -> None:
 
     # -- episodes: what each was (title, challenge and its kind, guest judges), for the search
     episodes = rows_of(con, """
-        SELECT e.season_id, e.episode, trim(e.title) AS title, e.air_date, e.challenge_type,
+        SELECT e.season_id, e.episode, trim(e.title) AS title, trim(e.title_alt) AS title_alt, e.air_date, e.challenge_type,
                trim(e.main_challenge) AS main_challenge,
                (SELECT list(j.name ORDER BY j.name) FROM judges j
                  WHERE j.season_id = e.season_id AND j.episode = e.episode AND j.role = 'guest_judge') AS guest_judges
@@ -175,6 +175,14 @@ def main() -> None:
         if not r["guest_judges"]:
             r["guest_judges"] = []
     write("episodes", episodes, db, built_at)
+
+    # -- what happened in each episode (Wikipedia's summary), its mini-challenge and runway: only the
+    # episode view loads these, so they are kept out of episodes.json, which most pages load
+    episode_details = rows_of(con, """
+        SELECT season_id, episode, trim(mini_challenge) AS mini_challenge, trim(runway_theme) AS runway_theme, summary
+        FROM episodes WHERE summary IS NOT NULL OR mini_challenge IS NOT NULL OR runway_theme IS NOT NULL
+        ORDER BY season_id, episode""")
+    write("episode_details", episode_details, db, built_at)
 
     # -- roles: who each queen played (Snatch Game's celebrities, acting parts), for the search
     roles = rows_of(con, """

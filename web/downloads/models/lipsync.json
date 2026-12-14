@@ -1,7 +1,7 @@
 {
  "meta": {
   "method": "Bradley-Terry (logistic on rating differences) with a Gaussian prior on queen ratings (sd by empirical Bayes), MAP fit, Laplace (inverse Hessian) uncertainty. Covariates: assassin; earlier lip syncs in the same season (elimination / other).",
-  "fitted_at": "2026-12-13T17:56:52+00:00",
+  "fitted_at": "2026-12-13T19:23:15+00:00",
   "n_lipsyncs": 1024,
   "n_pairs": 1114,
   "n_queens": 760,
@@ -11036,8 +11036,8 @@
    "hi_prior_sd_0_5": 0.836
   },
   {
-   "queen_id": "laca-udilla-es",
-   "name": "Laca Udilla [es]",
+   "queen_id": "laca-udilla",
+   "name": "Laca Udilla",
    "rating": -0.0,
    "se": 0.001,
    "lo": -0.002,

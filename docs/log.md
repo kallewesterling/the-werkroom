@@ -126,4 +126,9 @@ Plain, dated notes: what was done, found, and left. Newest last.
 - 2026-12-13: Models, in plain words (?tab=plain): ten short parts with live examples and a try-it dice; linked from the Models page, stories, season, What if? and queen pages where terms appear; stories explain "the placement model" on first mention.
 - 2026-12-13: Lip sync model: prior grid extended down to 0.001; empirical Bayes now picks it (no lasting differences; widest plausible σ 0.32). The site shows lip sync records in search and on queen pages, the σ = 0.5 fit in the Models chart; docs/models/lipsync.md updated from the refit.
 - 2026-12-13: Elsewhere links: external_links table (Wikipedia, Wikidata, Fandom, IMDb, Instagram, TikTok, X, YouTube, Facebook, website, from Wikidata identifiers, cached weekly); a row on queen and season pages, on the share pages with schema.org sameAs, and schema:sameAs in the RDF.
+- 2026-12-13: This week (airing seasons): latest episode, chances and their moves at the top of the season page; Airing now strip on the Overview; spoiler-safe.
+- 2026-12-13: Plain pages for songs (915), artists (622) and franchises (26), with an A to Z and sitemap entries; lip syncs on queen and season pages link to their songs; spoiler tests for the new pages.
+- 2026-12-13: Stories: Snatch Game, Who gets invited back?, New hits or classics? (six stories in all).
+- 2026-12-13: Episode view: mini-challenge, runway, Wikipedia's summary, chances before and after. Parser: bilingual titles split (`title_alt`), `{{ill}}` "[xx]" tags dropped (43 songs, judges, roles, Laca Udilla's id). Models refitted.
+- 2026-12-14: Merged main into episode-pages: share pages regenerated (47 song and artist pages renamed without their language tags); the weekly view's bilingual-title workaround replaced by title_alt.
 - 2026-12-13: Review queue: `queen_match`, likely Wikidata items for queens with none (8 of 157 have candidates); the build reads the answers.

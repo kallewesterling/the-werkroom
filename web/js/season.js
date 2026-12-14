@@ -174,7 +174,9 @@
     if (all[i - 1]) { const a = drLink(`‹ Episode ${all[i - 1].n}`, { tab: 'seasons', season: sid, episode: all[i - 1].n }); a.rel = 'prev'; step.append(a); }
     if (all[i + 1]) { const a = drLink(`Episode ${all[i + 1].n} ›`, { tab: 'seasons', season: sid, episode: all[i + 1].n }); a.rel = 'next'; step.append(a); }
     nav.append(step); out.push(nav);
-    const h = make('h2', 'dr-episode-h', `Episode ${n}${e && e.title ? `: “${e.title}”` : ''}`); out.push(h);
+    const h = make('h2', 'dr-episode-h', `Episode ${n}${e && e.title ? `: “${e.title}”` : ''}`);
+    if (e && e.title_alt) h.append(make('span', 'dr-episode-alt', ` (“${e.title_alt}”)`));
+    out.push(h);
     // the kind of challenge opens the search for it ("won Snatch Game"); a judge, what they judged
     const meta = make('p', 'dr-muted dr-episode-meta');
     if (e && e.air_date) meta.append(`Aired ${dateSay(e.air_date)}`);
@@ -186,6 +188,11 @@
     }
     if (meta.childNodes.length) out.push(meta);
     if (e && e.main_challenge) { const p = make('p', 'dr-episode-challenge'); p.append(make('b', null, 'Main challenge: '), e.main_challenge); out.push(p); }
+    // the mini-challenge, the runway and what happened (episode_details: loaded only here)
+    const dd = dash.data('episode_details');
+    const det = dd.status === 'ok' ? dd.data.find((x) => x.season_id === sid && +x.episode === n) : null;
+    if (det && det.mini_challenge) { const p = make('p', 'dr-episode-challenge'); p.append(make('b', null, 'Mini-challenge: '), det.mini_challenge); out.push(p); }
+    if (det && det.runway_theme) { const p = make('p', 'dr-episode-challenge'); p.append(make('b', null, 'Runway: '), det.runway_theme); out.push(p); }
     const judges = (e && e.guest_judges) || [];
     if (judges.length) {
       const p = make('p', 'dr-episode-judges'); p.append(make('b', null, `Guest judge${judges.length > 1 ? 's' : ''}: `));
@@ -218,6 +225,16 @@
       });
       g.append(ul); res.append(g);
     }
+    if (det && det.summary) {
+      const box = make('div', 'dr-episode-summary');
+      box.append(make('h3', 'dr-episode-sub', 'What happened'));
+      det.summary.split(/\n\s*\n/).forEach((para) => box.append(make('p', null, para.trim())));
+      const src = make('p', 'dr-muted dr-episode-src');
+      const wl = document.createElement('a'); wl.href = 'https://creativecommons.org/licenses/by-sa/4.0/'; wl.textContent = 'CC BY-SA 4.0';
+      src.append('From the episode summary on English Wikipedia, ', wl, '.');
+      box.append(src);
+      out.push(box);
+    }
     if (groups.length) out.push(res); else out.push(make('p', 'dr-muted', 'No placings recorded for this episode.'));
     // the lip sync(s)
     const ls = (drGroup('lipsyncs', 'season_id').get(sid) || []).filter((l) => +l.episode === n).sort((a, b) => (a.seq || 0) - (b.seq || 0));
@@ -234,6 +251,34 @@
         ul.append(li);
       });
       out.push(ul);
+    }
+    // each queen's chance of winning the season, going in and coming out (the placement model)
+    const fr = dash.data('frontrunners');
+    if (fr.status === 'ok') {
+      const mine = fr.data.filter((r) => r.season_id === sid);
+      const after = mine.filter((r) => r.episode === n).sort((a, b) => b.p_win - a.p_win);
+      const prevEp = d3.max(mine.filter((r) => r.episode < n), (r) => r.episode);
+      const before = new Map(mine.filter((r) => r.episode === prevEp).map((r) => [r.queen_id, r.p_win]));
+      if (after.length) {
+        const pc = (x) => (x == null ? '–' : x > 0 && x < 0.01 ? '<1%' : `${Math.round(100 * x)}%`);
+        out.push(make('h3', 'dr-episode-sub', 'Chances, before and after'));
+        const t = make('table', 'dr-table dr-ep-chances');
+        t.innerHTML = `<caption class="dr-sr">Each queen's chance of winning the season before and after episode ${n}</caption>`
+          + `<thead><tr><th scope="col">Queen</th><th scope="col" class="num">Before</th><th scope="col" class="num">After</th></tr></thead>`;
+        const tb = make('tbody');
+        after.forEach((r) => {
+          const tr = make('tr'); const q = make('td'); q.append(drQueenLink(r.queen_id, r.queen));
+          const b = before.get(r.queen_id);
+          const d = b == null ? 0 : Math.round(100 * r.p_win) - Math.round(100 * b);
+          const now = make('td', 'num', pc(r.p_win));
+          if (d) now.append(make('span', 'dr-ep-move', d > 0 ? ` ▲${d}` : ` ▼${-d}`));
+          tr.append(q, make('td', 'num', prevEp ? pc(b) : '–'), now); tb.append(tr);
+        });
+        t.append(tb);
+        const wrap = make('div', 'dr-table-wrap'); wrap.append(t); out.push(wrap);
+        const plain = drLink('what these chances mean', { tab: 'plain', season: null, episode: null }); plain.href += '#pm-chance';
+        const note = make('p', 'dr-muted'); note.append(`Her chance of winning the season, from the track record so far: before is after ${prevEp ? `episode ${prevEp}` : 'no episodes'}, after is after this one (`, plain, ').'); out.push(note);
+      }
     }
     // the episode's videos from the official channels (its lip sync's clip is linked above)
     const V = drVideos([sid]);
@@ -375,5 +420,82 @@
         return span;
       } },
     ], { sort: 'episode', dir: 1, empty: 'No lip syncs recorded.' });
+  });
+})();
+
+// ---------- This week: for a season still airing, where things stand after its latest episode
+// (who won, who went home, each queen's chances and how they moved). Drawn from the filtered
+// datasets, so a season hidden as a spoiler shows nothing until the reader chooses to see it.
+(function () {
+  const pts = (x) => Math.round(100 * x);
+  const pct = (x) => (x == null ? '–' : x < 0.01 && x > 0 ? '<1%' : `${pts(x)}%`);
+  const move = (now, before) => {
+    if (before == null || now == null) return '';
+    const d = pts(now) - pts(before);
+    return d === 0 ? '' : d > 0 ? ` ▲${d}` : ` ▼${-d}`;
+  };
+  const when = (iso) => (iso ? new Date(`${iso}T12:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long' }) : '');
+
+  // the latest episode the model has chances for, with the episode before it
+  window.drSeasonWeek = (sid) => {
+    const fr = dash.data('frontrunners'), tr = dash.data('track_records'), ep = dash.data('episodes');
+    if ([fr, tr, ep].some((d) => d.status !== 'ok')) return null;
+    const rows = fr.data.filter((r) => r.season_id === sid);
+    if (!rows.length) return { none: true };
+    const last = d3.max(rows, (r) => r.episode);
+    const prevEp = d3.max(rows.filter((r) => r.episode < last), (r) => r.episode);
+    const before = new Map(rows.filter((r) => r.episode === prevEp).map((r) => [r.queen_id, r]));
+    const now = rows.filter((r) => r.episode === last).sort((a, b) => b.p_win - a.p_win);
+    const placed = tr.data.filter((r) => r.season_id === sid && r.episode === last);
+    const e = ep.data.find((r) => r.season_id === sid && r.episode === last) || {};
+    return { last, prevEp, before, now, e,
+      won: placed.filter((r) => r.placement === 'win'), out: placed.filter((r) => ['eliminated', 'quit', 'withdrew', 'disqualified'].includes(r.placement)) };
+  };
+
+  dash.draw('season-week', (el) => {
+    const s = drBy('seasons', 'season_id').get(drSeason());
+    const sec = el.closest('section');
+    // a class, not [hidden]: the runtime doesn't draw inside hidden elements
+    const off = () => { el.replaceChildren(); if (sec) sec.classList.add('is-off'); };
+    if (!s || !s.airing) return off();
+    const w = drSeasonWeek(s.season_id);
+    if (!w || w.none) return off();
+    if (sec) sec.classList.remove('is-off');
+    const mk = (tag, cls, text) => { const x = document.createElement(tag); if (cls) x.className = cls; if (text != null) x.textContent = text; return x; };
+    const names = (rs) => { const sp = mk('span'); rs.forEach((r, i) => { if (i) sp.append(i === rs.length - 1 ? ' and ' : ', '); sp.append(drQueenLink(r.queen_id, r.queen)); }); return sp; };
+    const head = mk('p', 'dr-week-head');
+    const title = w.e.title ? `: “${w.e.title}”${w.e.title_alt ? ` (“${w.e.title_alt}”)` : ''}` : '';
+    head.append(mk('b', null, `After episode ${w.last}`), w.e.air_date ? ` (aired ${when(w.e.air_date)})` : '', title, '. ');
+    if (w.won.length) head.append(w.won.length > 1 ? 'Won the challenge: ' : 'Won the challenge: ', names(w.won), '. ');
+    if (w.out.length) head.append('Went home: ', names(w.out), '.');
+    // the biggest moves in the chance of winning, since the episode before
+    const moves = w.now.filter((r) => w.before.has(r.queen_id)).map((r) => ({ r, d: pts(r.p_win) - pts(w.before.get(r.queen_id).p_win) }));
+    const up = moves.slice().sort((a, b) => b.d - a.d)[0], down = moves.slice().sort((a, b) => a.d - b.d)[0];
+    const say = mk('p');
+    const fav = w.now[0];
+    say.append('The favourite now: ', drQueenLink(fav.queen_id, fav.queen), `, with a ${pct(fav.p_win)} chance of winning the season.`);
+    if (up && up.d > 0) say.append(' Biggest rise: ', drQueenLink(up.r.queen_id, up.r.queen), ` (${pct(w.before.get(up.r.queen_id).p_win)} → ${pct(up.r.p_win)}).`);
+    if (down && down.d < 0) say.append(' Biggest fall: ', drQueenLink(down.r.queen_id, down.r.queen), ` (${pct(w.before.get(down.r.queen_id).p_win)} → ${pct(down.r.p_win)}).`);
+    const t = mk('table', 'dr-table dr-week-table');
+    // a column only when it says something: not when every queen is sure of the finale, or no one can go home next
+    const cols = [['p_win', 'Win the season'], ['p_finale', 'Reach the finale'], ['p_out_next', 'Go home next']]
+      .filter(([k]) => k === 'p_win' || w.now.some((r) => r[k] != null && r[k] < 0.995 && r[k] > 0));
+    t.innerHTML = '<caption class="dr-sr">Each queen still in: her chances after this episode, and the change in points since the one before</caption>'
+      + `<thead><tr><th scope="col">Queen</th>${cols.map(([, h]) => `<th scope="col" class="num">${h}</th>`).join('')}</tr></thead>`;
+    const tb = mk('tbody');
+    w.now.forEach((r) => {
+      const b = w.before.get(r.queen_id) || {};
+      const tr = mk('tr');
+      const q = mk('td'); q.append(drQueenLink(r.queen_id, r.queen));
+      const cell = (now, was) => { const td = mk('td', 'num', pct(now)); const m = move(now, was); if (m) td.append(mk('span', `dr-week-move ${m.includes('▲') ? 'is-up' : 'is-down'}`, m)); return td; };
+      tr.append(q, ...cols.map(([k]) => cell(r[k], b[k])));
+      tb.append(tr);
+    });
+    t.append(tb);
+    const wrap = mk('div', 'dr-table-wrap'); wrap.append(t);
+    const plain = drLink('what these chances mean', { tab: 'plain' }); plain.href += '#pm-chance';
+    const note = mk('p', 'dr-muted');
+    note.append(`Chances from the track records so far, with the rest of the season played out 4,000 times; ▲▼ is the change in points since episode ${w.prevEp ?? '–'}. A chance is not a promise (`, plain, '). Updated with each refresh, after Wikipedia records the episode.');
+    el.replaceChildren(head, say, wrap, note);
   });
 })();

@@ -1,7 +1,7 @@
 {
  "meta": {
   "method": "A: rank-ordered (Plackett-Luce) conditional logit on smoothed track-record rates, plus a winner-only conditional logit; B: conditional logit for the season winner among the queens remaining after each episode, on record counts so far; C: A and B refitted with progress-table codes only; D: logistic regression with season-clustered errors. All evaluated leave-one-season-out.",
-  "fitted_at": "2026-12-11T12:38:57+00:00",
+  "fitted_at": "2026-12-13T19:21:13+00:00",
   "data_date": "2026-12-09",
   "n_queen_seasons": 1039,
   "n_queen_seasons_main": 757,
@@ -13674,8 +13674,8 @@
       ]
      },
      {
-      "queen_id": "laca-udilla-es",
-      "name": "Laca Udilla [es]",
+      "queen_id": "laca-udilla",
+      "name": "Laca Udilla",
       "final_rank": 3,
       "p_win": [
        0.0625,
@@ -14101,7 +14101,7 @@
        "ferrxn": "S",
        "krystal-forever": "S",
        "la-escandalo": "S",
-       "laca-udilla-es": "S",
+       "laca-udilla": "S",
        "margarita-kalifata": "S",
        "nix": "S",
        "nori": "S",
@@ -14118,7 +14118,7 @@
        "ferrxn": "S",
        "krystal-forever": "B",
        "la-escandalo": "S",
-       "laca-udilla-es": "S",
+       "laca-udilla": "S",
        "margarita-kalifata": "W",
        "nix": "S",
        "nori": "E",
@@ -14135,7 +14135,7 @@
        "ferrxn": "L",
        "krystal-forever": "S",
        "la-escandalo": "S",
-       "laca-udilla-es": "S",
+       "laca-udilla": "S",
        "margarita-kalifata": "B",
        "nix": "S",
        "satin-greco": "B"
@@ -14151,7 +14151,7 @@
        "ferrxn": "S",
        "krystal-forever": "S",
        "la-escandalo": "E",
-       "laca-udilla-es": "W",
+       "laca-udilla": "W",
        "margarita-kalifata": "S",
        "nix": "B",
        "satin-greco": "S"
@@ -14165,7 +14165,7 @@
        "denebola-murnau": "S",
        "ferrxn": "S",
        "krystal-forever": "E",
-       "laca-udilla-es": "S",
+       "laca-udilla": "S",
        "margarita-kalifata": "S",
        "nix": "L",
        "satin-greco": "W"
@@ -14178,7 +14178,7 @@
        "dafne-mugler": "S",
        "denebola-murnau": "E",
        "ferrxn": "S",
-       "laca-udilla-es": "S",
+       "laca-udilla": "S",
        "margarita-kalifata": "S",
        "nix": "W",
        "satin-greco": "S"
@@ -14190,7 +14190,7 @@
        "alexandra-del-raval": "B",
        "dafne-mugler": "S",
        "ferrxn": "E",
-       "laca-udilla-es": "L",
+       "laca-udilla": "L",
        "margarita-kalifata": "S",
        "nix": "S",
        "satin-greco": "W"
@@ -14201,7 +14201,7 @@
       "codes": {
        "alexandra-del-raval": "E",
        "dafne-mugler": "B",
-       "laca-udilla-es": "S",
+       "laca-udilla": "S",
        "margarita-kalifata": "W",
        "nix": "L",
        "satin-greco": "S"
@@ -14211,7 +14211,7 @@
       "episode": 9,
       "codes": {
        "dafne-mugler": "E",
-       "laca-udilla-es": "W",
+       "laca-udilla": "W",
        "margarita-kalifata": "B",
        "nix": "S",
        "satin-greco": "S"
@@ -14224,7 +14224,7 @@
      {
       "episode": 11,
       "codes": {
-       "laca-udilla-es": "E",
+       "laca-udilla": "E",
        "margarita-kalifata": "2",
        "nix": "E",
        "satin-greco": "1"
