@@ -408,3 +408,64 @@
 {"id": "song_year:it hurts a little a little|rhatha phongam", "kind": "song_year", "value": "2001", "note": null, "at": "2026-12-13T14:30:16+00:00"}
 {"id": "song_year:last song|suda chuenban th", "kind": "song_year", "value": "1985", "note": null, "at": "2026-12-13T14:30:30+00:00"}
 {"id": "miss_congeniality:ca-07", "kind": "miss_congeniality", "value": "skip", "note": "Searched Wikipedia (en, es, fr, it, pt, sv, nl, de) and the season's fan wiki page: no Miss Congeniality named. Probably none awarded, but no source says so. Google AI: “ Miss Congeniality for Canada's Drag Race Season 7 has not been announced yet, as the season premiered on November 19, 2026, and is still airing.”", "at": "2026-12-13T14:30:37+00:00"}
+{"id": "judge:alessandra celentano", "kind": "judge", "value": "Q3609672", "note": null, "at": "2026-12-14T15:01:50+00:00"}
+{"id": "judge:alex klaasen", "kind": "judge", "value": "Q2654088", "note": null, "at": "2026-12-14T15:01:54+00:00"}
+{"id": "judge:andreas muller", "kind": "judge", "value": "skip", "note": null, "at": "2026-12-14T15:02:01+00:00"}
+{"id": "judge:anne gruwez", "kind": "judge", "value": "skip", "note": null, "at": "2026-12-14T15:02:26+00:00"}
+{"id": "judge:cecile djunga", "kind": "judge", "value": "Q110585018", "note": null, "at": "2026-12-14T15:02:49+00:00"}
+{"id": "judge:david jeanmotte", "kind": "judge", "value": "Q89060276", "note": "These are the same?", "at": "2026-12-14T15:03:16+00:00"}
+{"id": "judge:fanny ruwet", "kind": "judge", "value": "Q85118274", "note": null, "at": "2026-12-14T15:03:20+00:00"}
+{"id": "judge:fatou guinea", "kind": "judge", "value": "Q111223616", "note": null, "at": "2026-12-14T15:03:22+00:00"}
+{"id": "judge:freek bartels", "kind": "judge", "value": "Q2487042", "note": null, "at": "2026-12-14T15:03:25+00:00"}
+{"id": "judge:galia salimo", "kind": "judge", "value": "Q54898264", "note": null, "at": "2026-12-14T15:03:27+00:00"}
+{"id": "judge:gaelle garcia diaz", "kind": "judge", "value": "Q2363749", "note": null, "at": "2026-12-14T15:03:30+00:00"}
+{"id": "judge:gianmarco saurino", "kind": "judge", "value": "Q60841385", "note": null, "at": "2026-12-14T15:03:33+00:00"}
+{"id": "judge:jean paul lespagnard", "kind": "judge", "value": "Q3168574", "note": null, "at": "2026-12-14T15:03:36+00:00"}
+{"id": "judge:jesse remond lacroix", "kind": "judge", "value": "Q28149575", "note": null, "at": "2026-12-14T15:03:38+00:00"}
+{"id": "judge:ornapa krisadee", "kind": "judge", "value": "Q16140030", "note": null, "at": "2026-12-14T15:03:40+00:00"}
+{"id": "judge:susi caramelo", "kind": "judge", "value": "Q95743355", "note": null, "at": "2026-12-14T15:03:43+00:00"}
+{"id": "judge:tahnee", "kind": "judge", "value": "Q75093360", "note": null, "at": "2026-12-14T15:03:53+00:00"}
+{"id": "song:cheguei|ludmilla", "kind": "song", "value": "Q56346792", "note": null, "at": "2026-12-14T15:03:56+00:00"}
+{"id": "song:clic clic pan pan|yanns", "kind": "song", "value": "Q132778238", "note": null, "at": "2026-12-14T15:04:06+00:00"}
+{"id": "song:occhi di gatto|cristina d avena", "kind": "song", "value": "Q3880650", "note": null, "at": "2026-12-14T15:04:16+00:00"}
+{"id": "song:pobre secretaria|daniela romo", "kind": "song", "value": "Q137373567", "note": null, "at": "2026-12-14T15:04:18+00:00"}
+{"id": "song:echalo pa ca|sofia reyes darell lalo ebratt", "kind": "song", "value": "Q99937703", "note": null, "at": "2026-12-14T15:04:20+00:00"}
+{"id": "artist:ojete calor", "kind": "artist", "value": "Q61976633", "note": null, "at": "2026-12-14T15:04:21+00:00"}
+{"id": "artist:paco clavel", "kind": "artist", "value": "Q9054145", "note": null, "at": "2026-12-14T15:04:22+00:00"}
+{"id": "artist:suda chuenban", "kind": "artist", "value": "Q13022830", "note": null, "at": "2026-12-14T15:04:23+00:00"}
+{"id": "artist:yanns", "kind": "artist", "value": "Q115747225", "note": null, "at": "2026-12-14T15:04:24+00:00"}
+{"id": "queen_match:adriana-picasso", "kind": "queen_match", "value": "Q124980975", "note": null, "at": "2026-12-14T15:04:26+00:00"}
+{"id": "queen_match:carlotta-carlisle", "kind": "queen_match", "value": "Q142466169", "note": null, "at": "2026-12-14T15:04:30+00:00"}
+{"id": "queen_match:fernanda-brown", "kind": "queen_match", "value": "Q110817936", "note": null, "at": "2026-12-14T15:04:33+00:00"}
+{"id": "queen_match:max-drag-queen", "kind": "queen_match", "value": "none", "note": null, "at": "2026-12-14T15:04:36+00:00"}
+{"id": "queen_match:patty-pam-pam", "kind": "queen_match", "value": "Q118500131", "note": null, "at": "2026-12-14T15:04:38+00:00"}
+{"id": "queen_match:scarlett-harlett", "kind": "queen_match", "value": "Q108330486", "note": null, "at": "2026-12-14T15:05:16+00:00"}
+{"id": "queen_match:stephanie-fox", "kind": "queen_match", "value": "Q122189261", "note": null, "at": "2026-12-14T15:05:25+00:00"}
+{"id": "queen_match:yume-hime", "kind": "queen_match", "value": "Q122213160", "note": null, "at": "2026-12-14T15:05:27+00:00"}
+{"id": "song_year:fiesta spanish version|raffaella carra", "kind": "song_year", "value": "1977", "note": null, "at": "2026-12-14T15:05:50+00:00"}
+{"id": "song_year:3sex|indochine christine and the queens", "kind": "song_year", "value": "2020", "note": null, "at": "2026-12-14T15:06:05+00:00"}
+{"id": "song_year:aguita|danna paola", "kind": "song_year", "value": "2012", "note": null, "at": "2026-12-14T15:06:21+00:00"}
+{"id": "song_year:cheguei|ludmilla", "kind": "song_year", "value": "2016", "note": null, "at": "2026-12-14T15:06:32+00:00"}
+{"id": "song_year:cicale|heather parisi", "kind": "song_year", "value": "1981", "note": null, "at": "2026-12-14T15:06:41+00:00"}
+{"id": "song_year:clic clic pan pan|yanns", "kind": "song_year", "value": "2021", "note": null, "at": "2026-12-14T15:06:51+00:00"}
+{"id": "song_year:comprami|viola valentino", "kind": "song_year", "value": "1980", "note": null, "at": "2026-12-14T15:06:59+00:00"}
+{"id": "song_year:corps|yseult", "kind": "song_year", "value": "2019", "note": null, "at": "2026-12-14T15:07:09+00:00"}
+{"id": "song_year:el twist del autobus|paco clavel", "kind": "song_year", "value": "1981", "note": null, "at": "2026-12-14T15:07:18+00:00"}
+{"id": "song_year:escandalo|raphael", "kind": "song_year", "value": "1992", "note": null, "at": "2026-12-14T15:07:30+00:00"}
+{"id": "song_year:estoy llorando por ti|k u minerva", "kind": "song_year", "value": "1994", "note": null, "at": "2026-12-14T15:07:49+00:00"}
+{"id": "song_year:gueto|iza", "kind": "song_year", "value": "2025", "note": null, "at": "2026-12-14T15:08:07+00:00"}
+{"id": "song_year:jazzbacillen|siw malmkvist", "kind": "song_year", "value": "1959", "note": null, "at": "2026-12-14T15:08:16+00:00"}
+{"id": "song_year:jem|cristina d avena", "kind": "song_year", "value": "1987", "note": null, "at": "2026-12-14T15:08:26+00:00"}
+{"id": "song_year:kobra|donatella rettore", "kind": "song_year", "value": "1980", "note": null, "at": "2026-12-14T15:08:35+00:00"}
+{"id": "song_year:las campanas del amor|monica naranjo", "kind": "song_year", "value": "1997", "note": null, "at": "2026-12-14T15:08:51+00:00"}
+{"id": "song_year:lieben wir|shirin david", "kind": "song_year", "value": "2021", "note": null, "at": "2026-12-14T15:09:00+00:00"}
+{"id": "song_year:mocatriz|ojete calor", "kind": "song_year", "value": "2019", "note": null, "at": "2026-12-14T15:09:09+00:00"}
+{"id": "song_year:ni tu ni nadie|alaska y dinarama", "kind": "song_year", "value": "1984", "note": null, "at": "2026-12-14T15:09:22+00:00"}
+{"id": "song_year:occhi di gatto|cristina d avena", "kind": "song_year", "value": "1985", "note": null, "at": "2026-12-14T15:09:30+00:00"}
+{"id": "song_year:pobre secretaria|daniela romo", "kind": "song_year", "value": "1983", "note": null, "at": "2026-12-14T15:09:40+00:00"}
+{"id": "song_year:que dolor|raffaella carra", "kind": "song_year", "value": "1982", "note": null, "at": "2026-12-14T15:09:53+00:00"}
+{"id": "song_year:que ganas de no verte nunca mas|valeria lynch", "kind": "song_year", "value": "1984", "note": null, "at": "2026-12-14T15:10:04+00:00"}
+{"id": "song_year:tout|lara fabian", "kind": "song_year", "value": "1996", "note": null, "at": "2026-12-14T15:10:13+00:00"}
+{"id": "song_year:echalo pa ca|sofia reyes darell lalo ebratt", "kind": "song_year", "value": "2022", "note": null, "at": "2026-12-14T15:10:25+00:00"}
+{"id": "song_year:last song|suda chuenban", "kind": "song_year", "value": "1985", "note": null, "at": "2026-12-14T15:10:41+00:00"}
+{"id": "miss_congeniality:ca-07", "kind": "miss_congeniality", "value": "skip", "note": "Searched Wikipedia (en, es, fr, it, pt, sv, nl, de) and the season's fan wiki page: no Miss Congeniality named. Probably none awarded, but no source says so. Google AI: “ Miss Congeniality for Canada's Drag Race Season 7 has not been announced yet, as the season premiered on November 19, 2026, and is still airing.”", "at": "2026-12-14T15:10:46+00:00"}

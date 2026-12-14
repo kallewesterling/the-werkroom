@@ -132,3 +132,4 @@ Plain, dated notes: what was done, found, and left. Newest last.
 - 2026-12-13: Episode view: mini-challenge, runway, Wikipedia's summary, chances before and after. Parser: bilingual titles split (`title_alt`), `{{ill}}` "[xx]" tags dropped (43 songs, judges, roles, Laca Udilla's id). Models refitted.
 - 2026-12-14: Merged main into episode-pages: share pages regenerated (47 song and artist pages renamed without their language tags); the weekly view's bilingual-title workaround replaced by title_alt.
 - 2026-12-13: Review queue: `queen_match`, likely Wikidata items for queens with none (8 of 157 have candidates); the build reads the answers.
+- 2026-12-14: Applied review answers: 7 queens linked to Wikidata (queen_match; 1 rejected), 15 more judges, 5 songs, 26 song years (1,043 of 1,047 lip syncs now dated). Miss Congeniality for Canada 7 skipped: still airing. Re-exported, share pages regenerated.

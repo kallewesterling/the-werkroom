@@ -1056,7 +1056,7 @@ th-01,4,guest_judge,Pattriya Na Nakorn,,
 th-01,5,guest_judge,Metinee Kingpayom,Metinee Kingpayom,Q16138844
 th-01,5,guest_judge,Polpat Asavaprapha,Polpat Asavaprapha,Q31191090
 th-01,6,guest_judge,Araya A. Hargate,Araya A. Hargate,Q13023986
-th-01,6,guest_judge,Ornapa Krisadee,,
+th-01,6,guest_judge,Ornapa Krisadee,,Q16140030
 th-01,6,guest_judge,Pavarisa Chumvigrant,,
 th-01,7,guest_judge,Ploy Chermarn,Laila Boonyasak,Q2056133
 th-01,7,guest_judge,Utt Uttsada,Utt Panichkul,Q1627393
@@ -1126,9 +1126,9 @@ nl-02,2,guest_judge,Soundos El Ahmadi,,
 nl-02,3,alternating_judge,Carlo Boszhard,Carlo Boszhard,Q1041909
 nl-02,3,guest_judge,Buddy Vedder,Buddy Vedder,Q20873952
 nl-02,4,alternating_judge,Raven van Dorst,Raven van Dorst,Q1893906
-nl-02,4,guest_judge,Freek Bartels,,
+nl-02,4,guest_judge,Freek Bartels,,Q2487042
 nl-02,5,alternating_judge,Raven van Dorst,Raven van Dorst,Q1893906
-nl-02,5,guest_judge,Alex Klaasen,,
+nl-02,5,guest_judge,Alex Klaasen,,Q2654088
 nl-02,6,alternating_judge,Carlo Boszhard,Carlo Boszhard,Q1041909
 nl-02,6,guest_judge,Merol,Merel Baldé,Q22786422
 nl-02,7,guest_judge,Glennis Grace,Glennis Grace,Q281959
@@ -1141,7 +1141,7 @@ es-01,2,guest_judge,Paca la Piraña,Paca la Piraña,Q100573746
 es-01,3,guest_judge,Carlos Areces,Carlos Areces,Q2687792
 es-01,4,guest_judge,Bad Gyal,Bad Gyal,Q25432114
 es-01,5,guest_judge,Alaska,Alaska (singer),Q1199942
-es-01,6,guest_judge,Susi Caramelo,,
+es-01,6,guest_judge,Susi Caramelo,,Q95743355
 es-01,7,guest_judge,Envy Peru,Envy Peru,Q99342660
 es-02,1,guest_judge,Gloria Trevi,Gloria Trevi,Q388035
 es-02,2,guest_judge,La Zowi,La Zowi,Q62008751
@@ -1182,7 +1182,7 @@ es-as-01,4,guest_judge,Nathy Peluso,Nathy Peluso,Q57208379
 es-as-01,5,guest_judge,Inés Hernand,Inés Hernand,Q110734916
 it-01,1,guest_judge,Cristina D'Avena,Cristina D'Avena,Q869804
 it-01,2,guest_judge,Fabio Mollo,Fabio Mollo,Q28924408
-it-01,2,guest_judge,Gianmarco Saurino,,
+it-01,2,guest_judge,Gianmarco Saurino,,Q60841385
 it-01,3,guest_judge,Vladimir Luxuria,Vladimir Luxuria,Q258305
 it-01,3,guest_judge,Nick Cerioni,,
 it-01,4,guest_judge,Donatella Rettore,Donatella Rettore,Q403587
@@ -1194,7 +1194,7 @@ it-02,1,guest_judge,Patty Pravo,Patty Pravo,Q466422
 it-02,2,guest_judge,Ludovico Tersigni,Ludovico Tersigni,Q60296845
 it-02,2,guest_judge,Nancy Brilli,Nancy Brilli,Q1040975
 it-02,3,guest_judge,Sandra Milo,Sandra Milo,Q291915
-it-02,4,guest_judge,Alessandra Celentano,,
+it-02,4,guest_judge,Alessandra Celentano,,Q3609672
 it-02,5,guest_judge,Nick Cerioni,,
 it-02,5,guest_judge,Vito Coppola,Vito Coppola,Q111503908
 it-02,6,guest_judge,Claudia Gerini,Claudia Gerini,Q468793
@@ -1254,7 +1254,7 @@ fr-03,3,guest_judge,Loïc Prigent,Loïc Prigent,Q16661427
 fr-03,4,guest_judge,Louane,Louane (singer),Q18684181
 fr-03,4,guest_judge,Woodkid,Yoann Lemoine,Q1888059
 fr-03,5,guest_judge,Cristina Córdula,Cristina Córdula,Q3002878
-fr-03,5,guest_judge,Tahnee,,
+fr-03,5,guest_judge,Tahnee,,Q75093360
 fr-03,6,guest_judge,Béatrice Dalle,Béatrice Dalle,Q273394
 fr-03,6,guest_judge,Meryl Bie,,
 fr-03,7,guest_judge,Diane Kruger,Diane Kruger,Q57118
@@ -1264,11 +1264,11 @@ fr-04,2,guest_judge,Bilal Hassani,Bilal Hassani,Q60458248
 fr-04,2,guest_judge,Kevin Germanier,,Q111159818
 fr-04,3,guest_judge,Camille Cottin,Camille Cottin,Q16535251
 fr-04,3,guest_judge,Noam Sinseau,,Q141604203
-fr-04,4,guest_judge,Fatou Guinea,,
-fr-04,4,guest_judge,Jessé Rémond Lacroix,,
+fr-04,4,guest_judge,Fatou Guinea,,Q111223616
+fr-04,4,guest_judge,Jessé Rémond Lacroix,,Q28149575
 fr-04,5,guest_judge,Ebony,Ebony Cham,Q130569483
 fr-04,5,guest_judge,Marguerite,Marguerite (singer),Q136480598
-fr-04,6,guest_judge,Galia Salimo,,
+fr-04,6,guest_judge,Galia Salimo,,Q54898264
 fr-04,6,guest_judge,Vinii Revlon,Vinii Revlon,Q135975516
 fr-as-01,1,guest_judge,Thomas Jolly,Thomas Jolly,Q3525264
 fr-as-01,2,guest_judge,Marion Cotillard,Marion Cotillard,Q8927
@@ -1279,14 +1279,14 @@ fr-as-01,6,guest_judge,Judith Godrèche,Judith Godrèche,Q267542
 fr-as-01,6,guest_judge,Mehdi Kerkouche,,Q123009687
 fr-as-01,7,guest_judge,Santa,Santa (singer),Q123370607
 fr-as-01,7,guest_judge,Marcus,,
-be-01,1,guest_judge,Fanny Ruwet,,
+be-01,1,guest_judge,Fanny Ruwet,,Q85118274
 be-01,1,guest_judge,Rokia Bamba,,
 be-01,2,guest_judge,BJ Scott,Beverly Jo Scott,Q2900392
 be-01,2,guest_judge,Jarry,Jarry (comedian),Q16645075
-be-01,3,guest_judge,Jean-Paul Lespagnard,,
+be-01,3,guest_judge,Jean-Paul Lespagnard,,Q3168574
 be-01,4,guest_judge,Anne Gruwez,,
 be-01,5,guest_judge,Plastic Bertrand,Plastic Bertrand,Q558440
-be-01,6,guest_judge,David Jeanmotte,,
+be-01,6,guest_judge,David Jeanmotte,,Q89060276
 be-01,6,guest_judge,Sandra Kim,Sandra Kim,Q231291
 be-01,7,guest_judge,Lio,Lio (singer),Q462403
 be-01,8,guest_judge,Elena Gambardella,,
@@ -1295,9 +1295,9 @@ be-02,1,guest_judge,Paloma,Paloma (drag queen),Q113499260
 be-02,1,guest_judge,Tatiana Silva,Tatiana Silva,Q2465253
 be-02,2,guest_judge,Elvis Pompilio,Elvis Pompilio,Q967523
 be-02,2,guest_judge,Marie Guérin,,
-be-02,3,guest_judge,Gaëlle Garcia Diaz,,
+be-02,3,guest_judge,Gaëlle Garcia Diaz,,Q2363749
 be-02,4,guest_judge,Gustaph,Gustaph (singer),Q106916412
-be-02,5,guest_judge,Cécile Djunga,,
+be-02,5,guest_judge,Cécile Djunga,,Q110585018
 be-02,5,guest_judge,Charles,,
 be-02,6,guest_judge,Coralie Barbier,,Q273913
 be-02,7,guest_judge,Loïc Nottet,Loïc Nottet,Q18439233
