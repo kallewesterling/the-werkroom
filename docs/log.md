@@ -129,3 +129,5 @@ Plain, dated notes: what was done, found, and left. Newest last.
 - 2026-12-13: This week (airing seasons): latest episode, chances and their moves at the top of the season page; Airing now strip on the Overview; spoiler-safe.
 - 2026-12-13: Plain pages for songs (915), artists (622) and franchises (26), with an A to Z and sitemap entries; lip syncs on queen and season pages link to their songs; spoiler tests for the new pages.
 - 2026-12-13: Stories: Snatch Game, Who gets invited back?, New hits or classics? (six stories in all).
+- 2026-12-13: Episode view: mini-challenge, runway, Wikipedia's summary, chances before and after. Parser: bilingual titles split (`title_alt`), `{{ill}}` "[xx]" tags dropped (43 songs, judges, roles, Laca Udilla's id). Models refitted.
+- 2026-12-14: Merged main into episode-pages: share pages regenerated (47 song and artist pages renamed without their language tags); the weekly view's bilingual-title workaround replaced by title_alt.

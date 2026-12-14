@@ -817,3 +817,12 @@ html { background: radial-gradient(1200px 420px at 50% -120px, var(--dr-glow), t
 .dr-airing a:hover { border-color: var(--dr-accent); }
 .dr-airing a span { color: var(--color-fg-muted); font-size: 13px; }
 .dr-week-table { max-width: 640px; }
+
+/* the episode view: its alternative title, what happened */
+.dr-episode-alt { font-weight: 400; color: var(--color-fg-muted); font-size: .8em; }
+.dr-episode-summary { max-width: 70ch; display: grid; gap: 8px; }
+.dr-episode-summary p { margin: 0; line-height: 1.6; }
+.dr-episode-src { font-size: 12px; }
+.dr-ep-chances { max-width: 560px; }
+.dr-ep-chances td.num { white-space: nowrap; }
+.dr-ep-move { font-size: 12px; margin-left: 4px; color: var(--color-fg-muted); }

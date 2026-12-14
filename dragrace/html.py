@@ -27,6 +27,10 @@ def clean_text(el: Tag | str | None) -> str:
             sup.decompose()
         for style in el.find_all(["style", "link"]):
             style.decompose()
+        # the interlanguage-link template ({{ill}}) adds " [es]" after a red link: not part of the name
+        for span in el.find_all("span", class_="noprint"):
+            if span.find("a", rel="mw:WikiLink/Interwiki"):
+                span.decompose()
         el = el.get_text(" ")
     text = unicodedata.normalize("NFC", el).replace("\xa0", " ")
     text = re.sub(r"\[\s*(\d+|[a-z]|note \d+|lower-alpha \d+)\s*\]", "", text)

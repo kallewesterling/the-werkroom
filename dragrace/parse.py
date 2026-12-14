@@ -284,6 +284,12 @@ def _team_cell(cell: Cell | None, teams: dict[str, list[str]], resolver: CastRes
     return team, [(k, k) for k in (performers or members)]
 
 
+def split_title(text: str) -> dict:
+    """An episode title, and its translation where the page gives both ("Title" "AltTitle", as in España)."""
+    parts = re.split(r'["“”]\s+["“”]', text.strip('"“” '), maxsplit=1)
+    return {"title": parts[0], "title_alt": parts[1] if len(parts) > 1 else None}
+
+
 def parse_song(cell: Cell | None) -> dict:
     if cell is None:
         return {"song": None, "artist": None, "song_wiki": None, "artist_wikis": []}
@@ -524,7 +530,7 @@ def parse_episodes(tables: list[Tag], data: SeasonData, resolver: CastResolver) 
                     "season_id": data.season_id,
                     "episode": int(m.group()),
                     "episode_overall": int(overall.group()) if overall else None,
-                    "title": clean_text(col("title")).strip('"“”'),
+                    **split_title(clean_text(col("title"))),
                     "air_date": clean_text(date_el) if date_el else None,
                     "air_date_text": re.sub(r"\(.*?\)", "", clean_text(col("air_date"))).strip() or None,
                     "summary": None,

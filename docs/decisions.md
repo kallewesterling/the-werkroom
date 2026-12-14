@@ -1745,3 +1745,25 @@ The Stories page gains three stories, each worked out from the data as it is rea
   MacDonald", 1706), and the story's note says so.
 
 The song-age bands are shared with the chart (`window.drSongAgeBands`), so the two can't disagree.
+
+## 2026-12-13: Richer episode pages; two parser fixes
+
+**Episode view.** Each episode now also shows:
+- **The mini-challenge and the runway theme**, where the page gives them.
+- **"What happened":** Wikipedia's episode summary, credited (CC BY-SA 4.0) under it.
+- **Chances, before and after:** each queen's chance of winning the season after the episode before and
+  after this one, with the change (the placement model's frontrunners).
+
+The summaries and the mini-challenge and runway are a separate dataset, `episode_details` (867 rows, about
+660 KB), loaded only by the episode view, so `episodes.json`, which most pages load, stays small.
+
+**Bilingual titles.** España's episode list gives a title and its Spanish original ("Title" "AltTitle"),
+which came out as one string with a quote in the middle. `split_title` splits them: `episodes.title_alt`
+keeps the original, and the page shows it in brackets. 115 titles changed.
+
+**Interlanguage tags.** Wikipedia's `{{ill}}` template follows a red link with " [es]" pointing to another
+language's article, and `clean_text` kept the tag as part of the name. It is now dropped everywhere. Fixed:
+- 43 song titles ("La zarzamora [es]" → "La zarzamora");
+- guest judges' and Snatch Game roles' names;
+- one queen, Laca Udilla (España 5): her id was `laca-udilla-es`, and is now `laca-udilla`, which also lets
+  her Wikidata item match (Q136758439). Old links to her by the old id no longer open her page.

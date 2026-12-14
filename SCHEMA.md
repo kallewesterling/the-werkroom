@@ -176,7 +176,7 @@ default table otherwise. Each season's legend is in `placement_codes`.
 `season_id`, `code`, `description`: each season's legend, for auditing the mapping.
 
 ### `episodes`
-`season_id`, `episode`, `episode_overall`, `title`, `air_date` (ISO), `air_date_text`,
+`season_id`, `episode`, `episode_overall`, `title`, `title_alt` (the title in the show's own language, where Wikipedia gives both, as in España; else null), `air_date` (ISO), `air_date_text`,
 `viewers`, `viewers_unit` (only where the page has a ratings table), `summary`,
 `main_challenge`, `challenge_type`, `mini_challenge`, `runway_theme`, `wikidata_qid`
 

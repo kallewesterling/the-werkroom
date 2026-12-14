@@ -811,6 +811,11 @@
       "datatype": "string"
      },
      {
+      "name": "title_alt",
+      "titles": "title_alt",
+      "datatype": "string"
+     },
+     {
       "name": "air_date",
       "titles": "air_date",
       "datatype": "date"
