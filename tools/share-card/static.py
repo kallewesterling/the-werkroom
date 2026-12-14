@@ -11,6 +11,8 @@ and episodes, never its results or lip syncs.
 from __future__ import annotations
 
 import html
+import re
+import unicodedata
 from datetime import date
 
 RECENT_DAYS = 14   # as in web/js/spoilers.js
@@ -58,7 +60,7 @@ def head(title: str, desc: str, canonical: str, image: str, ld_json: str, depth:
 </head>
 <body>
 <header class="top"><a class="brand" href="{up}index.html"><span aria-hidden="true">✦</span> The Werkroom</a>
-<nav aria-label="The site"><a href="{up}../">Charts and models</a> · <a href="{up}index.html">Every queen and season</a></nav></header>
+<nav aria-label="The site"><a href="{up}../">Charts and models</a> · <a href="{up}index.html">Every queen and season</a> · <a href="{up}songs.html">Songs and artists</a></nav></header>
 <main>
 """
 
@@ -107,7 +109,7 @@ def queen_body(qid: str, name: str, rs: list[dict], S: dict, off: set, lipsyncs:
             me = next(q for q in l["queens"] if q.get("queen_id") == qid)
             others = [q for q in l["queens"] if q.get("queen_id") != qid and q.get("name")]
             vs = ", ".join(f'<a href="{e(q["queen_id"])}.html">{e(q["name"])}</a>' if q.get("queen_id") else e(q["name"]) for q in others)
-            song = f"“{e((l.get('song') or '?').strip())}”" + (f" by {e(l['artist'])}" if l.get("artist") else "")
+            song = song_html(l)
             items.append(f'<li><a href="../s/{e(l["season_id"])}.html">{e(short(S[l["season_id"]]))}</a>, episode {l["episode"]}: {song}'
                          + (f" against {vs}" if vs else "") + f" — {e(RESULT.get(me.get('result'), me.get('result') or ''))}</li>")
         out.append(f"<h2>Her lip syncs</h2><ul class=ls>{''.join(items)}</ul>")
@@ -129,6 +131,7 @@ def elsewhere_html(links: list[dict]) -> str:
 def season_body(sid: str, s: dict, cast: list[dict], episodes: list[dict], lipsyncs: list[dict], secret: bool, desc: str,
                 prev_next: tuple, elsewhere: list[dict], rank_text, short) -> str:
     out = [f"<h1>{e(s['label'])}</h1>", f'<p class="lede">{e(desc)}</p>',
+           f'<p class=small>Part of <a href="../f/{e(s["franchise_id"])}.html">{e(s["franchise"])}</a>.</p>',
            f'<p><a class="btn" href="{e(site({"tab": "seasons", "season": sid}))}">The full season, with charts</a></p>']
     if secret:
         out.append('<p class="note">This season is airing or has just ended, so its results are left out here. '
@@ -155,7 +158,7 @@ def season_body(sid: str, s: dict, cast: list[dict], episodes: list[dict], lipsy
             qs = " vs ".join((f'<b><a href="../q/{e(q["queen_id"])}.html">{e(q["name"])}</a></b>' if q.get("result") in ("won", "tie_won")
                               else f'<a href="../q/{e(q["queen_id"])}.html">{e(q["name"])}</a>') if q.get("queen_id") else e(q.get("name") or "?")
                              for q in l.get("queens") or [])
-            song = f"“{e((l.get('song') or '?').strip())}”" + (f" by {e(l['artist'])}" if l.get("artist") else "")
+            song = song_html(l)
             items.append(f"<li>Episode {l['episode']}: {song} — {qs}</li>")
         out.append(f"<h2>Lip syncs</h2><p class=small>Winners in bold.</p><ul class=ls>{''.join(items)}</ul>")
     nav = []
@@ -169,13 +172,111 @@ def season_body(sid: str, s: dict, cast: list[dict], episodes: list[dict], lipsy
     return "\n".join(out)
 
 
-def index_page(seasons_by_franchise: list[tuple[str, list[tuple[str, str]]]], queens: list[tuple[str, str]], site_url: str) -> str:
+# ---------- songs, artists and franchises: the same keys as the interactive site (common.js:
+# drSlug, drArtists, drSongKey), so a plain page and its interactive page share an address
+
+def slug(x: str | None) -> str:
+    t = unicodedata.normalize("NFD", str(x or ""))
+    t = "".join(c for c in t if not unicodedata.combining(c)).lower().replace("&", " and ")
+    return re.sub(r"[^a-z0-9]+", "-", t).strip("-")
+
+
+def artists_of(credit: str | None) -> list[str]:
+    """The artists in a credit: "Lady Gaga & Beyoncé" -> both (as drArtists in common.js)."""
+    parts = re.split(r"\s*(?:,|&| and | ft\.? | feat\.? | featuring | x | with | vs\.? )\s*", str(credit or "").strip(), flags=re.I)
+    return list(dict.fromkeys(x.strip() for x in parts if x.strip()))
+
+
+def song_key(song: str, artist: str | None) -> str:
+    return f"{slug(song)}--{slug((artists_of(artist) or [''])[0])}"
+
+
+# the songs and artists that have a page (set by pages.py before any page is written), so
+# lip syncs on queen and season pages link to them
+SONG_PAGES: set[str] = set()
+
+
+def song_html(l: dict, up: str = "../") -> str:
+    """“Song” by Artist, the song linked to its page when it has one."""
+    title = (l.get("song") or "?").strip()
+    k = song_key(title, l.get("artist"))
+    t = f'<a href="{up}song/{e(k)}.html">“{e(title)}”</a>' if l.get("song") and k in SONG_PAGES else f"“{e(title)}”"
+    return t + (f" by {e(l['artist'])}" if l.get("artist") else "")
+
+
+def lipsync_line(l: dict, S: dict, short, up: str = "../") -> str:
+    """Season, episode and the queens (winners in bold), for a song's page."""
+    qs = " vs ".join((f'<b><a href="{up}q/{e(q["queen_id"])}.html">{e(q["name"])}</a></b>' if q.get("result") in ("won", "tie_won")
+                      else f'<a href="{up}q/{e(q["queen_id"])}.html">{e(q["name"])}</a>') if q.get("queen_id") else e(q.get("name") or "?")
+                     for q in l.get("queens") or [])
+    return f'<a href="{up}s/{e(l["season_id"])}.html">{e(short(S[l["season_id"]]))}</a>, episode {l["episode"]}: {qs}'
+
+
+def song_body(key: str, title: str, credit: str | None, year, ls: list[dict], S: dict, short, extra: list[dict]) -> str:
+    """ls: its lip syncs outside the spoiler window, oldest first."""
+    seasons = list(dict.fromkeys(short(S[l["season_id"]]) for l in ls))
+    by = " by " + ", ".join(f'<a href="../artist/{e(slug(a))}.html">{e(a)}</a>' for a in artists_of(credit)) if credit else ""
+    out = [f"<h1>“{e(title)}”</h1>",
+           f'<p class="lede">“{e(title)}”{by}{f" ({year})" if year else ""}: lip synced to {PLURAL(len(ls), "time")} on Drag Race'
+           + (f", first in {e(seasons[0])}" if seasons else "") + (f", most recently in {e(seasons[-1])}" if len(seasons) > 1 else "") + ".</p>",
+           f'<p><a class="btn" href="{e(site({"tab": "songs", "song": key}))}">The song on the main site</a></p>',
+           "<h2>Lip syncs</h2><p class=small>Winners in bold.</p><ul class=ls>"
+           + "".join(f"<li>{lipsync_line(l, S, short)}</li>" for l in ls) + "</ul>"]
+    out.append(elsewhere_html(extra))
+    return "\n".join(out)
+
+
+def artist_body(name: str, songs: list[tuple[str, str, int, int | None]], n_ls: int, extra: list[dict]) -> str:
+    """songs: (key, title, times, year), most used first."""
+    out = [f"<h1>{e(name)}</h1>",
+           f'<p class="lede">{e(name)} on Drag Race: {PLURAL(n_ls, "lip sync")} to {PLURAL(len(songs), "song")}.</p>',
+           f'<p><a class="btn" href="{e(site({"tab": "songs", "artist": slug(name)}))}">{e(name)} on the main site</a></p>',
+           "<h2>Songs</h2><ul class=ls>" + "".join(
+               f'<li><a href="../song/{e(k)}.html">“{e(t)}”</a>{f" ({y})" if y else ""}: {PLURAL(n, "lip sync")}</li>' for k, t, n, y in songs) + "</ul>"]
+    out.append(elsewhere_html(extra))
+    return "\n".join(out)
+
+
+def franchise_body(fid: str, name: str, ss: list[dict], off: set, short, n_queens: int) -> str:
+    """ss: its seasons, oldest first."""
+    years = [s.get("year") for s in ss if s.get("year")]
+    rows = [[f'<a href="../s/{e(s["season_id"])}.html">{e(s["label"])}</a>', str(s.get("year") or ""), str(s.get("n_queens") or ""),
+             ("results hidden (airing, or just ended)" if s["season_id"] in off
+              else (f'<a href="../q/{e(s["winner_id"])}.html">{e(s["winner"])}</a>' if s.get("winner_id") else e(s.get("winner") or "–")))]
+            for s in ss]
+    span = f"{min(years)}–{max(years)}" if len(set(years)) > 1 else str(years[0]) if years else ""
+    out = [f"<h1>{e(name)}</h1>",
+           f'<p class="lede">{e(name)}: {PLURAL(len(ss), "season")}{f" ({span})" if span else ""}, {PLURAL(n_queens, "queen")}.</p>',
+           f'<p><a class="btn" href="{e(site({"tab": "franchises", "franchise": fid}))}">The franchise on the main site, with charts</a></p>',
+           "<h2>Seasons</h2>" + table(["Season", "Year", "Queens", "Winner"], rows, f"The seasons of {name}", nums={1, 2})]
+    return "\n".join(out)
+
+
+def songs_index(songs: list[tuple[str, str, str]], artists: list[tuple[str, str]], site_url: str) -> str:
+    """Every song (A to Z, with its artist) and every artist with a page."""
+    out = [head("Every song and artist", "Every song lip synced to on Drag Race, and every artist, each with its own page.",
+                site_url + "share/songs.html", "", "", depth=1),
+           "<h1>Every song and artist</h1>",
+           '<p class="lede">Every song lip synced to on Drag Race, A to Z, and every artist. '
+           'Songs from seasons airing right now are added once their results are no longer spoilers.</p>',
+           "<h2>Songs</h2><ul class=cols>" + "".join(f'<li><a href="song/{e(k)}.html">{e(t)}</a> <span class=small>{e(a)}</span></li>' for k, t, a in songs) + "</ul>",
+           "<h2>Artists</h2><ul class=cols>" + "".join(f'<li><a href="artist/{e(k)}.html">{e(n)}</a></li>' for k, n in artists) + "</ul>",
+           FOOT]
+    return "\n".join(out)
+
+
+def index_page(seasons_by_franchise: list[tuple[str, list[tuple[str, str]]]], queens: list[tuple[str, str]], site_url: str,
+               franchises: list[tuple[str, str]] = ()) -> str:
     """Every season (by franchise) and every queen (A to Z), linked: one page that reaches them all."""
     out = [head("Every queen and season", "Every Drag Race season and queen in The Werkroom's data, each with its own page.",
                 site_url + "share/index.html", "", "", depth=1),
            "<h1>Every queen and season</h1>",
            '<p class="lede">Each season and each queen has a page of her own here: records, placements and lip syncs as plain text. '
-           'The <a href="../">charts, maps and models</a> are on the main site.</p>', "<h2>Seasons</h2>"]
+           'The <a href="../">charts, maps and models</a> are on the main site. '
+           'So are <a href="songs.html">every song and artist</a>, with pages of their own.</p>']
+    if franchises:
+        out.append("<h2>Franchises</h2><ul class=cols>" + "".join(f'<li><a href="f/{e(f)}.html">{e(n)}</a></li>' for f, n in franchises) + "</ul>")
+    out.append("<h2>Seasons</h2>")
     for fr, ss in seasons_by_franchise:
         out.append(f"<h3>{e(fr)}</h3><ul class=cols>" + "".join(f'<li><a href="s/{e(sid)}.html">{e(lab)}</a></li>' for sid, lab in ss) + "</ul>")
     out.append("<h2>Queens, A to Z</h2><ul class=cols>" + "".join(f'<li><a href="q/{e(q)}.html">{e(n)}</a></li>' for q, n in queens) + "</ul>")

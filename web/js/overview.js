@@ -616,6 +616,7 @@
     { key: 'older', label: 'Older', long: 'older (11–25 years old)', test: (a) => a > 10 && a <= 25 },
     { key: 'classic', label: 'Classic', long: 'classic (over 25 years old)', test: (a) => a > 25 },
   ];
+  window.drSongAgeBands = AGES;   // the stories use the same bands
   const MIN_AGES = 8;   // a franchise or season with fewer dated lip syncs is left out: too few to say
   // a sequential ramp in one hue, light (new) to dark (classic)
   const ageFill = (i) => `color-mix(in srgb, ${dash.colors[0]} ${[28, 52, 76, 100][i]}%, var(--color-bg))`;
@@ -908,3 +909,29 @@
     }));
   }
 })();
+
+// ---------- Airing now (the Overview): each season still airing, linked to its This week section.
+// Names and episode counts only, never a result, so it is safe whatever the spoiler settings.
+(function () {
+  dash.draw('airing-now', (el) => {
+    const s = dash.raw('seasons'), e = dash.raw('episodes');
+    if (s.status !== 'ok') { el.replaceChildren(); return; }
+    if (e.status !== 'ok') dash.data('episodes');   // load it; the redraw comes when it arrives
+    const airing = s.data.filter((r) => r.airing);
+    if (!airing.length) { el.replaceChildren(); return; }
+    const hidden = drHidden() || new Set();
+    const today = new Date().toISOString().slice(0, 10);
+    const mk = (tag, cls, text) => { const x = document.createElement(tag); if (cls) x.className = cls; if (text != null) x.textContent = text; return x; };
+    const label = mk('span', 'dr-airing-label', 'Airing now');
+    const list = mk('ul');
+    airing.forEach((r) => {
+      const aired = e.status === 'ok' ? e.data.filter((x) => x.season_id === r.season_id && x.air_date && x.air_date <= today).length : null;
+      const a = drLink('', { tab: 'seasons', season: r.season_id });
+      a.href += '#this-week';
+      a.append(mk('b', null, r.label), mk('span', null, `${aired ? `${aired} episode${aired > 1 ? 's' : ''} in · ` : ''}${hidden.has(r.season_id) ? 'this week’s chances, behind a spoiler warning' : 'this week’s chances'} →`));
+      const li = mk('li'); li.append(a); list.append(li);
+    });
+    el.replaceChildren(label, list);
+  });
+})();
+

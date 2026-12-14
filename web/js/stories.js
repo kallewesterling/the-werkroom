@@ -155,6 +155,131 @@
       more: { label: 'Is anyone a better lip syncer? (the model)', to: { tab: 'models' }, hash: 'lipsync' },
       plain: { label: 'Strength ratings, in plain words', hash: 'pm-strength' },
     },
+    {
+      id: 'snatch-game', title: 'Snatch Game',
+      lede: 'The celebrity impersonation challenge: who gets played most, who won it, and whether winning it wins the season.',
+      needs: ['episodes', 'roles', 'track_records', 'seasons', 'season_records'],
+      steps: () => {
+        const sg = new Set(dash.data('episodes').data.filter((e) => e.challenge_type === 'snatch_game' && drBy('seasons', 'season_id').has(e.season_id)).map((e) => `${e.season_id}:${e.episode}`));
+        const roles = dash.data('roles').data.filter((r) => sg.has(`${r.season_id}:${r.episode}`));
+        const played = d3.rollups(roles, (v) => v, (r) => r.role).map(([role, v]) => ({ role, v })).sort((a, b) => b.v.length - a.v.length || a.role.localeCompare(b.role));
+        const top = played.slice(0, 8);
+        const wins = dash.data('track_records').data.filter((t) => t.placement === 'win' && sg.has(`${t.season_id}:${t.episode}`));
+        const crowned = new Set(dash.data('season_records').data.filter((r) => r.is_winner).map((r) => `${r.season_id}:${r.queen_id}`));
+        const finished = new Set(dash.data('season_records').data.filter((r) => r.is_winner).map((r) => r.season_id));
+        const decided = wins.filter((t) => finished.has(t.season_id));
+        const k = decided.filter((t) => crowned.has(`${t.season_id}:${t.queen_id}`)).length;
+        const roleOf = new Map(roles.map((r) => [`${r.season_id}:${r.episode}:${r.queen_id}`, r.role]));
+        const recent = wins.filter((t) => roleOf.has(`${t.season_id}:${t.episode}:${t.queen_id}`)).sort((a, b) => ((drBy('seasons', 'season_id').get(b.season_id) || {}).premiere_date || '').localeCompare((drBy('seasons', 'season_id').get(a.season_id) || {}).premiere_date || '')).slice(0, 8);
+        const out = [{
+          h: 'The most impersonated',
+          say: [`Across ${plural(sg.size, 'Snatch Game')}, queens played ${plural(played.length, 'different celebrity', 'different celebrities')}. These came back most often:`],
+          viz: bars(top.map((p) => ({ label: p.role, value: p.v.length, text: plural(p.v.length, 'time') }))),
+          note: 'Times each celebrity was played in Snatch Game, in every franchise.',
+        }, {
+          h: 'Does winning Snatch Game win the season?',
+          say: [`${k} of ${decided.length} Snatch Game winners in finished seasons (${pct(k, decided.length)}%) went on to win the season. A queen picked at random from those casts would win about ${Math.round(100 * d3.mean([...new Set(decided.map((t) => t.season_id))], (sid) => 1 / dash.data('season_records').data.filter((r) => r.season_id === sid).length))}% of the time. But Snatch Game winners are usually strong all season. `],
+          note: null,
+        }, {
+          h: 'Recent winners, and whom they played',  // those whose part is recorded
+          say: [names(recent.map((t) => { const s = mk('span'); s.append(queenA(t.queen_id, t.queen), ` as ${roleOf.get(`${t.season_id}:${t.episode}:${t.queen_id}`)} (`, seasonA(t.season_id), ')'); return s; })), '.'],
+        }];
+        // beyond the record: the challenge model's estimate, in plain words
+        const cc = dash.data('challenge_crown');
+        if (cc.status === 'ok') {
+          const r = cc.data.find((x) => x.kind === 'snatch_game');
+          if (r) out[1].say.push(...(r.lo < 0 && r.hi > 0
+            ? ['Compared with queens whose records were otherwise as good, winning Snatch Game adds nothing clear: the model’s range for its extra effect includes zero (', plainA('what that means', 'pm-sure'), ').']
+            : ['Even compared with queens whose records were otherwise as good, Snatch Game winners win more often (', plainA('how sure', 'pm-sure'), ').']));
+        }
+        return out;
+      },
+      ask: ['won Snatch Game and won the season', 'who won the most snatch games', 'Who did Jinkx Monsoon play in Snatch Game?'],
+      more: { label: 'Strength by kind of challenge (the model)', to: { tab: 'models' }, hash: 'challenges' },
+    },
+    {
+      id: 'invited-back', title: 'Who gets invited back?',
+      lede: 'Which queens come back for All Stars and the versus seasons: by how they placed, by how famous they became, and who returned to win.',
+      needs: ['casting_by_placement', 'fame_by_views', 'career_seasons', 'seasons'],
+      steps: () => {
+        const by = dash.data('casting_by_placement').data;
+        const label = { winner: 'Winners', 'top quarter': 'Top quarter', 'second quarter': 'Second quarter', 'bottom half': 'Bottom half' };
+        const fame = dash.data('fame_by_views').data;
+        const S = drBy('seasons', 'season_id');
+        const cs = dash.data('career_seasons').data.filter((r) => r.cast && S.has(r.season_id));
+        const byQ = d3.group(cs, (r) => r.queen_id);
+        const back = cs.filter((r) => r.is_winner && S.get(r.season_id).format !== 'main').map((r) => {
+          const before = (byQ.get(r.queen_id) || []).filter((x) => S.get(x.season_id).format === 'main' && (S.get(x.season_id).premiere_date || '') < (S.get(r.season_id).premiere_date || '') && x.final_rank != null);
+          const best = before.length ? before.reduce((a, b) => (a.final_rank <= b.final_rank ? a : b)) : null;
+          return { r, best };
+        }).filter((x) => x.best).sort((a, b) => b.best.final_rank - a.best.final_rank);
+        const winner = by.find((x) => x.placement === 'winner'), topq = by.find((x) => x.placement === 'top quarter');
+        const none = fame.find((x) => x.group === 'no article then');
+        const known = fame.filter((x) => x !== none);
+        return [{
+          h: 'The top of the cast, but not the winner',
+          say: [`Of queens from main seasons that premiered at least three years ago, ${Math.round(100 * topq.share_cast)}% of those who placed in the top quarter were cast again, against ${Math.round(100 * winner.share_cast)}% of winners. A winner has already won; the near-misses are the ones the show brings back.`],
+          viz: bars(by.map((x) => ({ label: label[x.placement] || x.placement, value: 100 * x.share_cast, text: `${Math.round(100 * x.share_cast)}% of ${x.n}` })), { max: 100 }),
+          note: 'Share cast again in an All Stars or versus season, by placement in her first main season.',
+        }, {
+          h: 'Fame helps, up to a point',
+          say: [`Queens with no English Wikipedia article in the year after their finale were almost never cast again (${Math.round(100 * none.share_cast)}%). Among those with one, how many people read it made little difference: ${known.map((x) => `${Math.round(100 * x.share_cast)}%`).join(', ')} from the least read third to the most. Having an article at all goes with being cast again; how many people read it doesn't.`],
+          viz: bars(fame.map((x) => ({ label: x.group.replace(/^./, (c) => c.toUpperCase()), value: 100 * x.share_cast, text: `${Math.round(100 * x.share_cast)}% of ${x.n}` })), { max: 100 }),
+          note: 'Share cast again, by her Wikipedia article’s views in the 12 months after her finale (from mid-2015).',
+        }, {
+          h: 'Coming back to win',
+          say: [`${plural(back.length, 'queen')} won an All Stars or versus season after a main season. The ones who came from furthest down:`],
+          viz: bars(back.slice(0, 8).map(({ r, best }) => { const l = mk('span'); l.append(queenA(r.queen_id, r.name), ', ', seasonA(r.season_id)); return { label: l, value: best.final_rank, text: `placed ${drRankText ? drRankText(best.final_rank) : best.final_rank} on ${drSeasonTag(best.season_id)}` }; })),
+          note: 'Her best placement in a main season before the season she won.',
+        }];
+      },
+      ask: ['queens who won All Stars', 'Who has competed in the most seasons?', 'returned and won'],
+      more: { label: 'The casting model, in full', to: { tab: 'models' }, hash: 'casting' },
+    },
+    {
+      id: 'song-age', title: 'New hits or classics?',
+      lede: 'How old the lip sync songs are when the queens perform them, how that has changed, and the oldest and newest songs the show has used.',
+      needs: ['lipsyncs', 'seasons'],
+      steps: () => {
+        const S = drBy('seasons', 'season_id');
+        const B = window.drSongAgeBands;
+        const ls = dash.data('lipsyncs').data.filter((l) => l.song_year && S.has(l.season_id) && S.get(l.season_id).year)
+          .map((l) => ({ l, age: Math.max(0, S.get(l.season_id).year - l.song_year) }));
+        const band = (a) => B.findIndex((b) => b.test(a));
+        const n = ls.length;
+        const counts = B.map((b, i) => ls.filter((x) => band(x.age) === i).length);
+        const median = d3.median(ls, (x) => x.age);
+        const eras = [[2009, 2014], [2015, 2018], [2019, 2022], [2023, 2026]].map(([a, b]) => {
+          const xs = ls.filter((x) => S.get(x.l.season_id).year >= a && S.get(x.l.season_id).year <= b);
+          return { label: `${a}–${String(b).slice(2)}`, value: d3.median(xs, (x) => x.age) || 0, n: xs.length };
+        }).filter((x) => x.n);
+        // traditional songs carry the year they were written (Wikidata), not the recording's: left out here
+        const oldest = ls.filter((x) => x.l.song_year >= 1900).sort((a, b) => b.age - a.age || a.l.song.localeCompare(b.l.song)).slice(0, 6);
+        const newest = ls.filter((x) => x.age === 0);
+        const credit = (x) => { const s = mk('span'); s.append(window.drSongLink ? drSongLink(`“${x.l.song.trim()}”`, x.l.artist) : `“${x.l.song.trim()}”`, `, `, seasonA(x.l.season_id)); return s; };
+        return [{
+          h: 'How old is a lip sync song?',
+          say: [`Measured at the moment it was performed (the season’s year minus the song’s), the typical song is ${Math.round(median)} years old. Of ${drFmt(n)} lip syncs with a known song year:`],
+          viz: bars(B.map((b, i) => ({ label: b.long.replace(/^./, (c) => c.toUpperCase()), value: pct(counts[i], n), text: `${counts[i]} (${pct(counts[i], n)}%)` })), { max: 100 }),
+          note: 'Share of lip syncs by the song’s age when it was performed.',
+        }, {
+          h: 'Has the repertoire got older?',
+          say: [`The median age of the songs, by when the season aired: ${eras.map((e) => `${e.label}: ${Math.round(e.value)} years`).join('; ')}.`],
+          viz: bars(eras.map((e) => ({ label: e.label, value: e.value, text: `${Math.round(e.value)} years (${e.n} lip syncs)` }))),
+          note: 'Median age of the song at the lip sync, by the season’s year.',
+        }, {
+          h: 'The oldest songs',
+          say: ['The oldest songs the queens have lip synced to, by their age at the time:'],
+          viz: bars(oldest.map((x) => ({ label: credit(x), value: x.age, text: `${x.age} years (${x.l.song_year})` }))),
+          note: 'Age of the song when it was lip synced to. Traditional songs, dated by when they were written rather than recorded, are left out.',
+        }, {
+          h: 'Straight off the radio',
+          say: [`${plural(newest.length, 'lip sync')} used a song from the same year the season aired${newest.length ? ', among them ' : '.'}`, ...(newest.length ? [names(newest.slice(-5).map(credit)), '.'] : [])],
+        }];
+      },
+      ask: ['Who lip synced to Britney Spears?', 'lip syncs to Whitney Houston', 'lip syncs to Cher'],
+      more: { label: 'Every franchise and season, compared', to: { tab: 'songs' }, hash: 'song-ages' },
+    },
   ];
   window.drStories = STORIES.map((st) => ({ id: st.id, title: st.title }));   // the menu lists them
   const byId = new Map(STORIES.map((s) => [s.id, s]));
