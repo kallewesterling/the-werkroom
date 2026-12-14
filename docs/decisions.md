@@ -1698,3 +1698,21 @@ and put them in schema.org `sameAs`. The RDF gives queens `schema:sameAs` to the
 **Why:** the fan sites and the queens' own accounts are where readers go next, and linking them (with `sameAs`)
 helps search engines tie the pages to the right people. Coverage: 450 of 802 queens have at least one link beyond
 Wikipedia and Wikidata (see `report.json`'s `external_links` for counts by site).
+
+## 2026-12-13: This week, for seasons still airing
+
+An airing season's page opens with a **This week** section after its latest episode. It shows:
+- who won and who went home;
+- the favourite, the biggest rise and the biggest fall;
+- each queen's chance of winning, reaching the finale and going home next, with the change in points since the
+  episode before. A column is left out when it says nothing, such as everyone's sure place in the finale.
+
+The Overview has an **Airing now** strip that links to it.
+
+- **Spoilers.** The section draws from the filtered datasets, so it stays empty while the season is hidden. The strip
+  shows only names and episode counts, and says when the chances are behind a spoiler warning.
+- **No share card with results.** A shared link must never spoil anyone, so sharing uses the page's own link, and the
+  reader's settings decide.
+
+**Why:** a season on air is when people look things up every week. The models already gave chances after every
+episode, but they were buried in a chart halfway down the page.
