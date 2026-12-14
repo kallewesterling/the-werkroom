@@ -330,6 +330,15 @@ def main() -> None:
     elsewhere = defaultdict(list)   # (subject, id) -> its pages on other sites, in order
     for r in rows("elsewhere"):
         elsewhere[(r["s"], r["id"])].append(r)
+    # songs and artists with a page: lip syncs outside the spoiler window, by the site's own keys
+    all_ls_rows = rows("lipsyncs")
+    seen_ls = sorted((l for l in all_ls_rows if l.get("song") and l["song"].strip() not in ("", "TBA") and l["season_id"] in S and l["season_id"] not in off),
+                     key=lambda l: (order[l["season_id"]], l["season_id"], l["episode"], l.get("seq") or 0))
+    by_song = defaultdict(list)
+    for l in seen_ls:
+        by_song[static.song_key(l["song"].strip(), l.get("artist"))].append(l)
+    static.SONG_PAGES.clear()
+    static.SONG_PAGES.update(by_song)
     all_ls = rows("lipsyncs")
     ls_of_season = defaultdict(list)
     for l in all_ls:
@@ -456,16 +465,79 @@ def main() -> None:
             if data is not None:
                 changed += write(path, data)
 
+    # songs, artists and franchises: plain pages too, without cards (the site's picture stands in)
+    song_meta = {r["song_qid"]: r for r in rows("songs")}
+    artist_meta = {r["artist_qid"]: r for r in rows("artists")}
+    MB = "https://musicbrainz.org/"
+    wd_link = lambda q: [{"site": "Wikidata", "handle": None, "url": f"https://www.wikidata.org/wiki/{q}"}] if q else []
+    by_artist = defaultdict(lambda: {"name": None, "qid": None, "songs": defaultdict(list)})
+    songs_az, page_urls = [], []
+    for key, ls_ in by_song.items():
+        first = ls_[0]
+        title, credit = first["song"].strip(), first.get("artist")
+        qid = next((l["song_qid"] for l in ls_ if l.get("song_qid")), None)
+        year = next((l["song_year"] for l in ls_ if l.get("song_year")), None)
+        m = song_meta.get(qid) or {}
+        extra = wd_link(qid) + ([{"site": "MusicBrainz", "handle": None, "url": f"{MB}work/{m['musicbrainz_work']}"}] if m.get("musicbrainz_work")
+                                else [{"site": "MusicBrainz", "handle": None, "url": f"{MB}release-group/{m['musicbrainz_release_group']}"}] if m.get("musicbrainz_release_group") else [])
+        names = static.artists_of(credit)
+        for i, a in enumerate(names):
+            A = by_artist[static.slug(a)]
+            A["name"] = A["name"] or a
+            qids = first.get("artist_qids") or []
+            if len(qids) == len(names) and qids[i]:
+                A["qid"] = A["qid"] or qids[i]
+            A["songs"][key] = (title, len(ls_), year)
+        desc = f"“{title}”" + (f" by {credit}" if credit else "") + (f" ({year})" if year else "") + f": lip synced to {len(ls_)} time{'s' if len(ls_) != 1 else ''} on Drag Race."
+        ld = {"@type": "MusicComposition", "name": title, **({"sameAs": "http://www.wikidata.org/entity/" + qid} if qid else {})}
+        path = OUT / "song" / f"{key}.html"
+        wanted.add(path)
+        changed += write(path, static_page(f"“{title}”" + (f" by {credit}" if credit else ""), desc, "og.png", f"share/song/{key}.html", ld,
+                                           static.song_body(key, title, credit, year, ls_, S, short, extra)))
+        songs_az.append((key, title, credit or ""))
+        page_urls.append(f"share/song/{key}.html")
+    artists_az = []
+    for akey, A in by_artist.items():
+        if not akey:
+            continue
+        songs_ = sorted(((k, t, n, y) for k, (t, n, y) in A["songs"].items()), key=lambda x: (-x[2], x[1].lower()))
+        n_ls = sum(x[2] for x in songs_)
+        mb = (artist_meta.get(A["qid"]) or {}).get("musicbrainz_artist")
+        extra = wd_link(A["qid"]) + ([{"site": "MusicBrainz", "handle": None, "url": f"{MB}artist/{mb}"}] if mb else [])
+        desc = f"{A['name']} on Drag Race: {n_ls} lip sync{'s' if n_ls != 1 else ''} to {len(songs_)} song{'s' if len(songs_) != 1 else ''}, " \
+               + ", ".join(f"“{t}”" for _, t, _, _ in songs_[:3]) + (" and more." if len(songs_) > 3 else ".")
+        ld = {"@type": "Thing", "name": A["name"], **({"sameAs": "http://www.wikidata.org/entity/" + A["qid"]} if A["qid"] else {})}
+        path = OUT / "artist" / f"{akey}.html"
+        wanted.add(path)
+        changed += write(path, static_page(A["name"], desc, "og.png", f"share/artist/{akey}.html", ld, static.artist_body(A["name"], songs_, n_ls, extra)))
+        artists_az.append((akey, A["name"]))
+        page_urls.append(f"share/artist/{akey}.html")
+    songs_az.sort(key=lambda x: (x[1].lower(), x[0]))
+    artists_az.sort(key=lambda x: (x[1].lower(), x[0]))
+    changed += write(OUT / "songs.html", static.songs_index(songs_az, artists_az, SITE))
+    franchises_ = []
+    for fid, ss in sorted(by_fr.items(), key=lambda x: (x[1][0].get("premiere_date") or "", x[0])):
+        name = ss[0]["franchise"]
+        years = [s_.get("year") for s_ in ss if s_.get("year")]
+        desc = f"{name}: {len(ss)} season{'s' if len(ss) != 1 else ''}" + (f" ({min(years)}–{max(years)})" if len(set(years)) > 1 else "") + ", every season and its winner."
+        ld = {"@type": "TVSeries", "name": name}
+        path = OUT / "f" / f"{fid}.html"
+        wanted.add(path)
+        changed += write(path, static_page(name, desc, "og.png", f"share/f/{fid}.html", ld, static.franchise_body(fid, name, ss, off, short,
+                                                                                                        len({r["queen_id"] for r in recs if S[r["season_id"]]["franchise_id"] == fid}))))
+        franchises_.append((fid, name))
+        page_urls.append(f"share/f/{fid}.html")
+
     # the index of every queen and season page, its stylesheet, and the sitemap (search engines)
     fr_seasons = [(by_fr[f][0]["franchise"], [(s["season_id"], s["label"]) for s in by_fr[f]])
                   for f in sorted(by_fr, key=lambda f: (by_fr[f][0].get("premiere_date") or "", f))]
     queens_az = sorted(((q, sorted(rs, key=lambda r: order[r["season_id"]])[-1]["name"]) for q, rs in by_queen.items()),
                        key=lambda x: (x[1].lower(), x[0]))
     changed += write(OUT / "share.css", static.CSS)
-    changed += write(OUT / "index.html", static.index_page(fr_seasons, queens_az, SITE))
+    changed += write(OUT / "index.html", static.index_page(fr_seasons, queens_az, SITE, franchises_))
     built = json.loads((DATA / "summary.json").read_text())["meta"].get("data_built", "")[:10] or str(date.today())
     urls = [SITE, SITE + "share/index.html"] + [SITE + f"share/s/{sid}.html" for _, ss in fr_seasons for sid, _ in ss] \
-        + [SITE + f"share/q/{q}.html" for q, _ in queens_az]
+        + [SITE + f"share/q/{q}.html" for q, _ in queens_az] + [SITE + "share/songs.html"] + [SITE + u for u in page_urls]
     changed += write(ROOT / "web" / "sitemap.xml", static.sitemap(urls, built))
 
     stale = [p for p in OUT.glob("*/*") if p not in wanted]
@@ -474,7 +546,7 @@ def main() -> None:
     size = sum(p.stat().st_size for p in OUT.glob("*/*"))
     FLAGS.parent.mkdir(exist_ok=True)
     FLAGS.write_text(json.dumps(flags, ensure_ascii=False, indent=1))
-    print(f"share pages: {len(wanted) // 2} ({changed} files written, {len(stale)} removed), {size / 1e6:.1f} MB; "
+    print(f"share pages: {sum(1 for p in wanted if p.suffix == '.html')} ({changed} files written, {len(stale)} removed), {size / 1e6:.1f} MB; "
           f"{len(flags)} cards to look at -> {FLAGS.relative_to(ROOT)}")
 
 

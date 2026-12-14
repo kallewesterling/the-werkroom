@@ -800,3 +800,20 @@ html { background: radial-gradient(1200px 420px at 50% -120px, var(--dr-glow), t
   color: var(--color-fg); text-decoration: none; }
 .dr-elsewhere a:hover { border-color: var(--dr-accent); }
 .dr-elsewhere-handle { color: var(--color-fg-muted); }
+
+/* This week: an airing season's latest episode, its chances and how they moved */
+.dr-week.is-off { display: none; }
+.dr-week { border: 1px solid var(--color-border-line); border-left: 4px solid var(--dr-accent); border-radius: var(--cds-radius); padding: 16px 18px; background: var(--color-panel); }
+.dr-week h2 { margin-top: 0; }
+.dr-week-head { font-size: 16px; }
+.dr-week-table td.num { white-space: nowrap; }
+.dr-week-move { font-size: 12px; margin-left: 4px; color: var(--color-fg-muted); }
+.dr-airing:empty { display: none; }
+.dr-airing { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: 4px 0 18px; }
+.dr-airing-label { font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #fff; background: var(--dr-accent); padding: 3px 8px; border-radius: 99px; }
+.dr-airing ul { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; }
+.dr-airing a { display: inline-flex; flex-wrap: wrap; gap: 2px 8px; align-items: baseline; padding: 6px 12px; border: 1px solid var(--color-border-line); border-radius: var(--cds-radius);
+  background: var(--color-panel); color: var(--color-fg); text-decoration: none; font-size: 14px; }
+.dr-airing a:hover { border-color: var(--dr-accent); }
+.dr-airing a span { color: var(--color-fg-muted); font-size: 13px; }
+.dr-week-table { max-width: 640px; }

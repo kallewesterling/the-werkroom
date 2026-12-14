@@ -1699,6 +1699,39 @@ and put them in schema.org `sameAs`. The RDF gives queens `schema:sameAs` to the
 helps search engines tie the pages to the right people. Coverage: 450 of 802 queens have at least one link beyond
 Wikipedia and Wikidata (see `report.json`'s `external_links` for counts by site).
 
+## 2026-12-13: This week, for seasons still airing
+
+An airing season's page opens with a **This week** section after its latest episode. It shows:
+- who won and who went home;
+- the favourite, the biggest rise and the biggest fall;
+- each queen's chance of winning, reaching the finale and going home next, with the change in points since the
+  episode before. A column is left out when it says nothing, such as everyone's sure place in the finale.
+
+The Overview has an **Airing now** strip that links to it.
+
+- **Spoilers.** The section draws from the filtered datasets, so it stays empty while the season is hidden. The strip
+  shows only names and episode counts, and says when the chances are behind a spoiler warning.
+- **No share card with results.** A shared link must never spoil anyone, so sharing uses the page's own link, and the
+  reader's settings decide.
+
+**Why:** a season on air is when people look things up every week. The models already gave chances after every
+episode, but they were buried in a chart halfway down the page.
+
+## 2026-12-13: Plain pages for songs, artists and franchises
+
+Search engines index the plain pages in `web/share/`. Until now those covered only queens and seasons, so a search
+for a song ("Call Me Mother drag race") found nothing of ours. Now every song lip synced to has a plain page (915),
+every artist (622) and every franchise (26). There is an A to Z at `share/songs.html`, and everything is in the
+sitemap. Queen and season pages link each lip sync's song to its page, and season pages link their franchise.
+
+- **Spoilers.** Lip syncs from seasons in the spoiler window are left out. A song used only there gets no page until
+  the window passes. Franchise pages show "results hidden" for those seasons. `tests/test_share_pages.py` checks both.
+- **Same keys as the site.** The Python `slug`, `artists_of` and `song_key` port `drSlug`, `drArtists` and
+  `drSongKey`, so a plain page and its interactive page share an address. I checked all 1,047 lip syncs give the
+  same keys in both.
+- **No cards.** The site's own picture (`og.png`) stands in; drawing 1,500 more cards would add a lot of files for
+  little gain.
+
 ## 2026-12-13: Three more stories
 
 The Stories page gains three stories, each worked out from the data as it is read:

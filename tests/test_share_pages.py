@@ -1,5 +1,5 @@
-"""The plain queen and season pages (tools/share-card/static.py) never show a result of a season
-in the spoiler window, and the sitemap lists every page."""
+"""The plain pages (tools/share-card/static.py: queens, seasons, franchises, songs, artists) never
+show a result of a season in the spoiler window, and the sitemap lists every page."""
 
 import json
 import re
@@ -42,10 +42,27 @@ def test_queens_of_secret_seasons_show_no_results(off):
             assert f's/{r["season_id"]}.html">' not in page.split("Her lip syncs")[-1] or "Her lip syncs" not in page, r["queen_id"]
 
 
+def test_songs_and_artists_leave_out_secret_seasons(off):
+    # a song's or an artist's page never names a season in the spoiler window
+    for kind in ("song", "artist"):
+        for page in (SHARE / kind).glob("*.html"):
+            text = page.read_text()
+            for sid in off:
+                assert f"s/{sid}.html" not in text, (page.name, sid)
+
+
+def test_franchises_hide_secret_winners(off):
+    S = {s["season_id"]: s for s in rows("seasons")}
+    for sid in off:
+        page = (SHARE / "f" / f"{S[sid]['franchise_id']}.html").read_text()
+        row = page.split(f's/{sid}.html">', 1)[1].split("</tr>", 1)[0]
+        assert "results hidden" in row and "q/" not in row, sid
+
+
 def test_sitemap_lists_every_page():
     sm = ROOT / "web" / "sitemap.xml"
     if not sm.exists():
         pytest.skip("no sitemap")
     locs = set(re.findall(r"<loc>https://westerling\.nu/the-werkroom/(.*?)</loc>", sm.read_text()))
-    files = {f"share/{p.parent.name}/{p.name}" for p in SHARE.glob("[qs]/*.html")}
+    files = {f"share/{p.parent.name}/{p.name}" for kind in ("q", "s", "f", "song", "artist") for p in SHARE.glob(f"{kind}/*.html")}
     assert files <= locs
