@@ -1781,3 +1781,11 @@ Only 8 queens get candidates. The other 149 have no likely item on Wikidata, and
 we never edit Wikidata. Some candidates are listed under a real name (Harry Mulvany for Scarlett Harlett),
 and some may be someone else of the same name or style (Botota Fox for Stephanie Fox), so each needs a
 person's check.
+
+## 2026-12-15: A MusicBrainz rate limit is an error, not "not found"
+
+The 2026-12-15 refresh lost the song year of 13 lip syncs ("Zombieboy", "Too Much", "Dyosa", …). MusicBrainz
+answered 429/503 to four tries in a row, and `_search` then returned an empty list, which `match` read as "no
+such recording". The miss was cached, so the song would never be asked again. Now the last refusal raises,
+`years()` leaves the song out of the cache (as it already did for other network errors), and the next build
+asks again. The refresh worktree's cache had 14 such entries; they were removed by hand.

@@ -67,7 +67,8 @@ def _search(s, title: str, artist: str) -> list[dict]:
             continue
         r.raise_for_status()
         return r.json().get("recordings", [])
-    return []
+    # still rate-limited: an error, not an empty answer, or the song would be cached as not found
+    raise requests.HTTPError(f"MusicBrainz still busy ({r.status_code}) after {attempt + 1} tries")
 
 
 def match(title: str, artist: str, recordings: list[dict]) -> dict:
