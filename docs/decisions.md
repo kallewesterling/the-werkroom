@@ -1789,3 +1789,27 @@ answered 429/503 to four tries in a row, and `_search` then returned an empty li
 such recording". The miss was cached, so the song would never be asked again. Now the last refusal raises,
 `years()` leaves the song out of the cache (as it already did for other network errors), and the next build
 asks again. The refresh worktree's cache had 14 such entries; they were removed by hand.
+
+## 2026-12-15: Who came before; no data taken from earlier projects
+
+A "Who came before" section on Data & about (`#before`, also in the menu) credits the earlier Drag Race data work:
+- **Data:** Steve Miller's dragracer R package, Tanya Shapiro's drag-race project and rpdr-stats, which builds on it.
+- **Prediction:** Jezebel's 2013 survival analysis, Data for Progress's 2019 prediction competition and Teddy
+  Groves's ability model.
+- **The show as a network:** Neo4j's knowledge graph.
+
+**Reusing their data was considered and declined:**
+- **dragracer** (GPL-2, a software licence): US main seasons 1–14, all derived from Wikipedia, as ours are. Its one
+  extra, hand-entered "purported" dates of birth, is personal data about real people; we already have each
+  queen's age on the show.
+- **tashapiro/drag-race** has no licence, so all rights are reserved: not reusable without asking. Its extra,
+  Spotify audio features (valence, danceability…), also falls under Spotify's terms, and Spotify closed that
+  endpoint to new apps in late 2024.
+- **Data for Progress's** weekly viewer surveys (2019) were never published as data, as far as a search shows.
+
+**Possible later:** dragracer could serve as an independent check of our US results (agreement on placements),
+without redistributing it.
+
+Blog paragraph: fans have counted *Drag Race* for over a decade, mostly the US show, mostly frozen when a fan's
+season of interest ended. The Werkroom's difference is scope (every franchise), currency (a daily refresh) and
+linkage (Wikidata, MusicBrainz, a DOI), not the questions, which are often theirs.

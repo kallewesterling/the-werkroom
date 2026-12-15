@@ -826,3 +826,8 @@ html { background: radial-gradient(1200px 420px at 50% -120px, var(--dr-glow), t
 .dr-ep-chances { max-width: 560px; }
 .dr-ep-chances td.num { white-space: nowrap; }
 .dr-ep-move { font-size: 12px; margin-left: 4px; color: var(--color-fg-muted); }
+
+/* Who came before (Data & about) */
+.dr-prior { max-width: 75ch; }
+.dr-prior ul { display: grid; gap: 10px; padding-left: 1.2em; }
+.dr-prior li { line-height: 1.6; }
