@@ -1271,6 +1271,8 @@ ca-07-e02-02,gravy,Gravy,,lipsyncer,won,False
 ca-07-e02-02,guy-anabella,Guy Anabella,,lipsyncer,lost,True
 ca-07-e03-03,gravy,Gravy,,lipsyncer,lost,True
 ca-07-e03-03,pheromone-killz,Pheromone Killz,,lipsyncer,won,False
+ca-07-e04-04,carlotta-carlisle,Carlotta Carlisle,,lipsyncer,lost,True
+ca-07-e04-04,pheromone-killz,Pheromone Killz,,lipsyncer,won,False
 ca-vtw-01-e01-01,rita-baga,Rita Baga,,lipsyncer,lost,False
 ca-vtw-01-e01-01,vanity-milan,Vanity Milan,,lipsyncer,won,False
 ca-vtw-01-e02-02,icesis-couture,Icesis Couture,,lipsyncer,won,False
@@ -1632,6 +1634,12 @@ es-06-e08-08,coco-luna,Coco Luna,,lipsyncer,lost,True
 es-06-e08-08,kim-miller,Kim Miller,,lipsyncer,won,False
 es-06-e09-09,alma-desoul,Alma DeSoul,,lipsyncer,won,False
 es-06-e09-09,maitetxu-mia,Maitetxu Mia,,lipsyncer,lost,True
+es-06-e11-10,kim-miller,Kim Miller,,lipsyncer,no_result,False
+es-06-e11-11,buba-anorex,Buba Anorex,,lipsyncer,no_result,False
+es-06-e11-12,sorny,Sorny,,lipsyncer,no_result,False
+es-06-e11-13,alma-desoul,Alma DeSoul,,lipsyncer,no_result,False
+es-06-e11-14,alma-desoul,Alma DeSoul,,lipsyncer,lost,False
+es-06-e11-14,sorny,Sorny,,lipsyncer,won,False
 es-as-01-e01-01,drag-sethlas,Drag Sethlas,,lipsyncer,won,False
 es-as-01-e01-01,hornella-gongora,Hornella Góngora,,lipsyncer,lost,False
 es-as-01-e02-02,drag-sethlas,Drag Sethlas,,lipsyncer,lost,False

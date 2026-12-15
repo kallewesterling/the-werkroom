@@ -564,7 +564,6 @@ ca-06,star-doll,Star Doll,25,"Toronto, Ontario",,11th place,11.0,False,,,,Q172
 ca-06,paolo-perfeccion,Paolo Perfección,25,"Montreal, Quebec",,12th place,12.0,False,,,,Q340
 ca-07,batty-banks,Batty Banks,31,"Vancouver, British Colombia",Vancouver,TBA,,False,,,,Q24639
 ca-07,bliss,Bliss,25,"Vancouver, British Colombia",,TBA,,False,,,,Q24639
-ca-07,carlotta-carlisle,Carlotta Carlisle,38,"Deer Lake, Newfoundland and Labrador","Deer Lake, Newfoundland and Labrador",TBA,,False,,,,Q2674298
 ca-07,xenia-gould,Chiquita Mére,31,"Shediac, New Brunswick",Shediac,TBA,,False,,,,Q1009713
 ca-07,kara-juku,Kara Juku,31,"Vancouver, British Colombia",,TBA,,False,,,,Q24639
 ca-07,madee-lovegood,Madee Lovegood,30,"Toronto, Ontario",,TBA,,False,,,,Q172
@@ -572,6 +571,7 @@ ca-07,moh-dafok,Moh Dafok,36,"Montreal, Quebec",Montreal,TBA,,False,,,,Q340
 ca-07,paolo-perfeccion,Paolo Perfección,26,"Montreal, Quebec",,TBA,,False,,,,Q340
 ca-07,paris-matik,Paris Matik,24,"Toronto, Ontario",,TBA,,False,,,,Q172
 ca-07,pheromone-killz,Pheromone Killz,30,"Edmonton, Alberta",Edmonton,TBA,,False,,,,Q2096
+ca-07,carlotta-carlisle,Carlotta Carlisle,38,"Deer Lake, Newfoundland and Labrador","Deer Lake, Newfoundland and Labrador",10th place,10.0,False,,,,Q2674298
 ca-07,gravy,Gravy,22,"St. John’s, Newfoundland and Labrador","St. John's, Newfoundland and Labrador",11th place,11.0,False,,,,Q2082
 ca-07,guy-anabella,Guy Anabella,34,"Toronto, Ontario",Toronto,12th place,12.0,False,,,,Q172
 ca-vtw-01,ra-jah-o-hara,Ra'Jah O'Hara,36,"Dallas, United States",Dallas,Winner,1.0,True,"[""us-11"", ""us-as-06""]","[""9th place"", ""Runner-up""]",,Q16557
@@ -766,10 +766,10 @@ es-05,krystal-forever,Krystal Forever,52,"Caracas, Venezuela",Caracas,9th place,
 es-05,la-escandalo,La Escándalo,26,"Barcelona, Catalonia",,10th place,10.0,False,,,,Q1492
 es-05,eva-harrington,Eva Harrington,27,"Tenerife, Canary Islands",Tenerife,10th place,10.0,False,,,,Q40846
 es-05,nori,Nori,28,"Badajoz, Extremadura",Badajoz,12th place,12.0,False,,,,Q15679
-es-06,alma-desoul,Alma DeSoul,35,"Málaga, Andalusia",Málaga,TBA,,False,,,,Q8851
-es-06,buba-anorex,Buba Anorex,32,"Madrid, Community of Madrid",Madrid,TBA,,False,,,,Q2807
-es-06,kim-miller,Kim Miller,22,"Vigo, Galicia",Vigo,TBA,,False,,,,Q8745
-es-06,sorny,Sorny,31,"Madrid, Community of Madrid",,TBA,,False,,,,Q2807
+es-06,sorny,Sorny,31,"Madrid, Community of Madrid",Madrid,Winner,1.0,True,,,,Q2807
+es-06,alma-desoul,Alma DeSoul,35,"Málaga, Andalusia",Málaga,Runner-up,2.0,False,,,,Q8851
+es-06,buba-anorex,Buba Anorex,32,"Madrid, Community of Madrid",,3rd place,3.0,False,,,,Q2807
+es-06,kim-miller,Kim Miller,22,"Vigo, Galicia",Vigo,3rd place,3.0,False,,,,Q8745
 es-06,maitetxu-mia,Maitetxu Mia,47,"Gipuzkoa, Basque Country",Gipuzkoa,5th place,5.0,False,,,,Q95010
 es-06,coco-luna,Coco Luna,32,"Margarita Island, Venezuela",Margarita Island,6th place,6.0,False,,,,Q334738
 es-06,liak,Liak,33,"Murcia, Region of Murcia",Murcia,7th place,7.0,False,,,,Q12225
