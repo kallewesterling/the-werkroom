@@ -268,7 +268,7 @@ us-17-e15-22,us-17,15,22,360,Charli XCX,360 (song),"[""Charli XCX""]",Eliminated
 us-17-e15-23,us-17,15,23,APT.,"Rosé, Bruno Mars",Apt. (song),"[""Rosé (singer)"", ""Bruno Mars""]",Eliminated contestants,Suzie Toot,,,Q130554183,"[""Q27655344"", ""Q1450""]",wikipedia,2024,wikidata,
 us-17-e16-24,us-17,16,24,Abracadabra,Lady Gaga,Abracadabra (Lady Gaga song),"[""Lady Gaga""]",Final contestants,Onya Nurve,,,Q132120763,"[""Q19848""]",wikipedia,2025,wikidata,
 us-18-e01-01,us-18,1,1,Enough (Miami),Cardi B,Enough (Miami),"[""Cardi B""]",Top contestants,Nini Coco,,,Q124877271,"[""Q29033668""]",wikipedia,2024,wikidata,
-us-18-e02-02,us-18,2,2,Too Much,Dove Cameron,Too Much (Dove Cameron song),"[""Dove Cameron""]",Bottom contestants,,DD Fuego,,Q133091438,"[""Q13560423""]",wikipedia,,,
+us-18-e02-02,us-18,2,2,Too Much,Dove Cameron,Too Much (Dove Cameron song),"[""Dove Cameron""]",Bottom contestants,,DD Fuego,,Q133091438,"[""Q13560423""]",wikipedia,2025,musicbrainz,8f661169-148b-4913-9da5-203046c14633
 us-18-e03-03,us-18,3,3,Love in Real Life,Lizzo,Love in Real Life (song),"[""Lizzo""]",Bottom contestants,,Mandy Mango,,Q134068256,"[""Q16232225""]",wikipedia,2025,musicbrainz,36b117c1-21ad-4e88-9049-ee84bf22a2f1
 us-18-e04-04,us-18,4,4,Lights Camera Action,Kylie Minogue,Lights Camera Action (Kylie Minogue song),"[""Kylie Minogue""]",Bottom contestants,,Briar Blush,,Q130375985,"[""Q11998""]",wikipedia,2024,wikidata,
 us-18-e05-05,us-18,5,5,Pretty Ugly,Zara Larsson,Pretty Ugly (Zara Larsson song),"[""Zara Larsson""]",Top contestants,Juicy Love Dion / Mia Starr,,,Q134106392,"[""Q4177928""]",wikipedia,2025,wikidata,
@@ -360,7 +360,7 @@ us-as-07-e03-03,us-as-07,3,3,Green Light,Beyoncé,Green Light (Beyoncé song),"[
 us-as-07-e04-04,us-as-07,4,4, Love Will Save the Day (Jellybean/David Morales Remix),Whitney Houston,Love Will Save the Day,"[""Whitney Houston""]",Top All Stars,The Vivienne,,"{""Blocked"": ""Monét X Change""}",Q1571912,"[""Q34389""]",wikipedia,1988,wikidata,
 us-as-07-e05-05,us-as-07,5,5,Better in Color,Lizzo,,"[""Lizzo""]",Top All Stars,Jinkx Monsoon,,"{""Blocked"": ""The Vivienne""}",,"[""Q16232225""]",,2019,musicbrainz,656c2ded-9a9b-4555-9c9a-8b6c71410b59
 us-as-07-e06-06,us-as-07,6,6,Why'd You Come in Here Lookin' Like That,Dolly Parton,Why'd You Come in Here Lookin' Like That,"[""Dolly Parton""]",Top All Stars,The Vivienne,,"{""Blocked"": ""Jinkx Monsoon""}",Q7997692,"[""Q180453""]",wikipedia,1989,wikidata,
-us-as-07-e07-07,us-as-07,7,7,I Want Love,Jessie J,,"[""Jessie J""]",Top All Stars,Trinity the Tuck,,"{""Blocked"": ""Yvie Oddly""}",,"[""Q18814""]",,,,
+us-as-07-e07-07,us-as-07,7,7,I Want Love,Jessie J,,"[""Jessie J""]",Top All Stars,Trinity the Tuck,,"{""Blocked"": ""Yvie Oddly""}",,"[""Q18814""]",,2021,musicbrainz,0bd78d3d-db9e-40f7-a3f7-467154320096
 us-as-07-e08-08,us-as-07,8,8,Super Freak,Rick James,Super Freak,"[""Rick James""]",Top All Stars,Raja,,"{""Blocked"": ""Jaida Essence Hall""}",Q2454593,"[""Q248207""]",wikipedia,1981,wikidata,
 us-as-07-e09-09,us-as-07,9,9,The Night the Lights Went Out in Georgia,Dixie Carter as Julia Sugarbaker,,"[""Dixie Carter""]",Top All Stars,Monét X Change,,"{""Blocked"": ""Raja""}",,"[""Q240360""]",,1986,reviewed,
 us-as-07-e10-10,us-as-07,10,10,Kings & Queens,Ava Max,Kings & Queens (Ava Max song),"[""Ava Max""]",Top All Stars,Jinkx Monsoon,,"{""Blocked"": ""None""}",Q87429903,"[""Q56755505""]",wikipedia,2020,wikidata,
@@ -420,7 +420,7 @@ us-as-10-e12-17,us-as-10,12,17,"Whenever, Wherever",Shakira,"Whenever, Wherever"
 us-as-10-e12-18,us-as-10,12,18,It's Raining Men,The Weather Girls,It's Raining Men,"[""The Weather Girls""]",Top Two All Stars,Ginger Minj,,,Q2204587,"[""Q707161""]",wikipedia,1982,wikidata,
 us-as-11-e01-01,us-as-11,1,1,Such a Wicked Love,La Toya Jackson,Such a Wicked Love,"[""La Toya Jackson""]",Top All Stars,Morgan McMichaels,,,Q7632800,"[""Q217427""]",wikipedia,1988,wikidata,
 us-as-11-e02-02,us-as-11,2,2,Fergalicious,Fergie ft. will.i.am,Fergalicious,"[""Fergie (singer)"", ""Will.i.am""]",Top All Stars,A'keria C. Davenport,,,Q531715,"[""Q180004"", ""Q185610""]",wikipedia,2006,wikidata,
-us-as-11-e03-03,us-as-11,3,3,Zombieboy,Lady Gaga,Zombieboy,"[""Lady Gaga""]",Top All Stars,Dawn,,,Q133168814,"[""Q19848""]",wikipedia,,,
+us-as-11-e03-03,us-as-11,3,3,Zombieboy,Lady Gaga,Zombieboy,"[""Lady Gaga""]",Top All Stars,Dawn,,,Q133168814,"[""Q19848""]",wikipedia,2025,musicbrainz,19f14ffc-d801-4d77-82c0-ec63df2b21a4
 us-as-11-e04-04,us-as-11,4,4,No More Tears (Enough Is Enough),"Barbra Streisand, Donna Summer",No More Tears (Enough Is Enough),"[""Barbra Streisand"", ""Donna Summer""]",Top All Stars,Crystal Methyd,,,Q2317968,"[""Q4636"", ""Q908933""]",wikipedia,1979,wikidata,
 us-as-11-e05-05,us-as-11,5,5,Hazy Shade of Winter,The Bangles,A Hazy Shade of Winter,"[""The Bangles""]",Top All Stars,Silky Nutmeg Ganache,,,Q2716338,"[""Q214418""]",wikipedia,1966,wikidata,
 us-as-11-e06-06,us-as-11,6,6,Super Bass,Nicki Minaj,Super Bass,"[""Nicki Minaj""]",Top All Stars,Salina EsTitties,,,Q719712,"[""Q162202""]",wikipedia,2011,wikidata,
@@ -676,7 +676,7 @@ du-04-e01-01,du-04,1,1,Rush,Troye Sivan,Rush (Troye Sivan song),"[""Troye Sivan"
 du-04-e02-02,du-04,2,2,Freefallin,Zoë Badwi,Freefallin,"[""Zoë Badwi""]",Bottom contestants,,Olivia Dreams,,Q5500872,"[""Q4024856""]",wikipedia,2010,wikidata,
 du-04-e03-03,du-04,3,3,My Delirium,Ladyhawke,My Delirium,"[""Ladyhawke (musician)""]",Bottom contestants,,Karna Ford,,Q6945264,"[""Q237197""]",wikipedia,2008,wikidata,
 du-04-e04-04,du-04,4,4,What About Me,Moving Pictures,What About Me (Moving Pictures song),"[""Moving Pictures (band)""]",Bottom contestants,,Lucina Innocence,,Q7990944,"[""Q6927086""]",wikipedia,1982,wikidata,
-du-04-e05-05,du-04,5,5,Like a Girl Does,Peach PRC,,"[""Peach PRC""]",Bottom contestants,,Brenda Bressed,,,"[""Q105687525""]",,,,
+du-04-e05-05,du-04,5,5,Like a Girl Does,Peach PRC,,"[""Peach PRC""]",Bottom contestants,,Brenda Bressed,,,"[""Q105687525""]",,2023,musicbrainz,614c0b32-b2dd-4e4f-93ab-92dd7429812a
 du-04-e06-06,du-04,6,6,Talking Body,Tove Lo,Talking Body,"[""Tove Lo""]",Bottom contestants,,Max Drag Queen,,Q19413681,"[""Q15948790""]",wikipedia,2015,wikidata,
 du-04-e07-07,du-04,7,7,Searchin',Young Divas,Searchin' (I Gotta Find a Man),"[""Young Divas""]",Bottom contestants,,Nikita Iman,,Q7441698,"[""Q8058070""]",wikipedia,1983,wikidata,
 du-04-e08-08,du-04,8,8,Came Here for Love,"Sigala, Ella Eyre",Came Here for Love,"[""Sigala"", ""Ella Eyre""]",Finalists,Lazy Susan,,,Q30644267,"[""Q20973111"", ""Q15279395""]",wikipedia,2017,wikidata,
@@ -695,7 +695,7 @@ th-01-e04-04,th-01,4,4,Dhoom Dhoom,Tata Young,Dhoom Dhoom,"[""Tata Young""]",Con
 th-01-e05-05,th-01,5,5,Toxic,Britney Spears,Toxic (song),"[""Britney Spears""]",Contestants,,Petchra,,Q379751,"[""Q11975""]",wikipedia,2004,wikidata,
 th-01-e06-06,th-01,6,6,เพลงสุดท้าย (Last Song),Suda Chuenban,,[],Contestants,,Amadiva / JAJA,,,"[""Q13022830""]",,1985,reviewed,
 th-01-e07-07,th-01,7,7,Crazy in Love,Beyoncé ft. Jay-Z,Crazy in Love,"[""Beyoncé"", ""Jay-Z""]",Contestants,,B Ella,,Q148511,"[""Q36153"", ""Q62766""]",wikipedia,2003,wikidata,
-th-02-e01-01,th-02,1,1,Born Naked,RuPaul,,"[""RuPaul""]",Contestants,,M Stranger Fox,,,"[""Q705715""]",,,,
+th-02-e01-01,th-02,1,1,Born Naked,RuPaul,,"[""RuPaul""]",Contestants,,M Stranger Fox,,,"[""Q705715""]",,2014,musicbrainz,1cd91444-3c7e-4346-ad3b-6c23182c1f2e
 th-02-e02-02,th-02,2,2, I Will Survive หมอลำ (I Will Survive Mor Lam),Saisunee Sukkrit,I Will Survive,[],Contestants,,Silver Sonic,,Q1067670,,wikipedia,1978,wikidata,
 th-02-e03-03,th-02,3,3,ขอใจเธอแลกเบอร์โทร (Your Heart for My Number),Yinglee Srijumpol,,"[""Yinglee Srijumpol""]",Contestants,,Katy Killer,,,"[""Q13023055""]",,2012,reviewed,
 th-02-e04-04,th-02,4,4,จดหมายรักจากเมียเช่า (A Love Letter from a Wife),Mani Maniwan,,[],Contestants,,Kandy Zyanide,,,,,,,
@@ -709,7 +709,7 @@ th-02-e11-11,th-02,11,11,Last Dance,Selena,Last Dance (Donna Summer song),"[""Se
 th-03-e01-01,th-03,1,1,ผีเสื้อราตรี,2002 Ratree,,[],Contestants,,None,,,,,2001,reviewed,
 th-03-e02-02,th-03,2,2,บุ๋ง,Maria Lynn Ehren,,"[""Maria Poonlertlarp""]",Contestants,,Srirasha Hotsauce,,,"[""Q33952045""]",,2010,reviewed,
 th-03-e03-03,th-03,3,3,ฟ้ารักพ่อ (DILF),Badmixy ft. Yui Yardyer,,[],Contestants,,Kara Might,,,,,2023,reviewed,
-th-03-e04-04,th-03,4,4,Condragulations,RuPaul,,"[""RuPaul""]",Contestants,,Shortgun,,,"[""Q705715""]",,,,
+th-03-e04-04,th-03,4,4,Condragulations,RuPaul,,"[""RuPaul""]",Contestants,,Shortgun,,,"[""Q705715""]",,2020,musicbrainz,f1a250e0-ac5c-4572-96ff-38341413c194
 th-03-e05-05,th-03,5,5,Burning for You,Kratae R-Siam,,"[""Kratae R-Siam""]",Contestants,,Benze Diva,,,"[""Q13016085""]",,2023,reviewed,
 th-03-e06-06,th-03,6,6,We Are Beautiful,Silvy,,[],Contestants,,Siam Phusri,,,,,2022,musicbrainz,359b1677-cdb5-483d-b9dc-68c786e498a2
 th-03-e07-07,th-03,7,7,Music Lover,Marsha Vadhanapanich,,"[""Marsha Vadhanapanich""]",Contestants,,Gigi Ferocious,,,"[""Q3182888""]",,2005,reviewed,
@@ -760,7 +760,7 @@ es-03-e07-07,es-03,7,7,No controles,Olé Olé,No Controles,"[""Olé Olé (band)"
 es-03-e08-08,es-03,8,8,La niña,María Peláe,,"[""María Peláe""]",Contestants,,Bestiah,,,"[""Q111336885""]",,2022,musicbrainz,6b651b08-1f88-4c32-b072-add12250ff67
 es-03-e09-09,es-03,9,9,Vas a volverme loca,Natalia,,"[""Natalia (Spanish singer)""]",Contestants,,Clover Bish,,,"[""Q374138""]",,2002,musicbrainz,20973623-b41c-454f-8bed-084106d3f498
 es-03-e11-10,es-03,11,10,Punto de partida,Rocío Jurado,,"[""Rocío Jurado""]",Final contestants,Pitita,,,,"[""Q259152""]",,1989,reviewed,
-es-04-e01-01,es-04,1,1,Las 12,"Ana Mena, Belinda",,"[""Ana Mena"", ""Belinda Peregrín""]",Bottom contestants,,Shani LaSanta,,,"[""Q28933211"", ""Q232514""]",,,,
+es-04-e01-01,es-04,1,1,Las 12,"Ana Mena, Belinda",,"[""Ana Mena"", ""Belinda Peregrín""]",Bottom contestants,,Shani LaSanta,,,"[""Q28933211"", ""Q232514""]",,2022,musicbrainz,2b51b247-a957-41c5-b836-93f4be66b619
 es-04-e02-02,es-04,2,2,Cuando zarpa el amor,Camela,,"[""Camela""]",Bottom contestants,,Porca Theclubkid,,,"[""Q2934725""]",,2004,musicbrainz,238ad9a8-d2e0-4604-8e3a-440f908366e6
 es-04-e03-03,es-04,3,3,Loca,Malena Gracia,,"[""Malena Gracia""]",Bottom contestants,,Dita Dubois,,,"[""Q5944632""]",,2003,musicbrainz,3ae49653-6c7c-402b-a8fb-2a2c87400fdb
 es-04-e04-04,es-04,4,4,Antagonista,Belén Aguilera,,"[""Belén Aguilera""]",Bottom contestants,,Kelly Passa!?,,,"[""Q111311248""]",,2022,musicbrainz,91d623cc-96db-460d-b979-ca58efb620eb
@@ -810,7 +810,7 @@ es-as-01-e07-06,es-as-01,7,6,Pop,La Oreja de Van Gogh,,"[""La Oreja de Van Gogh"
 es-as-01-e07-07,es-as-01,7,7,Yo no soy esa,Rosa López,,"[""Rosa López""]",Final All Stars,Drag Sethlas,,"{""Winner"": ""Drag Sethlas""}",,"[""Q270817""]",,2012,musicbrainz,b159328e-db0e-4b71-90b1-c15ed583d976
 es-as-01-e07-08,es-as-01,7,8,Eloise,Tino Casal,Eloise (Paul Ryan song),"[""Tino Casal""]",Final All Stars,Drag Sethlas,,"{""Winner"": ""Drag Sethlas""}",Q3051637,"[""Q3058238""]",wikipedia,1968,wikidata,
 it-01-e01-01,it-01,1,1,Occhi di gatto,Cristina D'Avena,,"[""Cristina D'Avena""]",Contestants,,None,,Q3880650,"[""Q869804""]",reviewed,1985,wikidata,
-it-01-e02-02,it-01,2,2,Comprami,Viola Valentino,,"[""Viola Valentino""]",Contestants,,Ivana Vamp,,,"[""Q4013793""]",,1980,reviewed,
+it-01-e02-02,it-01,2,2,Comprami,Viola Valentino,,"[""Viola Valentino""]",Contestants,,Ivana Vamp,,,"[""Q4013793""]",,1979,musicbrainz,d0901393-90ae-4af9-9daa-271b447e2646
 it-01-e03-03,it-01,3,3, Fiesta (Spanish version),Raffaella Carrà,,"[""Raffaella Carrà""]",Contestants,,None,,,"[""Q266640""]",,2015,musicbrainz,9bdf3f9e-7ab4-4984-ac2c-90d9f521fa30
 it-01-e04-04,it-01,4,4,Champion,RuPaul,,"[""RuPaul""]",Contestants,,Enorma Jean,,,"[""Q705715""]",,2009,musicbrainz,097ae7e7-5916-4797-967a-c31e2a9ea5c3
 it-01-e04-05,it-01,4,5,Kobra,Donatella Rettore,,"[""Donatella Rettore""]",Contestants,,Divinity,,,"[""Q403587""]",,1980,musicbrainz,dee19204-c8d8-4f5b-9ecc-8ba184ead9fd
@@ -884,7 +884,7 @@ be-01-e01-01,be-01,1,1,Tous les mêmes,Stromae,Tous les mêmes,"[""Stromae""]",C
 be-01-e02-02,be-01,2,2,Je t'aime,Lara Fabian,Je t'aime (Lara Fabian song),"[""Lara Fabian""]",Contestants,,Amanda Tears,,Q46532809,"[""Q192655""]",wikipedia,1996,wikidata,
 be-01-e03-03,be-01,3,3,Pump Up the Jam,Technotronic,Pump Up the Jam,"[""Technotronic""]",Contestants,,Edna Sorgelsen,,Q1418324,"[""Q1344793""]",wikipedia,1989,wikidata,
 be-01-e04-04,be-01,4,4,Million Eyes,Loïc Nottet,Million Eyes (Loïc Nottet song),"[""Loïc Nottet""]",Contestants,,Mocca Bone,,Q27921612,"[""Q18439233""]",wikipedia,2016,wikidata,
-be-01-e05-05,be-01,5,5,The Feeling,"Gabry Ponte, Henri PFR",,"[""Gabry Ponte"", ""Henri PFR""]",Contestants,,Valenciaga,,,"[""Q468692"", ""Q44738788""]",,,,
+be-01-e05-05,be-01,5,5,The Feeling,"Gabry Ponte, Henri PFR",,"[""Gabry Ponte"", ""Henri PFR""]",Contestants,,Valenciaga,,,"[""Q468692"", ""Q44738788""]",,2021,musicbrainz,8976cf7d-d284-4030-afe5-f30941291cd4
 be-01-e06-06,be-01,6,6,J'aime la vie,Sandra Kim,J'aime la vie,"[""Sandra Kim""]",Contestants,,Peach,,Q934419,"[""Q231291""]",wikipedia,1986,wikidata,
 be-01-e07-07,be-01,7,7,Le Banana Split,Lio,Le Banana Split,"[""Lio (singer)""]",Contestants,,Mademoiselle Boop,,Q2881868,"[""Q462403""]",wikipedia,1979,wikidata,
 be-01-e08-08,be-01,8,8,Démons,Angèle ft. Damso,Démons,"[""Angèle (singer)"", ""Damso""]",Final contestants,Drag Couenne,,,Q111208370,"[""Q45192617"", ""Q26255308""]",wikipedia,2021,wikidata,
@@ -899,19 +899,19 @@ be-02-e08-08,be-02,8,8,Physical,Dua Lipa,Physical (Dua Lipa song),"[""Dua Lipa""
 be-02-e08-09,be-02,8,9,Warrior,Oscar and the Wolf,,"[""Oscar and the Wolf""]",Final contestants,La Veuve,,,Q115170077,"[""Q15880363""]",wikidata_performer,2022,reviewed,
 be-02-e08-10,be-02,8,10,Too Young,Hyphen Hyphen,,"[""Hyphen Hyphen""]",Final contestants,Alvilda,,,,"[""Q21520155""]",,2023,musicbrainz,11b71467-51dc-4f3d-ba6c-0f164710d232
 ph-01-e01-01,ph-01,1,1,Tala,Sarah Geronimo,Tala (song),"[""Sarah Geronimo""]",Contestants,,Prince,,Q30602258,"[""Q2333745""]",wikipedia,2017,wikidata,
-ph-01-e02-02,ph-01,2,2,I'm Feeling Sexy Tonight,Chona Cruz,,[],Contestants,,Corazon,,,,,,,
+ph-01-e02-02,ph-01,2,2,I'm Feeling Sexy Tonight,Chona Cruz,,[],Contestants,,Corazon,,,,,2010,musicbrainz,6f61f095-2cad-447e-bb50-c874189a1d68
 ph-01-e03-03,ph-01,3,3,Glamazon,RuPaul,,"[""RuPaul""]",Contestants,,Gigi Era,,,"[""Q705715""]",,2011,musicbrainz,0396d442-74af-4d16-90c1-45e3c4e5a7e8
 ph-01-e04-04,ph-01,4,4,Shine,Regine Velasquez,,"[""Regine Velasquez""]",Contestants,,Turing,,,"[""Q446854""]",,2005,musicbrainz,a22677b4-f347-4d32-8c45-f4b3f2abe156
 ph-01-e05-05,ph-01,5,5,Ate Sandali,Maris Racal,,"[""Maris Racal""]",Contestants,,Lady Morgana,,,"[""Q17386593""]",,2022,musicbrainz,5b457f2b-8ce4-4e00-8136-c31b2a3dfa51
 ph-01-e06-06,ph-01,6,6,Amakabogera,Maymay Entrata,,"[""Maymay Entrata""]",Contestants,,None,,,"[""Q27671269""]",,2021,musicbrainz,18d4d828-d5aa-4a2e-bdab-94ccfac7029f
 ph-01-e07-07,ph-01,7,7,Born Naked,RuPaul ft. Clairy Browne,,[],Contestants,,Viñas DeLuxe,,Q16244646,"[""Q5125404""]",wikipedia,2014,wikidata,
-ph-01-e08-08,ph-01,8,8,Dyosa,Yumi Lacsamana,Dyosa (Yumi Lacsamana song),[],Contestants,,Brigiding,,,,,,,
+ph-01-e08-08,ph-01,8,8,Dyosa,Yumi Lacsamana,Dyosa (Yumi Lacsamana song),[],Contestants,,Brigiding,,,,,2014,musicbrainz,8dc62dd3-80ce-42e9-95c5-3dd69a37bbb5
 ph-01-e09-09,ph-01,9,9,You'll Always Be My Number One,Vernie Varga,,"[""Vernie Varga""]",Contestants,,Minty Fresh,,,"[""Q133868926""]",,2010,musicbrainz,294d87e2-16d0-4b36-83e7-dde6c823fdd8
 ph-01-e10-10,ph-01,10,10,Sissy That Walk,RuPaul,,[],Contestants,Precious Paula Nicole,,,Q135274637,"[""Q705715""]",reviewed,2014,wikidata,
 ph-01-e10-11,ph-01,10,11,Call Me Mother,RuPaul,,[],Contestants,Marina Summers,,,Q30601943,"[""Q705715""]",wikipedia,2017,wikidata,
 ph-01-e10-12,ph-01,10,12,Sirena,Gloc-9 ft. Ebe Dancel,Sirena (Gloc-9 song),"[""Gloc-9""]",Contestants,Precious Paula Nicole,,,Q17012183,"[""Q3545248""]",wikipedia,2012,wikidata,
 ph-02-e01-01,ph-02,1,1,Here We Go,4th Impact,,"[""4th Impact""]",Contestants,,Nicole Pardaux,,,"[""Q23013446""]",,2022,musicbrainz,0d10b527-cfb8-4a06-b19c-9fc141a696ec
-ph-02-e02-02,ph-02,2,2,Unleash the Diva,4th Impact,,[],Contestants,,Astrid Mercury,,,"[""Q23013446""]",,,,
+ph-02-e02-02,ph-02,2,2,Unleash the Diva,4th Impact,,[],Contestants,,Astrid Mercury,,,"[""Q23013446""]",,2017,musicbrainz,fb973238-a466-4624-a2cf-a5173eafcb7a
 ph-02-e03-03,ph-02,3,3,Kitty Girl,RuPaul,,"[""RuPaul""]",Contestants,,Tiny DeLuxe,,,"[""Q705715""]",,2017,musicbrainz,5e6b2ae6-d59c-4bca-983a-815e80555625
 ph-02-e04-04,ph-02,4,4,Bongga Ka 'Day,Kim Molina,,"[""Kim Molina""]",Contestants,,Veruschka Levels,,,"[""Q24006724""]",,2016,musicbrainz,8d218ae1-9ab1-4d05-b3ac-5e482a7e7674
 ph-02-e05-05,ph-02,5,5,Gusto Ko Nang Bumitaw,Morissette,,"[""Morissette (singer)""]",Contestants,,Matilduh,,,"[""Q16149516""]",,2022,musicbrainz,5f7464dc-d8aa-4977-bb7b-4a5513a35e7d
@@ -925,7 +925,7 @@ ph-02-e10-12,ph-02,10,12,Kapangyarihan,iDolls,,[],Contestants,Captivating Katkat
 ph-03-e01-01,ph-03,1,1,Puede Ba,Maymay Entrata,,"[""Maymay Entrata""]",Contestants,Khianna,,,,"[""Q27671269""]",,2022,musicbrainz,68aae007-0752-4759-98ed-7fe7cf8f35a3
 ph-03-e02-02,ph-03,2,2,Nosi Balasi,Sampaguita,,"[""Sampaguita (singer)""]",Contestants,,None,,,"[""Q6118074""]",,2010,musicbrainz,cd586b30-646d-4e01-bad4-6f61088b056c
 ph-03-e03-03,ph-03,3,3,Miss Manila,Angeline Quinto,,"[""Angeline Quinto""]",Contestants,,Versex,,,"[""Q4762765""]",,2023,musicbrainz,50670165-fbd1-4deb-93e9-319037592032
-ph-03-e04-04,ph-03,4,4,Wag Kang Pabebe,Vice Ganda,,"[""Vice Ganda""]",Contestants,,Yudipota,,,"[""Q7925032""]",,,,
+ph-03-e04-04,ph-03,4,4,Wag Kang Pabebe,Vice Ganda,,"[""Vice Ganda""]",Contestants,,Yudipota,,,"[""Q7925032""]",,2015,musicbrainz,ab323ede-231d-4bfc-91b1-16ab42249a7d
 ph-03-e05-05,ph-03,5,5,Geronimo,RuPaul,,"[""RuPaul""]",Contestants,,J Quinn,,,"[""Q705715""]",,2014,musicbrainz,0ff4248d-e4fd-431f-b59a-ec8185bb7321
 ph-03-e06-06,ph-03,6,6,Dadalhin,Regine Velasquez,,"[""Regine Velasquez""]",Contestants,,John Fedellaga,,,"[""Q446854""]",,2001,musicbrainz,e0439dbb-1f6c-44f9-bd84-d366f61062dd
 ph-03-e07-07,ph-03,7,7,Get Your Rebel On,RuPaul,,[],Contestants,,Popstar Bench,,,"[""Q705715""]",,2011,musicbrainz,bed20b48-f5a7-4894-b535-5f1642458f1a
@@ -934,7 +934,7 @@ ph-03-e08-09,ph-03,8,9,Loka Loka,Queen Manica Money,,[],Contestants,Angel,,,,,,2
 ph-03-e08-10,ph-03,8,10,Hush,"Yassi Pressman, Nadine Lustre",,"[""Yassi Pressman"", ""Nadine Lustre""]",Contestants,Maxie,,,,"[""Q6169821"", ""Q6957803""]",,2015,musicbrainz,305b7a55-b4fc-468d-ae3c-797e938a0c4b
 ph-03-e08-11,ph-03,8,11,Ligaw Tingin,Leah Navarro,,"[""Leah Navarro""]",Contestants,,Myx Chanel,,Q132656314,"[""Q6509235""]",reviewed,1978,wikidata,
 ph-03-e09-12,ph-03,9,12,Isa Pang Araw,Sarah Geronimo,Isa Pang Araw,"[""Sarah Geronimo""]",Contestants,,Zymba Ding,,Q85770051,"[""Q2333745""]",wikipedia,2018,wikidata,
-ph-03-e10-13,ph-03,10,13,Lipad ng Pangarap,"Angeline Quinto, Regine Velasquez",,[],Top 2 contestants,Maxie,,,,,,,,
+ph-03-e10-13,ph-03,10,13,Lipad ng Pangarap,"Angeline Quinto, Regine Velasquez",,[],Top 2 contestants,Maxie,,,,,,2000,musicbrainz,c9a7ccdb-4100-440a-a6f3-60a1236632ae
 ph-04-e01-01,ph-04,1,1,No Apology (Wala Akong Paki),Karencitta,,"[""Karencitta""]",Contestants,Katana / Manza,,,,"[""Q58864122""]",,2018,reviewed,
 ph-04-e02-02,ph-04,2,2,Dilaw,Maki,Dilaw (song),"[""Maki (singer)""]",Contestants,Merckz,,,Q130244299,"[""Q130221183""]",wikipedia,2024,wikidata,
 ph-04-e03-03,ph-04,3,3,"Salamin, Salamin",BINI,"Salamin, Salamin","[""Bini (group)""]",Contestants,,Dixxxy Decoy,,Q126454084,"[""Q29966238""]",wikipedia,2024,musicbrainz,18913877-e871-4ae3-ae6f-6b43dc9c8a41
