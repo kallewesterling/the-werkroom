@@ -1,10 +1,10 @@
 {
  "meta": {
   "method": "G. Each episode's placement (win > high > safe > low > bottom, as in season_sim.py's model\n   E) is a rank-ordered logit whose score for a queen is her general strength plus her\n   strength at that episode's kind of challenge:",
-  "fitted_at": "2026-12-13T19:21:57+00:00",
-  "n_placements": 6212,
-  "n_queens": 757,
-  "n_choice_sets": 2332,
+  "fitted_at": "2026-12-15T07:08:04+00:00",
+  "n_placements": 6292,
+  "n_queens": 769,
+  "n_choice_sets": 2353,
   "kinds": {
    "snatch_game": "Snatch Game",
    "design": "Design (sewing)",
@@ -27,116 +27,116 @@
    {
     "sd_general": 0.25,
     "sd_specific": 0.0,
-    "heldout_loglik": -1536.64
+    "heldout_loglik": -1562.01
    },
    {
     "sd_general": 0.25,
     "sd_specific": 0.1,
-    "heldout_loglik": -1536.55
+    "heldout_loglik": -1561.89
    },
    {
     "sd_general": 0.25,
     "sd_specific": 0.25,
-    "heldout_loglik": -1536.29
+    "heldout_loglik": -1561.48
    },
    {
     "sd_general": 0.25,
     "sd_specific": 0.5,
-    "heldout_loglik": -1537.36
+    "heldout_loglik": -1562.28
    },
    {
     "sd_general": 0.35,
     "sd_specific": 0.0,
-    "heldout_loglik": -1533.3
+    "heldout_loglik": -1558.5
    },
    {
     "sd_general": 0.35,
     "sd_specific": 0.1,
-    "heldout_loglik": -1533.25
+    "heldout_loglik": -1558.42
    },
    {
     "sd_general": 0.35,
     "sd_specific": 0.25,
-    "heldout_loglik": -1533.18
+    "heldout_loglik": -1558.25
    },
    {
     "sd_general": 0.35,
     "sd_specific": 0.5,
-    "heldout_loglik": -1534.77
+    "heldout_loglik": -1559.64
    },
    {
     "sd_general": 0.5,
     "sd_specific": 0.0,
-    "heldout_loglik": -1532.82
+    "heldout_loglik": -1557.8
    },
    {
     "sd_general": 0.5,
     "sd_specific": 0.1,
-    "heldout_loglik": -1532.78
+    "heldout_loglik": -1557.75
    },
    {
     "sd_general": 0.5,
     "sd_specific": 0.25,
-    "heldout_loglik": -1532.73
+    "heldout_loglik": -1557.65
    },
    {
     "sd_general": 0.5,
     "sd_specific": 0.5,
-    "heldout_loglik": -1534.46
+    "heldout_loglik": -1559.25
    },
    {
     "sd_general": 0.7,
     "sd_specific": 0.0,
-    "heldout_loglik": -1538.02
+    "heldout_loglik": -1562.82
    },
    {
     "sd_general": 0.7,
     "sd_specific": 0.1,
-    "heldout_loglik": -1537.96
+    "heldout_loglik": -1562.76
    },
    {
     "sd_general": 0.7,
     "sd_specific": 0.25,
-    "heldout_loglik": -1537.86
+    "heldout_loglik": -1562.63
    },
    {
     "sd_general": 0.7,
     "sd_specific": 0.5,
-    "heldout_loglik": -1539.45
+    "heldout_loglik": -1564.16
    },
    {
     "sd_general": 1.0,
     "sd_specific": 0.0,
-    "heldout_loglik": -1550.52
+    "heldout_loglik": -1575.18
    },
    {
     "sd_general": 1.0,
     "sd_specific": 0.1,
-    "heldout_loglik": -1550.47
+    "heldout_loglik": -1575.12
    },
    {
     "sd_general": 1.0,
     "sd_specific": 0.25,
-    "heldout_loglik": -1550.37
+    "heldout_loglik": -1575.02
    },
    {
     "sd_general": 1.0,
     "sd_specific": 0.5,
-    "heldout_loglik": -1552.07
+    "heldout_loglik": -1576.69
    }
   ],
   "chosen": {
    "sd_general": 0.5,
    "sd_specific": 0.25,
-   "heldout_loglik": -1532.73
+   "heldout_loglik": -1557.65
   },
   "best_without_specific": {
    "sd_general": 0.5,
    "sd_specific": 0.0,
-   "heldout_loglik": -1532.82
+   "heldout_loglik": -1557.8
   },
-  "heldout_loglik_no_differences": -1546.69,
-  "heldout_choices": 825
+  "heldout_loglik_no_differences": -1572.39,
+  "heldout_choices": 838
  },
  "specific_spread": {
   "snatch_game": 0.043,
@@ -150,7 +150,7 @@
   "rusical": 0.0378,
   "talent_show": 0.0366,
   "dance": 0.0367,
-  "other": 0.0449
+  "other": 0.045
  },
  "general_top": [
   {
@@ -395,7 +395,7 @@
   {
    "queen_id": "nehellenia",
    "name": "Nehellenia",
-   "general": 0.509,
+   "general": 0.51,
    "lo": 0.072,
    "hi": 0.947,
    "episodes": 16,
@@ -1977,7 +1977,7 @@
     "lo": 0.008,
     "hi": 1.202,
     "specific": 0.095,
-    "general": 0.509,
+    "general": 0.51,
     "challenges": 2,
     "wins": 2,
     "bottoms": 0
@@ -2247,7 +2247,7 @@
     "name": "Shea Couleé",
     "strength": 0.606,
     "lo": 0.053,
-    "hi": 1.16,
+    "hi": 1.159,
     "specific": 0.114,
     "general": 0.492,
     "challenges": 4,
@@ -2474,10 +2474,10 @@
    "seasons": 34,
    "went_on_to_win": 12,
    "share_crowned": 0.3243,
-   "estimate": 0.6241,
-   "lo": -0.4797,
-   "hi": 1.7279,
-   "loglik_gain": 0.914,
+   "estimate": 0.6354,
+   "lo": -0.4617,
+   "hi": 1.7326,
+   "loglik_gain": 0.951,
    "meaning": "extra log-odds of winning the season for having won one, beyond the track-record rates"
   },
   {
@@ -2487,10 +2487,10 @@
    "seasons": 62,
    "went_on_to_win": 18,
    "share_crowned": 0.2687,
-   "estimate": 0.4917,
-   "lo": -0.2771,
-   "hi": 1.2604,
-   "loglik_gain": 0.764,
+   "estimate": 0.5066,
+   "lo": -0.2616,
+   "hi": 1.2747,
+   "loglik_gain": 0.812,
    "meaning": "extra log-odds of winning the season for having won one, beyond the track-record rates"
   },
   {
@@ -2500,10 +2500,10 @@
    "seasons": 53,
    "went_on_to_win": 16,
    "share_crowned": 0.2857,
-   "estimate": 0.4721,
-   "lo": -0.3389,
-   "hi": 1.2832,
-   "loglik_gain": 0.689,
+   "estimate": 0.4897,
+   "lo": -0.3206,
+   "hi": 1.2999,
+   "loglik_gain": 0.74,
    "meaning": "extra log-odds of winning the season for having won one, beyond the track-record rates"
   },
   {
@@ -2513,10 +2513,10 @@
    "seasons": 23,
    "went_on_to_win": 7,
    "share_crowned": 0.3043,
-   "estimate": 0.2612,
-   "lo": -0.8787,
-   "hi": 1.401,
-   "loglik_gain": 0.089,
+   "estimate": 0.2905,
+   "lo": -0.8566,
+   "hi": 1.4375,
+   "loglik_gain": 0.11,
    "meaning": "extra log-odds of winning the season for having won one, beyond the track-record rates"
   },
   {
@@ -2526,10 +2526,10 @@
    "seasons": 41,
    "went_on_to_win": 16,
    "share_crowned": 0.2623,
-   "estimate": 0.152,
-   "lo": -0.8166,
-   "hi": 1.1205,
-   "loglik_gain": 0.054,
+   "estimate": 0.1742,
+   "lo": -0.7847,
+   "hi": 1.133,
+   "loglik_gain": 0.072,
    "meaning": "extra log-odds of winning the season for having won one, beyond the track-record rates"
   },
   {
@@ -2539,10 +2539,10 @@
    "seasons": 32,
    "went_on_to_win": 12,
    "share_crowned": 0.3077,
-   "estimate": 0.0655,
-   "lo": -0.7106,
-   "hi": 0.8415,
-   "loglik_gain": 0.008,
+   "estimate": 0.0798,
+   "lo": -0.6963,
+   "hi": 0.8558,
+   "loglik_gain": 0.012,
    "meaning": "extra log-odds of winning the season for having won one, beyond the track-record rates"
   },
   {
@@ -2552,10 +2552,10 @@
    "seasons": 49,
    "went_on_to_win": 20,
    "share_crowned": 0.2439,
-   "estimate": 0.0226,
-   "lo": -0.8528,
-   "hi": 0.8981,
-   "loglik_gain": 0.002,
+   "estimate": 0.0597,
+   "lo": -0.8129,
+   "hi": 0.9323,
+   "loglik_gain": 0.011,
    "meaning": "extra log-odds of winning the season for having won one, beyond the track-record rates"
   },
   {
@@ -2565,10 +2565,10 @@
    "seasons": 48,
    "went_on_to_win": 12,
    "share_crowned": 0.1905,
-   "estimate": -0.3283,
-   "lo": -1.2332,
-   "hi": 0.5766,
-   "loglik_gain": 0.274,
+   "estimate": -0.2963,
+   "lo": -1.1994,
+   "hi": 0.6068,
+   "loglik_gain": 0.225,
    "meaning": "extra log-odds of winning the season for having won one, beyond the track-record rates"
   },
   {
@@ -2578,10 +2578,10 @@
    "seasons": 37,
    "went_on_to_win": 6,
    "share_crowned": 0.15,
-   "estimate": -0.7268,
-   "lo": -1.7209,
-   "hi": 0.2674,
-   "loglik_gain": 0.938,
+   "estimate": -0.719,
+   "lo": -1.6997,
+   "hi": 0.2617,
+   "loglik_gain": 0.921,
    "meaning": "extra log-odds of winning the season for having won one, beyond the track-record rates"
   },
   {
@@ -2591,21 +2591,21 @@
    "seasons": 23,
    "went_on_to_win": 4,
    "share_crowned": 0.1481,
-   "estimate": -1.4775,
-   "lo": -2.687,
-   "hi": -0.268,
-   "loglik_gain": 2.422,
+   "estimate": -1.4584,
+   "lo": -2.6633,
+   "hi": -0.2535,
+   "loglik_gain": 2.371,
    "meaning": "extra log-odds of winning the season for having won one, beyond the track-record rates"
   }
  ],
  "findings": [
   {
    "title": "No queen is a specialist, as far as the data can tell",
-   "text": "Give every queen one strength for her whole career, and the episodes the model did not see are predicted better than if all queens were equal (held-out log likelihood -1546.7 → -1532.8, over 825 choices). Add a separate strength for each kind of challenge (Snatch Game, sewing, acting, …) and it barely moves (-1532.7): who does well in one kind of challenge does about as well in the others. The Snatch Game queen and the seamstress are, mostly, just the strong queen."
+   "text": "Give every queen one strength for her whole career, and the episodes the model did not see are predicted better than if all queens were equal (held-out log likelihood -1572.4 → -1557.8, over 838 choices). Add a separate strength for each kind of challenge (Snatch Game, sewing, acting, …) and it barely moves (-1557.7): who does well in one kind of challenge does about as well in the others. The Snatch Game queen and the seamstress are, mostly, just the strong queen."
   },
   {
    "title": "Does a Snatch Game win predict the crown?",
-   "text": "18 of 67 main-season Snatch Game winners won their season (27%). Beyond what the rest of the record says, a Snatch Game win adds +0.49 to the log-odds of winning (95% interval -0.28 to +1.26): not distinguishable from any other win. Of the 10 kinds tested, only talent shows (-1.48, -2.69 to -0.27) stands out; with 10 tests, one such result is about as likely as not by chance alone."
+   "text": "18 of 67 main-season Snatch Game winners won their season (27%). Beyond what the rest of the record says, a Snatch Game win adds +0.51 to the log-odds of winning (95% interval -0.26 to +1.27): not distinguishable from any other win. Of the 10 kinds tested, only talent shows (-1.46, -2.66 to -0.25) stands out; with 10 tests, one such result is about as likely as not by chance alone."
   }
  ]
 }

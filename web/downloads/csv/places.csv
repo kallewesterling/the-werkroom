@@ -122,7 +122,7 @@ Q18419,"Brooklyn, New York",United States,Q30,40.6508,-73.9497
 Q1842,"Luxembourg City, Luxembourg",Luxembourg,Q32,49.6114,6.13
 Q184587,"Grand Rapids, Michigan",United States,Q30,42.9633,-85.6678
 Q18575,"Tucson, Arizona",United States,Q30,32.2217,-110.9264
-Q1861,Bangkok,Thailand,Q869,13.75,100.5167
+Q1861,Bangkok,Konbaung dynasty,Q1062422,13.75,100.5167
 Q186106,"South Beach, Florida",United States,Q30,25.7819,-80.1363
 Q186702,"Chattanooga, Tennessee",United States,Q30,35.0456,-85.2672
 Q1891,"Bologna, Emilia-Romagna",Italy,Q38,44.4939,11.3428
@@ -165,7 +165,7 @@ Q2145,"Quebec City, Quebec",Canada,Q16,46.8161,-71.2242
 Q215752,"Hartlepool, England",United Kingdom,Q145,54.6833,-1.2167
 Q2193,"San Jose del Monte, Bulacan",Philippines,Q928,14.8101,121.0475
 Q219526,"Fayetteville, Arkansas",United States,Q30,36.0764,-94.1608
-Q220,"Rome, Lazio",Italy,Q38,41.8931,12.4828
+Q220,"Rome, Lazio",Vatican City,Q237,41.8931,12.4828
 Q220145,"Mouscron, Wallonia",Belgium,Q31,50.7444,3.2156
 Q2220704,"East London, England",United Kingdom,Q145,51.55,0.1
 Q2256,"Birmingham, England",United Kingdom,Q145,52.48,-1.9025

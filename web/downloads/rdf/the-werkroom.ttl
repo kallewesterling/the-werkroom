@@ -17,8 +17,8 @@
     dct:license <https://creativecommons.org/licenses/by-sa/4.0/> ;
     schema:creator <https://westerling.nu/> ;
     dct:creator <https://westerling.nu/> ;
-    schema:dateModified "2026-12-14"^^xsd:date ;
-    dct:modified "2026-12-14"^^xsd:date ;
+    schema:dateModified "2026-12-15"^^xsd:date ;
+    dct:modified "2026-12-15"^^xsd:date ;
     schema:isBasedOn <https://en.wikipedia.org/> ;
     schema:about <http://id.loc.gov/authorities/subjects/sh2021001448>, <http://id.loc.gov/authorities/subjects/sh2021001445>, <http://id.loc.gov/authorities/subjects/sh2006003334>, <http://id.loc.gov/authorities/subjects/sh2019102459>, <http://id.loc.gov/authorities/subjects/sh95006119>, <https://homosaurus.org/v4/homoit0000367>, <https://homosaurus.org/v4/homoit0000375> ;
     dct:subject <http://id.loc.gov/authorities/subjects/sh2021001448>, <http://id.loc.gov/authorities/subjects/sh2021001445>, <http://id.loc.gov/authorities/subjects/sh2006003334>, <http://id.loc.gov/authorities/subjects/sh2019102459>, <http://id.loc.gov/authorities/subjects/sh95006119>, <https://homosaurus.org/v4/homoit0000367>, <https://homosaurus.org/v4/homoit0000375> ;
@@ -495,6 +495,7 @@
     schema:startDate "2026-09-27"^^xsd:date ;
     schema:endDate "2026-12-13"^^xsd:date ;
     schema:numberOfEpisodes 11 ;
+    wr:winner <https://westerling.nu/the-werkroom/?tab=queens&queen=sorny> ;
     wr:network wd:Q53710272, wd:Q107017204 ;
     schema:inDataset <https://westerling.nu/the-werkroom/> .
 <https://westerling.nu/the-werkroom/?tab=seasons&season=es-as-01> a schema:TVSeason ;
@@ -1961,7 +1962,7 @@
 <https://westerling.nu/the-werkroom/?tab=seasons&season=ca-07&episode=4> a schema:TVEpisode ;
     schema:partOfSeason <https://westerling.nu/the-werkroom/?tab=seasons&season=ca-07> ;
     schema:episodeNumber 4 ;
-    schema:name "TBA" ;
+    schema:name "Ye Olde Reading Battles" ;
     schema:datePublished "2026-12-10"^^xsd:date ;
     wr:challengeType "other" ;
     wr:mainChallenge "Medieval Reading Battles" ;
@@ -3200,7 +3201,7 @@
 <https://westerling.nu/the-werkroom/?tab=seasons&season=es-06&episode=11> a schema:TVEpisode ;
     schema:partOfSeason <https://westerling.nu/the-werkroom/?tab=seasons&season=es-06> ;
     schema:episodeNumber 11 ;
-    schema:name "Grand Finale - España Season 6" ;
+    schema:name "The Final Battle" ;
     schema:datePublished "2026-12-13"^^xsd:date .
 <https://westerling.nu/the-werkroom/?tab=seasons&season=es-as-01&episode=1> a schema:TVEpisode ;
     schema:partOfSeason <https://westerling.nu/the-werkroom/?tab=seasons&season=es-as-01> ;
@@ -8833,6 +8834,8 @@
     schema:url <https://westerling.nu/the-werkroom/?tab=queens&queen=alisa-summers> .
 <https://westerling.nu/the-werkroom/?tab=queens&queen=alma-desoul> a schema:Person ;
     schema:name "Alma DeSoul" ;
+    owl:sameAs wd:Q142556666 ;
+    schema:sameAs <https://rupaulsdragrace.fandom.com/wiki/Alma_DeSoul>, <https://www.instagram.com/soyalmadesoul/>, <https://www.tiktok.com/@alma_desoul>, <https://www.facebook.com/dani.alma.54> ;
     schema:url <https://westerling.nu/the-werkroom/?tab=queens&queen=alma-desoul> .
 <https://westerling.nu/the-werkroom/?tab=queens&queen=almighty-aphroditey> a schema:Person ;
     schema:name "Almighty Aphroditey" ;
@@ -9258,6 +9261,8 @@
     schema:url <https://westerling.nu/the-werkroom/?tab=queens&queen=brooke-lynn-hytes> .
 <https://westerling.nu/the-werkroom/?tab=queens&queen=buba-anorex> a schema:Person ;
     schema:name "Buba Anorex" ;
+    owl:sameAs wd:Q142556608 ;
+    schema:sameAs <https://www.instagram.com/bubaanorex_/>, <https://www.tiktok.com/@bubaanore_x>, <https://x.com/BubaAnorex_>, <https://www.youtube.com/@bubaanorex_> ;
     schema:url <https://westerling.nu/the-werkroom/?tab=queens&queen=buba-anorex> .
 <https://westerling.nu/the-werkroom/?tab=queens&queen=bumpa-love> a schema:Person ;
     schema:name "Bumpa Love" ;
@@ -12220,6 +12225,8 @@
     schema:url <https://westerling.nu/the-werkroom/?tab=queens&queen=soju> .
 <https://westerling.nu/the-werkroom/?tab=queens&queen=sorny> a schema:Person ;
     schema:name "Sorny" ;
+    owl:sameAs wd:Q142556914 ;
+    schema:sameAs <https://en.wikipedia.org/wiki/Sorny>, <https://rupaulsdragrace.fandom.com/wiki/Sorny>, <https://www.tiktok.com/@lasornyy>, <https://x.com/lasorny>, <https://www.youtube.com/@lasorny> ;
     schema:url <https://westerling.nu/the-werkroom/?tab=queens&queen=sorny> .
 <https://westerling.nu/the-werkroom/?tab=queens&queen=spankie-jackzon> a schema:Person ;
     schema:name "Spankie Jackzon" ;
@@ -13941,8 +13948,9 @@
     wr:queen <https://westerling.nu/the-werkroom/?tab=queens&queen=carlotta-carlisle> ;
     wr:season <https://westerling.nu/the-werkroom/?tab=seasons&season=ca-07> ;
     schema:name "Carlotta Carlisle" ;
+    wr:finalRank "10"^^xsd:decimal ;
     wr:isWinner false ;
-    wr:outcome "TBA" ;
+    wr:outcome "10th place" ;
     wr:ageAtSeason 38 ;
     wr:hometown wd:Q2674298 .
 <https://westerling.nu/the-werkroom/?tab=seasons&season=ca-07> schema:actor <https://westerling.nu/the-werkroom/?tab=queens&queen=carlotta-carlisle> .
@@ -15842,8 +15850,9 @@
     wr:queen <https://westerling.nu/the-werkroom/?tab=queens&queen=alma-desoul> ;
     wr:season <https://westerling.nu/the-werkroom/?tab=seasons&season=es-06> ;
     schema:name "Alma DeSoul" ;
+    wr:finalRank "2"^^xsd:decimal ;
     wr:isWinner false ;
-    wr:outcome "TBA" ;
+    wr:outcome "Runner-up" ;
     wr:ageAtSeason 35 ;
     wr:hometown wd:Q8851 .
 <https://westerling.nu/the-werkroom/?tab=seasons&season=es-06> schema:actor <https://westerling.nu/the-werkroom/?tab=queens&queen=alma-desoul> .
@@ -15851,8 +15860,9 @@
     wr:queen <https://westerling.nu/the-werkroom/?tab=queens&queen=buba-anorex> ;
     wr:season <https://westerling.nu/the-werkroom/?tab=seasons&season=es-06> ;
     schema:name "Buba Anorex" ;
+    wr:finalRank "3"^^xsd:decimal ;
     wr:isWinner false ;
-    wr:outcome "TBA" ;
+    wr:outcome "3rd place" ;
     wr:ageAtSeason 32 ;
     wr:hometown wd:Q2807 .
 <https://westerling.nu/the-werkroom/?tab=seasons&season=es-06> schema:actor <https://westerling.nu/the-werkroom/?tab=queens&queen=buba-anorex> .
@@ -15880,8 +15890,9 @@
     wr:queen <https://westerling.nu/the-werkroom/?tab=queens&queen=kim-miller> ;
     wr:season <https://westerling.nu/the-werkroom/?tab=seasons&season=es-06> ;
     schema:name "Kim Miller" ;
+    wr:finalRank "3"^^xsd:decimal ;
     wr:isWinner false ;
-    wr:outcome "TBA" ;
+    wr:outcome "3rd place" ;
     wr:ageAtSeason 22 ;
     wr:hometown wd:Q8745 .
 <https://westerling.nu/the-werkroom/?tab=seasons&season=es-06> schema:actor <https://westerling.nu/the-werkroom/?tab=queens&queen=kim-miller> .
@@ -15929,8 +15940,9 @@
     wr:queen <https://westerling.nu/the-werkroom/?tab=queens&queen=sorny> ;
     wr:season <https://westerling.nu/the-werkroom/?tab=seasons&season=es-06> ;
     schema:name "Sorny" ;
-    wr:isWinner false ;
-    wr:outcome "TBA" ;
+    wr:finalRank "1"^^xsd:decimal ;
+    wr:isWinner true ;
+    wr:outcome "Winner" ;
     wr:ageAtSeason 31 ;
     wr:hometown wd:Q2807 .
 <https://westerling.nu/the-werkroom/?tab=seasons&season=es-06> schema:actor <https://westerling.nu/the-werkroom/?tab=queens&queen=sorny> .
@@ -27599,6 +27611,56 @@
     wr:episode <https://westerling.nu/the-werkroom/?tab=seasons&season=ca-07&episode=3> ;
     wr:placement "safe" ;
     wr:code "SAFE" .
+<https://westerling.nu/the-werkroom/?tab=queens&queen=batty-banks#ca-07-e4> a wr:Placement ;
+    wr:queen <https://westerling.nu/the-werkroom/?tab=queens&queen=batty-banks> ;
+    wr:episode <https://westerling.nu/the-werkroom/?tab=seasons&season=ca-07&episode=4> ;
+    wr:placement "low" ;
+    wr:code "BVR" .
+<https://westerling.nu/the-werkroom/?tab=queens&queen=bliss#ca-07-e4> a wr:Placement ;
+    wr:queen <https://westerling.nu/the-werkroom/?tab=queens&queen=bliss> ;
+    wr:episode <https://westerling.nu/the-werkroom/?tab=seasons&season=ca-07&episode=4> ;
+    wr:placement "win" ;
+    wr:code "WIN" .
+<https://westerling.nu/the-werkroom/?tab=queens&queen=carlotta-carlisle#ca-07-e4> a wr:Placement ;
+    wr:queen <https://westerling.nu/the-werkroom/?tab=queens&queen=carlotta-carlisle> ;
+    wr:episode <https://westerling.nu/the-werkroom/?tab=seasons&season=ca-07&episode=4> ;
+    wr:placement "eliminated" ;
+    wr:code "ELIM" .
+<https://westerling.nu/the-werkroom/?tab=queens&queen=kara-juku#ca-07-e4> a wr:Placement ;
+    wr:queen <https://westerling.nu/the-werkroom/?tab=queens&queen=kara-juku> ;
+    wr:episode <https://westerling.nu/the-werkroom/?tab=seasons&season=ca-07&episode=4> ;
+    wr:placement "safe" ;
+    wr:code "SAFE" .
+<https://westerling.nu/the-werkroom/?tab=queens&queen=madee-lovegood#ca-07-e4> a wr:Placement ;
+    wr:queen <https://westerling.nu/the-werkroom/?tab=queens&queen=madee-lovegood> ;
+    wr:episode <https://westerling.nu/the-werkroom/?tab=seasons&season=ca-07&episode=4> ;
+    wr:placement "safe" ;
+    wr:code "SAFE" .
+<https://westerling.nu/the-werkroom/?tab=queens&queen=moh-dafok#ca-07-e4> a wr:Placement ;
+    wr:queen <https://westerling.nu/the-werkroom/?tab=queens&queen=moh-dafok> ;
+    wr:episode <https://westerling.nu/the-werkroom/?tab=seasons&season=ca-07&episode=4> ;
+    wr:placement "safe" ;
+    wr:code "SAFE" .
+<https://westerling.nu/the-werkroom/?tab=queens&queen=paolo-perfeccion#ca-07-e4> a wr:Placement ;
+    wr:queen <https://westerling.nu/the-werkroom/?tab=queens&queen=paolo-perfeccion> ;
+    wr:episode <https://westerling.nu/the-werkroom/?tab=seasons&season=ca-07&episode=4> ;
+    wr:placement "safe" ;
+    wr:code "SAFE" .
+<https://westerling.nu/the-werkroom/?tab=queens&queen=paris-matik#ca-07-e4> a wr:Placement ;
+    wr:queen <https://westerling.nu/the-werkroom/?tab=queens&queen=paris-matik> ;
+    wr:episode <https://westerling.nu/the-werkroom/?tab=seasons&season=ca-07&episode=4> ;
+    wr:placement "safe" ;
+    wr:code "SAFE" .
+<https://westerling.nu/the-werkroom/?tab=queens&queen=pheromone-killz#ca-07-e4> a wr:Placement ;
+    wr:queen <https://westerling.nu/the-werkroom/?tab=queens&queen=pheromone-killz> ;
+    wr:episode <https://westerling.nu/the-werkroom/?tab=seasons&season=ca-07&episode=4> ;
+    wr:placement "bottom" ;
+    wr:code "BTM" .
+<https://westerling.nu/the-werkroom/?tab=queens&queen=xenia-gould#ca-07-e4> a wr:Placement ;
+    wr:queen <https://westerling.nu/the-werkroom/?tab=queens&queen=xenia-gould> ;
+    wr:episode <https://westerling.nu/the-werkroom/?tab=seasons&season=ca-07&episode=4> ;
+    wr:placement "safe" ;
+    wr:code "SAFE" .
 <https://westerling.nu/the-werkroom/?tab=queens&queen=aurora-matrix#ca-as-01-e1> a wr:Placement ;
     wr:queen <https://westerling.nu/the-werkroom/?tab=queens&queen=aurora-matrix> ;
     wr:episode <https://westerling.nu/the-werkroom/?tab=seasons&season=ca-as-01&episode=1> ;
@@ -35202,6 +35264,66 @@
 <https://westerling.nu/the-werkroom/?tab=queens&queen=vanessa-artiles#es-06-e10> a wr:Placement ;
     wr:queen <https://westerling.nu/the-werkroom/?tab=queens&queen=vanessa-artiles> ;
     wr:episode <https://westerling.nu/the-werkroom/?tab=seasons&season=es-06&episode=10> ;
+    wr:placement "guest" ;
+    wr:code "Guest" .
+<https://westerling.nu/the-werkroom/?tab=queens&queen=alex-marteen#es-06-e11> a wr:Placement ;
+    wr:queen <https://westerling.nu/the-werkroom/?tab=queens&queen=alex-marteen> ;
+    wr:episode <https://westerling.nu/the-werkroom/?tab=seasons&season=es-06&episode=11> ;
+    wr:placement "guest" ;
+    wr:code "Guest" .
+<https://westerling.nu/the-werkroom/?tab=queens&queen=alma-desoul#es-06-e11> a wr:Placement ;
+    wr:queen <https://westerling.nu/the-werkroom/?tab=queens&queen=alma-desoul> ;
+    wr:episode <https://westerling.nu/the-werkroom/?tab=seasons&season=es-06&episode=11> ;
+    wr:placement "runner_up" ;
+    wr:code "Runner-up" .
+<https://westerling.nu/the-werkroom/?tab=queens&queen=buba-anorex#es-06-e11> a wr:Placement ;
+    wr:queen <https://westerling.nu/the-werkroom/?tab=queens&queen=buba-anorex> ;
+    wr:episode <https://westerling.nu/the-werkroom/?tab=seasons&season=es-06&episode=11> ;
+    wr:placement "eliminated" ;
+    wr:code "Eliminated" .
+<https://westerling.nu/the-werkroom/?tab=queens&queen=coco-luna#es-06-e11> a wr:Placement ;
+    wr:queen <https://westerling.nu/the-werkroom/?tab=queens&queen=coco-luna> ;
+    wr:episode <https://westerling.nu/the-werkroom/?tab=seasons&season=es-06&episode=11> ;
+    wr:placement "guest" ;
+    wr:code "Guest" .
+<https://westerling.nu/the-werkroom/?tab=queens&queen=joan-chevalier#es-06-e11> a wr:Placement ;
+    wr:queen <https://westerling.nu/the-werkroom/?tab=queens&queen=joan-chevalier> ;
+    wr:episode <https://westerling.nu/the-werkroom/?tab=seasons&season=es-06&episode=11> ;
+    wr:placement "guest" ;
+    wr:code "Guest" .
+<https://westerling.nu/the-werkroom/?tab=queens&queen=kim-miller#es-06-e11> a wr:Placement ;
+    wr:queen <https://westerling.nu/the-werkroom/?tab=queens&queen=kim-miller> ;
+    wr:episode <https://westerling.nu/the-werkroom/?tab=seasons&season=es-06&episode=11> ;
+    wr:placement "eliminated" ;
+    wr:code "Eliminated" .
+<https://westerling.nu/the-werkroom/?tab=queens&queen=liak#es-06-e11> a wr:Placement ;
+    wr:queen <https://westerling.nu/the-werkroom/?tab=queens&queen=liak> ;
+    wr:episode <https://westerling.nu/the-werkroom/?tab=seasons&season=es-06&episode=11> ;
+    wr:placement "guest" ;
+    wr:code "Guest" .
+<https://westerling.nu/the-werkroom/?tab=queens&queen=liz-dust#es-06-e11> a wr:Placement ;
+    wr:queen <https://westerling.nu/the-werkroom/?tab=queens&queen=liz-dust> ;
+    wr:episode <https://westerling.nu/the-werkroom/?tab=seasons&season=es-06&episode=11> ;
+    wr:placement "guest" ;
+    wr:code "Guest" .
+<https://westerling.nu/the-werkroom/?tab=queens&queen=maitetxu-mia#es-06-e11> a wr:Placement ;
+    wr:queen <https://westerling.nu/the-werkroom/?tab=queens&queen=maitetxu-mia> ;
+    wr:episode <https://westerling.nu/the-werkroom/?tab=seasons&season=es-06&episode=11> ;
+    wr:placement "guest" ;
+    wr:code "Guest" .
+<https://westerling.nu/the-werkroom/?tab=queens&queen=marcus-massalami#es-06-e11> a wr:Placement ;
+    wr:queen <https://westerling.nu/the-werkroom/?tab=queens&queen=marcus-massalami> ;
+    wr:episode <https://westerling.nu/the-werkroom/?tab=seasons&season=es-06&episode=11> ;
+    wr:placement "guest" ;
+    wr:code "Guest" .
+<https://westerling.nu/the-werkroom/?tab=queens&queen=sorny#es-06-e11> a wr:Placement ;
+    wr:queen <https://westerling.nu/the-werkroom/?tab=queens&queen=sorny> ;
+    wr:episode <https://westerling.nu/the-werkroom/?tab=seasons&season=es-06&episode=11> ;
+    wr:placement "winner" ;
+    wr:code "Winner" .
+<https://westerling.nu/the-werkroom/?tab=queens&queen=vanessa-artiles#es-06-e11> a wr:Placement ;
+    wr:queen <https://westerling.nu/the-werkroom/?tab=queens&queen=vanessa-artiles> ;
+    wr:episode <https://westerling.nu/the-werkroom/?tab=seasons&season=es-06&episode=11> ;
     wr:placement "guest" ;
     wr:code "Guest" .
 <https://westerling.nu/the-werkroom/?tab=queens&queen=drag-sethlas#es-as-01-e1> a wr:Placement ;
@@ -66020,6 +66142,14 @@
     wr:loser <https://westerling.nu/the-werkroom/?tab=queens&queen=gravy> .
 <https://westerling.nu/the-werkroom/?tab=seasons&season=ca-07&episode=4#ca-07-e04-04> a wr:LipSync ;
     wr:episode <https://westerling.nu/the-werkroom/?tab=seasons&season=ca-07&episode=4> ;
+    wr:songTitle "Kismet" ;
+    wr:artist wd:Q48720114 ;
+    wr:artistCredit "The Beaches" ;
+    wr:participant <https://westerling.nu/the-werkroom/?tab=queens&queen=carlotta-carlisle>, <https://westerling.nu/the-werkroom/?tab=queens&queen=pheromone-killz> ;
+    wr:winner <https://westerling.nu/the-werkroom/?tab=queens&queen=pheromone-killz> ;
+    wr:loser <https://westerling.nu/the-werkroom/?tab=queens&queen=carlotta-carlisle> .
+<https://westerling.nu/the-werkroom/?tab=seasons&season=ca-07&episode=5#ca-07-e05-05> a wr:LipSync ;
+    wr:episode <https://westerling.nu/the-werkroom/?tab=seasons&season=ca-07&episode=5> ;
     wr:songTitle "TBA" .
 <https://westerling.nu/the-werkroom/?tab=seasons&season=ca-as-01&episode=1#ca-as-01-e01-01> a wr:LipSync ;
     wr:episode <https://westerling.nu/the-werkroom/?tab=seasons&season=ca-as-01&episode=1> ;
@@ -67216,6 +67346,41 @@
     wr:participant <https://westerling.nu/the-werkroom/?tab=queens&queen=alma-desoul>, <https://westerling.nu/the-werkroom/?tab=queens&queen=maitetxu-mia> ;
     wr:winner <https://westerling.nu/the-werkroom/?tab=queens&queen=alma-desoul> ;
     wr:loser <https://westerling.nu/the-werkroom/?tab=queens&queen=maitetxu-mia> .
+<https://westerling.nu/the-werkroom/?tab=seasons&season=es-06&episode=11#es-06-e11-10> a wr:LipSync ;
+    wr:episode <https://westerling.nu/the-werkroom/?tab=seasons&season=es-06&episode=11> ;
+    wr:song wd:Q2335179 ;
+    wr:songTitle "What You Waiting For?" ;
+    wr:artist wd:Q483379 ;
+    wr:artistCredit "Gwen Stefani" ;
+    wr:participant <https://westerling.nu/the-werkroom/?tab=queens&queen=kim-miller> .
+<https://westerling.nu/the-werkroom/?tab=seasons&season=es-06&episode=11#es-06-e11-11> a wr:LipSync ;
+    wr:episode <https://westerling.nu/the-werkroom/?tab=seasons&season=es-06&episode=11> ;
+    wr:song wd:Q993833 ;
+    wr:songTitle "Everytime We Touch" ;
+    wr:artist wd:Q858880 ;
+    wr:artistCredit "Cascada" ;
+    wr:participant <https://westerling.nu/the-werkroom/?tab=queens&queen=buba-anorex> .
+<https://westerling.nu/the-werkroom/?tab=seasons&season=es-06&episode=11#es-06-e11-12> a wr:LipSync ;
+    wr:episode <https://westerling.nu/the-werkroom/?tab=seasons&season=es-06&episode=11> ;
+    wr:songTitle "Puro teatro" ;
+    wr:artist wd:Q450849 ;
+    wr:artistCredit "La Lupe" ;
+    wr:participant <https://westerling.nu/the-werkroom/?tab=queens&queen=sorny> .
+<https://westerling.nu/the-werkroom/?tab=seasons&season=es-06&episode=11#es-06-e11-13> a wr:LipSync ;
+    wr:episode <https://westerling.nu/the-werkroom/?tab=seasons&season=es-06&episode=11> ;
+    wr:songTitle "Medley aquella / Cheque en blanco" ;
+    wr:artist wd:Q3296457 ;
+    wr:artistCredit "María Jiménez" ;
+    wr:participant <https://westerling.nu/the-werkroom/?tab=queens&queen=alma-desoul> .
+<https://westerling.nu/the-werkroom/?tab=seasons&season=es-06&episode=11#es-06-e11-14> a wr:LipSync ;
+    wr:episode <https://westerling.nu/the-werkroom/?tab=seasons&season=es-06&episode=11> ;
+    wr:song wd:Q6466148 ;
+    wr:songTitle "La fiesta terminó" ;
+    wr:artist wd:Q444019 ;
+    wr:artistCredit "Paloma San Basilio" ;
+    wr:participant <https://westerling.nu/the-werkroom/?tab=queens&queen=alma-desoul>, <https://westerling.nu/the-werkroom/?tab=queens&queen=sorny> ;
+    wr:winner <https://westerling.nu/the-werkroom/?tab=queens&queen=sorny> ;
+    wr:loser <https://westerling.nu/the-werkroom/?tab=queens&queen=alma-desoul> .
 <https://westerling.nu/the-werkroom/?tab=seasons&season=es-as-01&episode=1#es-as-01-e01-01> a wr:LipSync ;
     wr:episode <https://westerling.nu/the-werkroom/?tab=seasons&season=es-as-01&episode=1> ;
     wr:song wd:Q21003270 ;
@@ -79284,6 +79449,12 @@ wd:Q2335082 a schema:MusicComposition ;
     schema:genre wd:Q37073 ;
     owl:sameAs <https://musicbrainz.org/work/250de195-9430-3005-af98-2730b1b4949f> ;
     wr:releaseGroup <https://musicbrainz.org/release-group/9892d89f-9a7d-4cfb-8f04-c94e10d046ee> .
+wd:Q2335179 a schema:MusicComposition ;
+    schema:name "What You Waiting For?" ;
+    schema:datePublished "2004"^^xsd:gYear ;
+    schema:genre wd:Q187760 ;
+    owl:sameAs <https://musicbrainz.org/work/34d7b6e0-8877-3e6c-a108-2a801d1c628d> ;
+    wr:releaseGroup <https://musicbrainz.org/release-group/10a03dde-2950-3428-942d-bd1922594eea> .
 wd:Q2347179 a schema:MusicComposition ;
     schema:name "Happiness" ;
     schema:datePublished "2010"^^xsd:gYear ;
@@ -80628,6 +80799,10 @@ wd:Q642723 a schema:MusicComposition ;
     schema:datePublished "2012"^^xsd:gYear ;
     schema:genre wd:Q216961 ;
     owl:sameAs <https://musicbrainz.org/work/28677203-f7f9-4053-98f1-edcb7113fd10> .
+wd:Q6466148 a schema:MusicComposition ;
+    schema:name "La fiesta terminó" ;
+    schema:datePublished "1985"^^xsd:gYear ;
+    schema:genre wd:Q182659 .
 wd:Q6494268 a schema:MusicComposition ;
     schema:name "Last Dance" ;
     schema:datePublished "1978"^^xsd:gYear ;
@@ -82407,6 +82582,9 @@ wd:Q4412020 schema:name "Fat Family" ;
 wd:Q44398 schema:name "Falco" ;
     schema:genre wd:Q11401, wd:Q37073, wd:Q11399 ;
     owl:sameAs <https://musicbrainz.org/artist/dcd95aa4-f3ff-492d-a621-8518ada0f58b> .
+wd:Q444019 schema:name "Paloma San Basilio" ;
+    schema:genre wd:Q37073 ;
+    owl:sameAs <https://musicbrainz.org/artist/4497e200-6f1d-4e30-88e1-2566ef34085c> .
 wd:Q444309 schema:name "Ultra Naté" ;
     schema:genre wd:Q850412, wd:Q20502 ;
     owl:sameAs <https://musicbrainz.org/artist/0004537a-4b12-43eb-a023-04009e738d2e> .
@@ -82428,6 +82606,9 @@ wd:Q4493489 schema:name "Eleni Foureira" ;
 wd:Q450429 schema:name "Grace Jones" ;
     schema:genre wd:Q850412, wd:Q58339, wd:Q187760, wd:Q37073, wd:Q45981, wd:Q131272 ;
     owl:sameAs <https://musicbrainz.org/artist/b1c124b3-cf60-41a6-8699-92728c8a3fe0> .
+wd:Q450849 schema:name "La Lupe" ;
+    schema:genre wd:Q489913, wd:Q131272 ;
+    owl:sameAs <https://musicbrainz.org/artist/8d5ac199-b3bf-4e1c-8b27-7e8275cd347b> .
 wd:Q451278 schema:name "Bif Naked" ;
     schema:genre wd:Q11399 ;
     owl:sameAs <https://musicbrainz.org/artist/e9a639e2-3840-410a-bd6d-4e7bdb66734d> .
@@ -82524,6 +82705,9 @@ wd:Q4765883 schema:name "Anjulie" ;
 wd:Q483376 schema:name "Loreen" ;
     schema:genre wd:Q211756, wd:Q188450, wd:Q216961, wd:Q842324, wd:Q183504, wd:Q846784, wd:Q37073, wd:Q170435, wd:Q205560 ;
     owl:sameAs <https://musicbrainz.org/artist/1e234774-8e37-4378-b01d-b7dd6ced769c> .
+wd:Q483379 schema:name "Gwen Stefani" ;
+    schema:genre wd:Q850412, wd:Q817138, wd:Q187760, wd:Q37073, wd:Q11399, wd:Q54365 ;
+    owl:sameAs <https://musicbrainz.org/artist/2e41ae9c-afd2-4f20-8f1e-17281ce9b472> .
 wd:Q483507 schema:name "Kelly Clarkson" ;
     schema:genre wd:Q850412, wd:Q37073, wd:Q484641 ;
     owl:sameAs <https://musicbrainz.org/artist/d339efbb-77b9-4147-ba9e-59f2f24550b2> .
@@ -82533,6 +82717,9 @@ wd:Q484885 schema:name "Erasure" ;
 wd:Q48654131 schema:name "Netta" ;
     schema:genre wd:Q37073 ;
     owl:sameAs <https://musicbrainz.org/artist/6806600b-f824-4874-b574-f7b9a3e6cd3d> .
+wd:Q48720114 schema:name "The Beaches" ;
+    schema:genre wd:Q211573, wd:Q76092 ;
+    owl:sameAs <https://musicbrainz.org/artist/cdf5b0a1-ce40-4bb8-92dc-baa602ff83c1> .
 wd:Q4905738 schema:name "RuPaul ft. Big Freedia" ;
     owl:sameAs <https://musicbrainz.org/artist/14637c9a-4156-4990-862d-02113db0bc07> .
 wd:Q492029 schema:name "Tiziano Ferro" ;
@@ -83570,7 +83757,7 @@ wd:Q1861 a schema:Place ;
     schema:name "Bangkok" ;
     schema:latitude "13.75"^^xsd:decimal ;
     schema:longitude "100.5167"^^xsd:decimal ;
-    schema:containedInPlace wd:Q869 .
+    schema:containedInPlace wd:Q1062422 .
 wd:Q186106 a schema:Place ;
     schema:name "South Beach, Florida" ;
     schema:latitude "25.7819"^^xsd:decimal ;
@@ -83785,7 +83972,7 @@ wd:Q220 a schema:Place ;
     schema:name "Rome, Lazio" ;
     schema:latitude "41.8931"^^xsd:decimal ;
     schema:longitude "12.4828"^^xsd:decimal ;
-    schema:containedInPlace wd:Q38 .
+    schema:containedInPlace wd:Q237 .
 wd:Q220145 a schema:Place ;
     schema:name "Mouscron, Wallonia" ;
     schema:latitude "50.7444"^^xsd:decimal ;
