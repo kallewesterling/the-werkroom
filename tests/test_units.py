@@ -112,3 +112,21 @@ def test_clean_text_drops_interlanguage_link_tags():
     td = soup_of("""<table><tr><td>"<a href="./La_Zarzamora">La zarzamora</a><span class="noprint"> [<a rel="mw:WikiLink/Interwiki"
         href="https://es.wikipedia.org/wiki/La_Zarzamora">es</a>]</span>" (Lola Flores)</td></tr></table>""").td
     assert clean_text(td) == '"La zarzamora" (Lola Flores)'
+
+
+def test_musicbrainz_rate_limit_is_not_cached_as_a_miss(tmp_path, monkeypatch):
+    """A song MusicBrainz keeps refusing (429) is left out of the cache, to be asked again."""
+    import json
+    from dragrace import musicbrainz
+
+    class Busy:
+        status_code = 429
+    class Session:
+        headers = {}
+        def get(self, *a, **k):
+            return Busy()
+    monkeypatch.setattr(musicbrainz, "_session", lambda: Session())
+    monkeypatch.setattr(musicbrainz.time, "sleep", lambda s: None)
+    cache = tmp_path / "mb.json"
+    assert musicbrainz.years({("Too Much", "Dove Cameron")}, cache_file=cache) == {}
+    assert json.loads(cache.read_text()) == {}
