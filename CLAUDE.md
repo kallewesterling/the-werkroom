@@ -31,6 +31,7 @@ meant to become blog posts, so **decisions and their reasons matter as much as c
 | `SCHEMA.md` | every table and view, column meanings, caveats, known gaps |
 | `docs/decisions.md` | decision log: what was decided, the options, why (blog-post material) |
 | `docs/log.md` | plain chronological work log |
+| `docs/roadmap.md` | what's next (writing, loose ends, data gaps, analysis, habits); mark items done as they land |
 | `docs/models.md`, `docs/models/*.md` | the models: method, assumptions, results, limits (one page per model) |
 
 ## Keep these in sync
