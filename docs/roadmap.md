@@ -38,7 +38,20 @@ The research is meant to become blog posts, and that is the part furthest behind
 - [ ] **A report card for the models:** after each finale, how well the live chances did that season.
 - [ ] **Guest judges:** do some go with harsher or kinder critiques? Few episodes per judge, so carefully.
 
-## 5. Habits
+## 5. Reach
+
+- [ ] **An R package** (the idea from Steve Miller's dragracer). Unlike dragracer, it would fetch the data
+  rather than bundle them, since bundled data froze at US season 14. So it would be a thin client:
+  - `werkroom_table("queens")` reads a table from a release (the latest, or one pinned by its version or
+    DOI, for reproducible work) and caches it locally;
+  - each table and column documented from the CSVW metadata (`csv-metadata.json`), so the help pages never
+    drift from SCHEMA.md;
+  - code under MIT, while the data keep CC BY-SA and the citation, which the package prints.
+  
+  Its own repository, on r-universe first and CRAN if it proves useful. A Python twin (`pip install`) would
+  be nearly free once the R one exists.
+
+## 6. Habits
 
 - [ ] **A release at each season's end:** the next after Canada's Drag Race 7's finale (late January 2027).
 - [ ] **Giving back:**
