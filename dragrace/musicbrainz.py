@@ -56,6 +56,11 @@ def _quote(t: str) -> str:
     return '"' + re.sub(r'([\\"])', r"\\\1", t) + '"'
 
 
+# the pause between requests: MusicBrainz asks for at most one a second; after a refusal (429/503)
+# the pause doubles (up to 10 s) and eases back after each answer, so a busy spell slows us down
+PAUSE = {"now": 1.1, "min": 1.1, "max": 10.0}
+
+
 def _search(s, title: str, artist: str) -> list[dict]:
     q = f"recording:{_quote(re.sub(r'\s*\[[a-z]{2,3}\]', '', title))}"
     if artist:
@@ -63,9 +68,12 @@ def _search(s, title: str, artist: str) -> list[dict]:
     for attempt in range(4):
         r = s.get(API, params={"query": q, "fmt": "json", "limit": 50}, timeout=60)
         if r.status_code in (429, 503):
-            time.sleep(5 * (attempt + 1))
+            PAUSE["now"] = min(PAUSE["max"], PAUSE["now"] * 2)
+            wait = r.headers.get("Retry-After", "")
+            time.sleep(max(float(wait) if wait.isdigit() else 0, 5 * (attempt + 1)))
             continue
         r.raise_for_status()
+        PAUSE["now"] = max(PAUSE["min"], PAUSE["now"] * 0.8)
         return r.json().get("recordings", [])
     # still rate-limited: an error, not an empty answer, or the song would be cached as not found
     raise requests.HTTPError(f"MusicBrainz still busy ({r.status_code}) after {attempt + 1} tries")
@@ -103,7 +111,7 @@ def years(songs: set[tuple[str, str]], offline: bool = False, cache_file: Path =
                 cache[key(t, a)] = match(t, a, _search(s, t, a))
             except requests.RequestException as e:   # leave it for the next build
                 print(f"[musicbrainz] {t} / {a}: {e}")
-            time.sleep(1.1)
+            time.sleep(PAUSE["now"])
             if i % 25 == 24:
                 cache_file.write_text(json.dumps(cache, indent=1, ensure_ascii=False, sort_keys=True))
         cache_file.parent.mkdir(parents=True, exist_ok=True)

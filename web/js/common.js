@@ -278,6 +278,21 @@
     const p = dash.params().franchise;
     return p && s.data.some((r) => r.franchise_id === p) ? p : 'us';
   };
+  // an old address (an id that changed: share/moved.json, kept by hand) opens the new one; only
+  // asked for when the address names a queen, song or artist, once per page load
+  (() => {
+    const p = new URLSearchParams(location.search);
+    const asks = [['queen', 'q'], ['song', 'song'], ['artist', 'artist']].filter(([k]) => p.get(k));
+    if (!asks.length) return;
+    fetch('share/moved.json').then((r) => (r.ok ? r.json() : {})).then((moved) => {
+      const next = {};
+      for (const [k, dir] of asks) {
+        const to = moved[`${dir}/${p.get(k)}.html`];
+        if (to) next[k] = to.slice(dir.length + 1, -5);
+      }
+      if (Object.keys(next).length) dash.setParams(next);
+    }).catch(() => {});
+  })();
   window.drQueen = () => {
     const c = dash.data('careers');
     if (c.status !== 'ok') return null;

@@ -321,3 +321,18 @@ thead th { font-size: 13px; color: var(--muted); font-weight: 600; }
 footer { max-width: 960px; margin: 0 auto; padding: 16px 20px 40px; font-size: 13px; color: var(--muted); border-top: 1px solid var(--line); }
 @media (max-width: 600px) { .face { float: none; margin: 8px 0; text-align: left; } .face img { margin: 0 0 4px; } }
 """
+
+
+def moved_page(new: str, site: str) -> str:
+    """A page whose id changed: sends the reader on to its new address (share/<dir>/<file>), and
+    tells search engines where it went."""
+    url = f"../{new}"
+    return f"""<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Moved · The Werkroom</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="{e(site + "share/" + new)}">
+<meta http-equiv="refresh" content="0; url={e(url)}">
+<script>location.replace("{url}" + location.hash)</script>
+</head><body><p>This page has moved: <a href="{e(url)}">{e(url)}</a>.</p></body></html>
+"""
