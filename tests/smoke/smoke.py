@@ -42,6 +42,7 @@ VIEWS = [
     "?tab=trends",
     "?tab=connections",
     "?tab=stories",
+    "?tab=stories&story=big-city",
     "?tab=models",
     "?tab=plain",
     "?tab=whatif&season=us-05",

@@ -280,6 +280,81 @@
       ask: ['Who lip synced to Britney Spears?', 'lip syncs to Whitney Houston', 'lip syncs to Cher'],
       more: { label: 'Every franchise and season, compared', to: { tab: 'songs' }, hash: 'song-ages' },
     },
+    {
+      id: 'big-city', title: 'Moving to the big city',
+      lede: 'Where the queens were born, against where they were based when they competed: how many moved, where to, and how that differs between franchises and has changed over time.',
+      needs: ['hometowns', 'birthplaces', 'seasons', 'careers'],
+      steps: () => {
+        const S = drBy('seasons', 'season_id');
+        const nameOf = drBy('careers', 'queen_id');
+        const qA = (id) => queenA(id, (nameOf.get(id) || {}).name || id);
+        const when = (sid) => (S.get(sid) || {}).premiere_date || '';
+        // each queen's hometown as billed on her first season, beside where she was born (Wikidata)
+        const first = new Map();
+        dash.data('hometowns').data.filter((r) => S.has(r.season_id)).sort((a, b) => when(a.season_id).localeCompare(when(b.season_id)))
+          .forEach((r) => { if (!first.has(r.queen_id)) first.set(r.queen_id, r); });
+        const born = new Map(dash.data('birthplaces').data.map((r) => [r.queen_id, r]));
+        const KM = 50;   // closer than this counts as staying (a city and its suburbs)
+        const qs = [...first.values()].filter((h) => born.has(h.queen_id)).map((h) => {
+          const b = born.get(h.queen_id);
+          const km = 6371 * d3.geoDistance([+b.lon, +b.lat], [+h.lon, +h.lat]);
+          const s = S.get(h.season_id);
+          return { id: h.queen_id, h, b, km, moved: km > KM, abroad: !!(b.country && h.country && b.country !== h.country), year: +s.year, franchise: s.franchise, us: s.franchise_id === 'us' };
+        });
+        if (!qs.length) return [];
+        const moved = qs.filter((x) => x.moved);
+        const share = (xs) => (xs.length ? Math.round((100 * xs.filter((x) => x.moved).length) / xs.length) : 0);
+        const bands = [['Stayed (under 50 km)', (k) => k <= KM], ['50–500 km', (k) => k > KM && k <= 500], ['500–2,000 km', (k) => k > 500 && k <= 2000], ['Over 2,000 km', (k) => k > 2000]];
+        // the magnets: where the movers were based
+        const magnets = d3.rollups(moved, (v) => v.length, (x) => x.h.place).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, 8);
+        const short = (p) => String(p).split(',')[0].trim();
+        const placeA = (p) => drLink(p, { tab: 'queens', find: `queens from ${short(p)}`, story: null });
+        // by franchise (of her first season), where there are enough queens to say
+        const fr = d3.groups(qs, (x) => x.franchise).filter(([, v]) => v.length >= 15)
+          .map(([f, v]) => ({ f, n: v.length, p: share(v) })).sort((a, b) => b.p - a.p || a.f.localeCompare(b.f));
+        // over time: the US against the other franchises
+        const eras = [[2009, 2014], [2015, 2018], [2019, 2022], [2023, 2026]].map(([a, b]) => {
+          const xs = qs.filter((x) => x.year >= a && x.year <= b);
+          return { label: `${a}–${String(b).slice(2)}`, all: xs, us: xs.filter((x) => x.us), rest: xs.filter((x) => !x.us) };
+        }).filter((e) => e.all.length);
+        const MIN = 15;   // a group smaller than this says too little to show
+        const abroad = qs.filter((x) => x.abroad);   // both countries known and different
+        const routes = d3.rollups(abroad, (v) => v, (x) => `${x.b.country} → ${x.h.country}`).sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0])).slice(0, 6);
+        const ctry = (c) => String(c).replace("People's Republic of China", 'China');
+        const firstE = eras[0], lastE = eras[eras.length - 1];
+        return [{
+          h: 'Born here, based there',
+          say: [`Of ${drFmt(qs.length)} queens whose birthplace Wikidata knows, ${drFmt(moved.length)} (${share(qs)}%) competed from somewhere more than ${KM} km from where they were born. For those who moved, the typical distance is ${drFmt(Math.round(d3.median(moved, (x) => x.km) / 100) * 100)} km.`],
+          viz: bars(bands.map(([label, t]) => { const k = qs.filter((x) => t(x.km)).length; return { label, value: pct(k, qs.length), text: `${k} (${pct(k, qs.length)}%)` }; }), { max: 100 }),
+          note: 'Distance from her birthplace (Wikidata) to her hometown as billed on her first season.',
+        }, {
+          h: 'The magnets',
+          say: [`Where the movers went: ${short(magnets[0][0])} drew ${magnets[0][1]} of them, ${short(magnets[1][0])} ${magnets[1][1]} and ${short(magnets[2][0])} ${magnets[2][1]}. Drag has its capitals, and queens move to them to work.`],
+          viz: bars(magnets.map(([p, k]) => ({ label: placeA(p), value: k, text: `${k} queen${k === 1 ? '' : 's'}` }))),
+          note: 'Hometowns as billed of the queens who were born more than 50 km away.',
+        }, {
+          h: 'It depends on the franchise',
+          say: [`In ${drFranchiseShort(fr[0].f)} ${fr[0].p}% of the queens had moved; in ${drFranchiseShort(fr[fr.length - 1].f)}, ${fr[fr.length - 1].p}%. In some franchises most of the cast moved to compete, in others most competed from home. Some of that may be in the billing: a franchise's Wikipedia page may give where a queen is from rather than where she lives.`],
+          viz: bars(fr.map((x) => ({ label: drFranchiseShort(x.f), value: x.p, text: `${x.p}% of ${x.n}` })), { max: 100 }),
+          note: 'Share who moved more than 50 km, by the franchise of her first season (franchises with at least 15 queens with a known birthplace).',
+        }, {
+          h: 'Has it changed?',
+          say: [`Across the show, the share who had moved fell from ${share(firstE.all)}% (${firstE.label}) to ${share(lastE.all)}% (${lastE.label}). That is mostly the newer franchises: on the US show it was ${share(firstE.us)}% then and ${share(lastE.us)}% now, while the other franchises, which cast more queens from near home, were at ${share(lastE.rest)}%.`],
+          viz: bars(eras.flatMap((e) => [
+            ...(e.us.length >= MIN ? [{ label: `${e.label}, US`, value: share(e.us), text: `${share(e.us)}% of ${e.us.length}` }] : []),
+            ...(e.rest.length >= MIN ? [{ label: `${e.label}, other franchises`, value: share(e.rest), text: `${share(e.rest)}% of ${e.rest.length}` }] : []),
+          ]), { max: 100 }),
+          note: `Share who moved more than 50 km, by the year of her first season (groups of at least ${MIN} queens).`,
+        }, {
+          h: 'Across borders',
+          say: [`${plural(abroad.length, 'queen')} competed from a different country from the one they were born in. The commonest route, ${ctry(routes[0][0].split(' → ')[0])} to ${ctry(routes[0][0].split(' → ')[1])}, was taken by `, names(routes[0][1].map((x) => qA(x.id))), '.'],
+          viz: bars(routes.map(([r, v]) => { const [a, b] = r.split(' → '); return { label: `${ctry(a)} → ${ctry(b)}`, value: v.length, text: `${v.length} queen${v.length === 1 ? '' : 's'}` }; })),
+          note: `Countries as Wikidata gives them today. Birthplaces are known for ${drFmt(qs.length)} queens, more often the better known, so these shares are of them, not of every queen.`,
+        }];
+      },
+      ask: ['queens born in Puerto Rico', 'queens from New York City', 'Where was Bianca Del Rio born?'],
+      more: { label: 'The map: where they were born', to: { tab: 'places', where: 'born' }, hash: 'hometowns' },
+    },
   ];
   window.drStories = STORIES.map((st) => ({ id: st.id, title: st.title }));   // the menu lists them
   const byId = new Map(STORIES.map((s) => [s.id, s]));
