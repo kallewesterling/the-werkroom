@@ -540,6 +540,13 @@ def main() -> None:
         + [SITE + f"share/q/{q}.html" for q, _ in queens_az] + [SITE + "share/songs.html"] + [SITE + u for u in page_urls]
     changed += write(ROOT / "web" / "sitemap.xml", static.sitemap(urls, built))
 
+    # pages that moved (an id changed): a small redirect at the old address, so old links still
+    # work; the list is kept by hand in web/share/moved.json, which the site also reads
+    moved = json.loads((OUT / "moved.json").read_text()) if (OUT / "moved.json").exists() else {}
+    for old, new in moved.items():
+        if OUT / old not in wanted and OUT / new in wanted:
+            wanted.add(OUT / old)
+            changed += write(OUT / old, static.moved_page(new, SITE))
     stale = [p for p in OUT.glob("*/*") if p not in wanted]
     for p in stale:
         p.unlink()

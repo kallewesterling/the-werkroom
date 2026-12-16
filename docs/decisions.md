@@ -1858,3 +1858,23 @@ The site thanks dragracer for the idea, on the map's note and in SCHEMA.md.
 - **Small groups:** groups of fewer than 15 queens are left out of the charts.
 - **Computed in the page:** all numbers are worked out from the datasets loaded there, so they stay spoiler-safe
   and current.
+## 2026-12-16: Loose ends: moved pages, Miss Congeniality timing, MusicBrainz pacing
+
+- **Moved pages:** the language-tag fix and Laca Udilla's new id moved 49 share pages, so old links broke.
+  `web/share/moved.json` now lists each old address and its new one, kept by hand and added to whenever an
+  id changes. pages.py writes a redirect page at each old address (noindex, canonical to the new page, kept
+  out of the sitemap), and the site swaps an old `?queen=`, `?song=` or `?artist=` for the new one. Tests
+  check that every target exists and that redirects stay out of the sitemap. Options considered:
+  - **Server redirects:** GitHub Pages has none.
+  - **Keeping the old pages as duplicates:** they would go stale.
+- **Miss Congeniality questions:** the review queue asks only about seasons that are over (someone has won,
+  the site's own test for "airing"). Canada 7 had been asked mid-season. A skipped question already stays in
+  the queue, so the skip didn't lose it.
+- **MusicBrainz pacing:**
+  - after a refusal (429/503), the pause between requests doubles, up to 10 s, and eases back after each
+    answer;
+  - a `Retry-After` header is respected.
+  
+  This week's refreshes were refused repeatedly at a fixed 1.1 s.
+- **Numbered lists:** the records and map lists now leave room for two-digit numbers ("10." showed as "0."
+  on phones).
