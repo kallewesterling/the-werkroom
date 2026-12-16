@@ -1858,6 +1858,7 @@ The site thanks dragracer for the idea, on the map's note and in SCHEMA.md.
 - **Small groups:** groups of fewer than 15 queens are left out of the charts.
 - **Computed in the page:** all numbers are worked out from the datasets loaded there, so they stay spoiler-safe
   and current.
+
 ## 2026-12-16: Loose ends: moved pages, Miss Congeniality timing, MusicBrainz pacing
 
 - **Moved pages:** the language-tag fix and Laca Udilla's new id moved 49 share pages, so old links broke.
