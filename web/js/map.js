@@ -56,7 +56,7 @@
       const a = document.createElement('a'); a.href = 'https://github.com/svmiller/dragracer'; a.textContent = 'dragracer';
       const d = dash.data('birthplaces'), c = dash.data('careers');
       const n = d.status === 'ok' ? new Set(d.data.map((r) => r.queen_id)).size : null;
-      note.append(`Where each queen was born, from her Wikidata item${n != null && c.status === 'ok' ? ` (${drFmt(n)} of ${drFmt(c.data.length)} queens; the rest aren't on the map)` : ''}. Often not the town she was billed from: Bianca Del Rio, billed from New York City, was born in New Orleans. Thanks to Steve Miller's `, a, ' R package, whose US data first set the two apart.');
+      note.append(`Where each queen was born, from her Wikidata item${n != null && c.status === 'ok' ? ` (${drFmt(n)} of ${drFmt(c.data.length)} queens; the rest aren't on the map)` : ''}. Often not the town she was billed from: Bianca Del Rio, billed from New York City, was born in New Orleans. Thanks to Steve Miller's `, a, ' R package, whose US data first set the two apart. The story: ', drLink('Moving to the big city', { tab: 'stories', story: 'big-city', where: null, region: null }), '.');
     } else note.append('Each queen\u2019s hometown as billed on her season: usually where she was based when she competed.');
     el.replaceChildren(seg, note);
   });

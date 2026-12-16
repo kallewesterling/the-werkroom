@@ -1839,3 +1839,22 @@ The site thanks dragracer for the idea, on the map's note and in SCHEMA.md.
 - **Using dragracer's hometowns:** declined. GPL-2 data, US only, and not consistently of origin (Utica Queen
   goes the other way).
 - **Wikidata's residence (P551):** too sparse, 79 queens.
+
+## 2026-12-16: The story "Moving to the big city"
+
+- **What it compares:** each queen's birthplace (Wikidata P19) against the hometown billed on her first season.
+  A queen counts as having moved when the two are more than 50 km apart. That threshold treats a city and its
+  suburbs as the same place.
+- **Who it covers:** only the 489 queens with both a birthplace and a geocoded hometown, more often the better
+  known. The story says so.
+- **What it found:**
+  - 45% moved;
+  - New York City, Los Angeles and Toronto drew the most movers;
+  - Canada, the US and France had the largest shares of movers, Spain and Brazil the smallest;
+  - the share fell overall, but only because the newer franchises cast nearer home. On the US show it held
+    at about two thirds.
+- **Caveat in the text:** a franchise's Wikipedia page may give where a queen is from rather than where she lives,
+  so some of the differences between franchises may be in the billing.
+- **Small groups:** groups of fewer than 15 queens are left out of the charts.
+- **Computed in the page:** all numbers are worked out from the datasets loaded there, so they stay spoiler-safe
+  and current.
