@@ -132,6 +132,7 @@ understand. Placement codes are classified from each season's own legend
 | `web/` | the dashboard: static HTML, CSS and JS, vendored d3, data |
 | `docs/decisions.md` | decision log: what was decided and why |
 | `docs/log.md` | plain work log |
+| `docs/roadmap.md` | what's next, roughly in order |
 
 ## Linked data
 

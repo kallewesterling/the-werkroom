@@ -138,3 +138,4 @@ Plain, dated notes: what was done, found, and left. Newest last.
 - 2026-12-15 scheduled refresh: data changed in lipsyncs share-cards. Airing: Canada's Drag Race season 7.
 - 2026-12-15: Who came before: a section on Data & about crediting dragracer, tashapiro/drag-race, rpdr-stats, Jezebel (2013), Data for Progress (2019), Teddy Groves, Neo4j; licences checked, no data taken (see decisions).
 - 2026-12-16: Compared dragracer (US 1–14) with our data: same 184 queens; ranks and ages follow Wikipedia; ~22 hometowns differ in substance. Added birthplaces from Wikidata P19 (504 of 802 queens): queens columns, places, RDF, a map switch, queen pages, "born in" in the search. Thanks to dragracer on the map.
+- 2026-12-16: Roadmap written (docs/roadmap.md).
