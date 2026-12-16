@@ -153,6 +153,14 @@ and permanent on Zenodo.
 updates the PR from `auto/refresh`. Never merge that PR without asking: it publishes the
 site. A failure opens a GitHub issue "Scheduled refresh failed".
 
+## Previews and publishing
+
+`tools/preview/serve.py` (service `werkroom-preview`, http://herdr:8796/, unit in `scripts/systemd/`) serves
+the site from main (`/main/`) and each open PR (`/pr/<n>/`) out of a bare clone in `~/scratch`, and
+comments the link once on each PR touching `web/`. Give Kalle the preview link with a PR that changes the
+site. A merged refresh waits for Kalle's approval before Pages publishes it (`approve` job in `pages.yml`,
+environment `refresh-approval`); other merges publish at once.
+
 ## herdr: memory and disk
 
 herdr has 4 GB of RAM shared by several sessions, and a small disk. Before a build, a model

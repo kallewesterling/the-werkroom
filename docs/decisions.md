@@ -1879,3 +1879,21 @@ The site thanks dragracer for the idea, on the map's note and in SCHEMA.md.
   This week's refreshes were refused repeatedly at a fixed 1.1 s.
 - **Numbered lists:** the records and map lists now leave room for two-digit numbers ("10." showed as "0."
   on phones).
+
+## 2026-12-16: A staging step: previews on herdr, approval for refreshes
+
+- **Previews:** `tools/preview/serve.py` serves the site from main and from each open PR at
+  http://herdr:8796/, on the tailnet only, and comments the link on each PR that touches `web/`.
+  - It reads files straight out of a bare clone with `git cat-file`, so a preview costs no disk;
+    `web/` is 83 MB and herdr's disk is small.
+  - Not public: Kalle chose the tailnet over a public preview host, so there is no new account and
+    nothing for search engines to find.
+- **Approval:** only a merged data refresh waits for Kalle's approval in GitHub before it is published
+  (a job in environment `refresh-approval`, which has Kalle as the required reviewer). Kalle's choice:
+  the refresh is the one change nobody has looked at; other merges have been seen in their PR and
+  preview.
+  - The deploy no longer cancels a waiting run, so a later merge waits its turn instead of skipping the
+    approval.
+  - Main is cumulative, so rejecting holds only that deploy. To keep a refresh off the site, revert it.
+- **Smoke test:** the deploy runs none of its own. The smoke test already runs on every push to a PR
+  branch, `auto/refresh` included.

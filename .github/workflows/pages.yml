@@ -13,12 +13,26 @@ permissions:
   pages: write
   id-token: write
 
+# A run waiting for approval (below) is not cancelled by a later push: the later one waits its turn.
 concurrency:
   group: pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
+  # A merged data refresh (auto/refresh) waits for Kalle's approval (environment refresh-approval,
+  # required reviewer) before it is published; look first at its preview, http://herdr:8796/main/.
+  # Other merges publish straight away. Rejecting holds the deploy, but main still has the refresh:
+  # the next merge publishes it, so to keep a refresh off the site, revert it.
+  approve:
+    if: github.event_name == 'push' && (contains(github.event.head_commit.message, '/auto/refresh') || startsWith(github.event.head_commit.message, 'Scheduled data refresh'))
+    runs-on: ubuntu-latest
+    environment: refresh-approval
+    steps:
+      - run: echo "Approved; publishing the data refresh."
+
   deploy:
+    needs: approve
+    if: ${{ !cancelled() && (needs.approve.result == 'success' || needs.approve.result == 'skipped') }}
     runs-on: ubuntu-latest
     environment:
       name: github-pages
