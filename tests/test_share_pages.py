@@ -64,5 +64,16 @@ def test_sitemap_lists_every_page():
     if not sm.exists():
         pytest.skip("no sitemap")
     locs = set(re.findall(r"<loc>https://westerling\.nu/the-werkroom/(.*?)</loc>", sm.read_text()))
+    moved = json.loads((SHARE / "moved.json").read_text()) if (SHARE / "moved.json").exists() else {}
     files = {f"share/{p.parent.name}/{p.name}" for kind in ("q", "s", "f", "song", "artist") for p in SHARE.glob(f"{kind}/*.html")}
-    assert files <= locs
+    assert files - {f"share/{k}" for k in moved} <= locs   # redirects stay out of the sitemap
+    assert not {f"share/{k}" for k in moved} & locs
+
+
+def test_moved_pages_redirect_to_pages_that_exist():
+    """Every old address in web/share/moved.json is a redirect to a page that is there."""
+    moved = json.loads((SHARE / "moved.json").read_text()) if (SHARE / "moved.json").exists() else {}
+    for old, new in moved.items():
+        assert (SHARE / new).exists(), new
+        if (SHARE / old).exists():
+            assert f'url=../{new}"' in (SHARE / old).read_text(), old

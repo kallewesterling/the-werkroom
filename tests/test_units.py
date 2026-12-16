@@ -121,12 +121,15 @@ def test_musicbrainz_rate_limit_is_not_cached_as_a_miss(tmp_path, monkeypatch):
 
     class Busy:
         status_code = 429
+        headers = {"Retry-After": "1"}
     class Session:
         headers = {}
         def get(self, *a, **k):
             return Busy()
     monkeypatch.setattr(musicbrainz, "_session", lambda: Session())
     monkeypatch.setattr(musicbrainz.time, "sleep", lambda s: None)
+    monkeypatch.setitem(musicbrainz.PAUSE, "now", 1.1)
     cache = tmp_path / "mb.json"
     assert musicbrainz.years({("Too Much", "Dove Cameron")}, cache_file=cache) == {}
     assert json.loads(cache.read_text()) == {}
+    assert musicbrainz.PAUSE["now"] > 1.1   # refusals slow the next requests down

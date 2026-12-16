@@ -483,8 +483,12 @@ def main():
                       "options": [{"value": "miss_congeniality", "label": "Miss Congeniality"},
                                   {"value": "other", "label": "Something else (say what in the note)"}],
                       "none": None})
+    # only once the season is over (someone has won, the site's own test for "airing"): Miss
+    # Congeniality is named at the end
     for sid, in q("""SELECT season_id FROM seasons s WHERE NOT EXISTS (SELECT 1 FROM results r
-                     WHERE r.season_id = s.season_id AND r.award = 'Miss C') ORDER BY premiere_date"""):
+                     WHERE r.season_id = s.season_id AND r.award = 'Miss C')
+                     AND EXISTS (SELECT 1 FROM appearances a WHERE a.season_id = s.season_id AND a.is_winner)
+                     ORDER BY premiere_date"""):
         cast = q("SELECT q.queen_id, q.name FROM appearances a JOIN queens q USING (queen_id) WHERE season_id = ? "
                  "ORDER BY a.final_rank NULLS LAST, q.name", sid)
         items.append({"id": f"miss_congeniality:{sid}", "kind": "miss_congeniality", "title": seasons[sid],

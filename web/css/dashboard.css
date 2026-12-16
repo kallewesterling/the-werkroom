@@ -209,7 +209,7 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fo
 /* records */
 .dr-records { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: var(--cds-gap-md); }
 .dr-record { display: grid; gap: var(--cds-gap-sm); font-size: var(--cds-font-size-caption); align-content: start; }
-.dr-record ol { margin: 0; padding-left: 1.4em; display: grid; gap: 4px; }
+.dr-record ol { margin: 0; padding-left: 2em; display: grid; gap: 4px; }
 .dr-record li a { color: var(--color-fg); }
 .dr-record-value { float: right; font-variant-numeric: tabular-nums; font-weight: var(--cds-font-weight-medium); margin-left: 8px; }
 .dr-search { min-width: min(320px, 100%); }
@@ -539,7 +539,7 @@ html { background: radial-gradient(1200px 420px at 50% -120px, var(--dr-glow), t
 .dr-map-dot:hover, .dr-map-dot:focus-visible { fill-opacity: 1; stroke: var(--color-fg); outline: none; }
 .dr-map-lists { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: var(--cds-gap-md); margin-top: 12px; }
 .dr-map-col h3 { font-size: 15px; margin: 0 0 6px; }
-.dr-map-col ol { margin: 0; padding-left: 1.4em; display: grid; gap: 3px; }
+.dr-map-col ol { margin: 0; padding-left: 2em; display: grid; gap: 3px; }
 [data-draw="hometown-region"] { margin-bottom: 8px; }
 /* Seasons tab: the episodes, and one episode's page (it replaces the season's page) */
 .dr-panel.dr-ep-open > :not(header), .dr-panel.dr-ep-open > header > [data-draw="season-caption"] { display: none; }
