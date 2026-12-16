@@ -77,6 +77,7 @@ FOREIGN_KEYS = [
     (["lipsync_id"], "lipsyncs", ["lipsync_id"]),
     (["winner_queen_id"], "queens", ["queen_id"]),
     (["hometown_qid"], "places", ["place_qid"]),
+    (["birthplace_qid"], "places", ["place_qid"]),
     (["song_qid"], "songs", ["song_qid"]),
 ]
 

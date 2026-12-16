@@ -20,9 +20,13 @@
   ];
   const make = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
 
-  // the hometowns of the queens in view: [{ qid, name, lat, lon, country, queens: Map(id -> name) }]
+  // hometowns (where she was based when she competed) or, on the Places page only (no data-scope),
+  // birthplaces (?where=born, from Wikidata): the same shape, so the map draws either
+  const born = (scope) => !scope && dash.params().where === 'born';
+  const DS = (scope) => (born(scope) ? 'birthplaces' : 'hometowns');
+  // the places of the queens in view: [{ qid, name, lat, lon, country, queens: Map(id -> name) }]
   const places = (scope) => {
-    const d = dash.data('hometowns'); const c = dash.data('careers');
+    const d = dash.data(DS(scope)); const c = dash.data('careers');
     if (d.status !== 'ok' || c.status !== 'ok') return null;
     let rows = d.data;
     if (scope === 'franchise') {
@@ -38,6 +42,24 @@
     return [...by.values()].sort((a, b) => b.queens.size - a.queens.size || a.name.localeCompare(b.name));
   };
   const short = (name) => String(name).split(',')[0].trim();
+
+  // the switch between the two (Places page), with what each means
+  dash.draw('hometown-where', (el) => {
+    const b = born();
+    const seg = make('div', 'dr-seg'); seg.setAttribute('role', 'group'); seg.setAttribute('aria-label', 'Show');
+    [['home', 'Where they were based'], ['born', 'Where they were born']].forEach(([k, label]) => {
+      const x = make('button', null, label); x.type = 'button'; x.setAttribute('aria-pressed', String((k === 'born') === b));
+      x.onclick = () => dash.setParams({ where: k === 'born' ? 'born' : null }); seg.append(x);
+    });
+    const note = make('p', 'dr-muted');
+    if (b) {
+      const a = document.createElement('a'); a.href = 'https://github.com/svmiller/dragracer'; a.textContent = 'dragracer';
+      const d = dash.data('birthplaces'), c = dash.data('careers');
+      const n = d.status === 'ok' ? new Set(d.data.map((r) => r.queen_id)).size : null;
+      note.append(`Where each queen was born, from her Wikidata item${n != null && c.status === 'ok' ? ` (${drFmt(n)} of ${drFmt(c.data.length)} queens; the rest aren't on the map)` : ''}. Often not the town she was billed from: Bianca Del Rio, billed from New York City, was born in New Orleans. Thanks to Steve Miller's `, a, ' R package, whose US data first set the two apart.');
+    } else note.append('Each queen\u2019s hometown as billed on her season: usually where she was based when she competed.');
+    el.replaceChildren(seg, note);
+  });
 
   dash.draw('hometown-region', (el) => {
     const key = dash.params().region || 'world';
@@ -58,26 +80,29 @@
 
   dash.draw('hometown-map', (el) => {
     const ps = places(el.dataset.scope);
-    const st = drReady('hometowns', 'careers', 'seasons');
-    if (st !== 'ok' || !ps) { el.querySelectorAll('.dr-map-box, .dr-map-time, .dr-map-msg').forEach((n) => n.remove()); el._map = null; drMessage(el, st, 'The hometowns'); return; }
-    drMessage(el, 'ok', 'The hometowns');
+    const ds = DS(el.dataset.scope); const what = ds === 'birthplaces' ? 'The birthplaces' : 'The hometowns';
+    const st = drReady(ds, 'careers', 'seasons');
+    if (st !== 'ok' || !ps) { el.querySelectorAll('.dr-map-box, .dr-map-time, .dr-map-msg').forEach((n) => n.remove()); el._map = null; drMessage(el, st, what); return; }
+    drMessage(el, 'ok', what);
     if (!world) { loadWorld(); return; }
     const W = el.clientWidth; if (!W) return;
     const key = dash.params().region || 'world';
     const S = drBy('seasons', 'season_id');
-    const dataKey = [W, dash.data('hometowns').data, el.dataset.scope === 'franchise' ? drFranchise() : ''].join('|');
+    const dataKey = [W, ds, dash.data(ds).data, el.dataset.scope === 'franchise' ? drFranchise() : ''].join('|');
     let m = el._map;
-    if (!m || m.dataKey !== dataKey) m = el._map = build(el, ps, W, S, dataKey);
+    if (!m || m.dataKey !== dataKey) { if (m && m.stop) m.stop(); m = el._map = build(el, ps, W, S, dataKey, ds); }
     zoomTo(m, key, !m.region || reduced() ? 0 : 900);
   });
 
-  function build(el, ps, W, S, dataKey) {
+  function build(el, ps, W, S, dataKey, ds) {
+    const isBorn = ds === 'birthplaces';
+    const findFor = (name) => (isBorn ? `queens born in ${short(name)}` : `queens from ${short(name)}`);
     el.querySelectorAll('.dr-map-box, .dr-map-time, .dr-map-msg').forEach((n) => n.remove());
     const H = Math.round(Math.min(560, Math.max(260, W * 0.56)));
     const proj = d3.geoNaturalEarth1().fitExtent([[4, 4], [W - 4, H - 4]], { type: 'Sphere' });
     const path = d3.geoPath(proj);
     // each place: its queens with the month her first season there premiered
-    const rows = d3.group(dash.data('hometowns').data.filter((r) => S.has(r.season_id)), (r) => r.place_qid);
+    const rows = d3.group(dash.data(ds).data.filter((r) => S.has(r.season_id)), (r) => r.place_qid);
     const pts = ps.map((p) => {
       const first = new Map();
       for (const r of rows.get(p.qid) || []) {
@@ -110,7 +135,7 @@
       })
       .on('pointerleave', () => tip.hide())
       // not focusable (hundreds of dots in the tab order): the lists below are the keyboard's way in
-      .on('click', (event, p) => tip.go(event, () => dash.go({ tab: 'queens', find: `queens from ${short(p.name)}` })));
+      .on('click', (event, p) => tip.go(event, () => dash.go({ tab: 'queens', find: findFor(p.name) })));
 
     // the time slider: the map as of a month, from the first season to now
     const time = make('div', 'dr-map-time');
@@ -174,9 +199,9 @@
       const begun = fr.filter((f) => f[1] <= t);
       const newest = begun[begun.length - 1];
       say.textContent = t >= t1
-        ? `Now: ${drFmt(queens)} queens from ${drFmt(placesN)} places in ${countries} countries.`
-        : `${mSay(t)}: ${drFmt(queens)} queen${queens === 1 ? '' : 's'} from ${drFmt(placesN)} place${placesN === 1 ? '' : 's'} in ${countries} countr${countries === 1 ? 'y' : 'ies'}; ${begun.length} franchise${begun.length === 1 ? '' : 's'} so far${newest ? `, the newest ${newest[0]} (${mSay(newest[1])})` : ''}.`;
-      svg.attr('aria-label', `Map: the queens' hometowns ${t >= t1 ? 'now' : `as of ${mSay(t)}`}, ${placesN} places; the same places are listed below the map.`);
+        ? `Now: ${drFmt(queens)} queens ${isBorn ? 'born in' : 'from'} ${drFmt(placesN)} places in ${countries} countries.`
+        : `${mSay(t)}: ${drFmt(queens)} queen${queens === 1 ? '' : 's'} ${isBorn ? 'born in' : 'from'} ${drFmt(placesN)} place${placesN === 1 ? '' : 's'} in ${countries} countr${countries === 1 ? 'y' : 'ies'}; ${begun.length} franchise${begun.length === 1 ? '' : 's'} so far${newest ? `, the newest ${newest[0]} (${mSay(newest[1])})` : ''}.`;
+      svg.attr('aria-label', `Map: the queens' ${isBorn ? 'birthplaces' : 'hometowns'} ${t >= t1 ? 'now' : `as of ${mSay(t)}`}, ${placesN} places; the same places are listed below the map.`);
     };
     m.setTime = setTime;
     range.addEventListener('input', () => { stop(); setTime(+range.value, false); });
@@ -236,7 +261,9 @@
       d.append(ol); return d;
     };
     el.replaceChildren(
-      col('The commonest hometowns', ps.slice(0, 10).map((p) => [p.name, p.queens.size, `queens from ${short(p.name)}`])),
+      born(el.dataset.scope)
+        ? col('The commonest birthplaces', ps.slice(0, 10).map((p) => [p.name, p.queens.size, `queens born in ${short(p.name)}`]))
+        : col('The commonest hometowns', ps.slice(0, 10).map((p) => [p.name, p.queens.size, `queens from ${short(p.name)}`])),
       col('By country', countries.slice(0, 10).map(([c, k]) => [c, k, null])),
     );
   });

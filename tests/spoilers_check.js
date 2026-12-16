@@ -39,7 +39,7 @@ const norm = (rows) => JSON.stringify([...rows].map((r) => ({ ...r, best_rank: r
   if (!out.summary_equal) out.summary = [A.w.dash.data('summary').data[0], json('summary').rows[0]];
   // 2. default: sensitive seasons hidden
   const B = page(null);
-  const ids = ['seasons', 'season_records', 'track_records', 'lipsyncs', 'frontrunners', 'whatif', 'career_seasons', 'lipsync_ratings', 'careers', 'summary'];
+  const ids = ['seasons', 'season_records', 'track_records', 'lipsyncs', 'frontrunners', 'whatif', 'career_seasons', 'lipsync_ratings', 'careers', 'summary', 'hometowns', 'birthplaces'];
   await settle(B.w, ids);
   const hidden = [...B.w.drHidden()];
   out.hidden = hidden;

@@ -13,7 +13,7 @@
  },
  "dc:source": "English Wikipedia's Drag Race season pages, by their contributors",
  "dc:modified": {
-  "@value": "2026-12-15",
+  "@value": "2026-12-16",
   "@type": "xsd:date"
  },
  "dc:description": "Column meanings and known gaps: https://github.com/kallewesterling/the-werkroom/blob/main/SCHEMA.md",
@@ -258,10 +258,30 @@
       "name": "wikidata_source",
       "titles": "wikidata_source",
       "datatype": "string"
+     },
+     {
+      "name": "birthplace_qid",
+      "titles": "birthplace_qid",
+      "datatype": "string",
+      "valueUrl": "http://www.wikidata.org/entity/{birthplace_qid}"
+     },
+     {
+      "name": "birthplace",
+      "titles": "birthplace",
+      "datatype": "string"
      }
     ],
     "aboutUrl": "https://westerling.nu/the-werkroom/?tab=queens&queen={queen_id}",
-    "primaryKey": "queen_id"
+    "primaryKey": "queen_id",
+    "foreignKeys": [
+     {
+      "columnReference": "birthplace_qid",
+      "reference": {
+       "resource": "places.csv",
+       "columnReference": "place_qid"
+      }
+     }
+    ]
    }
   },
   {
@@ -1094,7 +1114,7 @@
   {
    "url": "places.csv",
    "dc:title": "places",
-   "dc:description": "One row per one hometown: where it is (latitude, longitude) and its country, from Wikidata.",
+   "dc:description": "One row per one hometown or birthplace: where it is (latitude, longitude) and its country, from Wikidata.",
    "tableSchema": {
     "columns": [
      {

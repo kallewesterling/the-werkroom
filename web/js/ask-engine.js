@@ -83,7 +83,8 @@
       const rec = { season_id: r.season_id, franchise_id: s.franchise_id, year: s.year, date: Date.parse(s.finale_date || s.premiere_date) || null, rank: num(r.final_rank),
         winner: bool(r.is_winner), age: num(r.age), wins: num(r.wins) || 0, highs: num(r.highs) || 0, lows: num(r.lows) || 0,
         bottoms: num(r.bottoms) || 0, safes: num(r.safes) || 0, episodes: num(r.episodes) || 0, ls_won: num(r.ls_won) || 0, ls_lost: num(r.ls_lost) || 0, mc: bool(r.miss_congeniality),
-        hometown: r.hometown || null, place: r.hometown_qid || null, home: new Set(String(r.hometown || '').split(',').map((x) => norm(x)).filter(Boolean)) };
+        hometown: r.hometown || null, place: r.hometown_qid || null, home: new Set(String(r.hometown || '').split(',').map((x) => norm(x)).filter(Boolean)),
+        birthplace: r.birthplace || null, bplace: r.birthplace_qid || null, born: new Set(String(r.birthplace || '').split(',').map((x) => norm(x)).filter(Boolean)) };
       q.recs.push(rec);
       if (rec.rank != null) maxRank.set(r.season_id, Math.max(maxRank.get(r.season_id) || 0, rec.rank));
     }
@@ -206,6 +207,7 @@
     // hometowns: each part of "Seattle, Washington" is a place ("from Texas")
     const places = new Map();
     for (const q of Q.values()) for (const r of q.recs) for (const part of String(r.hometown || '').split(',')) { const k = norm(part); if (k.length >= 4) places.set(k, part.trim()); }
+    for (const q of Q.values()) for (const r of q.recs) for (const part of String(r.birthplace || '').split(',')) { const k = norm(part); if (k.length >= 4 && !places.has(k)) places.set(k, part.trim()); }
     // a name only some queens share as a first or last word ("Paris") doesn't keep a place out:
     // the queens' reading needs words around it ("against Paris"), the place's "from Paris"
     const sharedOnly = new Set(ents.filter(([, e]) => e.multi).map(([a]) => a).filter((a) => ents.every(([b, e]) => b !== a || e.multi)));
@@ -215,6 +217,7 @@
     // ("Texas") takes in only what already says Texas
     const placeItems = new Map();   // key -> items of the hometowns whose first part it is
     for (const q of Q.values()) for (const r of q.recs) if (r.place) { const k = norm(String(r.hometown || '').split(',')[0]); if (k) (placeItems.get(k) || placeItems.set(k, new Set()).get(k)).add(r.place); }
+    for (const q of Q.values()) for (const r of q.recs) if (r.bplace) { const k = norm(String(r.birthplace || '').split(',')[0]); if (k) (placeItems.get(k) || placeItems.set(k, new Set()).get(k)).add(r.bplace); }
     for (const [k, n] of roleNames) if (k.length >= 4 && !known.has(k) && !places.has(k) && !STOP.has(k) && !COMMON.has(k) && !kindOf(k)) add(n, { type: 'role', key: k, label: n });
     // each season's final placings, lowest first: the order the queens went home
     const outOrder = new Map();
@@ -550,7 +553,8 @@
       [/ (?:what|which) seasons? (?:was|is|did|has) §(\d+) (?:been )?(?:on|in|compete|competed|appear|appeared)? /, (m) => fact(m[1], 'place')],
       [/ (?:when|what year) (?:was|did) §(\d+) (?:on|compete|competed|on drag race)? /, (m) => fact(m[1], 'place')],
       [/ how old (?:was|is) §(\d+)(?: when (?:she|they|he) competed)? /, (m) => fact(m[1], 'age')],
-      [/ (?:where (?:is|was|does|did) §(\d+) (?:from|come from|live|grow up|born)|what is §(\d+) hometown|§(\d+) hometown) /, (m) => fact(m[1] || m[2] || m[3], 'home')],
+      [/ (?:where (?:was|is) §(\d+) born|what is §(\d+) birthplace|§(\d+) birthplace) /, (m) => fact(m[1] || m[2] || m[3], 'born')],
+      [/ (?:where (?:is|was|does|did) §(\d+) (?:from|come from|live|grow up)|what is §(\d+) hometown|§(\d+) hometown) /, (m) => fact(m[1] || m[2] || m[3], 'home')],
       [/ how (?:many episodes|long) (?:did|was|has) §(\d+) (?:last|stay|survive|compete|been on|on)? /, (m) => fact(m[1], 'episodes')],
       [/ how many times (?:was|has|did) §(\d+) (?:been )?safe /, (m) => fact(m[1], 'safes')],
       [/ how many (?:times )?(?:highs|high placements|times (?:was|has|did) §\d+ (?:been )?high) (?:did|has|had)? ?§?(\d+)? ?(?:get|have|got)? /, (m) => (m[1] ? fact(m[1], 'highs') : false)],
@@ -635,7 +639,11 @@
       [new RegExp(` lipsynced(?: for (?:her|their) life)? (?:${CMP} )?(\\d+)(?: ${OR})? (?:times |weeks )?in a row `), (m) => streak(m, ['bottom', 'eliminated'], 'time in the bottom', 'times in the bottom')],
       [/ back to back bottoms? /, () => streak([null, null, '2'], ['bottom', 'eliminated'], 'time in the bottom', 'times in the bottom')],
       // ---- where she is from
-      [/ (?:is |was |are |were |who are |who is |come |comes |came |hails? )?(?:from|born in|based in|who live in|lives in|living in|hometown is|hometown of) §(\d+) /, (m) => {
+      [/ (?:is |was |are |were |who (?:is|was|are|were) )?born in §(\d+) /, (m) => {
+        const e = ent(m[1]); const k = norm(e.alias); if (!idx.places.has(k)) return false;
+        used.add(+m[1]); cond({ kind: 'born', key: k, text: `was born in ${idx.places.get(k)}` });
+      }],
+      [/ (?:is |was |are |were |who are |who is |come |comes |came |hails? )?(?:from|based in|who live in|lives in|living in|hometown is|hometown of) §(\d+) /, (m) => {
         const e = ent(m[1]); const k = norm(e.alias); if (!idx.places.has(k)) return false;
         used.add(+m[1]); cond({ kind: 'home', key: k, text: `is from ${idx.places.get(k)}` });
       }],
@@ -828,7 +836,7 @@
     });
     // counts, placements, ages and lip syncs apply to the seasons named, if any
     const sc = scope.length ? [...new Set(scope)] : null;
-    for (const c of conds) if (!c.scope && c.kind !== 'in' && c.kind !== 'career' && c.kind !== 'with' && c.kind !== 'year' && c.kind !== 'home') c.scope = sc;
+    for (const c of conds) if (!c.scope && c.kind !== 'in' && c.kind !== 'career' && c.kind !== 'with' && c.kind !== 'year' && c.kind !== 'home' && c.kind !== 'born') c.scope = sc;
     // what's left, apart from glue words: not understood
     const unknown = t.replace(/§\d+/g, ' ').split(/\s+/).filter((w) => w && !STOP.has(w) && !GLUE.has(w));
     if (sort && perSeason && !/^(age|date|seasons|franchises|streak)/.test(sort.f)) { sort.per = true; sort.text += ' in one season'; }
@@ -871,6 +879,7 @@
         else if (c.kind === 'year') pass = q.recs.some((r) => r.year != null && cmp(r.year, c.o, c.n));
         else if (c.kind === 'with') pass = c.q.some((id) => id !== q.id && (idx.Q.get(id)?.recs || []).some((o) => q.recs.some((r) => r.season_id === o.season_id)));
         else if (c.kind === 'home') { const items = idx.placeItems && idx.placeItems.get(c.key); pass = q.recs.some((r) => r.home.has(c.key) || (items && r.place && items.has(r.place))); }
+        else if (c.kind === 'born') { const items = idx.placeItems && idx.placeItems.get(c.key); pass = q.recs.some((r) => r.born.has(c.key) || (items && r.bplace && items.has(r.bplace))); }
         else if (c.kind === 'role') pass = q.roles.some((r) => r.key === c.key && (!c.scope || c.scope.includes(r.season_id)) && (!c.spec || epOK(idx, q, r.season_id, r.episode, c.spec)));
         else if (c.kind === 'ep') {
           const eps = q.eps.filter((e) => (!c.scope || c.scope.includes(e.season_id)) && epOK(idx, q, e.season_id, e.episode, c.spec));
@@ -1152,6 +1161,8 @@
       if (ask === 'ls_lost') return [me, ` lost ${plural(l, 'lip sync')} and won ${w}.`];
       return [me, ` lip synced ${plural(w + l, 'time')}: won ${w}, lost ${l}.`];
     }
+    if (ask === 'born') { const b = rs.map((r) => r.birthplace).find(Boolean); const hs = [...new Set(rs.map((r) => r.hometown).filter(Boolean))];
+      return b ? [me, ` was born in ${b}${hs.length && !hs.some((h) => h.split(',')[0].trim() === b.split(',')[0].trim()) ? `; she was billed from ${list(hs)}` : ''}.`] : [me, '’s birthplace is not in the data (Wikidata doesn’t give one).']; }
     if (ask === 'home') { const hs = [...new Set(rs.map((r) => r.hometown).filter(Boolean))]; return hs.length ? [me, ` is from ${list(hs)}${hs.length > 1 ? ' (as billed on different seasons)' : ''}.`] : [me, '’s hometown is not in the data.']; }
     if (ask === 'episodes') { const n = sum('episodes'); return [me, ` lasted ${plural(n, 'episode')}`, rs.length > 1 ? `: ${list(by('episodes'))}.` : ` on ${tag(idx, rs[0].season_id)}.`]; }
     if (ask === 'safes' || ask === 'highs') { const n = sum(ask); return [me, ` was ${ask === 'safes' ? 'safe' : 'high'} ${plural(n, 'time')}.`]; }

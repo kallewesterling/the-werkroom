@@ -37,6 +37,7 @@ VIEWS = [
     "?tab=songs",
     "?tab=songs&song=" + q("toxic--britney-spears"),
     "?tab=places",
+    "?tab=places&where=born",
     "?tab=records",
     "?tab=trends",
     "?tab=connections",

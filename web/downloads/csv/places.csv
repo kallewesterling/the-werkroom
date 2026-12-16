@@ -1,10 +1,14 @@
 place_qid,name,country,country_qid,lat,lon
 Q100,"Boston, Massachusetts",United States,Q30,42.3603,-71.0578
 Q10002,"Enschede, Overijssel",Netherlands,Q55,52.2225,6.8925
+Q1001773,Buena,United States,Q30,39.5292,-74.9452
+Q1003686,Cumming,United States,Q30,34.2069,-84.1392
+Q1007088,Helensburgh,United Kingdom,Q145,56.007,-4.7318
 Q1008765,"Clitheroe, England",United Kingdom,Q145,53.8711,-2.3916
 Q1009713,"Shediac, New Brunswick",Canada,Q16,46.2167,-64.5333
 Q1010203,"Sumter, South Carolina",United States,Q30,33.9206,-80.3447
 Q1010210,"Redruth, England",United Kingdom,Q145,50.233,-5.224
+Q1010244,West Chester,United States,Q30,39.9586,-75.605
 Q1012271,"Utica, Minnesota",United States,Q30,43.9755,-91.9549
 Q1012424,Nakhon Si Thammarat,Thailand,Q869,8.4363,99.963
 Q1012434,Nakhon Sawan,Thailand,Q869,15.7133,100.1353
@@ -14,32 +18,52 @@ Q1016574,"Timaru, New Zealand",New Zealand,Q664,-44.3931,171.2508
 Q1018418,"Reigate, England",United Kingdom,Q145,51.2376,-0.2058
 Q1019389,"Hudson, Wisconsin",United States,Q30,44.9719,-92.745
 Q1025401,"Scarborough, Ontario",Canada,Q16,43.7737,-79.2446
+Q1028279,Cambridge,Canada,Q16,43.36,-80.3125
 Q1028408,"Camden, Australia",Australia,Q408,-34.0544,150.6958
 Q10305,"Zaragoza, Aragon",Spain,Q29,41.65,-0.8833
 Q104113,"Tayabas, Quezon",Philippines,Q928,14.0167,121.5833
+Q10509,Elche,Spain,Q29,38.2669,-0.6983
+Q10512291,Gällaryds församling,Sweden,Q34,57.132,14.2878
 Q10566,"Saskatoon, Saskatchewan",Canada,Q16,52.1352,-106.6584
 Q106790,"Cainta, Rizal",Philippines,Q928,14.5667,121.1167
+Q10680996,Stora Hammar parish,Sweden,Q34,55.4253,12.9678
 Q10686,"Belfast, Northern Ireland",United Kingdom,Q145,54.5967,-5.93
 Q10690,"Cardiff, Wales",United Kingdom,Q145,51.4817,-3.1792
+Q107126,Arlington County,United States,Q30,38.8803,-77.1083
+Q1082173,Mondello,Italy,Q38,38.1998,13.3268
+Q108247,Dinant,Belgium,Q31,50.2564,4.9136
+Q1095872,Clarkston,United States,Q30,42.7336,-83.4189
 Q11125,"Lugo, Galicia",Spain,Q29,43.0117,-7.5572
+Q1144357,Saratoga Springs,United States,Q30,43.0753,-73.7825
+Q1156,Mumbai,India,Q668,19.0758,72.8775
+Q1156982,Bedford–Stuyvesant,United States,Q30,40.6833,-73.9411
+Q116341,Korçë,Albania,Q222,40.6167,20.7667
+Q1183,Puerto Rico,United States,Q30,18.25,-66.5
 Q1191558,"The Wirral, England",United Kingdom,Q145,53.3,-3.0
 Q11959,"Alicante, Valencian Community",Spain,Q29,38.3453,-0.4831
 Q11974,"Las Palmas, Canary Islands",Spain,Q29,28.1272,-15.4314
+Q1201672,Deurne,Belgium,Q31,51.2247,4.4625
 Q1207138,Ratchaburi,Thailand,Q869,13.5367,99.8169
 Q1207145,Phrae,Thailand,Q869,18.1436,100.1417
 Q12225,"Murcia, Region of Murcia",Spain,Q29,37.9833,-1.1303
+Q12258,Sabadell,Spain,Q29,41.5483,2.1075
 Q12303,"Jerez de la Frontera, Andalusia",Spain,Q29,36.7,-6.1167
 Q123709,"Dundee, Scotland",United Kingdom,Q145,56.4606,-2.97
 Q126805,"St. Catharines, Ontario",Canada,Q16,43.1833,-79.2333
 Q12692,"Santa Maria, Ilocos Sur",Philippines,Q928,17.3719,120.4814
+Q128069,Syracuse,United States,Q30,43.0469,-76.1444
 Q12825018,"Colón, Panama",Panama,Q804,9.3598,-79.9004
+Q128261,Carrollton,United States,Q30,32.99,-96.8933
 Q12829733,"Belém, Pará",Brazil,Q155,-1.4558,-48.5039
 Q12892,"Antwerp, Belgium",Belgium,Q31,51.2211,4.3997
 Q1296,"Ghent, Flanders",Belgium,Q31,51.0536,3.7253
 Q1297,"Chicago, Illinois",United States,Q30,41.8819,-87.6278
+Q130191,Norwich,United Kingdom,Q145,52.6286,1.2928
+Q1312621,Guadassuar,Spain,Q29,39.1833,-0.4781
 Q13139252,Samutprakan,Thailand,Q869,13.6004,100.5964
 Q131491,"Brighton, England",United Kingdom,Q145,50.8208,-0.1375
 Q131575588,"Saint-Denis, Île-de-France",France,Q142,48.9356,2.3539
+Q132830,Douala,Cameroon,Q1009,4.05,9.7
 Q1335,"Montevideo, Uruguay",Uruguay,Q77,-34.9059,-56.1913
 Q13378,"Arezzo, Tuscany",Italy,Q38,43.4631,11.8781
 Q13386,"Lecce, Apulia",Italy,Q38,40.352,18.1691
@@ -50,13 +74,19 @@ Q1345,"Philadelphia, Pennsylvania",United States,Q30,39.9528,-75.1636
 Q135615,"Springfield, Missouri",United States,Q30,37.195,-93.2861
 Q13660,"Carbonia, Sardinia",Italy,Q38,39.1668,8.522
 Q138589,Chonburi,Thailand,Q869,13.3611,100.985
+Q13884,Southern Leyte,Philippines,Q928,10.3333,125.0833
+Q13939,Terrassa,Spain,Q29,41.5611,2.0081
 Q1394500,"South London, England",United Kingdom,Q145,51.45,-0.1
+Q141924,Boucherville,Canada,Q16,45.6,-73.45
 Q1425428,"Newcastle upon Tyne, England",United Kingdom,Q145,54.9778,-1.6133
 Q14328,"Tenerife, Canary Islands",Spain,Q29,28.4667,-16.25
+Q1435,Zagreb,Croatia,Q224,45.8131,15.9772
+Q1439,Texas,United States,Q30,31.0,-100.0
 Q1461,"Manila, Metro Manila",Philippines,Q928,14.5958,120.9772
 Q1467,"Cebu City, Cebu",Philippines,Q928,10.293,123.902
 Q1473,"Davao City, Davao del Sur",Philippines,Q928,7.0662,125.6094
 Q1475,"Quezon City, Philippines",Philippines,Q928,14.65,121.0475
+Q1477270,Mexicali Municipality,Mexico,Q96,32.1366,-115.2823
 Q1478,"Caloocan, Metro Manila",Philippines,Q928,14.65,120.9667
 Q1479,"Bordeaux, Nouvelle-Aquitaine",France,Q142,44.8378,-0.5794
 Q1482,"Cavite City, Cavite",Philippines,Q928,14.4833,120.9
@@ -65,18 +95,35 @@ Q1489,Mexico City,Mexico,Q96,19.3538,-99.1359
 Q1490,"Tokyo, Japan",Japan,Q17,35.6894,139.6917
 Q1491,"La Paz, Bolivia",Bolivia,Q750,-16.4958,-68.1333
 Q1492,"Barcelona, Catalonia",Spain,Q29,41.3825,2.1769
+Q149836,Camden Town,United Kingdom,Q145,51.541,-0.1433
 Q1508,"Makati, Philippines",Philippines,Q928,14.5567,121.0214
 Q15092,"Castellón de la Plana, Valencian Community",Spain,Q29,39.986,-0.0374
+Q1515,Abidjan,Ivory Coast,Q1008,5.3364,-4.0267
 Q1533,"Caracas, Venezuela",Venezuela,Q717,10.5061,-66.9144
+Q15420,Granollers,Spain,Q29,41.6083,2.2889
+Q15515531,Montoro,Italy,Q38,40.8242,14.7614
+Q155277,Tlaquepaque,Mexico,Q96,20.6369,-103.3096
+Q1555,Guatemala City,Guatemala,Q774,14.6417,-90.5133
+Q156263,Siasi,Philippines,Q928,5.5462,120.8145
+Q1563,Havana,Cuba,Q241,23.1367,-82.3589
 Q15679,"Badajoz, Extremadura",Spain,Q29,38.8779,-6.9706
 Q15682,"Cádiz, Andalusia",Spain,Q29,36.535,-6.2975
 Q15695,"Salamanca, Castile and León",Spain,Q29,40.965,-5.6642
+Q1583523,Emporia,United States,Q30,38.4081,-96.1869
+Q16,Canada,Canada,Q16,56.0,-109.0
+Q1619456,Burela,Spain,Q29,43.6605,-7.3582
 Q1624,"Pasig, Metro Manila",Philippines,Q928,14.5605,121.0765
+Q1629013,Horsham,United Kingdom,Q145,51.0667,-0.3167
+Q163132,Akron,United States,Q30,41.0731,-81.5178
+Q1631984,Howell,United States,Q30,42.6072,-83.9294
 Q1636,"Antipolo, Rizal",Philippines,Q928,14.5842,121.1763
 Q163749,"West Palm Beach, Florida",United States,Q30,26.7097,-80.0642
+Q1640242,Seaford,United Kingdom,Q145,50.77,0.1
 Q1645,"Cagayan de Oro, Misamis Oriental",Philippines,Q928,8.4833,124.65
+Q16461,Nanaimo,Canada,Q16,49.1642,-123.9364
 Q1646181,"Worcester, England",United Kingdom,Q145,52.1911,-2.2206
 Q16552,"San Diego, California",United States,Q30,32.715,-117.1625
+Q16553,San Jose,United States,Q30,37.3042,-121.8728
 Q16554,"Denver, Colorado",United States,Q30,39.7392,-104.9847
 Q16555,"Houston, Texas",United States,Q30,29.7628,-95.3831
 Q16556,"Phoenix, Arizona",United States,Q30,33.4483,-112.0739
@@ -84,13 +131,20 @@ Q16557,"Dallas, Texas",United States,Q30,32.7792,-96.8089
 Q16558,"Fort Worth, Texas",United States,Q30,32.7564,-97.3325
 Q16559,"Austin, Texas",United States,Q30,30.3,-97.7333
 Q16567,"Columbus, Ohio",United States,Q30,39.9622,-83.0006
+Q16568,Jacksonville,United States,Q30,30.3167,-81.65
+Q16572,Guangzhou,People's Republic of China,Q148,23.13,113.26
+Q1657507,Newton,United States,Q30,41.6986,-93.0469
 Q165972,"Fort Lauderdale, Florida",United States,Q30,26.1358,-80.1419
 Q16739,"Long Beach, California",United States,Q30,33.7681,-118.1956
+Q167436,João Pessoa,Brazil,Q155,-7.12,-34.88
 Q167585,"East York, Ontario",Canada,Q16,43.6913,-79.3278
+Q17001163,Ballina,Australia,Q408,-28.732,153.51
 Q170263,"Chester, England",United Kingdom,Q145,53.2,-2.8833
+Q17070,Réunion,France,Q142,-21.1144,55.5325
 Q171617,"Campinas, São Paulo",Brazil,Q155,-22.9009,-47.0573
 Q17175,"Marikina, Metro Manila",Philippines,Q928,14.65,121.1
 Q1718,"Düsseldorf, Germany",Germany,Q183,51.2256,6.7767
+Q17189,Pasay,Philippines,Q928,14.5439,120.995
 Q171923,"Bala, Wales",United Kingdom,Q145,52.911,-3.596
 Q172,"Toronto, Ontario",Canada,Q16,43.6703,-79.3867
 Q1721,"Wiesbaden, Germany",Germany,Q183,50.0825,8.24
@@ -103,6 +157,7 @@ Q1754,"Stockholm, Sweden",Sweden,Q34,59.3294,18.0686
 Q1761,"Dublin, Republic of Ireland",Ireland,Q27,53.3497,-6.2603
 Q1762180,"Irecê, Brazil",Brazil,Q155,-11.3039,-41.8558
 Q177544,"Horsham, England",United Kingdom,Q145,51.062,-0.325
+Q1779015,Nelson,Canada,Q16,49.5,-117.2833
 Q17856,"Ballarat, Australia",Australia,Q408,-37.5608,143.8475
 Q178725,"Niterói, Rio de Janeiro",Brazil,Q155,-22.8833,-43.1036
 Q1789588,"Piraúba, Minas Gerais",Brazil,Q155,-21.2758,-43.0258
@@ -110,6 +165,7 @@ Q1789740,"Monte Santo de Minas, Minas Gerais",Brazil,Q155,-21.19,-46.98
 Q179351,"Westminster, England",United Kingdom,Q145,51.4975,-0.1372
 Q1794,"Frankfurt, Germany",Germany,Q183,50.1106,8.6822
 Q18013,"Sacramento, California",United States,Q30,38.5811,-121.4939
+Q180803,Truro,United Kingdom,Q145,50.26,-5.051
 Q18125,"Manchester, England",United Kingdom,Q145,53.4794,-2.2453
 Q1816620,"Rugeley, England",United Kingdom,Q145,52.7599,-1.9388
 Q1818828,"Rothesay, Scotland",United Kingdom,Q145,55.8364,-5.055
@@ -120,14 +176,23 @@ Q183296,"Brighouse, England",United Kingdom,Q145,53.707,-1.794
 Q184163,"Colchester, England",United Kingdom,Q145,51.8886,0.9036
 Q18419,"Brooklyn, New York",United States,Q30,40.6508,-73.9497
 Q1842,"Luxembourg City, Luxembourg",Luxembourg,Q32,49.6114,6.13
+Q18432,Staten Island,United States,Q30,40.5719,-74.1469
+Q184345,Viña del Mar,Chile,Q298,-33.0245,-71.5518
+Q18438,Long Island,United States,Q30,40.7889,-73.2335
 Q184587,"Grand Rapids, Michigan",United States,Q30,42.9633,-85.6678
+Q1854,Ho Chi Minh City,Vietnam,Q881,10.7756,106.7019
+Q1855219,Waimānalo,United States,Q30,21.35,-157.7253
 Q18575,"Tucson, Arizona",United States,Q30,32.2217,-110.9264
 Q1861,Bangkok,Konbaung dynasty,Q1062422,13.75,100.5167
 Q186106,"South Beach, Florida",United States,Q30,25.7819,-80.1363
 Q186702,"Chattanooga, Tennessee",United States,Q30,35.0456,-85.2672
+Q187805,Spokane,United States,Q30,47.6572,-117.4235
+Q1883728,Magalia,United States,Q30,39.8333,-121.5833
+Q188776,Castres,France,Q142,43.6058,2.24
 Q1891,"Bologna, Emilia-Romagna",Italy,Q38,44.4939,11.3428
 Q189128,"León, Guanajuato",Mexico,Q96,21.1219,-101.6833
 Q1897,"Cagliari, Sardinia",Italy,Q38,39.2149,9.1095
+Q189901,Argos,Greece,Q41,37.6333,22.7292
 Q1903,"Catania, Sicily",Italy,Q38,37.5027,15.0873
 Q1906,"Caserta, Campania",Italy,Q38,41.0667,14.3333
 Q192181,"São José do Rio Preto, São Paulo",Brazil,Q155,-20.82,-49.3789
@@ -143,100 +208,160 @@ Q2008707,"Sapé, Paraíba",Brazil,Q155,-7.095,-35.2328
 Q201127,"Asbury Park, New Jersey",United States,Q30,40.2225,-74.0122
 Q201516,"Miami Beach, Florida",United States,Q30,25.8139,-80.1325
 Q20249102,"Tepatitlán, Jalisco",Mexico,Q96,20.815,-102.7586
+Q2025061,Manning,United States,Q30,33.694,-80.2154
 Q2027191,"Ramseur, North Carolina",United States,Q30,35.7336,-79.6539
 Q2030892,"Raynham, North Carolina",United States,Q30,34.575,-79.1903
+Q2041822,Castelló,Spain,Q29,39.0781,-0.5125
 Q2044,"Florence, Tuscany",Italy,Q38,43.7714,11.2542
+Q204561,Modesto,United States,Q30,37.6614,-120.9944
 Q205358,"Dagenham, England",United Kingdom,Q145,51.5361,0.0789
 Q205580,"Palaiseau, Île-de-France",France,Q142,48.7183,2.2497
 Q2064956,"Carnaíba, Pernambuco",Brazil,Q155,-7.805,-37.7939
 Q206988,"Cheltenham, England",United Kingdom,Q145,51.8965,-2.0784
 Q2078535,"Chorley, England",United Kingdom,Q145,53.653,-2.632
+Q208143,Wigan,United Kingdom,Q145,53.5447,-2.6317
 Q2082,"St. John's, Newfoundland and Labrador",Canada,Q16,47.5614,-52.7119
+Q208926,Loch Lomond,United Kingdom,Q145,56.1482,-4.6515
 Q209096,"Burnley, England",United Kingdom,Q145,53.7889,-2.2481
 Q2096,"Edmonton, Alberta",Canada,Q16,53.5333,-113.5
+Q21,England,United Kingdom,Q145,53.0,-1.0
+Q210720,20th arrondissement of Paris,France,Q142,48.8651,2.399
 Q210985,"Chelmsford, United Kingdom",United Kingdom,Q145,51.7361,0.4798
+Q211121,Aubenas,France,Q142,44.6197,4.3903
+Q2116317,Ribble Valley,United Kingdom,Q145,53.8833,-2.4
 Q212289,"Palmerston North, New Zealand",New Zealand,Q664,-40.3549,175.6095
+Q2127,Charlottetown,Canada,Q16,46.2353,-63.1267
+Q212826,West Bromwich,United Kingdom,Q145,52.5167,-1.9833
 Q213181,"Darlington, England",United Kingdom,Q145,54.5228,-1.5572
 Q2132,"Victoria, Canada",Canada,Q16,48.4222,-123.3657
+Q213205,San Francisco Bay Area,United States,Q30,37.81,-122.37
 Q213465,"Guildford, England",United Kingdom,Q145,51.2354,-0.5746
+Q213814,Binghamton,United States,Q30,42.0989,-75.9108
 Q213832,"Dudley, England",United Kingdom,Q145,52.5167,-2.1
 Q2141,"Halifax, Nova Scotia",Canada,Q16,44.6478,-63.5714
+Q214173,Trujillo,Peru,Q419,-8.1119,-79.0289
 Q2145,"Quebec City, Quebec",Canada,Q16,46.8161,-71.2242
 Q215752,"Hartlepool, England",United Kingdom,Q145,54.6833,-1.2167
+Q216075,Cần Thơ,Vietnam,Q881,10.1547,105.5005
+Q217831,Greenock,United Kingdom,Q145,55.95,-4.7667
 Q2193,"San Jose del Monte, Bulacan",Philippines,Q928,14.8101,121.0475
 Q219526,"Fayetteville, Arkansas",United States,Q30,36.0764,-94.1608
 Q220,"Rome, Lazio",Vatican City,Q237,41.8931,12.4828
 Q220145,"Mouscron, Wallonia",Belgium,Q31,50.7444,3.2156
+Q2213391,Croydon,United Kingdom,Q145,51.3736,-0.1003
 Q2220704,"East London, England",United Kingdom,Q145,51.55,0.1
 Q2256,"Birmingham, England",United Kingdom,Q145,52.48,-1.9025
+Q225641,Mombasa,Kenya,Q114,-4.05,39.6667
+Q2270906,Sunset Park,United States,Q30,40.6456,-74.0119
+Q2271950,Florida,United States,Q30,18.3733,-66.56
 Q2281091,"Worksop, England",United Kingdom,Q145,53.3097,-1.1228
 Q2307508,"Cayey, Puerto Rico",United States,Q30,18.1119,-66.1661
 Q23197,"Nashville, Tennessee",United States,Q30,36.1622,-86.7744
 Q23240,"Essex, England",United Kingdom,Q145,51.75,0.5833
 Q2330263,"Rufford, England",United Kingdom,Q145,53.633,-2.819
+Q234061,Erie,United States,Q30,42.1296,-80.0852
 Q23482,"Marseille, Provence-Alpes-Côte d'Azur",France,Q142,43.2967,5.3764
 Q235004,"Vigan, Ilocos Sur",Philippines,Q928,17.5747,120.3869
 Q23551,"Mérida, Venezuela",Venezuela,Q717,8.5702,-71.1802
 Q23556,"Atlanta, Georgia",United States,Q30,33.7544,-84.3897
 Q23661,"Wellington, New Zealand",New Zealand,Q664,-41.2889,174.7772
+Q236837,Richmond,Canada,Q16,49.1667,-123.1333
 Q237253,"Great Yarmouth, England",United Kingdom,Q145,52.6078,1.7331
 Q23768,"Las Vegas, Nevada",United States,Q30,36.1672,-115.1486
 Q239,"City of Brussels, Brussels",Belgium,Q31,50.8467,4.3517
+Q239870,Columbus,United States,Q30,32.4922,-84.9403
 Q240,"Brussels, Belgium",Belgium,Q31,50.8467,4.3525
+Q24013525,Zumaia,Spain,Q29,43.2947,-2.2534
+Q240540,Lamphun,Thailand,Q869,18.5792,99.0064
+Q241064,Villepinte,France,Q142,48.9606,2.5303
+Q2429617,Hanson,United States,Q30,42.075,-70.8806
 Q24639,"Vancouver, British Columbia",Canada,Q16,49.2608,-123.1139
+Q2467,Nassau,The Bahamas,Q778,25.0781,-77.3386
 Q24826,"Liverpool, England",United Kingdom,Q145,53.4072,-2.9917
+Q2503361,Greentown,United States,Q30,40.9292,-81.4019
+Q25330,Trenton,United States,Q30,40.2203,-74.7658
 Q25411,"Helsingborg, Skåne County",Sweden,Q34,56.0424,12.721
 Q25413,"Linköping, Östergötland County",Sweden,Q34,58.4094,15.6257
+Q26273,Sint Maarten,Kingdom of the Netherlands,Q29999,18.0319,-63.0678
 Q2634,"Naples, Campania",Italy,Q38,40.8358,14.2486
+Q264075,Dieppe,Canada,Q16,46.0989,-64.7242
 Q2656,"Palermo, Sicily",Italy,Q38,38.1157,13.3613
 Q26590,"Ciudad Juárez, Chihuahua",Mexico,Q96,31.6685,-106.42
+Q2670509,Sparta,United States,Q30,33.2833,-82.9667
 Q2674298,"Deer Lake, Newfoundland and Labrador",Canada,Q16,49.1744,-57.4269
+Q268916,Cottage Grove,United States,Q30,44.8278,-92.9439
 Q2710598,"Cherry Hill, New Jersey",United States,Q30,39.9348,-75.0307
 Q273014,"Tampico, Mexico",Mexico,Q96,22.2372,-97.87
+Q273413,Écija,Spain,Q29,37.5411,-5.0794
 Q273746,"Urk, Flevoland",Netherlands,Q55,52.6631,5.5986
+Q275243,Pototan,Philippines,Q928,10.95,122.6333
 Q279000,"South Shields, England",United Kingdom,Q145,54.995,-1.43
 Q2807,"Madrid, Community of Madrid",Spain,Q29,40.4169,-3.7033
+Q2841,Bogotá,Colombia,Q739,4.6097,-74.0817
 Q2844,"Brasília, Distrito Federal",Brazil,Q155,-15.7939,-47.8828
+Q285599,Albany,United States,Q30,31.5822,-84.1656
 Q2887,"Santiago, Chile",Chile,Q298,-33.4375,-70.65
 Q29245,"Hastings, England",United Kingdom,Q145,50.855,0.5833
 Q29364,"Montgomery, Alabama",United States,Q30,32.3675,-86.3
+Q298,Chile,Chile,Q298,-33.0,-71.0
+Q3011822,Greenville,United States,Q30,43.1775,-85.2528
 Q302872,"Treorchy, Wales",United Kingdom,Q145,51.6594,-3.5055
 Q3047014,"Echo Park, Los Angeles, California",United States,Q30,34.0792,-118.258
+Q3085326,Kingsville,Canada,Q16,42.0378,-82.7395
+Q3094948,Gambo,Canada,Q16,48.7833,-54.2167
 Q3114,"Canberra, Australia",Australia,Q408,-35.2931,149.1269
 Q3130,"Sydney, Australia",Australia,Q408,-33.8678,151.21
 Q3141,"Melbourne, Australia",Australia,Q408,-37.8142,144.9631
 Q315570,"Nabunturan, Davao De Oro",Philippines,Q928,7.6034,125.967
 Q3183,"Perth, Australia",Australia,Q408,-31.9558,115.8597
+Q319463,Nivelles,Belgium,Q31,50.5964,4.3236
 Q3260888,"Riverdale, Georgia",United States,Q30,33.5647,-84.4106
 Q333928,"Maracay, Venezuela",Venezuela,Q717,10.2469,-67.5958
 Q334,Singapore,Singapore,Q334,1.3,103.8
 Q334197,"Vila Velha, Espírito Santo",Brazil,Q155,-20.3364,-40.2936
 Q334738,"Margarita Island, Venezuela",Venezuela,Q717,10.9869,-63.9356
 Q33486,"Hartford, Connecticut",United States,Q30,41.7633,-72.685
+Q33561,Roswell,United States,Q30,33.3942,-104.5228
 Q33959,"Nice, Provence-Alpes-Côte d'Azur",France,Q142,43.7019,7.2683
 Q340,"Montreal, Quebec",Canada,Q16,45.5033,-73.5868
+Q3404556,Pontyclun,United Kingdom,Q145,51.5216,-3.3913
+Q34261,Port-au-Prince,Haiti,Q790,18.5469,-72.3403
+Q3427889,Katarina church parish,Sweden,Q34,59.317,18.0781
 Q34370,"Rotterdam, South Holland",Netherlands,Q55,51.92,4.48
+Q34404,New Orleans,United States,Q30,29.9761,-90.0783
 Q344933,"Acworth, Georgia",United States,Q30,34.0565,-84.6716
+Q3452681,Northport,United States,Q30,40.9028,-73.3442
+Q3459768,Ronkonkoma,United States,Q30,40.8139,-73.1283
 Q34739,"Dayton, Ohio",United States,Q30,39.7667,-84.2
 Q34804,"Albuquerque, New Mexico",United States,Q30,35.0844,-106.6503
+Q34820,Santo Domingo,Dominican Republic,Q786,18.4625,-69.9361
+Q34863,Oklahoma City,United States,Q30,35.4822,-97.5353
+Q348807,Saint-Jean-d'Angély,France,Q142,45.9442,-0.5211
 Q34932,"Brisbane, Australia",Australia,Q408,-27.4678,153.0278
 Q356655,"Daet, Camarines Norte",Philippines,Q928,14.1142,122.9564
 Q36091,"Minneapolis, Minnesota",United States,Q30,44.9819,-93.2692
 Q3612,"Antofagasta, Chile",Chile,Q298,-23.6464,-70.3981
 Q36312,"Calgary, Alberta",Canada,Q16,51.0475,-114.0625
 Q365,"Cologne, Germany",Germany,Q183,50.9422,6.9578
+Q3656,Buin,Chile,Q298,-33.7333,-70.75
 Q36947,"Salvador, Bahia",Brazil,Q155,-12.9831,-38.4928
 Q37043,"Tallahassee, Florida",United States,Q30,30.4383,-84.2806
 Q37100,"Auckland, New Zealand",New Zealand,Q664,-36.8492,174.7653
 Q37320,"Cleveland, Ohio",United States,Q30,41.4992,-81.6947
 Q375314,"Folkestone, England",United Kingdom,Q145,51.0792,1.1794
+Q377736,Bell,United States,Q30,33.9783,-118.1828
 Q37836,"Milwaukee, Wisconsin",United States,Q30,43.05,-87.95
+Q38453,Columbia,United States,Q30,34.0006,-81.0442
+Q386338,Whitby,Canada,Q16,43.88,-78.9422
+Q388115,Zele,Belgium,Q31,51.0667,4.0333
 Q3893678,"Ocotlán de Morelos, Oaxaca",Mexico,Q96,16.7914,-96.6917
+Q390583,Surrey,Canada,Q16,49.1833,-122.85
 Q39121,"Leeds, England",United Kingdom,Q145,53.7975,-1.5436
 Q3992,"Liège, Wallonia",Belgium,Q31,50.6397,5.5706
 Q39984,"Cannes, Provence-Alpes-Côte d'Azur",France,Q142,43.5525,7.0214
 Q40844,"Breda, North Brabant",Netherlands,Q55,51.5889,4.7758
 Q40846,"Tenerife, Canary Islands",Spain,Q29,28.2686,-16.6056
+Q4086,Menden (Sauerland),Germany,Q183,51.4333,7.8
 Q408744,"Falls Church, Virginia",United States,Q30,38.8822,-77.1711
 Q4093,"Glasgow, Scotland",United Kingdom,Q145,55.8611,-4.25
 Q41087,"Raleigh, North Carolina",United States,Q30,35.78,-78.64
@@ -244,57 +369,86 @@ Q41211,"San Juan, Puerto Rico",United States,Q30,18.4653,-66.1167
 Q41262,"Nottingham, England",United Kingdom,Q145,52.9533,-1.15
 Q41807,"Bolinao, Pangasinan",Philippines,Q928,16.3881,119.8947
 Q41819,"Kansas City, Missouri",United States,Q30,39.05,-94.5833
+Q41826,Bugallon,Philippines,Q928,15.9167,120.1833
 Q42168,"Clermont-Ferrand, Auvergne-Rhône-Alpes",France,Q142,45.7797,3.0869
 Q42763,"Santiago de los Caballeros, Dominican Republic",Dominican Republic,Q786,19.45,-70.7
 Q42800,"Belo Horizonte, Minas Gerais",Brazil,Q155,-19.9281,-43.9419
 Q43196,"Cincinnati, Ohio",United States,Q30,39.1,-84.5125
 Q43301,"Fresno, California",United States,Q30,36.7817,-119.7922
 Q43668,"Louisville, Kentucky",United States,Q30,38.2561,-85.7514
+Q43788,Madison,United States,Q30,43.0747,-89.3842
 Q44762,"Entre Ríos, Argentina",Argentina,Q414,-32.1,-59.3
 Q456,"Lyon, Auvergne-Rhône-Alpes",France,Q142,45.7675,4.835
 Q457334,"Moncton, New Brunswick",Canada,Q16,46.0933,-64.775
+Q466190,Great Falls,United States,Q30,47.5036,-111.2864
 Q47045,"Saint-Denis, Réunion",France,Q142,-20.8789,55.4481
 Q474605,"Rochdale, England",United Kingdom,Q145,53.6136,-2.161
 Q477653,"Riesi, Sicily",Italy,Q38,37.2833,14.0833
 Q48292,"Arles, Provence-Alpes-Côte-d'Azur",France,Q142,43.6769,4.6286
+Q48335,Newfoundland,Canada,Q16,48.5417,-56.125
 Q48344,"Recife, Pernambuco",Brazil,Q155,-8.0539,-34.8808
+Q484552,Algeciras,Spain,Q29,36.1275,-5.4539
+Q484678,Berkeley,United States,Q30,37.8703,-122.2681
 Q487977,"Iowa City, Iowa",United States,Q30,41.6558,-91.525
 Q487999,"Gainesville, Florida",United States,Q30,29.6653,-82.3361
+Q489197,Torrance,United States,Q30,33.8358,-118.3406
 Q490,"Milan, Lombardy",Italy,Q38,45.4669,9.19
+Q49012,San Luis Obispo,United States,Q30,35.2742,-120.6631
+Q491239,Canton,United States,Q30,40.7986,-81.375
 Q49140,"West Hartford, Connecticut",United States,Q30,41.7678,-72.7539
 Q49156,"Gloucester, Massachusetts",United States,Q30,42.6167,-70.6667
 Q49179,"Worcester, Massachusetts",United States,Q30,42.2714,-71.7989
+Q49191,Portsmouth,United States,Q30,43.0757,-70.7608
+Q49196,Newton,United States,Q30,42.3369,-71.2097
 Q49218,"Rochester, New York",United States,Q30,43.1656,-77.6114
+Q49221,Scottsdale,United States,Q30,33.4931,-111.9261
+Q49229,Durham,United States,Q30,35.9942,-78.8986
 Q49233,"Orlando, Florida",United States,Q30,28.5336,-81.3867
 Q49236,"St. Petersburg, Florida",United States,Q30,27.7731,-82.64
+Q49242,Corpus Christi,United States,Q30,27.7428,-97.4019
 Q49243,"Riverside, California",United States,Q30,33.9822,-117.3725
 Q49255,"Tampa, Florida",United States,Q30,27.9475,-82.4586
+Q49266,Wichita,United States,Q30,37.6889,-97.3361
 Q492737,"Torremolinos, Andalusia",Spain,Q29,36.6245,-4.4996
+Q49276,Hialeah,United States,Q30,25.8606,-80.2939
 Q494295,"Owensboro, Kentucky",United States,Q30,37.7577,-87.1184
 Q494715,"Norwalk, California",United States,Q30,33.9069,-118.0833
 Q495,"Turin, Piedmont",Italy,Q38,45.0792,7.6761
+Q495353,Victorville,United States,Q30,34.5361,-117.2883
 Q50180,"Santiago, Isabela",Philippines,Q928,16.6833,121.55
+Q506451,Fort Myers,United States,Q30,26.6167,-81.8333
 Q5083,"Seattle, Washington",United States,Q30,47.605,-122.33
 Q5092,"Baltimore, United States",United States,Q30,39.2864,-76.615
 Q5112,"Adelaide, Australia",Australia,Q408,-34.9275,138.6
+Q51479,Bambang,Philippines,Q928,16.3872,121.1075
 Q51693,"Brownsville, Texas",United States,Q30,25.9303,-97.4844
+Q51694,Grand Prairie,United States,Q30,32.7153,-97.0169
 Q51696,"Mesquite, Texas",United States,Q30,32.7828,-96.6097
 Q51826,"Corato, Apulia",Italy,Q38,41.15,16.4
 Q52028,Chiang Mai,Thailand,Q869,18.7889,98.9833
 Q520338,Nakhon Pathom,Thailand,Q869,13.8194,100.0581
 Q5217,"Bacolod, Negros Occidental",Philippines,Q928,10.6694,122.9464
+Q52578,Concordia,Argentina,Q414,-31.3922,-58.0169
+Q527467,Colwyn Bay,United Kingdom,Q145,53.29,-3.7
+Q52998,Richmond Hill,Canada,Q16,43.8714,-79.4372
 Q533456,"Cricklade, England",United Kingdom,Q145,51.6414,-1.861
+Q54558,Bulakan,Philippines,Q928,14.7928,120.8789
 Q54564,"Calumpit, Bulacan",Philippines,Q928,14.9167,120.7667
 Q54747,"Tropea, Calabria",Italy,Q38,38.6754,15.8948
 Q54771,"Värnamo, Jönköping County",Sweden,Q34,57.1818,14.0585
+Q550110,Yeovil,United Kingdom,Q145,50.9452,-2.637
 Q55595,"Cabanatuan, Nueva Ecija",Philippines,Q928,15.4908,120.9678
+Q55741,Angeles,Philippines,Q928,15.1472,120.5847
 Q559147,"Essex, Ontario",Canada,Q16,42.172,-82.821
+Q5596852,Granville,Australia,Q408,-33.8361,151.0072
 Q570044,"Ansonia, Connecticut",United States,Q30,41.3433,-73.0686
 Q57278,"Newcastle, Australia",Australia,Q408,-32.9167,151.75
 Q576499,"Elmwood Park, New Jersey",United States,Q30,40.9045,-74.1195
 Q5818,"Córdoba, Andalusia",Spain,Q29,37.89,-4.78
 Q58900,"Doncaster, England",United Kingdom,Q145,53.5228,-1.1325
+Q589160,Anthem,United States,Q30,33.8672,-112.1469
 Q590060,"Guaynabo, Puerto Rico",United States,Q30,18.3667,-66.1
+Q5925,Orange County,United States,Q30,33.67,-117.78
 Q60,"New York City, New York",United States,Q30,40.7128,-74.0061
 Q604283,"Coffs Harbour, Australia",Australia,Q408,-30.3023,153.1189
 Q61,"Washington, D.C.",United States,Q30,38.895,-77.0367
@@ -305,66 +459,119 @@ Q617,"Padua, Veneto",Italy,Q38,45.4078,11.8733
 Q62,"San Francisco, California",United States,Q30,37.775,-122.4194
 Q6221,"Brescia, Lombardy",Italy,Q38,45.5389,10.2203
 Q6225,"Coventry, England",United Kingdom,Q145,52.4167,-1.5167
+Q625833,Leesburg,United States,Q30,28.8106,-81.8833
 Q63102,"Rosario, Cavite",Philippines,Q928,14.417,120.855
 Q63145,"Imus, Philippines",Philippines,Q928,14.4297,120.9367
 Q633036,Nakhon Ratchasima,Thailand,Q869,14.9736,102.0831
 Q6346,"Indianapolis, Indiana",United States,Q30,39.7686,-86.1581
 Q6397,"Avignon, Provence-Alpes-Côte d'Azur",France,Q142,43.9486,4.8083
 Q64,"Berlin, Germany",Germany,Q183,52.5167,13.3833
+Q647103,Tarpon Springs,United States,Q30,28.15,-82.75
 Q648,"Lille, Hauts-de-France",France,Q142,50.6319,3.0575
 Q65,"Los Angeles, California",United States,Q30,34.0522,-118.2437
+Q651051,Gainesville,United States,Q30,34.3044,-83.8339
+Q6643,Céret,France,Q142,42.4881,2.7514
 Q665489,"Royal Tunbridge Wells, England",United Kingdom,Q145,51.132,0.263
+Q6694215,Lowville,United States,Q30,43.7867,-75.4922
 Q6730,"Perpignan, Occitanie",France,Q142,42.6975,2.8947
 Q674599,"Manatí, Puerto Rico",United States,Q30,18.4325,-66.4844
 Q688275,"São Leopoldo, Brazil",Brazil,Q155,-29.76,-51.1469
+Q6908458,Mooroopna,Australia,Q408,-36.3833,145.35
+Q695556,Bryan,United States,Q30,30.6656,-96.3667
 Q71,"Geneva, Switzerland",Switzerland,Q39,46.2,6.15
+Q72259,Portsmouth,United Kingdom,Q145,50.8058,-1.0872
 Q727,"Amsterdam, North Holland",Netherlands,Q55,52.3667,4.8833
 Q734547,"North London, England",United Kingdom,Q145,51.5496,-0.1676
+Q734609,Taguatinga,Brazil,Q155,-15.8333,-48.0564
+Q739675,Bayamón,United States,Q30,18.3833,-66.15
 Q741765,"San Fernando, Andalusia",Spain,Q29,36.4666,-6.201
+Q750,Bolivia,Bolivia,Q750,-17.0569,-64.9912
 Q753830,"Redlands, California",United States,Q30,34.0547,-117.1825
+Q755149,Bristol,United States,Q30,41.6811,-72.9406
+Q755403,Litchfield,United States,Q30,41.7472,-73.1897
+Q75933,San Pedro,Philippines,Q928,14.3583,121.0583
+Q766,Jamaica,,,18.18,-77.4
+Q767950,West Philadelphia,United States,Q30,39.9757,-75.2129
 Q768483,"Cataño, Puerto Rico",United States,Q30,18.4414,-66.1181
 Q770571,"Johnson City, Tennessee",United States,Q30,36.3134,-82.3535
 Q772614,"St Austell, England",United Kingdom,Q145,50.338,-4.795
+Q774,Guatemala,Guatemala,Q774,15.5,-90.25
 Q77433,"Leganés, Community of Madrid",Spain,Q29,40.3282,-3.7654
+Q774405,La Chorrera,Panama,Q804,8.8792,-79.7822
+Q776930,Peterborough,Canada,Q16,44.3,-78.3167
 Q78,"Basel, Switzerland",Switzerland,Q39,47.5581,7.5878
+Q781245,General San Martín,Argentina,Q414,-34.5772,-58.5376
 Q7880,"Toulouse, Occitania",France,Q142,43.6044,1.4433
 Q794396,"Azusa, California",United States,Q30,34.1306,-117.9069
+Q79638,Fairbanks,United States,Q30,64.8436,-147.7231
 Q797782,"Medway, England",United Kingdom,Q145,51.4167,0.5667
+Q79853,Conway,United States,Q30,35.0872,-92.4533
+Q79867,Birmingham,United States,Q30,33.5175,-86.8094
 Q79869,"Leeds, Alabama",United States,Q30,33.5456,-86.5574
+Q80007,Tamaulipas,Mexico,Q96,24.2872,-98.5633
+Q804878,Baldwin Park,United States,Q30,34.0828,-117.9711
 Q80517,"Shreveport, Louisiana",United States,Q30,32.5081,-93.7628
 Q805263,"Ballina, Australia",Australia,Q408,-28.8417,153.561
 Q805451,"Ballymena, Northern Ireland",United Kingdom,Q145,54.862,-6.268
 Q81033,"Monterrey, Nuevo León",Mexico,Q96,25.6844,-100.3181
+Q812,Florida,United States,Q30,28.1333,-81.6317
+Q813552,Bebington,United Kingdom,Q145,53.35,-3.003
 Q813867,"Bedford, Texas",United States,Q30,32.8467,-97.1397
 Q816331,Udon Thani,Thailand,Q869,17.4253,102.7902
+Q81909,Royan,France,Q142,45.6231,-1.0431
 Q830149,"Paris, Texas",United States,Q30,33.6625,-95.5477
 Q83065,"Leicester, England",United Kingdom,Q145,52.6361,-1.1331
+Q83114,São Gonçalo,Brazil,Q155,-22.8269,-43.0539
+Q83189,Goiânia,Brazil,Q155,-16.6806,-49.2564
 Q83407,"Mons, Wallonia",Belgium,Q31,50.4547,3.9525
 Q83813,"Savannah, Georgia",United States,Q30,32.0508,-81.1039
 Q84,"London, England",United Kingdom,Q145,51.5072,-0.1275
+Q844987,Petit-Bourg,France,Q142,16.1914,-61.5903
 Q846421,"West Hollywood, California",United States,Q30,34.0878,-118.3722
 Q849874,"Mora, Dalarna County",Sweden,Q34,61.0096,14.5635
+Q852684,Marietta,United States,Q30,33.9533,-84.5406
+Q852729,Harlow,United Kingdom,Q145,51.7833,0.1167
 Q853258,"Puerto Vallarta, Jalisco",Mexico,Q96,20.6413,-105.2233
 Q861627,"Lanchester, England",United Kingdom,Q145,54.822,-1.744
 Q8646,"Hong Kong, China",People's Republic of China,Q148,22.2783,114.1586
 Q8652,"Miami, Florida",United States,Q30,25.7742,-80.1936
+Q867104,Moss Point,United States,Q30,30.4117,-88.5344
+Q8673,Lagos,Nigeria,Q1033,6.4561,3.3936
 Q8678,"Rio de Janeiro, Rio de Janeiro",Brazil,Q155,-22.9111,-43.2056
+Q868666,Hershey,United States,Q30,40.2783,-76.6511
+Q87,Alexandria,Egypt,Q79,31.1975,29.8925
 Q8717,"Seville, Andalusia",Spain,Q29,37.3886,-5.995
 Q8745,"Vigo, Galicia",Spain,Q29,42.2358,-8.7267
 Q876526,Khon Kaen,Thailand,Q869,16.4333,102.8333
+Q8802,Getafe,Spain,Q29,40.3,-3.7167
+Q881,Vietnam,Vietnam,Q881,16.0,108.0
 Q8818,"Valencia, Valencian Community",Spain,Q29,39.47,-0.3764
 Q8851,"Málaga, Andalusia",Spain,Q29,36.7167,-4.4167
 Q90,"Paris, Île-de-France",France,Q142,48.8567,2.3522
 Q9022,"Guadalajara, Jalisco",Mexico,Q96,20.6764,-103.3422
 Q903595,"Volendam, Netherlands",Netherlands,Q55,52.4994,5.0675
+Q9048,Beinasco,Italy,Q38,45.0221,7.5794
 Q9085,"Mandaluyong, Metro Manila",Philippines,Q928,14.5833,121.0333
+Q910851,Rosemead,United States,Q30,34.0706,-118.0822
+Q920381,Northallerton,United Kingdom,Q145,54.3378,-1.4285
 Q92561,"London, Ontario",Canada,Q16,42.9837,-81.2497
+Q93572,Gama,Brazil,Q155,-16.0194,-48.0669
 Q947648,"Jaquirana, Rio Grande do Sul",Brazil,Q155,-28.885,-50.3578
+Q948895,Purísima del Rincón Municipality,Mexico,Q96,20.9306,-101.9292
 Q95010,"Gipuzkoa, Basque Country",Spain,Q29,43.1667,-2.1667
+Q956757,Gáldar,Spain,Q29,28.1439,-15.6503
 Q971223,"Buxton, England",United Kingdom,Q145,53.259,-1.911
+Q975,San Antonio,United States,Q30,29.425,-98.4939
+Q982629,Ennis,United States,Q30,32.3322,-96.6242
 Q983534,"Vinhedo, São Paulo",Brazil,Q155,-23.03,-46.975
+Q983861,Jamestown,United States,Q30,42.0956,-79.2386
 Q985365,"Ciudad Madero, Tamaulipas",Mexico,Q96,22.2475,-97.8375
 Q988515,"East Orange, New Jersey",United States,Q30,40.7661,-74.2117
 Q988896,"Cidade Ocidental, Goiás",Brazil,Q155,-16.0769,-47.925
 Q989418,"Stockton-on-Tees, England",United Kingdom,Q145,54.57,-1.32
+Q99,California,United States,Q30,37.0,-120.0
 Q990293,"Carolina, Puerto Rico",United States,Q30,18.3889,-65.9667
+Q991162,Woodstock,United States,Q30,42.3096,-88.4353
+Q991363,Corner Brook,Canada,Q16,48.95,-57.95
+Q992289,Massillon,United States,Q30,40.795,-81.5228
+Q9954,Purmerend,Netherlands,Q55,52.505,4.9639
