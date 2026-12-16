@@ -32,6 +32,7 @@
     ['Data & about', [
       ['data', 'Downloads', 'Every table as CSV, Parquet, DuckDB and RDF; free to reuse'],
       ['data', 'How to cite', 'A DOI on Zenodo for every release', 'cite'],
+      ['data', 'Who came before', 'Earlier Drag Race data projects this builds on', 'before'],
       [{ href: 'share/index.html' }, 'Every queen and season', 'A plain page for each, quick to load'],
       [{ href: 'feed.xml' }, "What's new", 'A feed of each refresh, never spoilers'],
     ]],
