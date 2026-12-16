@@ -43,7 +43,7 @@ TABLES = {
     "judges": "one judge on one episode",
     "placement_codes": "one code in a season's progress-table legend, as Wikipedia defines it",
     "roles": "one role a queen played in an episode: a Snatch Game celebrity, a part in an acting challenge or Rusical",
-    "places": "one hometown: where it is (latitude, longitude) and its country, from Wikidata",
+    "places": "one hometown or birthplace: where it is (latitude, longitude) and its country, from Wikidata",
     "songs": "one lip sync song with a Wikidata item: release year, genres and MusicBrainz ids, from Wikidata",
     "artists": "one lip sync artist with a Wikidata item: genres and MusicBrainz id, from Wikidata",
 }
@@ -198,6 +198,15 @@ def main() -> None:
         ORDER BY a.season_id, a.queen_id""")
     write("hometowns", hometowns, db, built_at)
 
+    # -- birthplaces on the same map: where each queen was born (Wikidata), one row per season she
+    # was in, so the spoiler filter and the map's time slider treat them as they do hometowns
+    birthplaces = rows_of(con, """
+        SELECT a.season_id, a.queen_id, p.place_qid, p.name AS place, p.lat, p.lon, p.country
+        FROM appearances a JOIN queens q USING (queen_id) JOIN places p ON p.place_qid = q.birthplace_qid
+        WHERE p.lat IS NOT NULL
+        ORDER BY a.season_id, a.queen_id""")
+    write("birthplaces", birthplaces, db, built_at)
+
     # -- one row per queen per season: her record in that season
     records = rows_of(con, """
         WITH r AS (
@@ -224,8 +233,11 @@ def main() -> None:
                coalesce(c.episodes, 0) AS episodes, coalesce(c.wins, 0) AS wins, coalesce(c.highs, 0) AS highs,
                coalesce(c.safes, 0) AS safes, coalesce(c.lows, 0) AS lows, coalesce(c.bottoms, 0) AS bottoms,
                coalesce(ls.ls_won, 0) AS ls_won, coalesce(ls.ls_lost, 0) AS ls_lost,
-               coalesce(aw.miss_congeniality, false) AS miss_congeniality, a.hometown, a.hometown_qid
+               coalesce(aw.miss_congeniality, false) AS miss_congeniality, a.hometown, a.hometown_qid,
+               CASE WHEN bp.country IS NULL OR contains(bp.name, bp.country) THEN bp.name
+                    ELSE bp.name || ', ' || bp.country END AS birthplace, q.birthplace_qid
         FROM appearances a JOIN queens q USING (queen_id) JOIN seasons s USING (season_id)
+        LEFT JOIN places bp ON bp.place_qid = q.birthplace_qid
         LEFT JOIN counts c USING (season_id, queen_id) LEFT JOIN awards aw USING (season_id, queen_id)
         LEFT JOIN ls USING (season_id, queen_id)
         ORDER BY s.premiere_date, s.season_id, a.final_rank NULLS LAST, q.name""")

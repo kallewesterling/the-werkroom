@@ -38,6 +38,9 @@ const cases = [
   // a place by its Wikidata item: "New York, New York" counts as New York City; "Paris" is also a song and a queen's name
   ['queens from New York City', by((r) => r.hometown_qid && r.hometown_qid === (recs.find((x) => /^New York City/.test(x.hometown || '')) || {}).hometown_qid)],
   ['queens from Paris', by((r) => String(r.hometown || '').split(',').map((x) => x.trim()).includes('Paris'))],   // Paris, France and Paris, Texas: the name
+  // "born in" is the birthplace (Wikidata), "from" the hometown as billed
+  ['queens born in New Orleans', by((r) => r.birthplace_qid && r.birthplace_qid === (recs.find((x) => /^New Orleans/.test(x.birthplace || '')) || {}).birthplace_qid)],
+  ['queens born in Brisbane', by((r) => r.birthplace_qid && r.birthplace_qid === (recs.find((x) => /^Brisbane/.test(x.birthplace || '')) || {}).birthplace_qid)],
   ['queens with 2 titles', [...new Set(recs.map((r) => r.queen_id))].filter((q) => recs.filter((r) => r.queen_id === q && +r.final_rank === 1).length === 2).sort()],
   ['comeback winners', [...new Set(model('upsets').map((u) => u.queen_id))].sort()],
   ['a 3-way lip sync', [...new Set(lipsyncs.filter((l) => l.queens.length === 3).flatMap((l) => l.queens.map((q) => q.queen_id)))].filter((q) => names.has(q)).sort()],

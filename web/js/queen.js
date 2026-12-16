@@ -353,6 +353,12 @@
     const fr = [...new Map(records().map((r) => sBy.get(r.season_id)).filter(Boolean).map((s) => [s.franchise_id, s])).values()];
     el.replaceChildren(`${q.n_seasons} season${q.n_seasons > 1 ? 's' : ''} in `);
     fr.forEach((s, i) => { if (i) el.append(i === fr.length - 1 ? ' and ' : ', '); el.append(drFranchiseLink(s.franchise_id, s.franchise)); });
+    // where she was born (Wikidata), linked to the others born there
+    const b = (records().find((r) => r.birthplace) || {}).birthplace;
+    if (b) {
+      const a = drLink(b, { tab: 'queens', queen: null, find: `queens born in ${b.split(',')[0].trim()}` }); a.title = `Every queen born in ${b.split(',')[0].trim()}`;
+      el.append(' · born in ', a);
+    }
   });
 
   // a draw about the chosen queen: nothing (and nothing loaded) without one, as on the index

@@ -511,11 +511,21 @@ def build(registry: dict, out_dir: Path = OUTPUT, only: set[str] | None = None, 
 
     # hometowns: where each is, and its country (Wikidata), for the map
     home_qids = {a["hometown_qid"] for a in appearances if a.get("hometown_qid")}
-    where = wikidata.places(home_qids, offline=offline)
+    # ... and where she was born (Wikidata P19): often not where she was based when she competed
+    # (the idea from Steve Miller's dragracer, whose US data give a hometown of origin)
+    born = wikidata.birthplaces({q["wikidata_qid"] for q in queens if q.get("wikidata_qid")}, offline=offline)
+    for q in queens:
+        b = born.get(q.get("wikidata_qid")) or {}
+        q["birthplace_qid"], q["birthplace"] = b.get("place_qid"), b.get("label")
+    birth_qids = {q["birthplace_qid"] for q in queens if q["birthplace_qid"]}
+    where = wikidata.places(home_qids | birth_qids, offline=offline)
     names = {}
     for a in appearances:
         if a.get("hometown_qid"):
             names.setdefault(a["hometown_qid"], Counter())[a["hometown"]] += 1
+    for q in queens:   # a birthplace no hometown names: Wikidata's label
+        if q["birthplace_qid"] and q["birthplace_qid"] not in names and q["birthplace"]:
+            names[q["birthplace_qid"]] = Counter([q["birthplace"]])
     # songs and artists: what Wikidata says about each item a lip sync links to (dragrace/wikidata.py)
     song_qids = {l["song_qid"] for l in lipsyncs if l.get("song_qid")}
     artist_qids = {a for l in lipsyncs for a in (l.get("artist_qids") or []) if a}
@@ -551,7 +561,7 @@ def build(registry: dict, out_dir: Path = OUTPUT, only: set[str] | None = None, 
             l["song_year"], l["song_year_source"] = int(a["value"]), "reviewed"
 
     place_rows = [{"place_qid": q, "name": names[q].most_common(1)[0][0], **(where.get(q) or {"lat": None, "lon": None, "country_qid": None, "country": None})}
-                  for q in sorted(home_qids)]
+                  for q in sorted((home_qids | birth_qids) & set(names))]
 
     tables = {
         "franchises": franchise_rows,
@@ -599,6 +609,7 @@ def build(registry: dict, out_dir: Path = OUTPUT, only: set[str] | None = None, 
             "songs": [len({l["song_qid"] for l in lipsyncs if l.get("song_qid")}), None],
             "artists": [len({a for l in lipsyncs for a in (l.get("artist_qids") or []) if a}), None],
             "places": [len(place_rows), None],
+            "queens_with_birthplace": [sum(1 for q in queens if q.get("birthplace_qid")), len(queens)],
             "songs_with_year": [sum(1 for r in song_rows if r["year"]), len(song_rows)],
             "lipsyncs_with_song_year": [sum(1 for l in lipsyncs if l.get("song_year")), sum(1 for l in lipsyncs if l.get("song"))],
             "song_year_sources": dict(Counter(l["song_year_source"] for l in lipsyncs if l.get("song_year_source")).most_common()),

@@ -86,6 +86,10 @@ infobox's network row links to) and `network_qids` (their items, in the same ord
 527), `wikidata_season` (no English article linked, but Wikidata lists exactly one item of
 that name as a participant in her season, 107), `reviewed` (checked by hand, in
 `wikidata.yml`, 10), or null (no item found, 158). No item is linked to two queens.
+`birthplace_qid`, `birthplace`: where she was born, from her Wikidata item (place of birth, P19;
+a preferred statement first, then the lowest QID), and the place's label; null when Wikidata
+doesn't say. Often not her hometown as billed, which is where she was based when she competed.
+The idea comes from Steve Miller's dragracer R package, whose US data give a hometown of origin.
 
 ### `external_links`: a queen's or a season's pages elsewhere
 One row per link, for each queen and season, in the order the site lists them (`position`,
@@ -199,12 +203,13 @@ listed in `report.json` (`wikidata_episodes_mismatched`) and left unlinked.
 `season_id`, `episode`, `role` (`guest_judge`, `alternating_judge`, `special_guest`,
 `guest_host`, `coach`), `name`, `wiki_title`, `wikidata_qid`
 
-### `places`: where a hometown is
-`place_qid` (Wikidata item, the key `appearances.hometown_qid` points to), `name` (the hometown
-as billed most often), `lat`, `lon` (Wikidata's coordinates, P625), `country_qid`, `country`
+### `places`: where a hometown or a birthplace is
+`place_qid` (Wikidata item, the key `appearances.hometown_qid` and `queens.birthplace_qid` point
+to), `name` (the hometown as billed most often; for a place that is only a birthplace, its
+Wikidata label), `lat`, `lon` (Wikidata's coordinates, P625), `country_qid`, `country`
 (its current country, P17, ignoring ended statements)
 
-One row per hometown item. A hometown cell without a link takes the item linked for the same
+One row per hometown or birthplace item. A hometown cell without a link takes the item linked for the same
 text elsewhere, or, with no link anywhere, its own text looked up as a Wikipedia title if that
 is a place ("Bangkok", "Santiago, Chile"). Coordinates are a point for the whole place (a
 city's centre), good for a map, not for distances.

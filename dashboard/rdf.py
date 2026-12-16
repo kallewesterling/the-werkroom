@@ -147,6 +147,7 @@ def build(con, built_at: str, downloads: list[dict]) -> str:
                 ("schema:alternateName", ", ".join(lit(n) for n in others) if others else None),
                 ("schema:image", iri(pics[q["queen_id"]]["file_page_url"]) if q["queen_id"] in pics and present(pics[q["queen_id"]]["file_page_url"]) else None),
                 ("schema:sameAs", ", ".join(iri(u) for u in elsewhere[q["queen_id"]]) if q["queen_id"] in elsewhere else None),
+                ("schema:birthPlace", wd(q["birthplace_qid"]) if present(q.get("birthplace_qid")) else None),
                 ("schema:url", iri(queen(q["queen_id"]))))
     for a in rows(con, "SELECT * FROM appearances WHERE queen_id IS NOT NULL ORDER BY season_id, queen_id"):
         t.thing(f"{queen(a['queen_id'])}#{a['season_id']}", ("a", "wr:Appearance"),

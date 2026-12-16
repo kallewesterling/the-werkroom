@@ -1813,3 +1813,29 @@ without redistributing it.
 Blog paragraph: fans have counted *Drag Race* for over a decade, mostly the US show, mostly frozen when a fan's
 season of interest ended. The Werkroom's difference is scope (every franchise), currency (a daily refresh) and
 linkage (Wikidata, MusicBrainz, a DOI), not the questions, which are often theirs.
+
+## 2026-12-16: Where the queens were born, beside where they were based
+
+Comparing Steve Miller's dragracer (US seasons 1–14) with our data showed that about 22 of 184 US "hometowns"
+differ in substance, not just in spelling. Mostly, dragracer gives where a queen comes from, while Wikipedia's
+cast tables give where she was based when she competed (Bianca Del Rio: New Orleans against New York City).
+Its ranks and ages differed too, but ours follow Wikipedia's own labels (Sherry Pie's vacated 4th place in
+US 12), so nothing there changed.
+
+**Decision:** take each queen's place of birth from Wikidata (P19) instead of from dragracer. Wikidata is
+CC0, covers every franchise, and links each place to an item. Now 504 of 802 queens have one:
+- **The data:** `queens.birthplace_qid` and `queens.birthplace`; birthplaces join hometowns in `places`, and
+  the RDF has `schema:birthPlace`.
+- **The site:**
+  - a switch on the Places map, "Where they were based" / "Where they were born" (`?where=born`, the Places
+    page only, so the Overview's and franchise pages' maps stay hometowns);
+  - "born in X" on each queen's page;
+  - in the search, "born in X" and "where was X born" now mean the birthplace, while "from X" keeps
+    meaning the hometown as billed.
+
+The site thanks dragracer for the idea, on the map's note and in SCHEMA.md.
+
+**Options considered:**
+- **Using dragracer's hometowns:** declined. GPL-2 data, US only, and not consistently of origin (Utica Queen
+  goes the other way).
+- **Wikidata's residence (P551):** too sparse, 79 queens.

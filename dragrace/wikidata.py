@@ -44,6 +44,7 @@ EPISODES_CACHE = Path("cache/wikidata_episodes.json")
 MUSIC_CACHE = Path("cache/wikidata_music.json")
 WORKS_CACHE = Path("cache/wikidata_works.json")
 EXTERNAL_CACHE = Path("cache/wikidata_external.json")
+BIRTHPLACES_CACHE = Path("cache/wikidata_birthplaces.json")
 COMMONS_API = "https://commons.wikimedia.org/w/api.php"
 THUMB_WIDTH = 240   # px; shown at up to 96 px, so sharp on 2x screens
 MAX_AGE = timedelta(days=7)
@@ -346,6 +347,33 @@ def external_ids(qids: set[str], offline: bool = False, cache_file: Path = EXTER
                 q, prop = r["item"]["value"].rsplit("/", 1)[1], r["p"]["value"].rsplit("/", 1)[1]
                 got[q].setdefault(prop, set()).add(r["v"]["value"])
         cache = {q: {p: sorted(v) for p, v in sorted(d.items())} for q, d in sorted(got.items())}
+        cache_file.parent.mkdir(parents=True, exist_ok=True)
+        cache_file.write_text(json.dumps(cache, indent=1, ensure_ascii=False, sort_keys=True))
+    return {q: cache[q] for q in qids if q in cache}
+
+
+def birthplaces(qids: set[str], offline: bool = False, cache_file: Path = BIRTHPLACES_CACHE) -> dict[str, dict]:
+    """Queen QID -> {place_qid, label}: her place of birth (P19), or {} for none. A preferred
+    statement wins over a normal one, then the lowest QID, so the choice is stable. Re-asked
+    when older than a week or when an item is new to the cache."""
+    cache = _load(cache_file)
+    qids = {q for q in qids if q and QID.match(q)}
+    stale = not _fresh(cache_file) or qids - set(cache)
+    if stale and not offline and qids:
+        s = _session()
+        got: dict[str, list] = {q: [] for q in qids}
+        items = sorted(qids)
+        for i in range(0, len(items), 300):
+            vals = " ".join(f"wd:{q}" for q in items[i:i + 300])
+            for r in _sparql(s, f"""SELECT ?item ?place ?placeLabel ?rank WHERE {{ VALUES ?item {{ {vals} }}
+                    ?item p:P19 ?st . ?st ps:P19 ?place ; wikibase:rank ?rank . FILTER(?rank != wikibase:DeprecatedRank)
+                    SERVICE wikibase:label {{ bd:serviceParam wikibase:language "en,mul,es,fr,pt,it,de,nl,sv,tl,th". }} }}"""):
+                q, place = r["item"]["value"].rsplit("/", 1)[1], r["place"]["value"].rsplit("/", 1)[1]
+                if QID.match(place):   # not an unknown value
+                    label = r.get("placeLabel", {}).get("value")
+                    got[q].append((not r["rank"]["value"].endswith("PreferredRank"), int(place[1:]), place,
+                                   None if not label or QID.match(label) else label))   # no label in any of those languages
+        cache = {q: ({"place_qid": min(v)[2], "label": min(v)[3]} if v else {}) for q, v in sorted(got.items())}
         cache_file.parent.mkdir(parents=True, exist_ok=True)
         cache_file.write_text(json.dumps(cache, indent=1, ensure_ascii=False, sort_keys=True))
     return {q: cache[q] for q in qids if q in cache}
