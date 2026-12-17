@@ -806,6 +806,12 @@
     <p class="dr-muted">A <a href="https://github.com/kallewesterling/the-werkroom/blob/main/CITATION.cff">CITATION.cff</a> file in the repository gives the same in machine-readable form (GitHub shows it under “Cite this repository”). Please say which build date you used: the data change as Wikipedia does.</p>
   </section>
 
+  <section class="dr-section dr-prior" id="who">
+    <h2>Who’s behind this</h2>
+    <p>I’m <a href="https://westerling.nu/">Kalle Westerling</a>, a drag historian trained in the digital humanities. In my free time I am using AI to help build a larger body of work around our community’s histories, and The Werkroom is one avenue down that road: treating a television show that has carried drag to audiences around the world as a historical record, carefully sourced and open for anyone to use.</p>
+    <p>The site is built with Claude Code, Anthropic’s AI coding assistant, working under my direction: I decide what to ask, what counts and what is left out, and every such decision is written down, with its reasons, in the repository’s <a href="https://github.com/kallewesterling/the-werkroom/blob/main/docs/decisions.md">decision log</a>. The data come from Wikipedia’s editors, and the mistakes are mine to fix: corrections are welcome as <a href="https://github.com/kallewesterling/the-werkroom/issues">issues on GitHub</a>.</p>
+  </section>
+
   <section class="dr-section dr-prior" id="before">
     <h2>Who came before</h2>
     <p>This site stands on the work of fans who counted before it did:</p>
@@ -813,6 +819,7 @@
       <li><b>Data:</b> Steve Miller's <a href="https://github.com/svmiller/dragracer">dragracer</a> R package (2019) put the US main seasons into tidy tables, with <a href="https://svmiller.com/blog/2019/02/dragracer-rupauls-drag-race-analysis">an empirical look at the queens' records</a>. Tanya Shapiro's <a href="https://github.com/tashapiro/drag-race">drag-race</a> project scraped Wikipedia and the Fandom wiki across several franchises, added Spotify's measures of the lip sync songs, and drew <a href="https://tanyashapiro.netlify.app/projects/rupauls-drag-race">maps and networks</a> from them. <a href="https://rpdr-stats.pages.dev/">rpdr-stats</a> builds an archive of the US seasons on her data and Wikipedia.</li>
       <li><b>Prediction:</b> in 2013 Jezebel ran <a href="https://jezebel.com/lipsyncing-for-your-life-a-highly-detailed-survival-an-5989981">a survival analysis</a> trained on four seasons and tested on the fifth, the test this site's models also face. In 2019 Data for Progress held a <a href="https://dataforprogress.org/rpdr/2019/2/14/announcing-the-data-for-progress-rupauls-drag-race-machine-learning-competition">prediction competition</a> for season 11. One entry, <a href="https://teddygroves.github.io/posts/drag_race">Teddy Groves's model</a>, gave each queen an underlying ability, much as the lip sync model here does.</li>
       <li><b>The show as a network:</b> Neo4j <a href="https://neo4j.com/blog/knowledge-graph/super-data-model-graphing-rupauls-drag-race/">graphed the show</a> as a web of queens, episodes and challenges, as the linked data here do.</li>
+      <li><b>Alongside, today:</b> fans keep building. <a href="https://github.com/anotterbryan/werkroom">RPDR Tracking</a> keeps the US seasons as linked tables with a site of its own; <a href="https://aucoeur.github.io/rpdrAPI/">rpdrAPI</a> serves Drag Race data to other programs; <a href="https://github.com/SebDez/drag-race-contestants">drag-race-contestants</a> gathers the queens of 25 franchises from the Fandom wiki; and <a href="https://github.com/trevortibbetts/rpdr-migration-map">rpdr-migration-map</a> follows queens from their hometowns to the cities they moved to, the question of the story <a href="?tab=stories&amp;story=big-city" data-nav>Moving to the big city</a>. A longer list, of some ninety projects active in the past year, is in the repository's <a href="https://github.com/kallewesterling/the-werkroom/blob/main/docs/related-projects.md">related projects</a>.</li>
     </ul>
     <p>The Werkroom adds every franchise, kept current, with one id per queen across them, links to Wikidata and MusicBrainz, and downloads with a DOI. Its tables are built afresh from Wikipedia rather than taken from these projects, but the questions are often theirs.</p>
   </section>
@@ -1040,7 +1047,7 @@
     <p>Data: English Wikipedia's <i>Drag Race</i> season pages, by their contributors, licensed
       <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. The tables and model results here
       are derived from them and shared under the same licence; <a href="?tab=data" data-nav>download the data</a> and use it in your research, with a citation.</p>
-    <p>Scraper, models and this page: <a href="https://github.com/kallewesterling/the-werkroom">github.com/kallewesterling/the-werkroom</a>.
+    <p>Made by Kalle Westerling, a drag historian (<a href="?tab=data#who" data-nav>who’s behind this</a>). Scraper, models and this page: <a href="https://github.com/kallewesterling/the-werkroom">github.com/kallewesterling/the-werkroom</a>.
       Charts drawn with <a href="https://d3js.org">d3</a> (ISC licence). Data built <span data-draw="built-at"></span>.
       Follow what each refresh adds in the <a href="feed.xml">what's new feed</a> (Atom; never results, so spoiler-safe).
       <a href="share/index.html">Every queen and season</a> also has a plain page of her own, quick to load and easy to share.</p>
