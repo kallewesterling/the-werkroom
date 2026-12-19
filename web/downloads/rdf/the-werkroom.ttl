@@ -17,8 +17,8 @@
     dct:license <https://creativecommons.org/licenses/by-sa/4.0/> ;
     schema:creator <https://westerling.nu/> ;
     dct:creator <https://westerling.nu/> ;
-    schema:dateModified "2026-12-16"^^xsd:date ;
-    dct:modified "2026-12-16"^^xsd:date ;
+    schema:dateModified "2026-12-19"^^xsd:date ;
+    dct:modified "2026-12-19"^^xsd:date ;
     schema:isBasedOn <https://en.wikipedia.org/> ;
     schema:about <http://id.loc.gov/authorities/subjects/sh2021001448>, <http://id.loc.gov/authorities/subjects/sh2021001445>, <http://id.loc.gov/authorities/subjects/sh2006003334>, <http://id.loc.gov/authorities/subjects/sh2019102459>, <http://id.loc.gov/authorities/subjects/sh95006119>, <https://homosaurus.org/v4/homoit0000367>, <https://homosaurus.org/v4/homoit0000375> ;
     dct:subject <http://id.loc.gov/authorities/subjects/sh2021001448>, <http://id.loc.gov/authorities/subjects/sh2021001445>, <http://id.loc.gov/authorities/subjects/sh2006003334>, <http://id.loc.gov/authorities/subjects/sh2019102459>, <http://id.loc.gov/authorities/subjects/sh95006119>, <https://homosaurus.org/v4/homoit0000367>, <https://homosaurus.org/v4/homoit0000375> ;
@@ -307,8 +307,8 @@
     schema:partOfSeries <https://westerling.nu/the-werkroom/?tab=franchises&franchise=ca> ;
     schema:seasonNumber 7 ;
     schema:startDate "2026-11-19"^^xsd:date ;
-    schema:endDate "2026-12-10"^^xsd:date ;
-    schema:numberOfEpisodes 4 ;
+    schema:endDate "2026-12-24"^^xsd:date ;
+    schema:numberOfEpisodes 6 ;
     wr:network wd:Q1325985 ;
     schema:inDataset <https://westerling.nu/the-werkroom/> .
 <https://westerling.nu/the-werkroom/?tab=seasons&season=ca-as-01> a schema:TVSeason ;
@@ -1967,6 +1967,22 @@
     wr:challengeType "other" ;
     wr:mainChallenge "Medieval Reading Battles" ;
     wr:judge wd:Q19519434, wd:Q2470009, wd:Q60048482 .
+<https://westerling.nu/the-werkroom/?tab=seasons&season=ca-07&episode=5> a schema:TVEpisode ;
+    schema:partOfSeason <https://westerling.nu/the-werkroom/?tab=seasons&season=ca-07> ;
+    schema:episodeNumber 5 ;
+    schema:name "Back to Basics Ball" ;
+    schema:datePublished "2026-12-17"^^xsd:date ;
+    wr:challengeType "ball" ;
+    wr:mainChallenge "Back to Basics Ball" ;
+    wr:judge wd:Q104438837, wd:Q19519434, wd:Q2470009 .
+<https://westerling.nu/the-werkroom/?tab=seasons&season=ca-07&episode=6> a schema:TVEpisode ;
+    schema:partOfSeason <https://westerling.nu/the-werkroom/?tab=seasons&season=ca-07> ;
+    schema:episodeNumber 6 ;
+    schema:name "Lip Sync Slayyyoffs" ;
+    schema:datePublished "2026-12-24"^^xsd:date ;
+    wr:challengeType "lip_sync" ;
+    wr:mainChallenge "Lip Sync Slayyyoffs" ;
+    wr:judge wd:Q61732169 .
 <https://westerling.nu/the-werkroom/?tab=seasons&season=ca-as-01&episode=1> a schema:TVEpisode ;
     schema:partOfSeason <https://westerling.nu/the-werkroom/?tab=seasons&season=ca-as-01> ;
     schema:episodeNumber 1 ;
@@ -14491,8 +14507,9 @@
     wr:queen <https://westerling.nu/the-werkroom/?tab=queens&queen=madee-lovegood> ;
     wr:season <https://westerling.nu/the-werkroom/?tab=seasons&season=ca-07> ;
     schema:name "Madee Lovegood" ;
+    wr:finalRank "9"^^xsd:decimal ;
     wr:isWinner false ;
-    wr:outcome "TBA" ;
+    wr:outcome "9th place" ;
     wr:ageAtSeason 30 ;
     wr:hometown wd:Q172 .
 <https://westerling.nu/the-werkroom/?tab=seasons&season=ca-07> schema:actor <https://westerling.nu/the-werkroom/?tab=queens&queen=madee-lovegood> .
@@ -28165,6 +28182,51 @@
     wr:episode <https://westerling.nu/the-werkroom/?tab=seasons&season=ca-07&episode=4> ;
     wr:placement "safe" ;
     wr:code "SAFE" .
+<https://westerling.nu/the-werkroom/?tab=queens&queen=batty-banks#ca-07-e5> a wr:Placement ;
+    wr:queen <https://westerling.nu/the-werkroom/?tab=queens&queen=batty-banks> ;
+    wr:episode <https://westerling.nu/the-werkroom/?tab=seasons&season=ca-07&episode=5> ;
+    wr:placement "safe" ;
+    wr:code "SAFE" .
+<https://westerling.nu/the-werkroom/?tab=queens&queen=bliss#ca-07-e5> a wr:Placement ;
+    wr:queen <https://westerling.nu/the-werkroom/?tab=queens&queen=bliss> ;
+    wr:episode <https://westerling.nu/the-werkroom/?tab=seasons&season=ca-07&episode=5> ;
+    wr:placement "safe" ;
+    wr:code "SAFE" .
+<https://westerling.nu/the-werkroom/?tab=queens&queen=kara-juku#ca-07-e5> a wr:Placement ;
+    wr:queen <https://westerling.nu/the-werkroom/?tab=queens&queen=kara-juku> ;
+    wr:episode <https://westerling.nu/the-werkroom/?tab=seasons&season=ca-07&episode=5> ;
+    wr:placement "bottom" ;
+    wr:code "BTM" .
+<https://westerling.nu/the-werkroom/?tab=queens&queen=madee-lovegood#ca-07-e5> a wr:Placement ;
+    wr:queen <https://westerling.nu/the-werkroom/?tab=queens&queen=madee-lovegood> ;
+    wr:episode <https://westerling.nu/the-werkroom/?tab=seasons&season=ca-07&episode=5> ;
+    wr:placement "eliminated" ;
+    wr:code "ELIM" .
+<https://westerling.nu/the-werkroom/?tab=queens&queen=moh-dafok#ca-07-e5> a wr:Placement ;
+    wr:queen <https://westerling.nu/the-werkroom/?tab=queens&queen=moh-dafok> ;
+    wr:episode <https://westerling.nu/the-werkroom/?tab=seasons&season=ca-07&episode=5> ;
+    wr:placement "win" ;
+    wr:code "WIN" .
+<https://westerling.nu/the-werkroom/?tab=queens&queen=paolo-perfeccion#ca-07-e5> a wr:Placement ;
+    wr:queen <https://westerling.nu/the-werkroom/?tab=queens&queen=paolo-perfeccion> ;
+    wr:episode <https://westerling.nu/the-werkroom/?tab=seasons&season=ca-07&episode=5> ;
+    wr:placement "safe" ;
+    wr:code "SAFE" .
+<https://westerling.nu/the-werkroom/?tab=queens&queen=paris-matik#ca-07-e5> a wr:Placement ;
+    wr:queen <https://westerling.nu/the-werkroom/?tab=queens&queen=paris-matik> ;
+    wr:episode <https://westerling.nu/the-werkroom/?tab=seasons&season=ca-07&episode=5> ;
+    wr:placement "safe" ;
+    wr:code "SAFE" .
+<https://westerling.nu/the-werkroom/?tab=queens&queen=pheromone-killz#ca-07-e5> a wr:Placement ;
+    wr:queen <https://westerling.nu/the-werkroom/?tab=queens&queen=pheromone-killz> ;
+    wr:episode <https://westerling.nu/the-werkroom/?tab=seasons&season=ca-07&episode=5> ;
+    wr:placement "safe" ;
+    wr:code "SAFE" .
+<https://westerling.nu/the-werkroom/?tab=queens&queen=xenia-gould#ca-07-e5> a wr:Placement ;
+    wr:queen <https://westerling.nu/the-werkroom/?tab=queens&queen=xenia-gould> ;
+    wr:episode <https://westerling.nu/the-werkroom/?tab=seasons&season=ca-07&episode=5> ;
+    wr:placement "low" ;
+    wr:code "BVR" .
 <https://westerling.nu/the-werkroom/?tab=queens&queen=aurora-matrix#ca-as-01-e1> a wr:Placement ;
     wr:queen <https://westerling.nu/the-werkroom/?tab=queens&queen=aurora-matrix> ;
     wr:episode <https://westerling.nu/the-werkroom/?tab=seasons&season=ca-as-01&episode=1> ;
@@ -66654,6 +66716,36 @@
     wr:loser <https://westerling.nu/the-werkroom/?tab=queens&queen=carlotta-carlisle> .
 <https://westerling.nu/the-werkroom/?tab=seasons&season=ca-07&episode=5#ca-07-e05-05> a wr:LipSync ;
     wr:episode <https://westerling.nu/the-werkroom/?tab=seasons&season=ca-07&episode=5> ;
+    wr:song wd:Q17151197 ;
+    wr:songTitle "Shut Up and Dance" ;
+    wr:artist wd:Q469148 ;
+    wr:artistCredit "Victoria Duffield" ;
+    wr:participant <https://westerling.nu/the-werkroom/?tab=queens&queen=kara-juku>, <https://westerling.nu/the-werkroom/?tab=queens&queen=madee-lovegood> ;
+    wr:winner <https://westerling.nu/the-werkroom/?tab=queens&queen=kara-juku> ;
+    wr:loser <https://westerling.nu/the-werkroom/?tab=queens&queen=madee-lovegood> .
+<https://westerling.nu/the-werkroom/?tab=seasons&season=ca-07&episode=6#ca-07-e06-06> a wr:LipSync ;
+    wr:episode <https://westerling.nu/the-werkroom/?tab=seasons&season=ca-07&episode=6> ;
+    wr:songTitle "TBA" .
+<https://westerling.nu/the-werkroom/?tab=seasons&season=ca-07&episode=6#ca-07-e06-07> a wr:LipSync ;
+    wr:episode <https://westerling.nu/the-werkroom/?tab=seasons&season=ca-07&episode=6> ;
+    wr:songTitle "TBA" .
+<https://westerling.nu/the-werkroom/?tab=seasons&season=ca-07&episode=6#ca-07-e06-08> a wr:LipSync ;
+    wr:episode <https://westerling.nu/the-werkroom/?tab=seasons&season=ca-07&episode=6> ;
+    wr:songTitle "TBA" .
+<https://westerling.nu/the-werkroom/?tab=seasons&season=ca-07&episode=6#ca-07-e06-09> a wr:LipSync ;
+    wr:episode <https://westerling.nu/the-werkroom/?tab=seasons&season=ca-07&episode=6> ;
+    wr:songTitle "TBA" .
+<https://westerling.nu/the-werkroom/?tab=seasons&season=ca-07&episode=6#ca-07-e06-10> a wr:LipSync ;
+    wr:episode <https://westerling.nu/the-werkroom/?tab=seasons&season=ca-07&episode=6> ;
+    wr:songTitle "TBA" .
+<https://westerling.nu/the-werkroom/?tab=seasons&season=ca-07&episode=6#ca-07-e06-11> a wr:LipSync ;
+    wr:episode <https://westerling.nu/the-werkroom/?tab=seasons&season=ca-07&episode=6> ;
+    wr:songTitle "TBA" .
+<https://westerling.nu/the-werkroom/?tab=seasons&season=ca-07&episode=6#ca-07-e06-12> a wr:LipSync ;
+    wr:episode <https://westerling.nu/the-werkroom/?tab=seasons&season=ca-07&episode=6> ;
+    wr:songTitle "TBA" .
+<https://westerling.nu/the-werkroom/?tab=seasons&season=ca-07&episode=6#ca-07-e06-13> a wr:LipSync ;
+    wr:episode <https://westerling.nu/the-werkroom/?tab=seasons&season=ca-07&episode=6> ;
     wr:songTitle "TBA" .
 <https://westerling.nu/the-werkroom/?tab=seasons&season=ca-as-01&episode=1#ca-as-01-e01-01> a wr:LipSync ;
     wr:episode <https://westerling.nu/the-werkroom/?tab=seasons&season=ca-as-01&episode=1> ;
@@ -79524,6 +79616,11 @@ wd:Q17142397 a schema:MusicComposition ;
     schema:name "Shake Your Groove Thing" ;
     schema:datePublished "1978"^^xsd:gYear ;
     schema:genre wd:Q58339 .
+wd:Q17151197 a schema:MusicComposition ;
+    schema:name "Shut Up and Dance" ;
+    schema:datePublished "2012"^^xsd:gYear ;
+    schema:genre wd:Q37073 ;
+    wr:releaseGroup <https://musicbrainz.org/release-group/77092959-45eb-4892-ad52-2d42ba7a4a9c> .
 wd:Q17181141 a schema:MusicComposition ;
     schema:name "Boom Clap" ;
     schema:datePublished "2014"^^xsd:gYear ;
@@ -83188,6 +83285,9 @@ wd:Q467129 schema:name "CeCe Peniston" ;
 wd:Q468692 schema:name "Gabry Ponte" ;
     schema:genre wd:Q316930, wd:Q627906, wd:Q216961, wd:Q930592 ;
     owl:sameAs <https://musicbrainz.org/artist/5a578188-781d-46a3-ac29-1974060702ad> .
+wd:Q469148 schema:name "Victoria Duffield" ;
+    schema:genre wd:Q37073 ;
+    owl:sameAs <https://musicbrainz.org/artist/c9b3d66f-f31a-4869-bbf6-f560628443e6> .
 wd:Q470066 schema:name "Robin S." ;
     schema:genre wd:Q20502 ;
     owl:sameAs <https://musicbrainz.org/artist/37a0943e-9638-48fe-9a56-7192d7efbbed> .
