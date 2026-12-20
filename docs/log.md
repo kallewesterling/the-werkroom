@@ -141,3 +141,4 @@ Plain, dated notes: what was done, found, and left. Newest last.
 - 2026-12-16: Story "Moving to the big city" (stories.js, big-city): birthplace vs billed hometown; linked from the birthplace map's note; smoke view added.
 - 2026-12-16: Loose ends: web/share/moved.json and 49 redirect pages (site and share), Miss Congeniality questions only for finished seasons, adaptive MusicBrainz pause, two-digit list numbers.
 - 2026-12-17: "Who's behind this" (#who, menu, footer) in Kalle's words; "Who came before" gains "Alongside, today" (RPDR Tracking, rpdrAPI, drag-race-contestants, rpdr-migration-map; link to docs/related-projects.md).
+- 2026-12-20 scheduled refresh: data changed in artists career_seasons careers episode_details episodes frontrunners lipsync_extras_findings lipsync_findings lipsync_ratings lipsyncs season_records season_sim_cv season_sim_findings seasons songs summary track_records whatif share-cards. Airing: Canada's Drag Race season 7.
