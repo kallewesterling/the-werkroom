@@ -1897,3 +1897,16 @@ The site thanks dragracer for the idea, on the map's note and in SCHEMA.md.
   - Main is cumulative, so rejecting holds only that deploy. To keep a refresh off the site, revert it.
 - **Smoke test:** the deploy runs none of its own. The smoke test already runs on every push to a PR
   branch, `auto/refresh` included.
+
+## 2026-12-17: Who's behind the site, and the projects alongside it
+
+- **Who's behind this:** a new section on the Data & about page (`#who`), with a menu item and a line in the
+  footer. In Kalle's own words (first person): a drag historian trained in the digital humanities, using AI in
+  free time to build a larger body of work on the community's histories, with this site as one avenue.
+- **How the site is made:** the section says plainly that the site is built with Claude Code under Kalle's
+  direction, and points to the decision log and to GitHub issues for corrections. Kalle asked for it after
+  liking a similar note on another fan site. Being open about how the site is made fits a site that logs
+  every decision.
+- **Alongside, today:** "Who came before" gains a fourth item on projects active now: RPDR Tracking, rpdrAPI,
+  drag-race-contestants and rpdr-migration-map. It links to the full inventory in `docs/related-projects.md`.
+  People are named only where they name themselves; otherwise the project's name is used.
