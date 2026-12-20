@@ -85,6 +85,21 @@ counts. The build reads them directly: Wikidata links, code-vs-critique answers 
 Miss Congeniality winners. Answers Claude found by research carry `"by": "claude"` and the
 evidence in `note`; answering the same question in the app overrides them.
 
+## Previews and publishing
+
+Every open pull request that changes `web/` can be seen as the site before it is published, at
+http://herdr:8796/ on the tailnet (`/main/`, `/pr/<n>/`); the PR gets a comment with its link.
+
+```sh
+python3 tools/preview/serve.py   # installed as the user service werkroom-preview (scripts/systemd/)
+```
+
+It reads the files straight from a bare clone (`~/scratch/werkroom-preview.git`, fetched every two
+minutes), so no copy of `web/` is kept per preview. A merge to `main` publishes to GitHub Pages straight
+away, except a merged data refresh (`auto/refresh`): its deploy waits for approval in GitHub (environment
+`refresh-approval`, Kalle as the required reviewer). Rejecting it only holds that deploy; to keep a refresh
+off the site, revert it, or the next merge publishes it.
+
 ## Scheduled refresh
 
 `scripts/refresh.sh` re-downloads the pages of seasons airing or just ended, rebuilds,

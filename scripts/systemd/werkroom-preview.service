@@ -1,0 +1,12 @@
+[Unit]
+Description=The Werkroom previews: the site from main and each open pull request, before it is published (tools/preview/serve.py)
+After=network-online.target
+
+[Service]
+WorkingDirectory=%h/code/drag-race-scraper
+Environment=PATH=%h/.local/bin:/usr/local/bin:/usr/bin:/bin
+ExecStart=/usr/bin/python3 %h/code/drag-race-scraper/tools/preview/serve.py --port 8796
+Restart=on-failure
+
+[Install]
+WantedBy=default.target
