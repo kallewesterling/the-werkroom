@@ -17,8 +17,8 @@
     dct:license <https://creativecommons.org/licenses/by-sa/4.0/> ;
     schema:creator <https://westerling.nu/> ;
     dct:creator <https://westerling.nu/> ;
-    schema:dateModified "2026-12-21"^^xsd:date ;
-    dct:modified "2026-12-21"^^xsd:date ;
+    schema:dateModified "2026-12-22"^^xsd:date ;
+    dct:modified "2026-12-22"^^xsd:date ;
     schema:isBasedOn <https://en.wikipedia.org/> ;
     schema:about <http://id.loc.gov/authorities/subjects/sh2021001448>, <http://id.loc.gov/authorities/subjects/sh2021001445>, <http://id.loc.gov/authorities/subjects/sh2006003334>, <http://id.loc.gov/authorities/subjects/sh2019102459>, <http://id.loc.gov/authorities/subjects/sh95006119>, <https://homosaurus.org/v4/homoit0000367>, <https://homosaurus.org/v4/homoit0000375> ;
     dct:subject <http://id.loc.gov/authorities/subjects/sh2021001448>, <http://id.loc.gov/authorities/subjects/sh2021001445>, <http://id.loc.gov/authorities/subjects/sh2006003334>, <http://id.loc.gov/authorities/subjects/sh2019102459>, <http://id.loc.gov/authorities/subjects/sh95006119>, <https://homosaurus.org/v4/homoit0000367>, <https://homosaurus.org/v4/homoit0000375> ;
