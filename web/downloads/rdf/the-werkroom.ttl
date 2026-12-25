@@ -17,8 +17,8 @@
     dct:license <https://creativecommons.org/licenses/by-sa/4.0/> ;
     schema:creator <https://westerling.nu/> ;
     dct:creator <https://westerling.nu/> ;
-    schema:dateModified "2026-12-22"^^xsd:date ;
-    dct:modified "2026-12-22"^^xsd:date ;
+    schema:dateModified "2026-12-25"^^xsd:date ;
+    dct:modified "2026-12-25"^^xsd:date ;
     schema:isBasedOn <https://en.wikipedia.org/> ;
     schema:about <http://id.loc.gov/authorities/subjects/sh2021001448>, <http://id.loc.gov/authorities/subjects/sh2021001445>, <http://id.loc.gov/authorities/subjects/sh2006003334>, <http://id.loc.gov/authorities/subjects/sh2019102459>, <http://id.loc.gov/authorities/subjects/sh95006119>, <https://homosaurus.org/v4/homoit0000367>, <https://homosaurus.org/v4/homoit0000375> ;
     dct:subject <http://id.loc.gov/authorities/subjects/sh2021001448>, <http://id.loc.gov/authorities/subjects/sh2021001445>, <http://id.loc.gov/authorities/subjects/sh2006003334>, <http://id.loc.gov/authorities/subjects/sh2019102459>, <http://id.loc.gov/authorities/subjects/sh95006119>, <https://homosaurus.org/v4/homoit0000367>, <https://homosaurus.org/v4/homoit0000375> ;
@@ -307,8 +307,8 @@
     schema:partOfSeries <https://westerling.nu/the-werkroom/?tab=franchises&franchise=ca> ;
     schema:seasonNumber 7 ;
     schema:startDate "2026-11-19"^^xsd:date ;
-    schema:endDate "2026-12-24"^^xsd:date ;
-    schema:numberOfEpisodes 6 ;
+    schema:endDate "2026-12-31"^^xsd:date ;
+    schema:numberOfEpisodes 7 ;
     wr:network wd:Q1325985 ;
     schema:inDataset <https://westerling.nu/the-werkroom/> .
 <https://westerling.nu/the-werkroom/?tab=seasons&season=ca-as-01> a schema:TVSeason ;
@@ -1978,11 +1978,19 @@
 <https://westerling.nu/the-werkroom/?tab=seasons&season=ca-07&episode=6> a schema:TVEpisode ;
     schema:partOfSeason <https://westerling.nu/the-werkroom/?tab=seasons&season=ca-07> ;
     schema:episodeNumber 6 ;
-    schema:name "Lip Sync Slayyyoffs" ;
+    schema:name "Slayyyoffs" ;
     schema:datePublished "2026-12-24"^^xsd:date ;
     wr:challengeType "lip_sync" ;
-    wr:mainChallenge "Face off in a Lip Sync Slayyy Off Extravaganza featuring songs by Slayyyter" ;
+    wr:mainChallenge "Face off in a Lip Sync Slayyy Off Extravaganza" ;
     wr:judge wd:Q61732169 .
+<https://westerling.nu/the-werkroom/?tab=seasons&season=ca-07&episode=7> a schema:TVEpisode ;
+    schema:partOfSeason <https://westerling.nu/the-werkroom/?tab=seasons&season=ca-07> ;
+    schema:episodeNumber 7 ;
+    schema:name "TBA" ;
+    schema:datePublished "2026-12-31"^^xsd:date ;
+    wr:challengeType "music" ;
+    wr:mainChallenge "Audition for Girl Group: The Top Five." ;
+    wr:judge wd:Q6289279 .
 <https://westerling.nu/the-werkroom/?tab=seasons&season=ca-as-01&episode=1> a schema:TVEpisode ;
     schema:partOfSeason <https://westerling.nu/the-werkroom/?tab=seasons&season=ca-as-01> ;
     schema:episodeNumber 1 ;
@@ -14500,8 +14508,9 @@
     wr:queen <https://westerling.nu/the-werkroom/?tab=queens&queen=kara-juku> ;
     wr:season <https://westerling.nu/the-werkroom/?tab=seasons&season=ca-07> ;
     schema:name "Kara Juku" ;
+    wr:finalRank "8"^^xsd:decimal ;
     wr:isWinner false ;
-    wr:outcome "TBA" ;
+    wr:outcome "8th place" ;
     wr:ageAtSeason 31 ;
     wr:hometown wd:Q24639 .
 <https://westerling.nu/the-werkroom/?tab=seasons&season=ca-07> schema:actor <https://westerling.nu/the-werkroom/?tab=queens&queen=kara-juku> .
@@ -14557,7 +14566,7 @@
     schema:name "Chiquita Mére" ;
     wr:isWinner false ;
     wr:outcome "TBA" ;
-    wr:ageAtSeason 31 ;
+    wr:ageAtSeason 32 ;
     wr:hometown wd:Q1009713 .
 <https://westerling.nu/the-werkroom/?tab=seasons&season=ca-07> schema:actor <https://westerling.nu/the-werkroom/?tab=queens&queen=xenia-gould> .
 <https://westerling.nu/the-werkroom/?tab=queens&queen=aurora-matrix#ca-as-01> a wr:Appearance ;
@@ -28229,6 +28238,46 @@
     wr:episode <https://westerling.nu/the-werkroom/?tab=seasons&season=ca-07&episode=5> ;
     wr:placement "low" ;
     wr:code "BVR" .
+<https://westerling.nu/the-werkroom/?tab=queens&queen=batty-banks#ca-07-e6> a wr:Placement ;
+    wr:queen <https://westerling.nu/the-werkroom/?tab=queens&queen=batty-banks> ;
+    wr:episode <https://westerling.nu/the-werkroom/?tab=seasons&season=ca-07&episode=6> ;
+    wr:placement "safe" ;
+    wr:code "SAFE" .
+<https://westerling.nu/the-werkroom/?tab=queens&queen=bliss#ca-07-e6> a wr:Placement ;
+    wr:queen <https://westerling.nu/the-werkroom/?tab=queens&queen=bliss> ;
+    wr:episode <https://westerling.nu/the-werkroom/?tab=seasons&season=ca-07&episode=6> ;
+    wr:placement "bottom" ;
+    wr:code "BTM" .
+<https://westerling.nu/the-werkroom/?tab=queens&queen=kara-juku#ca-07-e6> a wr:Placement ;
+    wr:queen <https://westerling.nu/the-werkroom/?tab=queens&queen=kara-juku> ;
+    wr:episode <https://westerling.nu/the-werkroom/?tab=seasons&season=ca-07&episode=6> ;
+    wr:placement "eliminated" ;
+    wr:code "ELIM" .
+<https://westerling.nu/the-werkroom/?tab=queens&queen=moh-dafok#ca-07-e6> a wr:Placement ;
+    wr:queen <https://westerling.nu/the-werkroom/?tab=queens&queen=moh-dafok> ;
+    wr:episode <https://westerling.nu/the-werkroom/?tab=seasons&season=ca-07&episode=6> ;
+    wr:placement "win" ;
+    wr:code "WIN" .
+<https://westerling.nu/the-werkroom/?tab=queens&queen=paolo-perfeccion#ca-07-e6> a wr:Placement ;
+    wr:queen <https://westerling.nu/the-werkroom/?tab=queens&queen=paolo-perfeccion> ;
+    wr:episode <https://westerling.nu/the-werkroom/?tab=seasons&season=ca-07&episode=6> ;
+    wr:placement "safe" ;
+    wr:code "SAFE" .
+<https://westerling.nu/the-werkroom/?tab=queens&queen=paris-matik#ca-07-e6> a wr:Placement ;
+    wr:queen <https://westerling.nu/the-werkroom/?tab=queens&queen=paris-matik> ;
+    wr:episode <https://westerling.nu/the-werkroom/?tab=seasons&season=ca-07&episode=6> ;
+    wr:placement "high" ;
+    wr:code "TOP2" .
+<https://westerling.nu/the-werkroom/?tab=queens&queen=pheromone-killz#ca-07-e6> a wr:Placement ;
+    wr:queen <https://westerling.nu/the-werkroom/?tab=queens&queen=pheromone-killz> ;
+    wr:episode <https://westerling.nu/the-werkroom/?tab=seasons&season=ca-07&episode=6> ;
+    wr:placement "low" ;
+    wr:code "BVR" .
+<https://westerling.nu/the-werkroom/?tab=queens&queen=xenia-gould#ca-07-e6> a wr:Placement ;
+    wr:queen <https://westerling.nu/the-werkroom/?tab=queens&queen=xenia-gould> ;
+    wr:episode <https://westerling.nu/the-werkroom/?tab=seasons&season=ca-07&episode=6> ;
+    wr:placement "safe" ;
+    wr:code "SAFE" .
 <https://westerling.nu/the-werkroom/?tab=queens&queen=aurora-matrix#ca-as-01-e1> a wr:Placement ;
     wr:queen <https://westerling.nu/the-werkroom/?tab=queens&queen=aurora-matrix> ;
     wr:episode <https://westerling.nu/the-werkroom/?tab=seasons&season=ca-as-01&episode=1> ;
@@ -66727,28 +66776,75 @@
     wr:loser <https://westerling.nu/the-werkroom/?tab=queens&queen=madee-lovegood> .
 <https://westerling.nu/the-werkroom/?tab=seasons&season=ca-07&episode=6#ca-07-e06-06> a wr:LipSync ;
     wr:episode <https://westerling.nu/the-werkroom/?tab=seasons&season=ca-07&episode=6> ;
-    wr:songTitle "TBA" .
+    wr:songTitle "Dancing in a Dream" ;
+    wr:artist wd:Q5442157, wd:Q111943020 ;
+    wr:artistCredit "Felix Cartal & Rêve" ;
+    wr:participant <https://westerling.nu/the-werkroom/?tab=queens&queen=batty-banks>, <https://westerling.nu/the-werkroom/?tab=queens&queen=paris-matik> ;
+    wr:winner <https://westerling.nu/the-werkroom/?tab=queens&queen=paris-matik> ;
+    wr:loser <https://westerling.nu/the-werkroom/?tab=queens&queen=batty-banks> .
 <https://westerling.nu/the-werkroom/?tab=seasons&season=ca-07&episode=6#ca-07-e06-07> a wr:LipSync ;
     wr:episode <https://westerling.nu/the-werkroom/?tab=seasons&season=ca-07&episode=6> ;
-    wr:songTitle "TBA" .
+    wr:song wd:Q5004025 ;
+    wr:songTitle "Bye Bye Boyfriend" ;
+    wr:artist wd:Q292386 ;
+    wr:artistCredit "Fefe Dobson" ;
+    wr:participant <https://westerling.nu/the-werkroom/?tab=queens&queen=paolo-perfeccion>, <https://westerling.nu/the-werkroom/?tab=queens&queen=pheromone-killz> ;
+    wr:winner <https://westerling.nu/the-werkroom/?tab=queens&queen=paolo-perfeccion> ;
+    wr:loser <https://westerling.nu/the-werkroom/?tab=queens&queen=pheromone-killz> .
 <https://westerling.nu/the-werkroom/?tab=seasons&season=ca-07&episode=6#ca-07-e06-08> a wr:LipSync ;
     wr:episode <https://westerling.nu/the-werkroom/?tab=seasons&season=ca-07&episode=6> ;
-    wr:songTitle "TBA" .
+    wr:song wd:Q6075498 ;
+    wr:songTitle "Is That All There Is?" ;
+    wr:artist wd:Q229139 ;
+    wr:artistCredit "Peggy Lee" ;
+    wr:participant <https://westerling.nu/the-werkroom/?tab=queens&queen=bliss>, <https://westerling.nu/the-werkroom/?tab=queens&queen=moh-dafok> ;
+    wr:winner <https://westerling.nu/the-werkroom/?tab=queens&queen=moh-dafok> ;
+    wr:loser <https://westerling.nu/the-werkroom/?tab=queens&queen=bliss> .
 <https://westerling.nu/the-werkroom/?tab=seasons&season=ca-07&episode=6#ca-07-e06-09> a wr:LipSync ;
     wr:episode <https://westerling.nu/the-werkroom/?tab=seasons&season=ca-07&episode=6> ;
-    wr:songTitle "TBA" .
+    wr:song wd:Q919452 ;
+    wr:songTitle "Fever" ;
+    wr:artist wd:Q5105 ;
+    wr:artistCredit "Live at The Colosseum) (Celine Dion" ;
+    wr:participant <https://westerling.nu/the-werkroom/?tab=queens&queen=xenia-gould>, <https://westerling.nu/the-werkroom/?tab=queens&queen=kara-juku> ;
+    wr:winner <https://westerling.nu/the-werkroom/?tab=queens&queen=xenia-gould> ;
+    wr:loser <https://westerling.nu/the-werkroom/?tab=queens&queen=kara-juku> .
 <https://westerling.nu/the-werkroom/?tab=seasons&season=ca-07&episode=6#ca-07-e06-10> a wr:LipSync ;
     wr:episode <https://westerling.nu/the-werkroom/?tab=seasons&season=ca-07&episode=6> ;
-    wr:songTitle "TBA" .
+    wr:song wd:Q2302046 ;
+    wr:songTitle "I'm Your Baby Tonight" ;
+    wr:artist wd:Q34389 ;
+    wr:artistCredit "Whitney Houston" ;
+    wr:participant <https://westerling.nu/the-werkroom/?tab=queens&queen=paris-matik>, <https://westerling.nu/the-werkroom/?tab=queens&queen=paolo-perfeccion> ;
+    wr:winner <https://westerling.nu/the-werkroom/?tab=queens&queen=paris-matik> ;
+    wr:loser <https://westerling.nu/the-werkroom/?tab=queens&queen=paolo-perfeccion> .
 <https://westerling.nu/the-werkroom/?tab=seasons&season=ca-07&episode=6#ca-07-e06-11> a wr:LipSync ;
     wr:episode <https://westerling.nu/the-werkroom/?tab=seasons&season=ca-07&episode=6> ;
-    wr:songTitle "TBA" .
+    wr:song wd:Q132477717 ;
+    wr:songTitle "Oscar Winning Tears" ;
+    wr:artist wd:Q28071144 ;
+    wr:artistCredit "Raye" ;
+    wr:participant <https://westerling.nu/the-werkroom/?tab=queens&queen=xenia-gould>, <https://westerling.nu/the-werkroom/?tab=queens&queen=moh-dafok> ;
+    wr:winner <https://westerling.nu/the-werkroom/?tab=queens&queen=moh-dafok> ;
+    wr:loser <https://westerling.nu/the-werkroom/?tab=queens&queen=xenia-gould> .
 <https://westerling.nu/the-werkroom/?tab=seasons&season=ca-07&episode=6#ca-07-e06-12> a wr:LipSync ;
     wr:episode <https://westerling.nu/the-werkroom/?tab=seasons&season=ca-07&episode=6> ;
-    wr:songTitle "TBA" .
+    wr:song wd:Q139915198 ;
+    wr:songTitle "Dance..." ;
+    wr:artist wd:Q61732169 ;
+    wr:artistCredit "Slayyyter" ;
+    wr:participant <https://westerling.nu/the-werkroom/?tab=queens&queen=moh-dafok>, <https://westerling.nu/the-werkroom/?tab=queens&queen=paris-matik> ;
+    wr:winner <https://westerling.nu/the-werkroom/?tab=queens&queen=moh-dafok> ;
+    wr:loser <https://westerling.nu/the-werkroom/?tab=queens&queen=paris-matik> .
 <https://westerling.nu/the-werkroom/?tab=seasons&season=ca-07&episode=6#ca-07-e06-13> a wr:LipSync ;
     wr:episode <https://westerling.nu/the-werkroom/?tab=seasons&season=ca-07&episode=6> ;
-    wr:songTitle "TBA" .
+    wr:song wd:Q915333 ;
+    wr:songTitle "Keep Holding On" ;
+    wr:artist wd:Q30449 ;
+    wr:artistCredit "Avril Lavigne" ;
+    wr:participant <https://westerling.nu/the-werkroom/?tab=queens&queen=bliss>, <https://westerling.nu/the-werkroom/?tab=queens&queen=kara-juku> ;
+    wr:winner <https://westerling.nu/the-werkroom/?tab=queens&queen=bliss> ;
+    wr:loser <https://westerling.nu/the-werkroom/?tab=queens&queen=kara-juku> .
 <https://westerling.nu/the-werkroom/?tab=seasons&season=ca-as-01&episode=1#ca-as-01-e01-01> a wr:LipSync ;
     wr:episode <https://westerling.nu/the-werkroom/?tab=seasons&season=ca-as-01&episode=1> ;
     wr:song wd:Q136352145 ;
@@ -79167,6 +79263,8 @@ wd:Q132120763 a schema:MusicComposition ;
     schema:genre wd:Q211756, wd:Q188450 ;
     owl:sameAs <https://musicbrainz.org/work/5ebaecfc-b28e-47c0-ada5-4fca29fb11b7> ;
     wr:releaseGroup <https://musicbrainz.org/release-group/95883863-9bc8-4808-9b06-57736f07ef11> .
+wd:Q132477717 a schema:MusicComposition ;
+    schema:name "Oscar Winning Tears" .
 wd:Q132529352 a schema:MusicComposition ;
     schema:name "Recommence-moi" ;
     schema:datePublished "2024"^^xsd:gYear ;
@@ -79266,6 +79364,8 @@ wd:Q1394467 a schema:MusicComposition ;
     wr:releaseGroup <https://musicbrainz.org/release-group/51f3905c-1c04-3de3-8c07-aed57998ba4b> .
 wd:Q139854152 a schema:MusicComposition ;
     schema:name "Jerkin'" .
+wd:Q139915198 a schema:MusicComposition ;
+    schema:name "Dance..." .
 wd:Q140026487 a schema:MusicComposition ;
     schema:name "Whatta Man" .
 wd:Q1406589 a schema:MusicComposition ;
@@ -80959,6 +81059,10 @@ wd:Q4973322 a schema:MusicComposition ;
     schema:datePublished "1998"^^xsd:gYear ;
     schema:genre wd:Q216961 ;
     wr:releaseGroup <https://musicbrainz.org/release-group/0d479675-9a9c-3a29-be5b-477584a4a019> .
+wd:Q5004025 a schema:MusicComposition ;
+    schema:name "Bye Bye Boyfriend" ;
+    schema:datePublished "2003"^^xsd:gYear ;
+    schema:genre wd:Q11366 .
 wd:Q50134759 a schema:MusicComposition ;
     schema:name "Toy" ;
     schema:datePublished "2018"^^xsd:gYear ;
@@ -81338,6 +81442,11 @@ wd:Q60740568 a schema:MusicComposition ;
 wd:Q60752083 a schema:MusicComposition ;
     schema:name "No Way" ;
     owl:sameAs <https://musicbrainz.org/work/3153940d-0785-4dcf-8dda-e74b7e31dbff> .
+wd:Q6075498 a schema:MusicComposition ;
+    schema:name "Is That All There Is?" ;
+    schema:datePublished "1967"^^xsd:gYear ;
+    schema:genre wd:Q1530455 ;
+    owl:sameAs <https://musicbrainz.org/work/deb916d7-0a92-3eee-9c9f-fbcb18d6df4f> .
 wd:Q60772052 a schema:MusicComposition ;
     schema:name "Juice" ;
     schema:datePublished "2019"^^xsd:gYear ;
@@ -81941,11 +82050,21 @@ wd:Q909121 a schema:MusicComposition ;
     schema:datePublished "1981"^^xsd:gYear ;
     schema:genre wd:Q187760 ;
     owl:sameAs <https://musicbrainz.org/work/ea42ca0f-3be8-3c86-91d7-062dbd69d4f1> .
+wd:Q915333 a schema:MusicComposition ;
+    schema:name "Keep Holding On" ;
+    schema:datePublished "2006"^^xsd:gYear ;
+    schema:genre wd:Q484641 ;
+    wr:releaseGroup <https://musicbrainz.org/release-group/490792ff-cc4a-38c7-b0d4-dbbdaab9c21d> .
 wd:Q917976 a schema:MusicComposition ;
     schema:name "Groove Is in the Heart" ;
     schema:datePublished "1990"^^xsd:gYear ;
     owl:sameAs <https://musicbrainz.org/work/f1efedf5-abba-3829-ac4d-566a1cde2ce8> ;
     wr:releaseGroup <https://musicbrainz.org/release-group/bcbb7be1-0bd8-3b9a-9d40-eeab95d6e29d> .
+wd:Q919452 a schema:MusicComposition ;
+    schema:name "Fever" ;
+    schema:datePublished "1956"^^xsd:gYear ;
+    schema:genre wd:Q45981 ;
+    owl:sameAs <https://musicbrainz.org/work/f51905b1-947b-3f01-9d1c-cfd8274dd987> .
 wd:Q919607 a schema:MusicComposition ;
     schema:name "Broken Heels" ;
     schema:datePublished "2010"^^xsd:gYear ;
@@ -82649,6 +82768,9 @@ wd:Q228909 schema:name "Mary J. Blige" ;
 wd:Q228918 schema:name "Gloria Gaynor" ;
     schema:genre wd:Q211756, wd:Q58339, wd:Q180268, wd:Q45981, wd:Q131272 ;
     owl:sameAs <https://musicbrainz.org/artist/d5c51c36-ac67-4727-91ed-ee9f0df81a2d> .
+wd:Q229139 schema:name "Peggy Lee" ;
+    schema:genre wd:Q8341, wd:Q37073 ;
+    owl:sameAs <https://musicbrainz.org/artist/5a2463af-eef0-4a22-bc8f-5865fbe9c78e> .
 wd:Q229153 schema:name "Michelle Williams" ;
     schema:genre wd:Q850412, wd:Q316930, wd:Q180268, wd:Q37073, wd:Q45981 ;
     owl:sameAs <https://musicbrainz.org/artist/fac0f203-eb89-4d34-a3c5-8e353356d756> .
@@ -83413,6 +83535,9 @@ wd:Q539171 schema:name "Dalida" ;
 wd:Q543561 schema:name "Jeanne Mas" ;
     schema:genre wd:Q37073 ;
     owl:sameAs <https://musicbrainz.org/artist/2d10e23c-a05b-4d72-915b-d471b57743b1> .
+wd:Q5442157 schema:name "Felix Cartal" ;
+    schema:genre wd:Q851213 ;
+    owl:sameAs <https://musicbrainz.org/artist/7208d210-66d4-413a-90c3-167b2e6bd4fb> .
 wd:Q546501 schema:name "Booty Luv" ;
     schema:genre wd:Q20502 ;
     owl:sameAs <https://musicbrainz.org/artist/1b8c245a-32d5-4b3e-99fe-048a4234fd7f> .
@@ -83510,6 +83635,9 @@ wd:Q6164033 schema:name "Vita Chambers" ;
     owl:sameAs <https://musicbrainz.org/artist/49200fc0-fb65-466a-b874-3773befa390e> .
 wd:Q6169821 schema:name "Yassi Pressman" ;
     owl:sameAs <https://musicbrainz.org/artist/bd23d263-94ea-4da7-bf7e-2ce25cc16a4e> .
+wd:Q61732169 schema:name "Slayyyter" ;
+    schema:genre wd:Q37073 ;
+    owl:sameAs <https://musicbrainz.org/artist/9058d01e-8afc-47a4-8664-621fb5f159c0> .
 wd:Q61976633 schema:name "Ojete Calor" ;
     schema:genre wd:Q1298934 ;
     owl:sameAs <https://musicbrainz.org/artist/da434948-9b81-45d7-81fb-5aa62355d06e> .
