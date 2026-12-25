@@ -1,10 +1,10 @@
 {
  "meta": {
   "method": "J. The record. The lip sync model (lipsync_model.py) gives each queen a strength and\n   finds they barely differ. Here its Bradley-Terry fit gets one more covariate: the\n   difference between the two queens' track-record scores *before that episode*, the win\n   model's score (placement_model.py B, the shared fit: wins, highs, lows and bottoms\n   so far, weighted). If judges keep the queen they rate higher, the better record should\n   win more often than lip sync strength alone says. Tested on the lip sync model's own\n   time split (fit on seasons premiering before 2023, tested on the rest).\nK. The song. For songs used in at least MIN_USES decided two-queen lip syncs, does the\n   share won by the queen with the better record differ between songs more than chance?\n   A permutation test (song labels shuffled among those lip syncs, 5,000 times, fixed seed)\n   on the spread of those shares (a chi-square statistic).\n\nWrites output/analysis/lipsync_extras.json. Deterministic.",
-  "fitted_at": "2026-12-22T07:04:30+00:00",
-  "n_pairs": 1090,
+  "fitted_at": "2026-12-25T07:06:36+00:00",
+  "n_pairs": 1098,
   "pairs_without_record": 27,
-  "prior_sd": 0.03,
+  "prior_sd": 0.05,
   "win_model_coefficients": [
    0.9908,
    0.1498,
@@ -14,8 +14,8 @@
  },
  "raw": {
   "elimination": {
-   "n": 508,
-   "better_record_won": 0.6557
+   "n": 512,
+   "better_record_won": 0.6564
   },
   "win": {
    "n": 93,
@@ -26,50 +26,50 @@
    "better_record_won": 0.6944
   },
   "all": {
-   "n": 817,
-   "better_record_won": 0.6368
+   "n": 824,
+   "better_record_won": 0.6388
   }
  },
  "effects": [
   {
    "name": "prev_lipsyncs_elimination",
-   "estimate": -0.1408,
-   "lo": -0.3288,
-   "hi": 0.0471
+   "estimate": -0.1514,
+   "lo": -0.339,
+   "hi": 0.0361
   },
   {
    "name": "prev_lipsyncs_other",
-   "estimate": -0.0039,
-   "lo": -0.1805,
-   "hi": 0.1727
+   "estimate": -0.0081,
+   "lo": -0.1851,
+   "hi": 0.1688
   },
   {
    "name": "record_gap_elimination",
-   "estimate": 0.3677,
-   "lo": 0.2485,
-   "hi": 0.4869
+   "estimate": 0.3675,
+   "lo": 0.2488,
+   "hi": 0.4862
   },
   {
    "name": "record_gap_other",
-   "estimate": 0.2537,
-   "lo": 0.1313,
-   "hi": 0.3762
+   "estimate": 0.2613,
+   "lo": 0.1386,
+   "hi": 0.384
   }
  ],
  "heldout": {
   "strength_only": {
-   "log_loss": 0.6922,
-   "accuracy": 0.5416
+   "log_loss": 0.6909,
+   "accuracy": 0.5447
   },
   "strength_and_record": {
-   "log_loss": 0.6588,
-   "accuracy": 0.6002
+   "log_loss": 0.6568,
+   "accuracy": 0.604
   },
   "coin_flip": {
    "log_loss": 0.6931,
    "accuracy": 0.5
   },
-  "n_pairs": 595
+  "n_pairs": 603
  },
  "songs": {
   "min_uses": 3,
@@ -162,11 +162,11 @@
  "findings": [
   {
    "title": "In the bottom, the better record usually survives",
-   "text": "In 508 elimination lip syncs between queens with different records, the one with the better record so far won 66% of the time (lip syncs for the win: 52% of 93). In the lip sync model, with each queen's lip sync strength allowed for, the record gap counts +0.37 per point of the win model's score (95% interval +0.25 to +0.49): one more challenge win than her opponent makes a queen about 59% likely to survive, one bottom fewer about 58%. With the record in the model, the lip sync model's \"more lip syncs, more losses\" effect shrinks from -0.42 to -0.14: it was mostly the record."
+   "text": "In 512 elimination lip syncs between queens with different records, the one with the better record so far won 66% of the time (lip syncs for the win: 52% of 93). In the lip sync model, with each queen's lip sync strength allowed for, the record gap counts +0.37 per point of the win model's score (95% interval +0.25 to +0.49): one more challenge win than her opponent makes a queen about 59% likely to survive, one bottom fewer about 58%. With the record in the model, the lip sync model's \"more lip syncs, more losses\" effect shrinks from -0.43 to -0.15: it was mostly the record."
   },
   {
    "title": "So does the record predict the lip sync?",
-   "text": "On lip syncs since 2023 that the model did not see, adding the record improves the prediction: log loss 0.692 → 0.659, right 54% → 60% of the time (a coin: 0.693, 50%; 595 pairs)."
+   "text": "On lip syncs since 2023 that the model did not see, adding the record improves the prediction: log loss 0.691 → 0.657, right 54% → 60% of the time (a coin: 0.693, 50%; 603 pairs)."
   },
   {
    "title": "No sign that the song matters, but few songs repeat",

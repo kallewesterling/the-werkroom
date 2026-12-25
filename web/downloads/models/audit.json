@@ -142,22 +142,18 @@
  "ca-07": {
   "franchise_id": "ca",
   "airing": true,
-  "n_episodes": 6,
+  "n_episodes": 7,
   "n_queens": 12,
   "n_lipsyncs": 13,
-  "episodes_with_judges": 6,
+  "episodes_with_judges": 7,
   "share_age": 1.0,
   "share_hometown": 1.0,
-  "share_safe_unknown": 0.67,
-  "share_challenge_untyped": 0.17,
+  "share_safe_unknown": 0.63,
+  "share_challenge_untyped": 0.14,
   "issues": [
    {
     "kind": "mismatch",
-    "msg": "episodes: 6 parsed, infobox says 4"
-   },
-   {
-    "kind": "missing",
-    "msg": "8 lip syncs without participants"
+    "msg": "episodes: 7 parsed, infobox says 6"
    }
   ]
  },

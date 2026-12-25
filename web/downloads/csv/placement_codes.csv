@@ -311,6 +311,7 @@ ca-06,BTM,the contestant was up for elimination.
 ca-06,ELIM,the contestant was eliminated.
 ca-06,Guest,the contestant returned as a guest.
 ca-07,WIN,"Bliss won the challenge, had the opportunity to choose another queen from the top to lip-sync against for an advantage, and won the lip-sync."
+ca-07,TOP2,"the contestant was one of the two best performing in the challenge, but lost the lip sync to win it."
 ca-07,TOP,"Paolo Perfección was in the top and was chosen by the challenge winner, to lip-sync for an advantage in the next episode, but lost the lip-sync."
 ca-07,SAFE,the contestant was declared safe by the judges.
 ca-07,BVR,the contestant received the Golden Beaver and was saved from the bottom two.
