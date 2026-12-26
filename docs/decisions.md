@@ -1910,3 +1910,17 @@ The site thanks dragracer for the idea, on the map's note and in SCHEMA.md.
 - **Alongside, today:** "Who came before" gains a fourth item on projects active now: RPDR Tracking, rpdrAPI,
   drag-race-contestants and rpdr-migration-map. It links to the full inventory in `docs/related-projects.md`.
   People are named only where they name themselves; otherwise the project's name is used.
+
+## 2026-12-26: The refresh closes its own failure issue
+
+**Decision.** When the daily refresh fails and a "Scheduled refresh failed" issue is already open, it comments on
+that issue; when a run gets through (data pushed, or no data changed), it closes the issue with a comment.
+
+**Options.** Close by hand (as before); open a new issue for each failure; one issue that follows the state.
+
+**Why.** Issue 89 stayed open for two weeks after the refresh had recovered, and while it was open the script
+reported no further failures. A new issue each day would be noise; one issue that opens, collects and closes
+says whether the refresh is broken now.
+
+**Consequences.** An open issue means the last run that finished, failed. A day skipped for lack of memory or a
+dry run changes nothing. If GitHub can't be reached, the report is lost but the run ends as it would have.

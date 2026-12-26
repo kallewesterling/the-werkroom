@@ -6,17 +6,41 @@
 # pages when their 7-day cache is stale), rebuilds, runs the tests, the audit and the
 # models, and re-exports the site's data. If any dataset's rows changed (not just the
 # build date), it commits to the branch auto/refresh and opens or updates a pull request.
-# Merging that PR publishes the site. On failure it opens a GitHub issue.
-# DRY_RUN=1 stops before committing (and opens no issue on failure).
+# Merging that PR publishes the site. On failure it opens a GitHub issue (or comments on the
+# one already open); the next run that gets through closes it.
+# DRY_RUN=1 stops before committing (and leaves the failure issue alone).
 set -euo pipefail
 REPO=${REPO:-$HOME/code/drag-race-scraper}
 WORK=${WORK:-$HOME/scratch/drag-race-refresh}
 BRANCH=auto/refresh
 step=start
-trap 'echo "refresh failed at: $step" >&2; [ -n "${DRY_RUN:-}" ] ||
-      gh issue list -R "$(git -C "$REPO" remote get-url origin)" --state open --search "Scheduled refresh failed in:title" --json number --jq ".[0].number" | grep -q . ||
-      gh issue create -R "$(git -C "$REPO" remote get-url origin)" --title "Scheduled refresh failed" \
-        --body "The daily refresh failed at step: \`$step\` ($(date -u +%FT%TZ)). See \`journalctl --user -u drag-race-refresh\` on the build machine." >/dev/null || true' ERR
+# the failure issue: one open at a time; a later failure comments on it, a run that gets
+# through closes it. Trouble reaching GitHub here never changes how the run itself ends.
+failure_issues() {
+  gh issue list -R "$(git -C "$REPO" remote get-url origin)" --state open --search "Scheduled refresh failed in:title" --json number --jq '.[].number'
+}
+report_failure() {
+  echo "refresh failed at: $step" >&2
+  [ -z "${DRY_RUN:-}" ] || return 0
+  local repo open body
+  repo=$(git -C "$REPO" remote get-url origin) || return 0
+  body="The daily refresh failed at step: \`$step\` ($(date -u +%FT%TZ)). See \`journalctl --user -u drag-race-refresh\` on the build machine."
+  open=$(failure_issues | head -n 1) || open=
+  if [ -n "$open" ]; then
+    gh issue comment "$open" -R "$repo" --body "$body" >/dev/null || true
+  else
+    gh issue create -R "$repo" --title "Scheduled refresh failed" --body "$body" >/dev/null || true
+  fi
+}
+report_success() {
+  [ -z "${DRY_RUN:-}" ] || return 0
+  local repo n
+  repo=$(git -C "$REPO" remote get-url origin) || return 0
+  for n in $(failure_issues || true); do
+    gh issue close "$n" -R "$repo" --comment "The daily refresh got through again ($(date -u +%FT%TZ)): $1." >/dev/null || true
+  done
+}
+trap report_failure ERR
 
 # wait for memory and disk (herdr is shared), up to two hours
 step=memcheck
@@ -84,7 +108,7 @@ PY
 )
 # a card changes without the data when a season's results stop being spoilers
 [ -n "$(git status --porcelain web/share)" ] && changed="${changed:+$changed }share-cards"
-if [ -z "$changed" ]; then echo "no data changed"; exit 0; fi
+if [ -z "$changed" ]; then echo "no data changed"; report_success "no data changed"; exit 0; fi
 if [ -n "${DRY_RUN:-}" ]; then echo "dry run: data changed in $changed; not committing"; exit 0; fi
 
 step=commit
@@ -108,3 +132,4 @@ else
   gh pr comment "$BRANCH" --body "Updated $(date +%F): data changed in ${changed}." >/dev/null
 fi
 echo "pushed $BRANCH: $changed"
+report_success "data changed, pushed to \`$BRANCH\`"

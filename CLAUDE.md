@@ -151,7 +151,8 @@ and permanent on Zenodo.
 `scripts/refresh.sh`, daily at 08:00 (systemd user timer `drag-race-refresh`, units in
 `scripts/systemd/`), works in its own worktree `~/scratch/drag-race-refresh` and opens or
 updates the PR from `auto/refresh`. Never merge that PR without asking: it publishes the
-site. A failure opens a GitHub issue "Scheduled refresh failed".
+site. A failure opens a GitHub issue "Scheduled refresh failed", or comments on it
+if one is open; the next run that gets through closes it.
 
 ## Previews and publishing
 

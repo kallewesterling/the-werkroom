@@ -106,7 +106,8 @@ off the site, revert it, or the next merge publishes it.
 runs the tests, audit and models, and re-exports the site's data, in its own worktree
 (`~/scratch/drag-race-refresh`) on `origin/main`. If any dataset's rows changed, it pushes
 the branch `auto/refresh` and opens (or updates) a pull request; merging it publishes the
-site. If a step fails it opens a GitHub issue. `DRY_RUN=1 scripts/refresh.sh` stops before
+site. If a step fails it opens a GitHub issue (or comments on the one already open), and the next
+run that gets through closes it. `DRY_RUN=1 scripts/refresh.sh` stops before
 committing.
 
 It runs daily at 08:00 from a systemd user timer:
