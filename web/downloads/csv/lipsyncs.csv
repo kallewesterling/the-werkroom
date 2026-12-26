@@ -623,12 +623,12 @@ ca-07-e02-02,ca-07,2,2,How to Be a Heartbreaker,Marina,How to Be a Heartbreaker,
 ca-07-e03-03,ca-07,3,3,Sky High,Tia Wood,,"[""Tia Wood""]",Bottom contestants,,Gravy,,,"[""Q132739337""]",,2024,musicbrainz,d0972a2b-adb5-44db-a76f-4bbad281d65a
 ca-07-e04-04,ca-07,4,4,Kismet,The Beaches,,"[""The Beaches (band)""]",Bottom contestants,,Carlotta Carlisle,,,"[""Q48720114""]",,2023,musicbrainz,699c875a-d9df-4202-ac44-7aecd5ae5877
 ca-07-e05-05,ca-07,5,5,Shut Up and Dance,Victoria Duffield,Shut Up and Dance (Victoria Duffield album),"[""Victoria Duffield""]",Bottom contestants,,Madee Lovegood,,Q17151197,"[""Q469148""]",wikipedia,2012,wikidata,
-ca-07-e06-06,ca-07,6,6,Dancing in a Dream,Felix Cartal & Rêve,,"[""Felix Cartal"", ""Rêve (singer)""]",Contestants,Paris Matik,,,,"[""Q5442157"", ""Q111943020""]",,,,
+ca-07-e06-06,ca-07,6,6,Dancing in a Dream,"Felix Cartal, Rêve",,"[""Felix Cartal"", ""Rêve (singer)""]",Contestants,Paris Matik,,,,"[""Q5442157"", ""Q111943020""]",,2025,musicbrainz,e68da27c-503a-450d-a0b4-94c62a4c347f
 ca-07-e06-07,ca-07,6,7,Bye Bye Boyfriend,Fefe Dobson,Bye Bye Boyfriend,"[""Fefe Dobson""]",Contestants,Paolo Perfección,,,Q5004025,"[""Q292386""]",wikipedia,2003,wikidata,
 ca-07-e06-08,ca-07,6,8,Is That All There Is?,Peggy Lee,Is That All There Is?,"[""Peggy Lee""]",Contestants,Moh Dafok,,,Q6075498,"[""Q229139""]",wikipedia,1967,wikidata,
-ca-07-e06-09,ca-07,6,9,Fever,Live at The Colosseum) (Celine Dion,Fever (Little Willie John song),"[""Celine Dion""]",Contestants,Chiquita Mére,,,Q919452,"[""Q5105""]",wikipedia,1956,wikidata,
+ca-07-e06-09,ca-07,6,9,Fever,Live at The Colosseum) (Céline Dion,Fever (Little Willie John song),"[""Céline Dion""]",Contestants,Chiquita Mére,,,Q919452,"[""Q5105""]",wikipedia,1956,wikidata,
 ca-07-e06-10,ca-07,6,10,I'm Your Baby Tonight,Whitney Houston,I'm Your Baby Tonight (song),"[""Whitney Houston""]",Contestants,Paris Matik,,,Q2302046,"[""Q34389""]",wikipedia,1990,wikidata,
-ca-07-e06-11,ca-07,6,11,Oscar Winning Tears,Raye,Oscar Winning Tears,"[""Raye""]",Contestants,Moh Dafok,,,Q132477717,"[""Q28071144""]",wikipedia,,,
+ca-07-e06-11,ca-07,6,11,Oscar Winning Tears,Raye,Oscar Winning Tears,"[""Raye""]",Contestants,Moh Dafok,,,Q132477717,"[""Q28071144""]",wikipedia,2023,musicbrainz,1d6e5a9a-04ee-48e7-bd94-8045a480299f
 ca-07-e06-12,ca-07,6,12,Dance...,Slayyyter,Dance...,"[""Slayyyter""]",Contestants,Moh Dafok,,,Q139915198,"[""Q61732169""]",wikipedia,2026,musicbrainz,1f306e9e-5577-4ef0-9864-8acd6f5ffd33
 ca-07-e06-13,ca-07,6,13,Keep Holding On,Avril Lavigne,Keep Holding On,"[""Avril Lavigne""]",Bottom contestants,,Kara Juku,,Q915333,"[""Q30449""]",wikipedia,2006,wikidata,
 ca-vtw-01-e01-01,ca-vtw-01,1,1,Brand New Bitch,Anjulie,Brand New Bitch,"[""Anjulie""]",Contestants (Elimination),Vanity Milan,Kendall Gender,"{""Bottom"": ""Kendall, Stephanie""}",Q4956503,"[""Q4765883""]",wikipedia,2011,wikidata,
@@ -929,7 +929,7 @@ ph-02-e08-08,ph-02,8,8,The Power,Ann Raniel,,[],Contestants,,None,,,,,2022,revie
 ph-02-e09-09,ph-02,9,9,Dati,"Sam Concepcion, Tippy Dos Santos ft. Quest",,"[""Sam Concepcion"", ""Tippy Dos Santos"", ""Quest (singer)""]",Contestants,,Hana Beshie / ØV Cünt,,,"[""Q3543715"", ""Q7808953"", ""Q7271441""]",,2014,musicbrainz,e8f8f187-90cb-4456-bfac-51f50bd4bab8
 ph-02-e10-10,ph-02,10,10,Just What They Want,RuPaul,,[],Contestants,Captivating Katkat,,,Q109169263,"[""Q705715""]",wikipedia,2022,wikidata,
 ph-02-e10-11,ph-02,10,11,Who Is She?,RuPaul,,[],Contestants,Arizona Brandy,,,,"[""Q705715""]",,2022,musicbrainz,efcc9408-e3f1-4830-a65a-9682304c3f8c
-ph-02-e10-12,ph-02,10,12,Kapangyarihan,iDolls,,[],Contestants,Captivating Katkat,,,,,,2023,musicbrainz,890bec79-e19a-448f-bff9-d3d90def608b
+ph-02-e10-12,ph-02,10,12,Kapangyarihan,iDolls,,"[""IDolls""]",Contestants,Captivating Katkat,,,,"[""Q142692309""]",,2023,musicbrainz,890bec79-e19a-448f-bff9-d3d90def608b
 ph-03-e01-01,ph-03,1,1,Puede Ba,Maymay Entrata,,"[""Maymay Entrata""]",Contestants,Khianna,,,,"[""Q27671269""]",,2022,musicbrainz,68aae007-0752-4759-98ed-7fe7cf8f35a3
 ph-03-e02-02,ph-03,2,2,Nosi Balasi,Sampaguita,,"[""Sampaguita (singer)""]",Contestants,,None,,,"[""Q6118074""]",,2010,musicbrainz,cd586b30-646d-4e01-bad4-6f61088b056c
 ph-03-e03-03,ph-03,3,3,Miss Manila,Angeline Quinto,,"[""Angeline Quinto""]",Contestants,,Versex,,,"[""Q4762765""]",,2023,musicbrainz,50670165-fbd1-4deb-93e9-319037592032
