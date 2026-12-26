@@ -17,8 +17,8 @@
     dct:license <https://creativecommons.org/licenses/by-sa/4.0/> ;
     schema:creator <https://westerling.nu/> ;
     dct:creator <https://westerling.nu/> ;
-    schema:dateModified "2026-12-25"^^xsd:date ;
-    dct:modified "2026-12-25"^^xsd:date ;
+    schema:dateModified "2026-12-26"^^xsd:date ;
+    dct:modified "2026-12-26"^^xsd:date ;
     schema:isBasedOn <https://en.wikipedia.org/> ;
     schema:about <http://id.loc.gov/authorities/subjects/sh2021001448>, <http://id.loc.gov/authorities/subjects/sh2021001445>, <http://id.loc.gov/authorities/subjects/sh2006003334>, <http://id.loc.gov/authorities/subjects/sh2019102459>, <http://id.loc.gov/authorities/subjects/sh95006119>, <https://homosaurus.org/v4/homoit0000367>, <https://homosaurus.org/v4/homoit0000375> ;
     dct:subject <http://id.loc.gov/authorities/subjects/sh2021001448>, <http://id.loc.gov/authorities/subjects/sh2021001445>, <http://id.loc.gov/authorities/subjects/sh2006003334>, <http://id.loc.gov/authorities/subjects/sh2019102459>, <http://id.loc.gov/authorities/subjects/sh95006119>, <https://homosaurus.org/v4/homoit0000367>, <https://homosaurus.org/v4/homoit0000375> ;
@@ -1990,7 +1990,7 @@
     schema:datePublished "2026-12-31"^^xsd:date ;
     wr:challengeType "music" ;
     wr:mainChallenge "Audition for Girl Group: The Top Five." ;
-    wr:judge wd:Q6289279 .
+    wr:judge wd:Q108877492, wd:Q6289279 .
 <https://westerling.nu/the-werkroom/?tab=seasons&season=ca-as-01&episode=1> a schema:TVEpisode ;
     schema:partOfSeason <https://westerling.nu/the-werkroom/?tab=seasons&season=ca-as-01> ;
     schema:episodeNumber 1 ;
@@ -7747,7 +7747,7 @@
 <https://westerling.nu/the-werkroom/?tab=seasons&season=us-18&episode=4> a schema:TVEpisode ;
     schema:partOfSeason <https://westerling.nu/the-werkroom/?tab=seasons&season=us-18> ;
     schema:episodeNumber 4 ;
-    schema:name "Red Carpet Mash Up" ;
+    schema:name "Red Carpet Mash-Ups" ;
     schema:datePublished "2026-01-23"^^xsd:date ;
     wr:challengeType "design" ;
     wr:mainChallenge "In rival pairs create a show-stopping look inspired by a mash-up of two different legendary red carpet looks." ;
@@ -66778,7 +66778,7 @@
     wr:episode <https://westerling.nu/the-werkroom/?tab=seasons&season=ca-07&episode=6> ;
     wr:songTitle "Dancing in a Dream" ;
     wr:artist wd:Q5442157, wd:Q111943020 ;
-    wr:artistCredit "Felix Cartal & Rêve" ;
+    wr:artistCredit "Felix Cartal, Rêve" ;
     wr:participant <https://westerling.nu/the-werkroom/?tab=queens&queen=batty-banks>, <https://westerling.nu/the-werkroom/?tab=queens&queen=paris-matik> ;
     wr:winner <https://westerling.nu/the-werkroom/?tab=queens&queen=paris-matik> ;
     wr:loser <https://westerling.nu/the-werkroom/?tab=queens&queen=batty-banks> .
@@ -66805,7 +66805,7 @@
     wr:song wd:Q919452 ;
     wr:songTitle "Fever" ;
     wr:artist wd:Q5105 ;
-    wr:artistCredit "Live at The Colosseum) (Celine Dion" ;
+    wr:artistCredit "Live at The Colosseum) (Céline Dion" ;
     wr:participant <https://westerling.nu/the-werkroom/?tab=queens&queen=xenia-gould>, <https://westerling.nu/the-werkroom/?tab=queens&queen=kara-juku> ;
     wr:winner <https://westerling.nu/the-werkroom/?tab=queens&queen=xenia-gould> ;
     wr:loser <https://westerling.nu/the-werkroom/?tab=queens&queen=kara-juku> .
@@ -66815,7 +66815,7 @@
     wr:songTitle "I'm Your Baby Tonight" ;
     wr:artist wd:Q34389 ;
     wr:artistCredit "Whitney Houston" ;
-    wr:participant <https://westerling.nu/the-werkroom/?tab=queens&queen=paris-matik>, <https://westerling.nu/the-werkroom/?tab=queens&queen=paolo-perfeccion> ;
+    wr:participant <https://westerling.nu/the-werkroom/?tab=queens&queen=paolo-perfeccion>, <https://westerling.nu/the-werkroom/?tab=queens&queen=paris-matik> ;
     wr:winner <https://westerling.nu/the-werkroom/?tab=queens&queen=paris-matik> ;
     wr:loser <https://westerling.nu/the-werkroom/?tab=queens&queen=paolo-perfeccion> .
 <https://westerling.nu/the-werkroom/?tab=seasons&season=ca-07&episode=6#ca-07-e06-11> a wr:LipSync ;
@@ -69522,6 +69522,7 @@
 <https://westerling.nu/the-werkroom/?tab=seasons&season=ph-02&episode=10#ph-02-e10-12> a wr:LipSync ;
     wr:episode <https://westerling.nu/the-werkroom/?tab=seasons&season=ph-02&episode=10> ;
     wr:songTitle "Kapangyarihan" ;
+    wr:artist wd:Q142692309 ;
     wr:artistCredit "iDolls" ;
     wr:participant <https://westerling.nu/the-werkroom/?tab=queens&queen=arizona-brandy>, <https://westerling.nu/the-werkroom/?tab=queens&queen=captivating-katkat> ;
     wr:winner <https://westerling.nu/the-werkroom/?tab=queens&queen=captivating-katkat> ;
@@ -82408,6 +82409,7 @@ wd:Q1395622 schema:name "Fangoria" ;
 wd:Q1395989 schema:name "Patrick Cowley" ;
     schema:genre wd:Q58339, wd:Q9778, wd:Q606393 ;
     owl:sameAs <https://musicbrainz.org/artist/32e68aa4-72cf-4421-95dc-6d46b55702dc> .
+wd:Q142692309 schema:name "iDolls" .
 wd:Q1430509 schema:name "Miami Sound Machine" ;
     owl:sameAs <https://musicbrainz.org/artist/72b3b981-92b7-4b5c-8a83-35717358b76e> .
 wd:Q14441 schema:name "Liza Minnelli" ;

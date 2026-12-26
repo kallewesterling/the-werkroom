@@ -147,3 +147,4 @@ Plain, dated notes: what was done, found, and left. Newest last.
 - 2026-12-21 scheduled refresh: data changed in episodes share-cards. Airing: Canada's Drag Race season 7.
 - 2026-12-22 scheduled refresh: data changed in videos/ca-05 videos/ca-07 videos/du-vtw-01 videos/index videos/ph-04 videos/uk-02 videos/uk-vtw-01 videos/us-07 videos/us-17 videos/us-18 videos/us-as-11. Airing: Canada's Drag Race season 7.
 - 2026-12-25 scheduled refresh: data changed in artists career_seasons careers episode_details episodes frontrunners lipsync_effects lipsync_extras_findings lipsync_findings lipsync_ratings lipsyncs season_records season_sim_cv season_sim_findings seasons songs summary track_records whatif share-cards. Airing: Canada's Drag Race season 7.
+- 2026-12-26 scheduled refresh: data changed in artists episodes lipsyncs share-cards. Airing: Canada's Drag Race season 7.
