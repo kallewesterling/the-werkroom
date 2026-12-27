@@ -10,6 +10,9 @@
 # one already open); the next run that gets through closes it.
 # DRY_RUN=1 stops before committing (and leaves the failure issue alone).
 set -euo pipefail
+# only the package versions in uv.lock, never whatever is newest today: this runs unattended,
+# beside the GitHub login and the YouTube key
+export UV_LOCKED=1
 REPO=${REPO:-$HOME/code/drag-race-scraper}
 WORK=${WORK:-$HOME/scratch/drag-race-refresh}
 BRANCH=auto/refresh
@@ -86,7 +89,7 @@ step=models; uv run --group analysis python analysis/placement_model.py >/dev/nu
              uv run --group analysis python analysis/lipsync_extras.py >/dev/null   # after lipsync_model
 step=export; uv run python dashboard/export.py >/dev/null
 step=videos; uv run python tools/youtube/videos.py --quiet || uv run python tools/youtube/videos.py --match --quiet   # YouTube (weekly); if the API fails, the cached uploads
-step=share;  uv run --with pillow --with fonttools python tools/share-card/pages.py >/dev/null   # share pages and cards
+step=share;  uv run --group cards python tools/share-card/pages.py >/dev/null   # share pages and cards
 step=feed;   uv run python tools/feed/feed.py   # what's new (web/feed.xml): what this refresh added, compared with main
 step=tests;  uv run pytest -q
 

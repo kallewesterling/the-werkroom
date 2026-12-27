@@ -15,20 +15,75 @@ from __future__ import annotations
 
 import argparse
 import gzip
+import ipaddress
 import json
 import re
 import os
+import socket
 import threading
 from datetime import datetime, timezone
 from functools import partial
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+from urllib.parse import urlsplit
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
 QUEUE = ROOT / "review" / "queue.json"
 ANSWERS = ROOT / "review" / "answers.jsonl"
 LOCK = threading.Lock()
+MAX_BODY = 64 * 1024   # an answer is a few hundred bytes
+# The names this server answers to. There is no login (it is on the tailnet), so two checks keep
+# other web pages open in the same browser from using it: the Host must be one of these names or
+# a plain IP address (a page that points its own domain at herdr is turned away), and an answer
+# must be JSON sent from this page itself (a form on another site can send neither).
+# More names: WERKROOM_REVIEW_NAMES="herdr.example.ts.net other".
+NAMES = {"herdr", "localhost", socket.gethostname().lower(), socket.getfqdn().lower(),
+         *os.environ.get("WERKROOM_REVIEW_NAMES", "").lower().split()}
+
+# Who may connect: this machine and the tailnet (Tailscale's address ranges). The server listens
+# on every interface, because the tailnet's may not be up yet when it starts, so this is what
+# keeps it "on the tailnet only" where a firewall doesn't. More ranges: WERKROOM_REVIEW_CLIENTS="192.168.1.0/24".
+CLIENTS = [ipaddress.ip_network(n) for n in
+           ["127.0.0.0/8", "::1/128", "100.64.0.0/10", "fd7a:115c:a1e0::/48", *os.environ.get("WERKROOM_REVIEW_CLIENTS", "").split()]]
+
+
+def allowed_client(addr: str) -> bool:
+    try:
+        ip = ipaddress.ip_address(addr.split("%")[0])
+    except ValueError:
+        return False
+    ip = getattr(ip, "ipv4_mapped", None) or ip      # ::ffff:100.64.1.2 on a dual-stack socket
+    return any(ip in n for n in CLIENTS)
+
+
+def host_name(host: str | None) -> str | None:
+    """The name in a Host header (or an Origin's host), without the port; None if it can't be read."""
+    try:
+        u = urlsplit("//" + (host or ""))
+        u.port   # raises on a port that is not a number
+        return u.hostname
+    except ValueError:
+        return None
+
+
+def known_host(host: str | None) -> bool:
+    name = host_name(host)
+    if not name:
+        return False
+    try:
+        ipaddress.ip_address(name)
+        return True
+    except ValueError:
+        return name in NAMES
+
+
+def same_origin(origin: str | None, host: str | None) -> bool:
+    """Whether a request's Origin is this server (browsers send Origin with every POST from a page)."""
+    if origin is None:
+        return True          # not a browser page (curl, a script on herdr)
+    o = urlsplit(origin)
+    return o.scheme == "http" and o.netloc.lower() == (host or "").lower()
 
 
 def answers() -> list[dict]:
@@ -78,6 +133,8 @@ class Handler(BaseHTTPRequestHandler):
         self.send(status, json.dumps(obj, ensure_ascii=False).encode(), "application/json; charset=utf-8")
 
     def do_GET(self):
+        if not known_host(self.headers.get("Host")):
+            return self.send(403, b"unknown host name", "text/plain")
         path = self.path.split("?")[0]
         if path in ("/", "/index.html"):
             return self.send(200, (HERE / "index.html").read_bytes(), "text/html; charset=utf-8")
@@ -98,8 +155,22 @@ class Handler(BaseHTTPRequestHandler):
     def do_POST(self):
         if self.path != "/api/answer":
             return self.send(404, b"not found", "text/plain")
+        host = self.headers.get("Host")
+        if not known_host(host) or not same_origin(self.headers.get("Origin"), host):
+            return self.send(403, b"answers are taken from this page only", "text/plain")
+        if (self.headers.get("Content-Type") or "").split(";")[0].strip().lower() != "application/json":
+            return self.send(415, b"send JSON", "text/plain")
         try:
-            a = json.loads(self.rfile.read(int(self.headers.get("Content-Length") or 0)))
+            size = int(self.headers.get("Content-Length") or 0)
+        except ValueError:
+            size = -1
+        if not 0 < size <= MAX_BODY:
+            return self.send(413, b"too large (or no length given)", "text/plain")
+        try:
+            a = json.loads(self.rfile.read(size))
+            if not isinstance(a, dict) or not isinstance(a.get("id"), str) or not isinstance(a.get("value"), str) \
+                    or not isinstance(a.get("note") or "", str):
+                raise ValueError("id, value and note must be text")
             items = {i["id"]: i for i in json.loads(QUEUE.read_text(encoding="utf-8"))["items"]}
             item = items[a["id"]]
             allowed = {o["value"] for o in item["options"]} | {"skip"} | ({"none"} if item.get("none") else set())
@@ -121,12 +192,17 @@ class Handler(BaseHTTPRequestHandler):
             super().log_message(fmt, *args)
 
 
+class Server(ThreadingHTTPServer):
+    def verify_request(self, request, client_address):
+        return allowed_client(client_address[0])     # anyone else is hung up on, unanswered
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--host", default=os.environ.get("WERKROOM_REVIEW_HOST", "0.0.0.0"))
     ap.add_argument("--port", type=int, default=int(os.environ.get("WERKROOM_REVIEW_PORT", 8795)))
     args = ap.parse_args()
-    server = ThreadingHTTPServer((args.host, args.port), partial(Handler))
+    server = Server((args.host, args.port), partial(Handler))
     print(f"Werkroom review: http://{args.host}:{args.port}/", flush=True)
     server.serve_forever()
 

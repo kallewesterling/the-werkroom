@@ -1,6 +1,6 @@
 """Share pages and cards for every queen and season: web/share/{q,s}/<id>.{html,png}.
 
-    uv run --with pillow --with fonttools python tools/share-card/pages.py
+    uv run --group cards python tools/share-card/pages.py
 
 Link previews (messaging apps, social sites) don't run JavaScript, and every view of the site
 is the same index.html with a query string, so a link to a queen's page would preview as the
@@ -232,9 +232,11 @@ def page(title: str, desc: str, image: str, target: str, alt: str, ld: dict | No
         doc = {"@context": "https://schema.org/", "@type": "WebPage", "url": url, "name": title, "description": desc,
                "image": SITE + image, "isPartOf": {"@type": "Dataset", "@id": SITE, "name": "The Werkroom: Drag Race in Data"},
                "license": "https://creativecommons.org/licenses/by-sa/4.0/", "about": ld}
-        ld_block = ('<script type="application/ld+json">' + json.dumps(doc, ensure_ascii=False).replace("</", "<\\/") + "</script>\n")
+        ld_block = static.ld_script(doc)
+    go = f'location.replace({json.dumps("../../" + target)} + location.hash)'
     return f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
+{static.csp(go)}
 <title>{e(title)} · The Werkroom</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="{e(desc)}">
@@ -250,7 +252,7 @@ def page(title: str, desc: str, image: str, target: str, alt: str, ld: dict | No
 <meta name="twitter:card" content="summary_large_image">
 <meta name="robots" content="noindex">
 {ld_block}<meta http-equiv="refresh" content="0; url=../../{e(target)}">
-<script>location.replace("../../{target}" + location.hash)</script>
+<script>{go}</script>
 </head><body><p><a href="../../{e(target)}">{e(title)} on The Werkroom</a></p></body></html>
 """
 
@@ -262,7 +264,7 @@ def static_page(title: str, desc: str, image: str, path: str, ld: dict, body: st
     doc = {"@context": "https://schema.org/", "@type": "WebPage", "url": url, "name": title, "description": desc,
            "image": SITE + image, "isPartOf": {"@type": "Dataset", "@id": SITE, "name": "The Werkroom: Drag Race in Data"},
            "license": "https://creativecommons.org/licenses/by-sa/4.0/", "about": ld}
-    ld_block = '<script type="application/ld+json">' + json.dumps(doc, ensure_ascii=False).replace("</", "<\\/") + "</script>\n"
+    ld_block = static.ld_script(doc)
     return static.head(title, desc, url, SITE + image, ld_block) + body + static.FOOT
 
 

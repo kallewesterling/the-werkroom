@@ -114,7 +114,7 @@ async def check(pg, base, view, width, steps=()):
               return out.slice(-3).join(', ');
             }})()""")
             problems.append(f"page is {wide}px wide on a {width}px screen ({culprit})")
-        await pg.add_script_tag(content=AXE)
+        await pg.evaluate(AXE)   # not a <script> tag: the page's content security policy refuses inline scripts
         found = await pg.evaluate("""async () => (await axe.run(document)).violations.map((v) =>
             `axe ${v.id} (${v.impact}) ×${v.nodes.length}: ${v.nodes[0].target.join(' ')}`)""")
         problems += found

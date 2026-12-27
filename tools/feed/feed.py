@@ -20,7 +20,8 @@ import subprocess
 import sys
 from collections import Counter, defaultdict
 from pathlib import Path
-from xml.sax.saxutils import escape
+from urllib.parse import urlencode
+from xml.sax.saxutils import escape, quoteattr
 
 ROOT = Path(__file__).resolve().parents[2]
 WEB = ROOT / "web"
@@ -61,7 +62,7 @@ def now_videos():
 
 
 def link(**params):
-    return SITE + "?" + "&".join(f"{k}={v}" for k, v in params.items())
+    return SITE + "?" + urlencode(params)
 
 
 def changes():
@@ -122,12 +123,12 @@ def atom(entries):
            "  <author><name>The Werkroom</name></author>",
            "  <rights>Data from English Wikipedia, CC BY-SA 4.0</rights>"]
     for e in entries:
-        items = "".join(f'<li>{"<a href=" + chr(34) + escape(l) + chr(34) + ">" if l else ""}{escape(t)}{"</a>" if l else ""}</li>' for t, l in e["lines"])
+        items = "".join(f'<li>{"<a href=" + quoteattr(l) + ">" if l else ""}{escape(t)}{"</a>" if l else ""}</li>' for t, l in e["lines"])
         out += ["  <entry>",
                 f"    <title>{escape(e['title'])}</title>",
                 f"    <id>{SITE}feed.xml#{e['id']}</id>",
                 f"    <updated>{e['updated']}</updated>",
-                f'    <link href="{escape(e["lines"][0][1] or SITE)}"/>',
+                f'    <link href={quoteattr(e["lines"][0][1] or SITE)}/>',
                 f'    <content type="html">{escape("<ul>" + items + "</ul>")}</content>',
                 "  </entry>"]
     out.append("</feed>")

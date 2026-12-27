@@ -400,6 +400,12 @@ def links(ids: dict) -> list[dict]:
     return out
 
 
+def web_url(u: str | None) -> str | None:
+    """An address to link to, only if it is a web address: Commons' licence link is text from the
+    file's page, which anyone can write, and a `javascript:` link would run on the site."""
+    return u if isinstance(u, str) and re.match(r"https?://[^\s<>\"']+$", u) else None
+
+
 def _plain(html: str | None) -> str | None:
     """Commons' extmetadata fields are HTML; the text, with whitespace tidied."""
     if not html:
