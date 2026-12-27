@@ -5,10 +5,12 @@
 # re-downloads the pages of seasons that are airing or ended in the last two weeks (other
 # pages when their 7-day cache is stale), rebuilds, runs the tests, the audit and the
 # models, and re-exports the site's data. If any dataset's rows changed (not just the
-# build date), it commits to the branch auto/refresh and opens or updates a pull request.
-# Merging that PR publishes the site. On failure it opens a GitHub issue (or comments on the
-# one already open); the next run that gets through closes it.
+# build date), it commits to the branch auto/refresh, opens or updates a pull request, waits for
+# the smoke test on that commit and merges it, which publishes the site. If the smoke test fails,
+# the PR stays open. On failure it opens a GitHub issue (or comments on the one already open);
+# the next run that gets through closes it.
 # DRY_RUN=1 stops before committing (and leaves the failure issue alone).
+# NO_MERGE=1 leaves the pull request open, to be looked at and merged by hand.
 set -euo pipefail
 # only the package versions in uv.lock, never whatever is newest today: this runs unattended,
 # beside the GitHub login and the YouTube key
@@ -128,11 +130,31 @@ step=pr
 if ! gh pr view "$BRANCH" --json state --jq .state 2>/dev/null | grep -q OPEN; then
   gh pr create --base main --head "$BRANCH" --title "Scheduled data refresh" --body "Opened by the daily refresh on the build machine (scripts/refresh.sh). Data changed in: ${changed}.
 
-Seasons airing: ${seasons:-none}. Tests, the audit and the models all ran before this was pushed. Merging publishes the site.
+Seasons airing: ${seasons:-none}. Tests, the audit and the models all ran before this was pushed. The refresh merges this itself once the smoke test passes, which publishes the site.
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)" >/dev/null
 else
   gh pr comment "$BRANCH" --body "Updated $(date +%F): data changed in ${changed}." >/dev/null
 fi
 echo "pushed $BRANCH: $changed"
-report_success "data changed, pushed to \`$BRANCH\`"
+if [ -n "${NO_MERGE:-}" ]; then report_success "data changed, pushed to \`$BRANCH\`"; exit 0; fi
+
+# merge only what the smoke test passed: this commit's own run, waited for up to 40 minutes
+step="smoke test"
+sha=$(git rev-parse HEAD)
+smoke=
+for i in $(seq 1 80); do
+  smoke=$(gh run list --workflow smoke.yml --event pull_request --commit "$sha" --limit 1 --json status,conclusion \
+    --jq '.[] | select(.status == "completed") | .conclusion' || true)   # empty: not started, still running, or GitHub not reached
+  [ -z "$smoke" ] || break
+  sleep "${POLL:-30}"
+done
+if [ "$smoke" != success ]; then
+  echo "smoke test: ${smoke:-no result after 40 minutes}; the pull request stays open" >&2
+  false
+fi
+# with this machine's own login, not a workflow's token: a merge by a workflow would not start the publish
+step=merge
+gh pr merge "$BRANCH" --merge --match-head-commit "$sha"
+echo "merged $BRANCH"
+report_success "data changed, merged and published"
