@@ -153,8 +153,9 @@ and permanent on Zenodo.
 
 `scripts/refresh.sh`, daily at 08:00 (systemd user timer `drag-race-refresh`, units in
 `scripts/systemd/`; only packages in `uv.lock`, `UV_LOCKED=1`: a package it needs goes in a dependency group, never `--with`), works in its own worktree `~/scratch/drag-race-refresh` and opens or
-updates the PR from `auto/refresh`. Never merge that PR without asking: it publishes the
-site. A failure opens a GitHub issue "Scheduled refresh failed", or comments on it
+updates the PR from `auto/refresh`, waits for the smoke test on its commit and merges it, which publishes the
+site (`NO_MERGE=1` leaves the PR open). A PR still open means the smoke test failed or the merge did: find out why, and
+don't merge it by hand without asking. A failure opens a GitHub issue "Scheduled refresh failed", or comments on it
 if one is open; the next run that gets through closes it.
 
 ## Previews and publishing
@@ -163,8 +164,7 @@ if one is open; the next run that gets through closes it.
 the site from main (`/main/`) and each open PR from a branch of this repository (`/pr/<n>/`; never a fork's:
 their pages would run inside the tailnet) out of a bare clone in `~/scratch`, and
 comments the link once on each PR touching `web/` (it answers only this machine and the tailnet: `CLIENTS`, more in `WERKROOM_PREVIEW_CLIENTS`). Give Kalle the preview link with a PR that changes the
-site. A merged refresh waits for Kalle's approval before Pages publishes it (`approve` job in `pages.yml`,
-environment `refresh-approval`; `detect` asks GitHub whether the commit came from `auto/refresh`); other merges publish at once.
+site. Every merge to `main` that touches `web/` publishes at once, the refresh included; to take something off the site, revert it.
 
 ## herdr: memory and disk
 

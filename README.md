@@ -96,19 +96,17 @@ python3 tools/preview/serve.py   # installed as the user service werkroom-previe
 
 It reads the files straight from a bare clone (`~/scratch/werkroom-preview.git`, fetched every two
 minutes), so no copy of `web/` is kept per preview. A merge to `main` publishes to GitHub Pages straight
-away, except a merged data refresh (`auto/refresh`): its deploy waits for approval in GitHub (environment
-`refresh-approval`, Kalle as the required reviewer). Rejecting it only holds that deploy; to keep a refresh
-off the site, revert it, or the next merge publishes it.
+away, the daily data refresh included. To take a refresh off the site, revert its merge.
 
 ## Scheduled refresh
 
 `scripts/refresh.sh` re-downloads the pages of seasons airing or just ended, rebuilds,
 runs the tests, audit and models, and re-exports the site's data, in its own worktree
 (`~/scratch/drag-race-refresh`) on `origin/main`. If any dataset's rows changed, it pushes
-the branch `auto/refresh` and opens (or updates) a pull request; merging it publishes the
-site. If a step fails it opens a GitHub issue (or comments on the one already open), and the next
+the branch `auto/refresh`, opens (or updates) a pull request, waits for the smoke test and merges it,
+which publishes the site; if the smoke test fails, the pull request stays open. If a step fails it opens a GitHub issue (or comments on the one already open), and the next
 run that gets through closes it. `DRY_RUN=1 scripts/refresh.sh` stops before
-committing.
+committing; `NO_MERGE=1` leaves the pull request open for you to merge.
 
 It runs daily at 08:00 from a systemd user timer:
 

@@ -1,5 +1,5 @@
 [Unit]
-Description=Drag Race data: daily refresh, rebuild and pull request (scripts/refresh.sh)
+Description=Drag Race data: daily refresh, rebuild, pull request and merge (scripts/refresh.sh)
 After=network-online.target
 
 [Service]

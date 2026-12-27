@@ -1987,3 +1987,24 @@ outside the tailnet needs `WERKROOM_REVIEW_CLIENTS` / `WERKROOM_PREVIEW_CLIENTS`
 not reachable from a session: a rule on `main`, secret scanning with push protection, Dependabot alerts. Blog
 material: "protect the spreadsheet user or keep the data true" is a choice every published CSV makes, usually
 without saying so.
+
+## 2026-12-27: The refresh merges and publishes itself
+
+**Decision.** The approval step for data refreshes (2026-12-16) is gone, and `scripts/refresh.sh` merges its own
+pull request once the smoke test passes on that commit. Kalle's choice.
+
+**Options.** Keep the approval; drop it but still merge each refresh by hand; merge automatically too. For the
+merge: GitHub's auto-merge (needs a rule on `main` with required checks, which there isn't); a workflow (a merge
+made with a workflow's own token starts no other workflow, so nothing would be published); the refresh script,
+with the build machine's login.
+
+**Why.** The approval did not do what it was for. The refresh of 2026-12-22 waited five days for a click and held
+every publish behind it; GitHub keeps only one waiting run per group, so the refreshes of 12-25, 12-26 and 12-27
+were dropped from the queue and went live, unapproved, with the next merge.
+
+**Consequences.** Nobody looks at the data before they are public. What stands in between: the unit tests (spoiler
+checks included), the models running through, and the smoke test. The audit runs but only reports, and none of them
+notices a plausible wrong result, such as a bad edit on Wikipedia that parses; it stays on the site until Wikipedia
+is corrected and the next refresh runs, or the merge is reverted. If the smoke test fails, the pull request stays
+open and an issue says so. `NO_MERGE=1` brings back the hand merge. Blog material: a safety step that depends on
+someone clicking every day becomes a queue.
