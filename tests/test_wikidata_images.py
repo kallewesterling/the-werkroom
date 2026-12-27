@@ -11,6 +11,13 @@ def test_plain_strips_html():
     assert wikidata._plain("") is None and wikidata._plain(None) is None
 
 
+def test_web_url_only_web_addresses():
+    assert wikidata.web_url("https://creativecommons.org/licenses/by/2.0") == "https://creativecommons.org/licenses/by/2.0"
+    assert wikidata.web_url("http://example.org/a") == "http://example.org/a"
+    for bad in ("javascript:alert(1)", " javascript:alert(1)", "data:text/html,x", "//example.org", "https://a.example/\"onclick=", "", None):
+        assert wikidata.web_url(bad) is None
+
+
 def test_images_offline_from_cache(tmp_path):
     cache = tmp_path / "images.json"
     cache.write_text(json.dumps({

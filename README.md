@@ -88,7 +88,7 @@ evidence in `note`; answering the same question in the app overrides them.
 ## Previews and publishing
 
 Every open pull request that changes `web/` can be seen as the site before it is published, at
-http://herdr:8796/ on the tailnet (`/main/`, `/pr/<n>/`); the PR gets a comment with its link.
+http://herdr:8796/ on the tailnet (`/main/`, `/pr/<n>/`); the PR gets a comment with its link. Pull requests from forks are not previewed.
 
 ```sh
 python3 tools/preview/serve.py   # installed as the user service werkroom-preview (scripts/systemd/)

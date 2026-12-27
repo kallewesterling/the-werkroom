@@ -5,8 +5,12 @@
     /main/...         the site as it is on main
     /pr/<n>/...       the site as it is in pull request <n> (its head commit)
 
+Only pull requests from branches of this repository are previewed: a pull request from a fork
+is a stranger's pages, and here they would run in a browser inside the tailnet. Those are
+neither fetched, served nor commented on; look at them on GitHub.
+
 Files are read straight out of a bare clone (git cat-file), so no copy of web/ is kept per preview.
-Every two minutes it fetches main and the pull requests' heads, and leaves a comment with the
+Every two minutes it fetches main and those pull requests' heads, and leaves a comment with the
 preview link on each open pull request that changes web/, once (state in the clone's directory).
 Served on the tailnet only: noindex, no caching, and the visit counter runs only on westerling.nu.
 Standard library only; needs git, and gh (logged in) for the list and the comments.
@@ -65,7 +69,8 @@ class Blobs:
 
 
 BLOBS = Blobs()
-PRS: list[dict] = []   # the open pull requests, from the last fetch
+PRS: list[dict] = []   # the open pull requests from this repository's own branches, from the last fetch
+OWN: set[int] = set()  # their numbers: the only ones served
 
 
 def state() -> dict:
@@ -73,14 +78,26 @@ def state() -> dict:
 
 
 def fetch_loop(base: str, comment: bool = True) -> None:
-    global PRS
+    global PRS, OWN
     while True:
         try:
-            git("fetch", "-q", "--prune", "origin", "+refs/heads/main:refs/heads/main", "+refs/pull/*/head:refs/pr/*", timeout=300)
-            out = subprocess.run(["gh", "pr", "list", "-R", REPO, "--state", "open", "--json", "number,title,headRefName,files"],
+            out = subprocess.run(["gh", "pr", "list", "-R", REPO, "--state", "open", "--limit", "200",
+                                  "--json", "number,title,headRefName,files,isCrossRepository"],
                                  capture_output=True, text=True, timeout=120)
             if out.returncode == 0:
-                PRS = sorted(json.loads(out.stdout), key=lambda p: -p["number"])
+                # never a fork's: isCrossRepository must be there and false
+                PRS = sorted((p for p in json.loads(out.stdout) if p.get("isCrossRepository") is False), key=lambda p: -p["number"])
+                OWN = {int(p["number"]) for p in PRS}
+            git("fetch", "-q", "origin", "+refs/heads/main:refs/heads/main",
+                *(f"+refs/pull/{n}/head:refs/pr/{n}" for n in sorted(OWN)), timeout=300)
+            # drop what is no longer previewed (closed, or fetched before forks were left out), and its files
+            have = git("for-each-ref", "--format=%(refname)", "refs/pr/", text=True).stdout.split()
+            gone = [r for r in have if not (r.rsplit("/", 1)[1].isdigit() and int(r.rsplit("/", 1)[1]) in OWN)] if out.returncode == 0 else []
+            for r in gone:
+                git("update-ref", "-d", r)
+            if gone:
+                git("gc", "-q", "--prune=now", timeout=600)
+            if out.returncode == 0:
                 st = state()
                 for p in PRS:
                     touches_web = any(f["path"].startswith("web/") for f in p.get("files") or [])
@@ -132,8 +149,11 @@ class Handler(BaseHTTPRequestHandler):
         if path == "/":
             return self.send(200, index_page())
         m = re.fullmatch(r"/(main|pr/\d+)(/.*)?", path)
-        if not m:
+        # no control characters: the path goes into a redirect's Location header below
+        if not m or any(ord(c) < 32 or ord(c) == 127 for c in path):
             return self.send(404, b"Not found")
+        if m[1] != "main" and int(m[1][3:]) not in OWN:
+            return self.send(404, b"No preview: not an open pull request from a branch of this repository")
         ref = "refs/heads/main" if m[1] == "main" else f"refs/{m[1]}"
         rest = m[2] or ""
         if not rest:

@@ -633,7 +633,8 @@
     const face = drFace(qid);
     if (!face) return null;
     const frag = document.createDocumentFragment();
-    const a = (href, text) => { if (!href) return document.createTextNode(text); const l = document.createElement('a'); l.href = href; l.textContent = text; l.rel = 'noopener'; return l; };
+    const a = (href, text) => { if (!/^https?:\/\//.test(href || '')) return document.createTextNode(text);   // never another scheme (javascript:)
+      const l = document.createElement('a'); l.href = href; l.textContent = text; l.rel = 'noopener'; return l; };
     // an author given only as a web address (a Flickr profile): the user name, linked
     const url = /^https?:\/\//.test(face.author || '') ? face.author : null;
     const who = url ? a(url, (url.replace(/\/+$/, '').split('/').pop() || url) + (/flickr\.com/.test(url) ? ' on Flickr' : '')) : face.author || 'unknown author';

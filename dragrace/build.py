@@ -457,8 +457,8 @@ def build(registry: dict, out_dir: Path = OUTPUT, only: set[str] | None = None, 
         else:
             return None
         return {"queen_id": q["queen_id"], "wikidata_qid": q.get("wikidata_qid"), "image_file": p["file"],
-                "thumb_url": p["thumb"], "file_page_url": p["page"], "author": p["author"],
-                "license": p["license"], "license_url": p["license_url"], "source": src}
+                "thumb_url": wikidata.web_url(p["thumb"]), "file_page_url": wikidata.web_url(p["page"]), "author": p["author"],
+                "license": p["license"], "license_url": wikidata.web_url(p["license_url"]), "source": src}
     queen_images = [row for q in sorted(queens, key=lambda q: q["queen_id"]) if (row := image_row(q))]
 
     # her pages elsewhere, and each season's: Wikipedia, Wikidata, then what Wikidata's identifiers

@@ -1,6 +1,6 @@
 """Share pages and cards for every queen and season: web/share/{q,s}/<id>.{html,png}.
 
-    uv run --with pillow --with fonttools python tools/share-card/pages.py
+    uv run --group cards python tools/share-card/pages.py
 
 Link previews (messaging apps, social sites) don't run JavaScript, and every view of the site
 is the same index.html with a query string, so a link to a queen's page would preview as the

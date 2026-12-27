@@ -1924,3 +1924,31 @@ says whether the refresh is broken now.
 
 **Consequences.** An open issue means the last run that finished, failed. A day skipped for lack of memory or a
 dry run changes nothing. If GitHub can't be reached, the report is lost but the run ends as it would have.
+
+## 2026-12-27: Four security fixes after a review
+
+**Decision.** (1) The preview server shows only pull requests from branches of this repository, never a fork's.
+(2) The review app takes answers only as JSON from its own page, under a host name it knows. (3) A photo's
+licence, file and thumbnail addresses are kept only if they are web addresses (`wikidata.web_url`, in the build;
+the site checks again before making a link). (4) The daily refresh installs only the package versions in
+`uv.lock` (`UV_LOCKED=1`; Pillow and fontTools moved into a `cards` dependency group).
+
+**Options.** For the previews: show fork PRs in a sandbox (a second origin, or a strict policy header); show them
+only after a click to approve; leave them out. For the review app: a password; a token in the address; checks on
+where a request comes from. For the links: check in the site only; in the build only; both.
+
+**Why.** The site is public and built from pages anyone can edit, and the two small servers on herdr have no
+login because they are on the tailnet. But a browser on the tailnet also opens other pages. A fork's PR was
+served at the same address as everything else, with a link commented under my name, so a stranger's script could
+run inside the tailnet. Any page could post an answer to the review app, and its notes are read by the next
+working session. Commons' licence link is text from the file's page: a `javascript:` link there would have run on
+westerling.nu when clicked. And the refresh ran whatever Pillow was newest that morning, beside the GitHub login.
+Leaving fork PRs out is the fix with nothing to get wrong; there have been none so far. Checking where a request
+comes from needs no password to type on a phone. The link check is in both places because the data are also
+downloaded and reused.
+
+**Consequences.** A fork's PR gets no preview and no comment: read it on GitHub. The review app refuses a host
+name it doesn't know (add it to `WERKROOM_REVIEW_NAMES` in the service). A new package for the refresh must be
+added to `pyproject.toml` and locked, or the run fails at that step. Not done here, because they are settings
+or need a decision: a branch rule on `main`, secret scanning, a content security policy, an integrity hash for
+the visit counter's script. Blog-post material: a static site has servers after all, the ones used to make it.
