@@ -1,0 +1,7 @@
+# The Actions in .github/workflows/ are named by commit; this proposes their updates, once a month.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly

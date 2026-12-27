@@ -12,7 +12,7 @@ neither fetched, served nor commented on; look at them on GitHub.
 Files are read straight out of a bare clone (git cat-file), so no copy of web/ is kept per preview.
 Every two minutes it fetches main and those pull requests' heads, and leaves a comment with the
 preview link on each open pull request that changes web/, once (state in the clone's directory).
-Served on the tailnet only: noindex, no caching, and the visit counter runs only on westerling.nu.
+Served on the tailnet only (CLIENTS: other addresses are hung up on): noindex, no caching, and the visit counter runs only on westerling.nu.
 Standard library only; needs git, and gh (logged in) for the list and the comments.
 """
 
@@ -20,8 +20,10 @@ from __future__ import annotations
 
 import argparse
 import html
+import ipaddress
 import json
 import mimetypes
+import os
 import re
 import subprocess
 import threading
@@ -36,6 +38,21 @@ STATE = Path.home() / "scratch" / "werkroom-preview.json"
 EVERY = 120   # seconds between fetches
 mimetypes.add_type("text/turtle", ".ttl")
 mimetypes.add_type("application/manifest+json", ".webmanifest")
+
+# Who may connect: this machine and the tailnet (Tailscale's address ranges). The server listens
+# on every interface, because the tailnet's may not be up yet when it starts, so this is what
+# keeps it "on the tailnet only" where a firewall doesn't. More ranges: WERKROOM_PREVIEW_CLIENTS="192.168.1.0/24".
+CLIENTS = [ipaddress.ip_network(n) for n in
+           ["127.0.0.0/8", "::1/128", "100.64.0.0/10", "fd7a:115c:a1e0::/48", *os.environ.get("WERKROOM_PREVIEW_CLIENTS", "").split()]]
+
+
+def allowed_client(addr: str) -> bool:
+    try:
+        ip = ipaddress.ip_address(addr.split("%")[0])
+    except ValueError:
+        return False
+    ip = getattr(ip, "ipv4_mapped", None) or ip      # ::ffff:100.64.1.2 on a dual-stack socket
+    return any(ip in n for n in CLIENTS)
 
 
 def git(*args: str, **kw) -> subprocess.CompletedProcess:
@@ -174,6 +191,11 @@ class Handler(BaseHTTPRequestHandler):
         self.send(200, obj[1], ctype)
 
 
+class Server(ThreadingHTTPServer):
+    def verify_request(self, request, client_address):
+        return allowed_client(client_address[0])     # anyone else is hung up on, unanswered
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--port", type=int, default=8796)
@@ -183,7 +205,7 @@ def main() -> None:
     if not STORE.exists():
         subprocess.run(["git", "clone", "-q", "--bare", f"https://github.com/{REPO}.git", str(STORE)], check=True)
     threading.Thread(target=fetch_loop, args=(a.base, not a.no_comments), daemon=True).start()
-    ThreadingHTTPServer(("", a.port), Handler).serve_forever()
+    Server(("", a.port), Handler).serve_forever()
 
 
 if __name__ == "__main__":

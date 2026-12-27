@@ -1952,3 +1952,38 @@ name it doesn't know (add it to `WERKROOM_REVIEW_NAMES` in the service). A new p
 added to `pyproject.toml` and locked, or the run fails at that step. Not done here, because they are settings
 or need a decision: a branch rule on `main`, secret scanning, a content security policy, an integrity hash for
 the visit counter's script. Blog-post material: a static site has servers after all, the ones used to make it.
+
+## 2026-12-27: The smaller security fixes: a policy for the page, our own copy of the counter, no rewriting of the data
+
+**Decision.** (1) The site and the share pages carry a content security policy: only their own files, pictures
+over https, the visit count to GoatCounter; no inline script. The theme script moved to `js/theme.js`. (2)
+GoatCounter's script is our own copy (`web/vendor/goatcounter/`, release v2.7.0), not loaded from gc.zgo.at.
+(3) The CSV downloads are not changed to stop spreadsheet formulas; a test fails if a cell reads as one. (4)
+Both servers on herdr hang up on any address that is not this machine or the tailnet. (5) The publish workflow
+asks GitHub whether a commit came from `auto/refresh`, instead of trusting the commit message; a run started by
+hand is asked too. (6) Actions are named by commit, with Dependabot proposing updates monthly. (7) The feed's
+links are encoded.
+
+**Options.** For the counter: an integrity hash on GoatCounter's hosted, versioned script; our own copy; no
+counter. For the CSVs: put a quote mark before any cell starting with `=`, `+`, `-` or `@` (the usual advice);
+do it only in the zip; leave the data and test for it. For the servers: bind to the tailnet's address only;
+listen everywhere and check who connects. For the policy: a `<meta>` (GitHub Pages sets no headers of ours).
+
+**Why.** The policy is the net under everything else: the `javascript:` licence link fixed earlier today would
+have been refused by it. With our own copy of the counter, the site runs no script from another host at all, so
+the policy can say `script-src 'self'` and nobody else's server can change what the page runs; the cost is
+updating a file by hand, rarely. The data are for research: a quote mark in front of a title is wrong data for
+everyone who reads the file with code, to protect the few who open it in Excel, and today no cell needs it
+(checked: none). A failing test stops the refresh and puts the cell in front of me. Binding to the tailnet's
+address fails when the service starts before Tailscale does; checking the caller's address has no such order.
+The commit message was the weak part of the approval step: a squash merge rewords it.
+
+**Consequences.** Anything new the page loads from another host must be added to the policy, or vendored; an
+inline script in `index.html` no longer runs. Styles stay allowed inline (`style-src 'unsafe-inline'`: the
+page has 27 `style=` attributes), which is the policy's soft spot. The share pages get the policy when the next
+refresh rewrites them (not regenerated here, to keep that diff with the refresh). A song really called `=`
+would fail the CSV test: add it to `KNOWN` in `tests/test_csv_formulas.py`. Reaching a server from an address
+outside the tailnet needs `WERKROOM_REVIEW_CLIENTS` / `WERKROOM_PREVIEW_CLIENTS`. Still settings, not code, and
+not reachable from a session: a rule on `main`, secret scanning with push protection, Dependabot alerts. Blog
+material: "protect the spreadsheet user or keep the data true" is a choice every published CSV makes, usually
+without saying so.

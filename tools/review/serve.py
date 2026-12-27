@@ -41,6 +41,21 @@ MAX_BODY = 64 * 1024   # an answer is a few hundred bytes
 NAMES = {"herdr", "localhost", socket.gethostname().lower(), socket.getfqdn().lower(),
          *os.environ.get("WERKROOM_REVIEW_NAMES", "").lower().split()}
 
+# Who may connect: this machine and the tailnet (Tailscale's address ranges). The server listens
+# on every interface, because the tailnet's may not be up yet when it starts, so this is what
+# keeps it "on the tailnet only" where a firewall doesn't. More ranges: WERKROOM_REVIEW_CLIENTS="192.168.1.0/24".
+CLIENTS = [ipaddress.ip_network(n) for n in
+           ["127.0.0.0/8", "::1/128", "100.64.0.0/10", "fd7a:115c:a1e0::/48", *os.environ.get("WERKROOM_REVIEW_CLIENTS", "").split()]]
+
+
+def allowed_client(addr: str) -> bool:
+    try:
+        ip = ipaddress.ip_address(addr.split("%")[0])
+    except ValueError:
+        return False
+    ip = getattr(ip, "ipv4_mapped", None) or ip      # ::ffff:100.64.1.2 on a dual-stack socket
+    return any(ip in n for n in CLIENTS)
+
 
 def host_name(host: str | None) -> str | None:
     """The name in a Host header (or an Origin's host), without the port; None if it can't be read."""
@@ -177,12 +192,17 @@ class Handler(BaseHTTPRequestHandler):
             super().log_message(fmt, *args)
 
 
+class Server(ThreadingHTTPServer):
+    def verify_request(self, request, client_address):
+        return allowed_client(client_address[0])     # anyone else is hung up on, unanswered
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--host", default=os.environ.get("WERKROOM_REVIEW_HOST", "0.0.0.0"))
     ap.add_argument("--port", type=int, default=int(os.environ.get("WERKROOM_REVIEW_PORT", 8795)))
     args = ap.parse_args()
-    server = ThreadingHTTPServer((args.host, args.port), partial(Handler))
+    server = Server((args.host, args.port), partial(Handler))
     print(f"Werkroom review: http://{args.host}:{args.port}/", flush=True)
     server.serve_forever()
 

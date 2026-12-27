@@ -54,6 +54,9 @@
     requestAnimationFrame(() => { ticking = false; if (waiting().some(isNear)) schedule(); });
   }, { passive: true });
   function run() {
+    // not before every script of the page has run: a draw may use a script further down
+    // (overview.js draws with ask-engine.js), and a frame can come between two of them
+    if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', schedule, { once: true }); return; }
     if (!pending) waiting().forEach((el) => { if (isNear(el)) near.add(el); });
     for (const [name, fn] of draws) {
       document.querySelectorAll(`[data-draw="${CSS.escape(name)}"]`).forEach((el) => {

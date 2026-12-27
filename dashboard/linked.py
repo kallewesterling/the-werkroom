@@ -228,7 +228,7 @@ def inject_jsonld(index: Path, obj: dict) -> None:
     """Put the Dataset description into the page's <head>, replacing the previous one."""
     html = index.read_text()
     block = (f'{START}\n  <script type="application/ld+json">\n'
-             + json.dumps(obj, indent=1, ensure_ascii=False).replace("</", "<\\/") + f"\n  </script>\n  {END}")
+             + json.dumps(obj, indent=1, ensure_ascii=False).replace("</", "<\\/").replace("<!--", "<\\!--") + f"\n  </script>\n  {END}")
     if START in html:
         html = re.sub(re.escape(START) + r".*?" + re.escape(END), lambda _: block, html, flags=re.S)
     else:

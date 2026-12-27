@@ -4,6 +4,10 @@
 // ids (tab, queen, season…), never by what a reader typed into the search.
 (() => {
   if (location.hostname !== 'westerling.nu') return;
+  // GoatCounter's script, our own copy (web/vendor/goatcounter/), found from this file's address:
+  // the share pages load this file from two folders down
+  const here = document.currentScript && document.currentScript.src;
+  if (!here) return;
   const KEEP = ['tab', 'franchise', 'season', 'episode', 'queen', 'song', 'artist', 'story'];
   const path = () => {
     const p = new URLSearchParams(location.search), q = new URLSearchParams();
@@ -20,7 +24,7 @@
   };
   window.goatcounter = { no_onload: true };
   const s = document.createElement('script');
-  s.async = true; s.src = 'https://gc.zgo.at/count.js';
+  s.async = true; s.src = new URL('../vendor/goatcounter/count.js', here).href;
   s.dataset.goatcounter = 'https://the-werkroom.goatcounter.com/count';
   s.onload = () => setTimeout(count, 1500);   // after the first draw has set the title
   document.head.appendChild(s);

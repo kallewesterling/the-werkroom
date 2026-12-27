@@ -21,3 +21,10 @@ def test_same_origin():
     assert not serve.same_origin("https://evil.example", "herdr:8795")
     assert not serve.same_origin("http://herdr:8796", "herdr:8795")   # the previews, next door
     assert not serve.same_origin("null", "herdr:8795")                # a sandboxed frame
+
+
+def test_allowed_client():
+    for ok in ("127.0.0.1", "::1", "100.64.1.2", "100.127.255.254", "fd7a:115c:a1e0::1", "::ffff:100.64.1.2"):
+        assert serve.allowed_client(ok), ok
+    for bad in ("192.168.1.20", "10.0.0.5", "8.8.8.8", "100.128.0.1", "2001:db8::1", "::ffff:192.168.1.20", "nonsense"):
+        assert not serve.allowed_client(bad), bad

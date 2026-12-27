@@ -10,7 +10,10 @@ and episodes, never its results or lip syncs.
 
 from __future__ import annotations
 
+import base64
+import hashlib
 import html
+import json
 import re
 import unicodedata
 from datetime import date
@@ -39,10 +42,27 @@ def site(params: dict) -> str:
     return "../../?" + urlencode(params)
 
 
+def csp(inline: str | None = None) -> str:
+    """The page's content security policy, as a <meta>: only this site's own files, pictures over
+    https (Wikimedia Commons) and the visit count to GoatCounter; no inline script, except the one
+    given (a redirect page's one line), allowed by its hash."""
+    own = f" 'sha256-{base64.b64encode(hashlib.sha256(inline.encode()).digest()).decode()}'" if inline else ""
+    return ('<meta http-equiv="Content-Security-Policy" content="default-src \'self\'; '
+            f"script-src 'self'{own}; img-src 'self' https:; connect-src 'self' https://the-werkroom.goatcounter.com; "
+            "object-src 'none'; base-uri 'self'; form-action 'self'\">")
+
+
+def ld_script(doc: dict) -> str:
+    """A JSON-LD block. Nothing in it can end the <script> or open a comment inside it."""
+    return ('<script type="application/ld+json">' + json.dumps(doc, ensure_ascii=False).replace("</", "<\\/").replace("<!--", "<\\!--")
+            + "</script>\n")
+
+
 def head(title: str, desc: str, canonical: str, image: str, ld_json: str, depth: int = 2, noindex: bool = False) -> str:
     up = "../" * (depth - 1)
     return f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
+{csp()}
 <title>{e(title)} · The Werkroom</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="{e(desc)}">
@@ -327,12 +347,14 @@ def moved_page(new: str, site: str) -> str:
     """A page whose id changed: sends the reader on to its new address (share/<dir>/<file>), and
     tells search engines where it went."""
     url = f"../{new}"
+    go = f'location.replace({json.dumps(url)} + location.hash)'
     return f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
+{csp(go)}
 <title>Moved · The Werkroom</title>
 <meta name="robots" content="noindex">
 <link rel="canonical" href="{e(site + "share/" + new)}">
 <meta http-equiv="refresh" content="0; url={e(url)}">
-<script>location.replace("{url}" + location.hash)</script>
+<script>{go}</script>
 </head><body><p>This page has moved: <a href="{e(url)}">{e(url)}</a>.</p></body></html>
 """
